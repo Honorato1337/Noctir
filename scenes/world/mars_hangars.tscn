@@ -10,6 +10,7 @@
 script = ExtResource("1")
 layout_name = "MARTE / HANGARES"
 sector_index = 0
+mars_map = 2
 
 [node name="Floor" type="ColorRect" parent="."]
 offset_left = 64.0

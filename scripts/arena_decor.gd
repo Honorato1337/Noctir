@@ -23,8 +23,9 @@ func _draw() -> void:
 		if mars_bounds != bounds:
 			mars_bounds = bounds
 			mars_details = Mars.scatter(get_parent(), bounds)
-		var variant := 1 if get_parent().scene_file_path.get_file() in ["mars_hangars.tscn", "mars_reactor.tscn"] else 0
+		var variant: int = Mars.map_index(get_parent())
 		Mars.draw_floor(self, bounds, variant, mars_details)
+		Mars.draw_walls(self, bounds, variant)
 	else:
 		Terrain.draw_floor(self, bounds, sector)
-	Terrain.draw_walls(self, bounds, sector)
+		Terrain.draw_walls(self, bounds, sector)
