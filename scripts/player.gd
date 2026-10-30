@@ -122,7 +122,7 @@ func update_animation() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit"]:
 		return
-	var combat_active := game.state == "playing"
+	var combat_active: bool = game.state == "playing"
 	clock += delta
 	cooldown -= delta
 	immunity -= delta
