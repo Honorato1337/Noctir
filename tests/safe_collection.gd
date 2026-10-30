@@ -41,6 +41,11 @@ func run() -> void:
  check(game.state == "cleared" and game.room_cleared, "last enemy death opens safe collection instead of shop")
  check(not game.weather.active and game.weather.vortices.is_empty() and game.weather.strikes.is_empty() and game.encounters.fields.is_empty() and game.hazards.is_empty(), "all tornadoes and environmental hazards are cleared")
  check(game.fx.particles.is_empty() and game.fx.labels.is_empty() and game.effects.is_empty() and game.bullets.get_child_count() == 0 and game.deployables.placed.is_empty() and game.player.dash_time == 0, "combat particles, projectiles and deployed effects are cleared")
+ game.player.dash_cd = 0
+ Input.action_press("dash")
+ game.player._physics_process(0.01)
+ Input.action_release("dash")
+ check(game.player.dash_time > 0 and game.player.dash_cd > 0, "dash remains available after the last enemy dies")
  check(game.loot.drops.size() == loot_count and loot_count > 0, "victory preserves enemy drops on ground")
  var score: int = game.score
  var time: float = game.time_left
