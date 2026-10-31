@@ -25,7 +25,7 @@ func _draw() -> void:
 			mars_details = Mars.scatter(get_parent(), bounds)
 		var variant: int = Mars.map_index(get_parent())
 		Mars.draw_floor(self, bounds, variant, mars_details)
-		Mars.draw_walls(self, bounds, variant)
+		Terrain.draw_walls(self, bounds, sector)
 	else:
 		Terrain.draw_floor(self, bounds, sector)
 		Terrain.draw_walls(self, bounds, sector)
