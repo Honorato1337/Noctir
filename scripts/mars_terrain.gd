@@ -8,6 +8,42 @@ const MUSHROOMS = [preload("res://assets/cenarios/Cogumelo1.png"), preload("res:
 const MOSS_EDGE = preload("res://assets/cenarios/MusgoMarte4.png")
 const TILE := 64.0
 static var layouts: Dictionary = {}
+static var images: Dictionary = {}
+
+static func pixels(texture: Texture2D) -> Image:
+	if not images.has(texture): images[texture] = texture.get_image()
+	return images[texture]
+
+static func oriented_pixel(texture: Texture2D, point: Vector2i, turns: int, mirror: bool) -> Color:
+	var image := pixels(texture)
+	var size := image.get_width()
+	var uv := Vector2i(posmod(point.x, size), posmod(point.y, size))
+	if mirror: uv.y = size - 1 - uv.y
+	for turn in posmod(turns, 4): uv = Vector2i(uv.y, size - 1 - uv.x)
+	return image.get_pixelv(uv)
+
+static func patch_tile(at: Vector2, patch: Dictionary, variant: int, base: Texture2D) -> Texture2D:
+	var output := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+	var direction: Vector2 = patch.pos - (at + Vector2.ONE * 32)
+	var turns := roundi(direction.angle() / (PI / 2))
+	var mirror := posmod(int(at.x / TILE) + int(at.y / TILE), 2) == 0
+	for y in 32:
+		for x in 32:
+			var point := Vector2i(x, y)
+			var world := at + Vector2(x, y) * 2
+			var relative: Vector2 = (world - patch.pos) / patch.radius
+			var distance := relative.length() + sin(relative.angle() * 3 + variant) * 0.08
+			# Wide overlapping bands follow the actual contour, not tile borders.
+			# Sample authored sprites directly; no blur or changes to source PNGs.
+			var color := oriented_pixel(base, point, 0, false)
+			color = color.lerp(oriented_pixel(EARTH[3], point, turns, mirror), 1.0 - smoothstep(1.0, 1.42, distance))
+			color = color.lerp(oriented_pixel(EARTH[4], point, turns, mirror), 1.0 - smoothstep(0.75, 1.10, distance))
+			color = color.lerp(oriented_pixel(STONE[0], point, 0, false), 1.0 - smoothstep(0.48, 0.88, distance))
+			if patch.moss:
+				color = color.lerp(oriented_pixel(STONE[2], point, 0, mirror), 1.0 - smoothstep(0.25, 0.68, distance))
+				color = color.lerp(oriented_pixel(STONE[4], point, 0, mirror), 1.0 - smoothstep(0.08, 0.40, distance))
+			output.set_pixel(x, y, color)
+	return ImageTexture.create_from_image(output)
 
 static func map_index(arena: Node) -> int:
 	return clampi(arena.mars_map - 1, 0, 3)
@@ -36,17 +72,8 @@ static func ground(bounds: Rect2, variant: int) -> Array[Dictionary]:
 				var distance := relative.length()
 				# Gently uneven contours, with wide bands for the transition tiles.
 				distance += sin(relative.angle() * 3 + variant) * 0.08
-				if distance > 1.35: continue
-				# Both earth transition sprites have their dense side on the right.
-				angle = roundf((patch.pos - center).angle() / (PI / 2)) * PI / 2
-				if distance > 1.06:
-					source = EARTH[3]
-				elif distance > 0.76:
-					source = MOSS_EDGE if patch.moss else EARTH[4]
-				else:
-					var stage := clampi(int((0.76 - distance) * 7), 0, 4) if patch.moss else 0
-					source = STONE[stage]
-					angle = 0.0
+				if distance > 1.75: continue
+				source = patch_tile(at, patch, variant, source)
 				break
 			# Small green details are confined to quiet earth near the islands.
 			if source == EARTH[0] and rng.randf() < 0.07: source = EARTH[2]
@@ -62,7 +89,7 @@ static func scatter(arena: Node2D, bounds: Rect2) -> Array[Dictionary]:
 	var centers: Array[Vector2] = []
 	var interior := bounds.grow(-110)
 	for attempt in 300:
-		if centers.size() >= 12: break
+		if centers.size() >= 28: break
 		var at := Vector2(rng.randf_range(interior.position.x, interior.end.x), rng.randf_range(interior.position.y, interior.end.y)).snapped(Vector2(2, 2))
 		var blocked := false
 		for marker_name in ["PlayerSpawn", "Portal", "BossSpawn"]:
@@ -71,12 +98,19 @@ static func scatter(arena: Node2D, bounds: Rect2) -> Array[Dictionary]:
 		for cover in arena.get_node("Obstacles").get_children():
 			if cover.get_rect().grow(100).has_point(at): blocked = true
 		for center in centers:
-			if at.distance_to(center) < 210: blocked = true
+			if at.distance_to(center) < 165: blocked = true
 		if blocked: continue
 		centers.append(at)
-		for mushroom in rng.randi_range(1, 3):
-			var offset := Vector2(rng.randf_range(-32, 32), rng.randf_range(-24, 24)).snapped(Vector2(2, 2))
-			result.append({"pos": at + offset, "texture": MUSHROOMS[rng.randi_range(0, 2)]})
+		var positions: Array[Vector2] = []
+		for attempt_mushroom in 16:
+			if positions.size() >= 3: break
+			var offset := Vector2(rng.randf_range(-48, 48), rng.randf_range(-36, 36)).snapped(Vector2(2, 2))
+			var spaced := true
+			for previous in positions:
+				if offset.distance_to(previous) < 24: spaced = false
+			if not spaced: continue
+			positions.append(offset)
+			result.append({"pos": at + offset, "texture": MUSHROOMS[result.size() % 3], "scale": 3 if rng.randf() < 0.35 else 2, "flip": rng.randf() < 0.5})
 	return result
 
 static func draw_floor(canvas: CanvasItem, bounds: Rect2, variant: int, details: Array[Dictionary]) -> void:
@@ -86,5 +120,7 @@ static func draw_floor(canvas: CanvasItem, bounds: Rect2, variant: int, details:
 	canvas.draw_set_transform(Vector2.ZERO)
 	for detail in details:
 		var texture: Texture2D = detail.texture
-		var size := texture.get_size() * 2
-		canvas.draw_texture_rect(texture, Rect2(detail.pos - size * 0.5, size), false)
+		var size := texture.get_size() * float(detail.scale)
+		var rect := Rect2(detail.pos - size * 0.5, size)
+		if detail.flip: rect.size.x = -rect.size.x
+		canvas.draw_texture_rect(texture, rect, false)
