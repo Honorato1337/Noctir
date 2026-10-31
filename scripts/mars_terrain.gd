@@ -3,11 +3,8 @@ extends RefCounted
 
 # Ground-only materials, in their authored progression. Never used as cover.
 const EARTH = [preload("res://assets/cenarios/TerraMarte0.png"), preload("res://assets/cenarios/TerraMarte1.png"), preload("res://assets/cenarios/TerraMarte2.png"), preload("res://assets/cenarios/TerraMarte3.png"), preload("res://assets/cenarios/TerraMarte4.png")]
-const STONE = [preload("res://assets/cenarios/PedraMarte0.png"), preload("res://assets/cenarios/PedraMarte1.png"), preload("res://assets/cenarios/PedraMarte2.png"), preload("res://assets/cenarios/PedraMarte3.png"), preload("res://assets/cenarios/PedraMarte4.png")]
 const MUSHROOMS = [preload("res://assets/cenarios/Cogumelo1.png"), preload("res://assets/cenarios/Cogumelo2.png"), preload("res://assets/cenarios/Cogumelo3.png")]
-const MOSS_EDGE = preload("res://assets/cenarios/MusgoMarte4.png")
-const CONTINUOUS_STONE = preload("res://assets/cenarios/complementos/pedregulhos-continuos.png")
-const CONTINUOUS_MOSS = preload("res://assets/cenarios/complementos/pedregulhos-continuos-musgo.png")
+const ORGANIC_TRANSITION = preload("res://assets/cenarios/complementos/transicao-organica.png")
 const TILE := 64.0
 static var layouts: Dictionary = {}
 static var images: Dictionary = {}
@@ -26,36 +23,24 @@ static func oriented_pixel(texture: Texture2D, point: Vector2i, turns: int, mirr
 
 static func patch_tile(at: Vector2, patch: Dictionary, variant: int, base: Texture2D) -> Texture2D:
 	var output := Image.create(32, 32, false, Image.FORMAT_RGBA8)
-	var direction: Vector2 = patch.pos - (at + Vector2.ONE * 32)
-	var turns := roundi(direction.angle() / (PI / 2))
-	var mirror := posmod(int(at.x / TILE) + int(at.y / TILE), 2) == 0
+	var decal := pixels(ORGANIC_TRANSITION)
+	var turns := posmod(variant + int(patch.pos.x / TILE), 4)
+	var mirror: bool = patch.moss
 	for y in 32:
 		for x in 32:
 			var point := Vector2i(x, y)
 			var world := at + Vector2(x, y) * 2
-			var ground_point := Vector2i(world / 2)
-			var relative: Vector2 = (world - patch.pos) / patch.radius
-			var distance := relative.length() + sin(relative.angle() * 3 + variant) * 0.08
-			# Wide overlapping bands follow the actual contour, not tile borders.
-			# Sample authored sprites directly; no blur or changes to source PNGs.
+			# One complete artist-drawn transition shared across all cells.
+			# Only its placement is rotated/mirrored, never individual tile edges.
+			var uv := Vector2i((world - patch.pos) / 2 + Vector2(128, 128))
+			if mirror: uv.x = 255 - uv.x
+			for turn in turns: uv = Vector2i(255 - uv.y, uv.x)
 			var color := oriented_pixel(base, point, 0, false)
-			color = color.lerp(oriented_pixel(EARTH[3], point, turns, mirror), 1.0 - smoothstep(1.0, 1.42, distance))
-			color = color.lerp(oriented_pixel(EARTH[4], point, turns, mirror), 1.0 - smoothstep(0.75, 1.10, distance))
-			color = color.lerp(continuous_pixel(CONTINUOUS_STONE, ground_point), 1.0 - smoothstep(0.48, 0.88, distance))
-			if patch.moss:
-				color = color.lerp(continuous_pixel(CONTINUOUS_MOSS, ground_point), 1.0 - smoothstep(0.18, 0.68, distance))
+			if Rect2i(0, 0, 256, 256).has_point(uv):
+				var overlay := decal.get_pixelv(uv)
+				color = color.lerp(Color(overlay.r, overlay.g, overlay.b, 1), overlay.a)
 			output.set_pixel(x, y, color)
 	return ImageTexture.create_from_image(output)
-
-static func continuous_pixel(texture: Texture2D, point: Vector2i) -> Color:
-	var image := pixels(texture)
-	var size := image.get_width()
-	# One shared world coordinate across every tile. Mirrored repeat also joins
-	# the outer edges without cutting a stone at each 32-pixel cell boundary.
-	var uv := Vector2i(posmod(point.x, size * 2), posmod(point.y, size * 2))
-	if uv.x >= size: uv.x = size * 2 - 1 - uv.x
-	if uv.y >= size: uv.y = size * 2 - 1 - uv.y
-	return image.get_pixelv(uv)
 
 static func map_index(arena: Node) -> int:
 	return clampi(arena.mars_map - 1, 0, 3)
