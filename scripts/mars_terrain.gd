@@ -6,6 +6,8 @@ const EARTH = [preload("res://assets/cenarios/TerraMarte0.png"), preload("res://
 const STONE = [preload("res://assets/cenarios/PedraMarte0.png"), preload("res://assets/cenarios/PedraMarte1.png"), preload("res://assets/cenarios/PedraMarte2.png"), preload("res://assets/cenarios/PedraMarte3.png"), preload("res://assets/cenarios/PedraMarte4.png")]
 const MUSHROOMS = [preload("res://assets/cenarios/Cogumelo1.png"), preload("res://assets/cenarios/Cogumelo2.png"), preload("res://assets/cenarios/Cogumelo3.png")]
 const MOSS_EDGE = preload("res://assets/cenarios/MusgoMarte4.png")
+const CONTINUOUS_STONE = preload("res://assets/cenarios/complementos/pedregulhos-continuos.png")
+const CONTINUOUS_MOSS = preload("res://assets/cenarios/complementos/pedregulhos-continuos-musgo.png")
 const TILE := 64.0
 static var layouts: Dictionary = {}
 static var images: Dictionary = {}
@@ -31,6 +33,7 @@ static func patch_tile(at: Vector2, patch: Dictionary, variant: int, base: Textu
 		for x in 32:
 			var point := Vector2i(x, y)
 			var world := at + Vector2(x, y) * 2
+			var ground_point := Vector2i(world / 2)
 			var relative: Vector2 = (world - patch.pos) / patch.radius
 			var distance := relative.length() + sin(relative.angle() * 3 + variant) * 0.08
 			# Wide overlapping bands follow the actual contour, not tile borders.
@@ -38,12 +41,21 @@ static func patch_tile(at: Vector2, patch: Dictionary, variant: int, base: Textu
 			var color := oriented_pixel(base, point, 0, false)
 			color = color.lerp(oriented_pixel(EARTH[3], point, turns, mirror), 1.0 - smoothstep(1.0, 1.42, distance))
 			color = color.lerp(oriented_pixel(EARTH[4], point, turns, mirror), 1.0 - smoothstep(0.75, 1.10, distance))
-			color = color.lerp(oriented_pixel(STONE[0], point, 0, false), 1.0 - smoothstep(0.48, 0.88, distance))
+			color = color.lerp(continuous_pixel(CONTINUOUS_STONE, ground_point), 1.0 - smoothstep(0.48, 0.88, distance))
 			if patch.moss:
-				color = color.lerp(oriented_pixel(STONE[2], point, 0, mirror), 1.0 - smoothstep(0.25, 0.68, distance))
-				color = color.lerp(oriented_pixel(STONE[4], point, 0, mirror), 1.0 - smoothstep(0.08, 0.40, distance))
+				color = color.lerp(continuous_pixel(CONTINUOUS_MOSS, ground_point), 1.0 - smoothstep(0.18, 0.68, distance))
 			output.set_pixel(x, y, color)
 	return ImageTexture.create_from_image(output)
+
+static func continuous_pixel(texture: Texture2D, point: Vector2i) -> Color:
+	var image := pixels(texture)
+	var size := image.get_width()
+	# One shared world coordinate across every tile. Mirrored repeat also joins
+	# the outer edges without cutting a stone at each 32-pixel cell boundary.
+	var uv := Vector2i(posmod(point.x, size * 2), posmod(point.y, size * 2))
+	if uv.x >= size: uv.x = size * 2 - 1 - uv.x
+	if uv.y >= size: uv.y = size * 2 - 1 - uv.y
+	return image.get_pixelv(uv)
 
 static func map_index(arena: Node) -> int:
 	return clampi(arena.mars_map - 1, 0, 3)
