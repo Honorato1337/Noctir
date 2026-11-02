@@ -411,6 +411,9 @@ func _physics_process(delta: float) -> void:
 			if state == "playing" and boss_spawned and pending == 0 and enemies.get_child_count() == 0:
 				finish_arena()
 	elif state in ["cleared", "exit"]:
+		var direction: Vector2 = controls.movement()
+		move_actor(player,direction*player.speed*delta,13)
+		player.queue_redraw()
 		if Input.is_action_just_pressed("interact"):
 			if state == "cleared": board_after_clear()
 			elif player.position.distance_to(portal) < EXTRACTION_RANGE: start_transfer()

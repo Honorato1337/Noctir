@@ -84,7 +84,7 @@ func update_game(game: Node2D) -> void:
 	%EchoCard.visible = game.state in ["playing", "paused"] and not touch
 	%Echo.visible = %EchoCard.visible
 	%BerserkCard.visible = game.state in ["playing", "paused"] and game.can_use_berserk() and not touch
-	%DashCard.visible = (game.state in ["playing", "cleared", "exit"] or (game.state == "paused" and game.paused_from in ["playing", "cleared", "exit"])) and not touch
+	%DashCard.visible = game.state in ["playing", "paused"] and not touch
 	if is_instance_valid(game.player):
 		%Echo.modulate = Color.WHITE
 		var berserk_active: bool = game.player.berserk_time > 0

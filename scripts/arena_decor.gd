@@ -2,9 +2,6 @@
 extends Node2D
 
 const Terrain = preload("res://scripts/planet_terrain.gd")
-const Mars = preload("res://scripts/mars_terrain.gd")
-var mars_details: Array[Dictionary] = []
-var mars_bounds := Rect2()
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -19,13 +16,5 @@ func _draw() -> void:
 	if not is_instance_valid(floor_node): return
 	var bounds := floor_node.get_rect()
 	var sector: int = get_parent().sector_index
-	if sector == 0:
-		if mars_bounds != bounds:
-			mars_bounds = bounds
-			mars_details = Mars.scatter(get_parent(), bounds)
-		var variant: int = Mars.map_index(get_parent())
-		Mars.draw_floor(self, bounds, variant, mars_details)
-		Terrain.draw_walls(self, bounds, sector)
-	else:
-		Terrain.draw_floor(self, bounds, sector)
-		Terrain.draw_walls(self, bounds, sector)
+	Terrain.draw_floor(self, bounds, sector)
+	Terrain.draw_walls(self, bounds, sector)
