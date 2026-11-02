@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=4 format=3]
 [ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
 [ext_resource type="Script" path="res://scripts/pixel_backdrop.gd" id="2"]
 [ext_resource type="FontFile" path="res://fonts/after_burner_neue/After Burner Neue.ttf" id="3"]
-[ext_resource type="SpriteFrames" path="res://asssets/astronauta/astronaut_frames.tres" id="4"]
 
 [node name="MainMenu" type="Control"]
 texture_filter = 1
@@ -42,18 +41,6 @@ theme_override_font_sizes/font_size = 36
 theme_override_colors/font_color = Color(0.7, 0.83, 0.9, 1)
 text = "ONE MORE ORBIT"
 horizontal_alignment = 1
-
-[node name="Preview" type="Control" parent="Center/Box"]
-custom_minimum_size = Vector2(0, 132)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="AstronautSprite" type="AnimatedSprite2D" parent="Center/Box/Preview"]
-position = Vector2(220, 66)
-scale = Vector2(4, 4)
-sprite_frames = ExtResource("4")
-animation = &"walk"
-autoplay = "walk"
 
 [node name="StartButton" type="Button" parent="Center/Box"]
 custom_minimum_size = Vector2(0, 60)

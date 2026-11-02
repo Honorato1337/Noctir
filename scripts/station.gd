@@ -2,6 +2,7 @@ extends Node2D
 
 const THEME = preload("res://ui_theme.tres")
 const FONT = preload("res://fonts/w95fa/W95F.otf")
+const Vehicles = preload("res://scripts/expedition_vehicles.gd")
 const BOUNDS := Rect2(64, 96, 1792, 1216)
 const SPAWN := Vector2(960, 688)
 const ROOMS := [Rect2(128,192,448,352), Rect2(1344,192,448,352), Rect2(128,912,544,320), Rect2(1152,912,640,320), Rect2(640,448,640,416), Rect2(512,448,896,96), Rect2(896,832,128,256), Rect2(576,1008,704,96)]
@@ -226,12 +227,5 @@ func draw_robot(at: Vector2, kind: int, accent: Color) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func draw_rocket(at: Vector2) -> void:
-	draw_set_transform(at,0,Vector2(2,2))
-	draw_colored_polygon(PackedVector2Array([Vector2(0,-52),Vector2(24,-22),Vector2(24,24),Vector2(36,42),Vector2(16,42),Vector2(12,32),Vector2(-12,32),Vector2(-16,42),Vector2(-36,42),Vector2(-24,24),Vector2(-24,-22)]),Color("1b1c2c"))
-	draw_rect(Rect2(-20,-20,40,50),Color("aeb8d6"))
-	draw_colored_polygon(PackedVector2Array([Vector2(0,-46),Vector2(20,-20),Vector2(-20,-20)]),Color("c1cbe1"))
-	draw_rect(Rect2(-12,-12,24,22),Color("383c5d"))
-	draw_rect(Rect2(-9,-9,18,16),Color("5696a9"))
-	draw_rect(Rect2(-20,18,40,8),Color("716688"))
-	draw_rect(Rect2(-10,32,20,8),Color("665467"))
-	draw_set_transform(Vector2.ZERO)
+	# Shared renderer, texture and pixel scale with arena extraction rockets.
+	Vehicles.draw_vehicle(self, "rocket", at, Vector2(192,192), 0)

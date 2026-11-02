@@ -2,6 +2,8 @@
 
 O menu principal possui Iniciar expedicao, Configuracoes, Sair e a versao lida de `project.godot`. Iniciar expedicao abre a estacao exploravel, antes da escolha de dificuldade.
 
+O menu apresenta o titulo sem o retrato do astronauta. O foguete da doca utiliza a mesma arte e o mesmo renderizador dos foguetes de extracao nas arenas (`expedition_vehicles.gd`), na mesma escala pixelada.
+
 ## Salas e atendentes
 
 - Oficina, a noroeste: SOLDA / K-04, robo de reparos com olho substituido, esteiras e braco de solda. Abre atributos, habilidades e Prestigio existentes.

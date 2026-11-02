@@ -863,10 +863,6 @@ func show_menu() -> void:
 	state = "menu"
 	if is_instance_valid(station): station.hide()
 	show_screen("menu")
-	var portrait: AnimatedSprite2D = panel.find_child("AstronautSprite",true,false)
-	portrait.sprite_frames = Progression.Skins.DATA[progression.selected_skin].frames
-	portrait.scale = Vector2.ONE * 4
-	portrait.play(&"walk")
 	panel.find_child("Version", true, false).text = "v" + str(ProjectSettings.get_setting("application/config/version", "0.3.3"))
 	bind_button("StartButton", show_station)
 	bind_button("SettingsButton", show_settings)
