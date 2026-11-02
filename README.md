@@ -16,6 +16,8 @@ O vídeo é uma demonstração controlada por script, com atributos e módulos e
 
 Vai continuar em outro computador? Leia o [guia de continuidade](docs/CONTINUAR_EM_OUTRO_PC.md).
 
+No código-fonte, **Iniciar expedição** agora leva à primeira versão da estação espacial: oficina, suprimentos e bar com três robôs distintos, além da doca para embarcar. O dash permanece disponível após limpar a arena. Esta etapa ainda não foi reexportada nos instaladores. [Fluxo, controles e limites desta etapa](docs/ESTACAO.md).
+
 ![Argos, o Olho do Caos, cercado por hordas e rajadas](docs/media/gallery/06-caos-argos.png)
 
 ## Só mais uma órbita

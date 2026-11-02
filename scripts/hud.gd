@@ -28,7 +28,7 @@ func update_game(game: Node2D) -> void:
 		get_node(pair[0] + "/Key").text = game.controls.hint(pair[1])
 	%Contract.visible = game.contracts.enabled and game.state == "playing"
 	%Contract.text = game.contracts.status_text()
-	visible = game.state in ["playing", "cleared", "exit", "paused", "shop", "ended"]
+	visible = game.state in ["playing", "cleared", "exit", "paused", "shop", "ended"] and not (game.state == "paused" and game.paused_from == "station")
 	%Planet.text = game.planet().name + " %d/%d · %s" % [game.room + 1, game.total_rooms(), {"easy": "FÁC", "medium": "MÉD", "hard": "DIF"}[game.run_difficulty]]
 	%Timer.text = "TESTE" if game.practice_mode else "%02d:%02d" % [int(game.time_left) / 60, int(game.time_left) % 60]
 	%Timer.modulate = Color("ff9d87") if game.time_left < 10 else Color.WHITE
@@ -84,7 +84,7 @@ func update_game(game: Node2D) -> void:
 	%EchoCard.visible = game.state in ["playing", "paused"] and not touch
 	%Echo.visible = %EchoCard.visible
 	%BerserkCard.visible = game.state in ["playing", "paused"] and game.can_use_berserk() and not touch
-	%DashCard.visible = game.state in ["playing", "paused"] and not touch
+	%DashCard.visible = game.state in ["playing", "cleared", "exit", "paused"] and not touch
 	if is_instance_valid(game.player):
 		%Echo.modulate = Color.WHITE
 		var berserk_active: bool = game.player.berserk_time > 0

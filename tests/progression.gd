@@ -13,6 +13,7 @@ func check(ok: bool, detail: String) -> void:
 		failures += 1
 
 func run() -> void:
+	DirAccess.make_dir_recursive_absolute("res://tmp")
 	var profile := Progression.new()
 	profile.save_path = TEST_PATH
 	check(profile.award_score(1234, false) == 12 and profile.coins == 12 and profile.remainder == 34, "score converts to coins with fractional progress preserved")
@@ -50,8 +51,8 @@ func run() -> void:
 	root.add_child(game)
 	game.set_physics_process(false)
 	game.progression.coins = 5000
-	game.panel.find_child("PermanentShopButton", true, false).pressed.emit()
-	check(game.state == "permanent" and game.panel.name == "PermanentShop", "main menu opens the permanent shop")
+	game.show_permanent_shop()
+	check(game.state == "permanent" and game.panel.name == "PermanentShop", "permanent progression service opens")
 	for i in Progression.UPGRADES.size():
 		game.panel.find_child("PermanentBuy%d" % (i + 1), true, false).pressed.emit()
 	check(game.progression.levels.values().count(1) == 6, "all six authored shop buttons purchase their respective upgrades")

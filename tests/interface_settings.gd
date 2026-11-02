@@ -13,6 +13,7 @@ func check(ok: bool, detail: String) -> void:
 		failures += 1
 
 func run() -> void:
+	DirAccess.make_dir_recursive_absolute("res://tmp")
 	var settings := Settings.new()
 	settings.save_path = TEST_PATH
 	settings.volume = 37
@@ -34,8 +35,8 @@ func run() -> void:
 	root.add_child(game)
 	game.set_process(false)
 	game.set_physics_process(false)
-	check(game.panel.find_child("Record", true, false).get_parent().get_parent().name == "Astronaut", "record sits in the astronaut panel")
-	check(not game.panel.find_child("Eyebrow", true, false).text.contains("ONE MORE"), "live date and total play time replace the old heading")
+	check(game.panel.find_children("*","Button",true,false).size() == 3, "minimal menu contains exactly three actions")
+	check(game.panel.find_child("Version",true,false).text == "v0.3.3", "source version appears beneath the actions")
 	game.panel.find_child("SettingsButton", true, false).pressed.emit()
 	check(game.state == "settings", "main menu opens settings")
 	game.panel.find_child("VolumeSlider", true, false).value = 37

@@ -18,7 +18,7 @@ func run() -> void:
 	game.smoke_mode = true
 	root.add_child(game)
 	check(game.panel.find_child("StartButton", true, false) != null, "main menu loads authored scene nodes")
-	game.panel.find_child("ControlsButton", true, false).pressed.emit()
+	game.show_controls()
 	check(game.panel.name == "Controls", "how-to-play button opens controls scene")
 	game.panel.find_child("BackButton", true, false).pressed.emit()
 	check(game.panel.name == "MainMenu", "controls returns to main menu")

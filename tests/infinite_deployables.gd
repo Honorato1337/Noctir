@@ -65,7 +65,7 @@ func run() -> void:
 	await process_frame
 	game.developer_unlocked = true
 	game.show_menu()
-	game.panel.find_child("TestButton").pressed.emit()
+	game.show_test_menu()
 	check(game.panel.find_child("TestArena13") != null and game.panel.find_child("TestBoss13") != null, "Test tab lists all thirteen arenas and their bosses")
 	await shot("arena-test-menu")
 	game.panel.find_child("TestEquipment").select(1)

@@ -13,6 +13,8 @@ Não são necessários plugins para executar o projeto. A pasta `.godot` é recr
 
 ## Estado do jogo e das versões
 
+Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Configurações, Sair e versão; estação explorável com três robôs (oficina, suprimentos e bar) e foguete; dash corrigido durante coleta e extração. Esta etapa não gerou novos EXE/APK. Leia [ESTACAO.md](ESTACAO.md) antes de continuar esse fluxo. A campanha e a loja entre arenas continuam existentes.
+
 - Nome: **One More Orbit**; o nome do repositório continua Noctir.
 - Campanha de 13 arenas: Marte, Netuno, Júpiter e Nexo. Sobrevivência infinita em Plutão.
 - Arma original gratuita e espingarda comprável por SpaceCoin; dois slots de consumíveis e um exclusivo de equipamento de chão.

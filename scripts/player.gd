@@ -88,10 +88,10 @@ func update_animation() -> void:
 	if absf(horizontal) < 0.1: horizontal = aim.x
 	if absf(horizontal) >= 0.1: facing_left = horizontal < 0
 	visual.flip_h = skin_id == "guanapo" and facing_left
-	var active: bool = game.state in ["playing", "cleared", "exit"]
+	var active: bool = game.state in ["playing", "cleared", "exit", "station"]
 	var blink: bool = game.state == "playing" and immunity > 0 and immunity <= 1.2 and int(clock * 16) % 2 == 0
 	visual.visible = not use_placeholder_graphics and not blink
-	weapon.visible = not use_placeholder_graphics and not blink
+	weapon.visible = not use_placeholder_graphics and not blink and game.state != "station"
 	weapon.rotation = aim.angle()
 	weapon.z_index = -1 if aim.y < -0.25 else 1
 	weapon_sprite.flip_v = aim.x < 0
@@ -120,19 +120,22 @@ func update_animation() -> void:
 	echo_weapon_sprite.flip_h = echo_weapon_id == "shotgun"
 
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(game) or game.state != "playing":
+	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit", "station"]:
 		return
+	var combat_active: bool = game.state == "playing"
 	clock += delta
-	cooldown -= delta
-	immunity -= delta
+	if combat_active:
+		cooldown -= delta
+		immunity -= delta
 	var dash_was_cooling := dash_cd > 0
 	dash_cd -= delta
 	if dash_was_cooling and dash_cd <= 0:
 		game.play_sfx("dash_ready")
 	dash_time -= delta
-	overdrive_time = maxf(0, overdrive_time - delta)
-	berserk_time = maxf(0, berserk_time - delta)
-	if Input.is_action_just_pressed("berserk"):
+	if combat_active:
+		overdrive_time = maxf(0, overdrive_time - delta)
+		berserk_time = maxf(0, berserk_time - delta)
+	if combat_active and Input.is_action_just_pressed("berserk"):
 		game.activate_berserk()
 	trail_cd -= delta
 	var move: Vector2 = game.controls.movement()
@@ -143,25 +146,29 @@ func _physics_process(delta: float) -> void:
 		aim = position.direction_to(get_global_mouse_position())
 	if Input.is_action_just_pressed("dash") and dash_cd <= 0:
 		game.play_sfx("dash", position)
-		game.contracts.record("dash")
+		if combat_active: game.contracts.record("dash")
 		dash_dir = move if move != Vector2.ZERO else aim
 		dash_time = dash_duration
 		dash_cd = dash_recharge
 		immunity = maxf(immunity, dash_duration + .08)
-	var motion: Vector2 = move * speed * game.frost_slowdown(position) * game.encounters.movement_multiplier(position)
+	var motion: Vector2 = move * speed
+	if combat_active: motion *= game.frost_slowdown(position) * game.encounters.movement_multiplier(position)
 	if dash_time > 0:
 		motion = dash_dir * dash_speed
 		if trail_cd <= 0:
 			game.fx.sparks(position - dash_dir * 12, Color("78d6ff"), 4, 65)
 			trail_cd = 0.035
-	elif game.planet_index == 1:
+	elif combat_active and game.planet_index == 1:
 		motion += game.neptune_wind()
-	elif game.planet_index == 2:
+	elif combat_active and game.planet_index == 2:
 		motion += Vector2(sin(clock * 0.7), cos(clock * 0.5)) * 36
-	if dash_time <= 0:
+	if combat_active and dash_time <= 0:
 		motion += (game.encounters.player_force(position) + game.weather.player_force(position)).limit_length(170)
 	velocity = motion
 	game.move_actor(self, motion * delta, 13)
+	if not combat_active:
+		queue_redraw()
+		return
 	var shots: Array[Vector2] = []
 	if berserk_time > 0 and cooldown <= 0:
 		cooldown = .1

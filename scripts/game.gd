@@ -8,6 +8,9 @@ const UserSettings = preload("res://scripts/user_settings.gd")
 const MENU_INTRO = preload("res://musica/processed/soundmenu1.wav")
 const MENU_LOOP = preload("res://musica/processed/SoundMenu.wav")
 const Player = preload("res://scenes/actors/player.tscn")
+const StationScene = preload("res://scenes/world/station.tscn")
+var station: Node2D
+var bar_line := 0
 const Enemy = preload("res://scenes/actors/enemy.tscn")
 const Projectile = preload("res://scenes/actors/projectile.tscn")
 const SCREENS = {
@@ -242,6 +245,11 @@ func planet() -> Dictionary:
 
 func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = "medium", game_mode: String = "campaign") -> void:
 	if as_practice and not developer_unlocked: return
+	if is_instance_valid(station):
+		remove_child(station)
+		station.queue_free()
+		station = null
+	$Arena.show()
 	settle_run()
 	run_mode = "endless" if game_mode == "endless" and not as_practice else "campaign"
 	practice_mode = as_practice
@@ -360,7 +368,7 @@ func _physics_process(delta: float) -> void:
 		return
 	flash = maxf(0, flash - delta)
 	if Input.is_action_just_pressed("pause"):
-		if state in ["playing", "cleared", "exit"]:
+		if state in ["playing", "cleared", "exit", "station"]:
 			pause_run()
 		elif state == "paused":
 			state = paused_from
@@ -411,15 +419,14 @@ func _physics_process(delta: float) -> void:
 			if state == "playing" and boss_spawned and pending == 0 and enemies.get_child_count() == 0:
 				finish_arena()
 	elif state in ["cleared", "exit"]:
-		var direction: Vector2 = controls.movement()
-		move_actor(player,direction*player.speed*delta,13)
-		player.queue_redraw()
 		if Input.is_action_just_pressed("interact"):
 			if state == "cleared": board_after_clear()
 			elif player.position.distance_to(portal) < EXTRACTION_RANGE: start_transfer()
 		if state == "cleared":
 			collection_left = maxf(0, collection_left-delta)
 			if collection_left <= 0: board_after_clear(true)
+	elif state == "station" and Input.is_action_just_pressed("interact"):
+		station.interact()
 	for i in range(effects.size() - 1, -1, -1):
 		effects[i].life -= delta
 		if effects[i].life <= 0:
@@ -552,10 +559,10 @@ func move_actor(actor: Node2D, movement: Vector2, radius: float) -> void:
 	var part := movement / steps
 	for step in steps:
 		var next := actor.position + Vector2(part.x, 0)
-		if not blocked(next, radius):
+		if not blocked(next, radius) and not (state == "station" and station.blocked(next, radius)):
 			actor.position.x = clampf(next.x, arena.position.x + radius, arena.end.x - radius)
 		next = actor.position + Vector2(0, part.y)
-		if not blocked(next, radius):
+		if not blocked(next, radius) and not (state == "station" and station.blocked(next, radius)):
 			actor.position.y = clampf(next.y, arena.position.y + radius, arena.end.y - radius)
 
 func burst(at: Vector2, color: Color) -> void:
@@ -843,7 +850,7 @@ func settle_run() -> void:
 	save_preferences()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and not smoke_mode and state in ["playing", "cleared", "exit"]:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and not smoke_mode and state in ["playing", "cleared", "exit", "station"]:
 		pause_run()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		settle_run()
@@ -854,26 +861,130 @@ func show_menu() -> void:
 	if state == "settings":
 		save_preferences()
 	state = "menu"
+	if is_instance_valid(station): station.hide()
 	show_screen("menu")
 	var portrait: AnimatedSprite2D = panel.find_child("AstronautSprite",true,false)
 	portrait.sprite_frames = Progression.Skins.DATA[progression.selected_skin].frames
-	portrait.scale = Vector2.ONE*float(Progression.Skins.DATA[progression.selected_skin].menu_scale)
+	portrait.scale = Vector2.ONE * 4
 	portrait.play(&"walk")
-	panel.find_child("Record", true, false).text = "RECORDE   %06d" % best
-	panel.find_child("PermanentShopButton", true, false).text = "LOJA   /   %d COINS" % progression.coins
-	bind_button("StartButton", show_difficulty_menu)
-	bind_button("ControlsButton", show_controls)
-	bind_button("PermanentShopButton", show_permanent_shop)
+	panel.find_child("Version", true, false).text = "v" + str(ProjectSettings.get_setting("application/config/version", "0.3.3"))
+	bind_button("StartButton", show_station)
 	bind_button("SettingsButton", show_settings)
 	bind_button("QuitButton", quit_game)
-	panel.find_child("TestButton", true, false).visible = developer_unlocked
-	bind_button("TestButton", show_test_menu)
 	update_menu_clock()
 
 func quit_game() -> void:
 	settle_run()
 	save_preferences()
 	get_tree().quit()
+
+func show_station() -> void:
+	settle_run()
+	close_panel()
+	touch_controls.release_all()
+	clear_container(enemies)
+	clear_container(bullets)
+	weather.clear_active()
+	encounters.reset()
+	deployables.clear_room()
+	fx.particles.clear()
+	fx.labels.clear()
+	fx.shake = 0
+	effects.clear()
+	if not is_instance_valid(player):
+		player = Player.instantiate()
+		player.game = self
+		add_child(player)
+		progression.apply_to(player)
+	if not is_instance_valid(station):
+		station = StationScene.instantiate()
+		station.game = self
+		station.z_index = -1
+		add_child(station)
+		player.position = station.SPAWN
+	state = "station"
+	station.show()
+	$UI/HUD.hide()
+	$Arena.hide()
+	player.show()
+	player.echo_frames.clear()
+	player.history.clear()
+	player.velocity = Vector2.ZERO
+	player.dash_time = 0
+	player.dash_cd = 0
+	player.berserk_time = 0
+	player.overdrive_time = 0
+	player.set_skin(progression.selected_skin)
+	arena = station.BOUNDS
+	obstacles.clear()
+	for solid: Rect2 in station.SOLIDS: obstacles.append(solid)
+	hazards.clear()
+	$PlanetMusic.stop()
+	planet_music_index = -1
+	$GameAudio.stop_alarm()
+	if not $MenuMusic.playing: on_menu_music_finished()
+	$Camera2D.zoom = Vector2.ONE
+	configure_camera()
+	queue_redraw()
+
+func station_back_button() -> void:
+	var button: Button = panel.find_child("BackButton", true, false)
+	for connection in button.pressed.get_connections(): button.pressed.disconnect(connection.callable)
+	button.pressed.connect(show_station)
+	button.text = "VOLTAR À ESTAÇÃO"
+
+func open_station_service(service: String) -> void:
+	if state != "station": return
+	touch_controls.release_all()
+	if service == "launch":
+		show_difficulty_menu()
+		station_back_button()
+	elif service in ["upgrades", "shop"]:
+		show_permanent_shop()
+		station_back_button()
+		var allowed := ["attributes", "skills", "prestige"] if service == "upgrades" else ["equipment", "skins"]
+		for tab: String in ["attributes", "skills", "prestige", "equipment", "skins"]:
+			panel.find_child(tab.capitalize()+"Tab", true, false).visible = tab in allowed
+		set_permanent_tab(allowed[0])
+		panel.find_child("Title", true, false).text = "SOLDA / OFICINA" if service == "upgrades" else "M-8 / SUPRIMENTOS"
+	elif service == "bar":
+		state = "station_bar"
+		var screen := Control.new()
+		screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		screen.theme = preload("res://ui_theme.tres")
+		$UI/ScreenHost.add_child(screen)
+		panel = screen
+		var shade := ColorRect.new()
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		shade.color = Color(0.025,0.025,0.05,0.88)
+		screen.add_child(shade)
+		var center := CenterContainer.new()
+		center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		screen.add_child(center)
+		var card := PanelContainer.new()
+		card.custom_minimum_size = Vector2(680,0)
+		center.add_child(card)
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation",24)
+		card.add_child(box)
+		var title := Label.new()
+		title.text = "DOSADOR / B-AR"
+		title.add_theme_font_size_override("font_size",30)
+		box.add_child(title)
+		var story := Label.new()
+		story.custom_minimum_size = Vector2(620,100)
+		story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var lines := ["O último cliente pediu para eu guardar o lugar. Faz muito tempo.\n\nAinda está guardado.", "O filtro de café quebrou. O de oxigênio ainda funciona.\n\nEu chamaria isso de uma boa noite.", "A oficina conserta seu traje. Eu tento consertar o silêncio.\n\nVolte da próxima expedição, está bem?"]
+		story.text = lines[bar_line % lines.size()]
+		bar_line += 1
+		box.add_child(story)
+		var back := Button.new()
+		back.name = "BackButton"
+		back.text = "VOLTAR À ESTAÇÃO"
+		back.custom_minimum_size.y = 54
+		back.pressed.connect(show_station)
+		box.add_child(back)
+		back.grab_focus()
 
 func show_difficulty_menu() -> void:
 	settle_run()
@@ -904,8 +1015,7 @@ func select_game_mode(index: int) -> void:
 			button.text = {"easy":"FÁCIL / 25% DOS COINS\nHordas menores e inimigos mais fracos. Sem contratos.", "medium":"MÉDIO / 100% DOS COINS\nCombate padrão. Contratos disponíveis.", "hard":"DIFÍCIL / 150% DOS COINS\nHordas maiores e inimigos mais rápidos. Contratos disponíveis."}[key]
 
 func update_menu_clock() -> void:
-	if state == "menu" and is_instance_valid(panel) and panel.name == "MainMenu":
-		panel.find_child("Eyebrow", true, false).text = preferences.clock_text() + "    /    JOGADO " + preferences.play_time_text()
+	pass # The minimal menu intentionally has only three actions and the version.
 
 func show_settings() -> void:
 	state = "settings"
@@ -1193,7 +1303,7 @@ func play_sfx(event: String, at: Vector2 = Vector2.INF) -> bool:
 
 func on_menu_music_finished() -> void:
 	menu_intro_completed = true
-	if state in ["menu", "settings", "permanent", "testing", "difficulty"]:
+	if state in ["menu", "settings", "permanent", "testing", "difficulty", "station", "station_bar"]:
 		$MenuMusic.stream = menu_loop_stream
 		$MenuMusic.play()
 
@@ -1211,9 +1321,9 @@ func configure_camera() -> void:
 func _process(delta: float) -> void:
 	$PlanetMusic.pitch_scale = planet_music_rate()
 	$PlanetMusic.volume_db = -80.0 if smoke_mode else (-23.0 if state in ["shop", "paused", "death", "cleared", "travel"] else -16.0)
-	if state in ["menu", "settings", "permanent", "testing", "difficulty"] and not $MenuMusic.playing:
+	if state in ["menu", "settings", "permanent", "testing", "difficulty", "station", "station_bar"] and not $MenuMusic.playing:
 		on_menu_music_finished()
-	if state in ["playing", "cleared", "exit"]:
+	if state in ["playing", "cleared", "exit", "station"]:
 		$Camera2D.position = player.position
 		preferences.played_seconds += delta if not practice_mode else 0
 		preferences_autosave += delta
@@ -1489,15 +1599,16 @@ func _input(event: InputEvent) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and remap_action.is_empty():
-		if state in ["settings", "difficulty", "testing", "permanent"]:
-			show_menu()
+		if state in ["settings", "difficulty", "testing", "permanent", "station_bar"]:
+			if is_instance_valid(station) and station.visible: show_station()
+			else: show_menu()
 			get_viewport().set_input_as_handled()
 		elif state == "paused" and is_instance_valid(panel) and not event.is_action_pressed("pause"):
 			panel.find_child("ResumeButton", true, false).pressed.emit()
 			get_viewport().set_input_as_handled()
 
 func pause_run() -> void:
-	if state not in ["playing", "cleared", "exit"]: return
+	if state not in ["playing", "cleared", "exit", "station"]: return
 	paused_from = state
 	var previous := state
 	state = "paused"
@@ -1506,6 +1617,7 @@ func pause_run() -> void:
 	bind_button("ResumeButton", func(): state = previous; close_panel())
 	bind_button("RestartButton", restart_current_run)
 	bind_button("MenuButton", show_menu)
+	if previous == "station": panel.find_child("RestartButton",true,false).hide()
 
 func on_joy_connection_changed(_device: int, connected: bool) -> void:
 	if not connected and controls.last_device == "joypad":

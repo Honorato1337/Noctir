@@ -18,6 +18,8 @@ func left_center() -> Vector2:
 func right_center() -> Vector2:
 	return Vector2(size.x - 120, size.y - 100)
 func buttons() -> Dictionary:
+	if is_instance_valid(game) and game.state == "station":
+		return {"dash":Vector2(size.x-65,size.y-240), "interact":Vector2(size.x-65,size.y-340), "pause":Vector2(size.x-38,116)}
 	return {"dash": Vector2(size.x - 65, size.y - 240), "rewind": Vector2(size.x - 170, size.y - 245), "berserk": Vector2(size.x - 270, size.y - 235), "interact": Vector2(size.x - 65, size.y - 340), "pause": Vector2(size.x - 38, 116), "slot_one": Vector2(size.x * 0.5 - 95, size.y - 66), "slot_two": Vector2(size.x * 0.5, size.y - 66), "slot_three": Vector2(size.x * 0.5 + 95, size.y - 66)}
 
 func release_all() -> void:
@@ -33,7 +35,7 @@ func release_all() -> void:
 		game.controls.touch_aim = Vector2.ZERO
 
 func _process(_delta: float) -> void:
-	visible = is_instance_valid(game) and game.controls.touch_enabled() and game.state in ["playing", "cleared", "exit"]
+	visible = is_instance_valid(game) and game.controls.touch_enabled() and game.state in ["playing", "cleared", "exit", "station"]
 	if not visible and not fingers.is_empty(): release_all()
 	queue_redraw()
 
@@ -46,7 +48,7 @@ func update_stick(index: int, point: Vector2) -> void:
 		game.controls.touch_aim = right_offset / 64 if right_offset.length() > 10 else Vector2.ZERO
 
 func _input(event: InputEvent) -> void:
-	if not is_instance_valid(game) or not game.controls.touch_enabled() or game.state not in ["playing", "cleared", "exit"]: return
+	if not is_instance_valid(game) or not game.controls.touch_enabled() or game.state not in ["playing", "cleared", "exit", "station"]: return
 	if event is InputEventScreenTouch:
 		var point: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
 		if event.pressed:
@@ -59,7 +61,7 @@ func _input(event: InputEvent) -> void:
 			if left_id < 0 and point.distance_to(left_center()) < 105:
 				left_id = event.index
 				fingers[event.index] = "move"
-			elif right_id < 0 and point.distance_to(right_center()) < 105:
+			elif game.state != "station" and right_id < 0 and point.distance_to(right_center()) < 105:
 				right_id = event.index
 				fingers[event.index] = "aim"
 			update_stick(event.index, point)
@@ -83,12 +85,13 @@ func _input(event: InputEvent) -> void:
 func _draw() -> void:
 	if not visible or not is_instance_valid(game) or not is_instance_valid(game.player): return
 	var color := Color(0.44, 0.9, 0.82, 0.65)
-	for center in [left_center(), right_center()]:
+	for center in ([left_center()] if game.state == "station" else [left_center(), right_center()]):
 		draw_circle(center, 68, Color(0, 0, 0, 0.45))
 		draw_arc(center, 68, 0, TAU, 32, color, 3)
 	draw_circle(left_center()+left_offset, 23, color)
-	draw_circle(right_center()+right_offset, 23, color)
+	if game.state != "station": draw_circle(right_center()+right_offset, 23, color)
 	var labels := {"dash": "DASH", "rewind": "ECO", "berserk": "FÚRIA", "interact": "ROVER", "pause": "II", "slot_one": "1", "slot_two": "2", "slot_three": "3"}
+	if game.state == "station": labels.interact = "USAR"
 	for action: String in buttons():
 		var point: Vector2 = buttons()[action]
 		if action in ["slot_one", "slot_two", "slot_three", "rewind"]:
