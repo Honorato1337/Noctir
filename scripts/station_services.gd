@@ -53,7 +53,7 @@ static func screen(game: Node2D, state: String, title: String, subtitle: String,
 	margin.add_child(box)
 	label(box,title,30,Color("8bd7ca"))
 	label(box,subtitle,20,Color("9daebe"))
-	var wallet := label(box,"%d COINS  /  %d SPACECOIN" % [game.progression.coins,game.progression.space_coins],18,Color("ddbd86"))
+	var wallet := label(box,"%s COINS  /  %s SPACECOIN" % [game.progression.currency_text("coins"),game.progression.currency_text("space_coins")],18,Color("ddbd86"))
 	wallet.name = "ServiceWallet"
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -127,49 +127,15 @@ static func destinations(game: Node2D) -> void:
 		button(box,"DEFINIR ROTA",game.choose_destination.bind(i),"Destination%d" % i)
 	label(content,"Cada rota termina com o retorno à estação. A dificuldade define o risco e os Coins recebidos.",20)
 	button(content,"PLUTÃO / SOBREVIVÊNCIA INFINITA",game.choose_destination.bind(4),"SurvivalDestination")
+	button(content,"MARTE EXPERIMENTAL / NINHO + COMUNICADOR / SEM RECOMPENSA PERMANENTE",game.start_run.bind(false,0,"medium","campaign",-1,true),"ExperimentalMars")
 	game.panel.find_child("Destination0",true,false).grab_focus()
 
 static func arsenal(game: Node2D, maintenance: bool = false) -> void:
-	var p = game.progression
-	var subtitle := "ANDR-É: Um bom equipamento traz você de volta. O resto é decoração." if maintenance else "M-8: Duas armas. Um plano. Escolha o que vai fazer quando o plano falhar."
-	var content := screen(game,"station_workshop" if maintenance else "station_arsenal","OFICINA / EQUIPAMENTOS" if maintenance else "ARSENAL / SEU ESTILO DE COMBATE",subtitle,game.show_station)
-	label(content,"RESERVA: %s   /   PRINCIPAL: %s   /   TROCAR: [%s] ou botão no combate" % [Weapons.DATA[p.sidearm].name,Weapons.DATA[p.primary].name if not p.primary.is_empty() else "VAZIO",game.controls.hint("switch_weapon")],19,Color("ddbd86"))
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation",12)
-	grid.add_theme_constant_override("v_separation",12)
-	content.add_child(grid)
-	for key: String in Weapons.DATA:
-		var data: Dictionary = Weapons.DATA[key]
-		var box := card(grid,data.color)
-		box.get_parent().custom_minimum_size.x = 340
-		var heading := HBoxContainer.new()
-		box.add_child(heading)
-		var image := TextureRect.new()
-		image.texture = Weapons.icon(key)
-		image.custom_minimum_size = Vector2(52,36)
-		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		heading.add_child(image)
-		label(heading,data.class,22,data.color)
-		label(box,data.name,21)
-		label(box,data.trade,19,Color("a9b8c9"))
-		label(box,data.passive,19,data.color)
-		var owned: bool = key in p.owned_weapons
-		if maintenance:
-			var level: int = p.weapon_levels.get(key,0)
-			label(box,"CALIBRAÇÃO %d/3 / DANO +%d%%" % [level,level*6],18)
-			var cost: int = p.weapon_price(key)
-			var text := "ADQUIRA NO ARSENAL" if not owned else ("CALIBRAÇÃO MÁXIMA" if cost < 0 else "MELHORAR / %d COINS" % cost)
-			var buy := button(box,text,game.calibrate_weapon.bind(key),"Calibrate_"+key)
-			buy.disabled = cost < 0 or p.coins < cost
-		else:
-			var equipped: bool = key == p.sidearm or key == p.primary
-			var text := "NO LOADOUT" if equipped else ("EQUIPAR" if owned else "DESBLOQUEAR / %d SC" % data.cost)
-			var buy := button(box,text,game.station_equip_weapon.bind(key),"Equip_"+key)
-			buy.disabled = equipped or (not owned and p.space_coins < int(data.cost))
-	label(content,"Reserva: pistola ou corpo a corpo. Principal: escopeta, rifle, submetralhadora ou metralhadora. Munição ilimitada nesta etapa.",19)
-
+	var content := screen(game,"station_workshop" if maintenance else "station_arsenal","OFICINA / ARMAS" if maintenance else "ARSENAL","Selecione um slot para escolher o equipamento.",game.show_station)
+	var board := preload("res://scripts/arsenal_panel.gd").new()
+	board.game = game
+	board.maintenance = maintenance
+	content.add_child(board)
 static func workshop(game: Node2D) -> void:
 	var content := screen(game,"station_workshop","ANDR-É / A ÚLTIMA FORJA","FERREIRO AUTÔNOMO  •  UNIDADE DE MANUTENÇÃO 04",game.show_station)
 	var box := character_card(content,0,Color("8dc7ad"))

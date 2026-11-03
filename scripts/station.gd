@@ -4,6 +4,7 @@ const THEME = preload("res://ui_theme.tres")
 const FONT = preload("res://fonts/w95fa/W95F.otf")
 const RobotArt = preload("res://scripts/station_robot_art.gd")
 const Vehicles = preload("res://scripts/expedition_vehicles.gd")
+const Decor = preload("res://scripts/station_visuals.gd")
 const BOUNDS := Rect2(0,0,1280,960)
 const SPAWN := Vector2(640,500)
 const ROOMS := [Rect2(128,144,432,304),Rect2(720,144,432,304),Rect2(96,608,464,304),Rect2(720,608,464,304),Rect2(400,352,480,320),Rect2(480,256,320,112),Rect2(480,656,320,112)]
@@ -57,14 +58,16 @@ func _process(delta: float) -> void:
 	if game.state != "station": return
 	clock += delta
 	redraw_clock += delta
-	if redraw_clock > 0.15: redraw_clock = 0; queue_redraw()
-	wallet.text = "%d COINS  /  %d SC" % [game.progression.coins,game.progression.space_coins]
+	if redraw_clock > 0.1: redraw_clock = 0; queue_redraw()
+	wallet.text = "%s COINS  /  %s SC" % [game.progression.currency_text("coins"),game.progression.currency_text("space_coins")]
 	var service := nearest_service()
 	use_button.disabled = service < 0
-	prompt.text = "Aqui, você tem tempo. Prepare-se antes de partir."
-	use_button.text = "APROXIME-SE"
+	prompt.visible = service >= 0
+	use_button.visible = service >= 0
+	prompt.text = ""
 	if service >= 0:
-		prompt.text = "[%s] %s  /  %s" % [game.controls.hint("interact"),SERVICES[service].name,SERVICES[service].hint]
+		prompt.text = "[%s] %s" % [game.controls.hint("interact"),SERVICES[service].name]
+		prompt.tooltip_text = SERVICES[service].hint
 		use_button.text = "DESTINOS" if SERVICES[service].id == "launch" else "CONVERSAR"
 
 func build_ui() -> void:
@@ -87,13 +90,13 @@ func build_ui() -> void:
 	chrome.content_margin_bottom = 8
 	top.add_theme_stylebox_override("panel",chrome)
 	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top.offset_bottom = 58
+	top.offset_bottom = 54
 	ui.add_child(top)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation",20)
 	top.add_child(row)
 	var title := Label.new()
-	title.text = "ÚLTIMA ÓRBITA  /  O LAR QUE SOBROU"
+	title.text = "ESTAÇÃO ORBITAL"
 	title.add_theme_font_size_override("font_size",20)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(title)
@@ -107,7 +110,7 @@ func build_ui() -> void:
 	var bottom := PanelContainer.new()
 	bottom.add_theme_stylebox_override("panel",chrome)
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom.offset_top = -116
+	bottom.offset_top = -100
 	ui.add_child(bottom)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation",8)
@@ -115,27 +118,33 @@ func build_ui() -> void:
 	var shortcuts := HBoxContainer.new()
 	shortcuts.add_theme_constant_override("separation",8)
 	box.add_child(shortcuts)
-	for spec in [["F1 / DESTINOS","launch"],["F2 / ARSENAL","shop"],["F3 / OFICINA","upgrades"],["F4 / BAR","bar"]]:
+	for spec in [["F1  DOCA","launch"],["F2  ARSENAL","shop"],["F3  OFICINA","upgrades"],["F4  BAR","bar"]]:
 		var button := Button.new()
 		button.text = spec[0]
-		button.custom_minimum_size.y = 40
+		button.icon = Decor.icon(spec[1])
+		button.expand_icon = true
+		button.add_theme_constant_override("icon_max_width",32)
+		button.add_theme_font_size_override("font_size",18)
+		button.custom_minimum_size.y = 38
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(game.open_station_service.bind(spec[1]))
 		shortcuts.add_child(button)
 	var footer := HBoxContainer.new()
 	box.add_child(footer)
 	prompt = Label.new()
-	prompt.add_theme_font_size_override("font_size",20)
-	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	prompt.add_theme_font_size_override("font_size",18)
+	prompt.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	prompt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(prompt)
 	use_button = Button.new()
-	use_button.custom_minimum_size = Vector2(188,42)
+	use_button.custom_minimum_size = Vector2(160,38)
+	use_button.add_theme_font_size_override("font_size",18)
 	use_button.pressed.connect(interact)
 	footer.add_child(use_button)
 
 func label_at(at: Vector2, text: String, color: Color, size: int = 20) -> void:
-	draw_string(FONT,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
+	var font: Font = game.font if is_instance_valid(game) and game.font != null else FONT
+	draw_string(font,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
 
 func slab(rect: Rect2, color: Color) -> void:
 	draw_rect(rect.grow(3),Color("151b29"))
@@ -144,9 +153,10 @@ func slab(rect: Rect2, color: Color) -> void:
 
 func _draw() -> void:
 	# Layered pixel geometry; no lights, shaders or per-frame particle systems.
-	for i in 150:
+	for i in 72:
 		var at := Vector2(posmod(i*277,1280),posmod(i*151,960))
 		draw_rect(Rect2(at,Vector2(2,2)),Color("465568"))
+	Decor.backdrop(self)
 	for room: Rect2 in ROOMS:
 		draw_colored_polygon(outline(Rect2(room.position+Vector2(0,20),room.size),22),Color("0c121e"))
 		draw_colored_polygon(outline(room,18),Color("262c3b"))
@@ -157,18 +167,18 @@ func _draw() -> void:
 		var floor_color := Color("303b49")
 		if index < 4: floor_color = SERVICES[index].color.darkened(0.76)
 		draw_colored_polygon(outline(room),floor_color)
-		for y in range(int(room.position.y)+32,int(room.end.y)-24,32):
-			for x in range(int(room.position.x)+32,int(room.end.x)-24,32):
-				draw_rect(Rect2(x,y,28,1),floor_color.lightened(0.07))
-				draw_rect(Rect2(x,y,1,28),floor_color.darkened(0.12))
+		for y in range(int(room.position.y)+64,int(room.end.y)-24,64):
+			for x in range(int(room.position.x)+64,int(room.end.x)-24,64):
+				draw_rect(Rect2(x,y,56,1),floor_color.lightened(0.045))
+				draw_rect(Rect2(x,y,1,56),floor_color.darkened(0.08))
 		draw_line(room.position+Vector2(42,10),Vector2(room.end.x-42,room.position.y+10),Color("171f2c"),8)
 		if index < 4:
 			var accent: Color = SERVICES[index].color
 			draw_rect(Rect2(room.position+Vector2(44,12),Vector2(room.size.x-88,4)),accent)
 			draw_rect(Rect2(room.position+Vector2(44,17),Vector2(room.size.x-88,5)),Color(accent,0.12))
-			if index != 3:
-				label_at(room.position+Vector2(32,55),SERVICES[index].title,accent,23)
-				label_at(room.position+Vector2(32,78),SERVICES[index].name,Color("a1a8b9"),16)
+			Decor.sign(self,room.position+Vector2(56,52),SERVICES[index].id,accent)
+			label_at(room.position+Vector2(96,58),["OFICINA","ARSENAL","BAR","DOCA"][index],accent,20)
+	Decor.viewports(self)
 	for at in [Vector2(440,400),Vector2(744,400),Vector2(440,612),Vector2(744,612)]:
 		draw_rect(Rect2(at,Vector2(96,48)),Color("141e2a"))
 		for step in 6:
@@ -179,14 +189,12 @@ func _draw() -> void:
 	draw_circle(Vector2(643,301),23,Color("617987"))
 	draw_arc(Vector2(643,301),27,0.2,2.6,16,Color("8dbfc2"),2)
 	for x in range(524,760,48): draw_rect(Rect2(x,270,4,62),Color("667b8d"))
-	for radius in [100,108]: draw_arc(Vector2(640,520),radius,0,TAU,8,Color("586777"),2)
+	Decor.hub(self)
 	for service: Dictionary in SERVICES:
 		var direction := Vector2(640,520).direction_to(service.at)
 		for i in 3:
 			var at := Vector2(640,520)+direction*(122+i*22)
 			draw_rect(Rect2(at.snapped(Vector2(2,2)),Vector2(5,5)),service.color.darkened(0.15))
-	label_at(Vector2(552,568),"ÚLTIMA ÓRBITA",Color("abb7c5"),22)
-	label_at(Vector2(552,590),"RESPIRA. DEPOIS VAI.",Color("6f929d"),15)
 	for rect in [Rect2(148,356,48,52),Rect2(1084,336,40,60),Rect2(128,820,64,34),Rect2(1100,820,48,46)]:
 		slab(rect,Color("535c71"))
 		for i in 3: draw_rect(Rect2(rect.position+Vector2(8,12+i*8),Vector2(rect.size.x-16,2)),Color("303c4d"))
@@ -217,11 +225,10 @@ func _draw() -> void:
 		draw_rect(Rect2(at,Vector2(28,12)),Color("69534e"))
 		for x in [3,22]: draw_rect(Rect2(at+Vector2(x,3),Vector2(3,3)),Color("b09c83"))
 	for i in 3: draw_robot(SERVICES[i].robot,i,SERVICES[i].color)
+	Decor.lived_in(self)
+	Decor.dock(self)
 	for i in 9: draw_rect(Rect2(872+i*22,802,12,5),Color("b79c68"))
 	Vehicles.draw_vehicle(self,"rocket",Vector2(968,714),Vector2(192,192),0)
-	label_at(Vector2(1060,650),"04 / DOCA",Color("85c9db"),17)
-	label_at(Vector2(1060,672),"FOGUETE",Color("a1a8b9"),16)
-	label_at(Vector2(836,880),"ESCOLHA SEU PRÓXIMO CÉU",Color("85c9db"),17)
 	for at in [Vector2(410,472),Vector2(866,472),Vector2(410,574),Vector2(866,574)]:
 		draw_rect(Rect2(at-Vector2(4,4),Vector2(12,12)),Color("293345"))
 		draw_rect(Rect2(at,Vector2(4,4)),Color("e3c48e"))

@@ -23,7 +23,22 @@ static func cell(sector: int, column: int) -> Rect2:
 
 static func floor_texture() -> Texture2D:
 	if floor_atlas == null:
-		floor_atlas = PixelArt.texture(FLOOR_PATH,Vector2i(64,64),PixelArt.FLOOR_PALETTES,2,2)
+		var source := PixelArt.texture(FLOOR_PATH,Vector2i(64,64),PixelArt.FLOOR_PALETTES,2,2)
+		var image := source.get_image()
+		# Keep authored shapes/palettes, compress decorative noise into three tones.
+		# Actors, hazards, rocks and drops keep their original contrast.
+		for y in image.get_height():
+			for x in image.get_width():
+				var sector := (y/32)*2+x/32
+				var palette: Array = PixelArt.FLOOR_PALETTES[sector]
+				var color := image.get_pixel(x,y)
+				var nearest := 0
+				var best := INF
+				for index in palette.size():
+					var distance := Vector3(color.r-palette[index].r,color.g-palette[index].g,color.b-palette[index].b).length_squared()
+					if distance < best: best = distance; nearest = index
+				image.set_pixel(x,y,palette[0 if nearest in [0,5] else (2 if nearest in [6,7] else 1)])
+		floor_atlas = ImageTexture.create_from_image(image)
 	return floor_atlas
 
 static func draw_floor(canvas: CanvasItem, bounds: Rect2, sector: int) -> void:
@@ -60,6 +75,9 @@ static func sector_texture(sector: int) -> Texture2D:
 static func draw_rock(canvas: CanvasItem, bounds: Rect2, sector: int, variant: int = 0) -> void:
 	var source := sector_texture(sector)
 	if source == null: return
+	# A solid rock has a dark contact footprint; flat rubble below never does.
+	# The footprint stays inside the authored rectangle used for collision.
+	canvas.draw_rect(Rect2(bounds.position+Vector2(0,bounds.size.y-8),Vector2(bounds.size.x,8)),Color(PixelArt.OUTLINE,.7))
 	# Long cover rectangles become interlocking stones instead of stretching
 	# a square boulder into an obelisk. Each piece keeps a near-square ratio.
 	var columns := maxi(1, ceili(bounds.size.x / maxf(64, bounds.size.y * 1.25)))
@@ -69,6 +87,16 @@ static func draw_rock(canvas: CanvasItem, bounds: Rect2, sector: int, variant: i
 		for x in columns:
 			var piece := Rect2(bounds.position + Vector2(x, y) * piece_size, piece_size)
 			canvas.draw_texture_rect_region(source, piece, art_region(sector, 1 + posmod(variant + x + y, 2)))
+
+static func draw_rubble(canvas: CanvasItem, at: Vector2, sector: int, variant: int = 0) -> void:
+	# Decorative fragments are shallow, muted shapes without a raised side face.
+	# They deliberately do not reuse the collidable boulder's silhouette.
+	var colors: Array = PixelArt.FLOOR_PALETTES[clampi(sector,0,3)]
+	var width := 16+posmod(variant,3)*4
+	var outline := PackedVector2Array([at,at+Vector2(4,-4),at+Vector2(width-4,-4),at+Vector2(width,0),at+Vector2(width-4,4),at+Vector2(4,4)])
+	canvas.draw_colored_polygon(outline,colors[2])
+	canvas.draw_line(at+Vector2(5,-3),at+Vector2(width-5,-3),colors[4],2)
+	canvas.draw_rect(Rect2(at+Vector2(width+4,2),Vector2(4,2)),colors[2])
 
 static func draw_walls(canvas: CanvasItem, bounds: Rect2, sector: int) -> void:
 	var source := sector_texture(sector)

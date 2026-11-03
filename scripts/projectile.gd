@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 			if position.distance_squared_to(enemy.position) < reach * reach:
 				enemy.hurt(damage)
 				hit_ids.append(enemy.get_instance_id())
-				if knockback > 0 and not enemy.is_queued_for_deletion(): game.move_actor(enemy,velocity.normalized()*knockback*(0.2 if enemy.boss else 1.0),enemy.radius)
+				if knockback > 0 and not enemy.is_queued_for_deletion() and not enemy.is_in_group("expedition_static"): game.move_actor(enemy,velocity.normalized()*knockback*(0.2 if enemy.boss else 1.0),enemy.radius)
 				if pierces > 0: pierces -= 1
 				else: queue_free()
 				break

@@ -60,7 +60,7 @@ func run() -> void:
 	check(game.state == "menu", "permanent shop returns to main menu")
 	game.start_run()
 	game.player.set_physics_process(false)
-	check(game.player.max_health == 6 and game.player.health == 6 and is_equal_approx(game.player.damage, 1.05), "fresh run starts with permanent life and damage bonuses")
+	check(game.player.max_health == 6 and game.player.health == 6 and is_equal_approx(game.player.damage, 1.10), "fresh run starts with permanent life and damage bonuses")
 	check(is_equal_approx(game.player.interval, 0.18 / 1.04) and is_equal_approx(game.player.speed, 218.4) and is_equal_approx(game.player.dash_recharge, 1.504) and game.time_bonus == 2, "permanent cadence, movement, dash and arena-time bonuses apply")
 	check(game.chosen_upgrades.is_empty() and game.loot.coins == 0 and game.loot.slots == ["", ""], "permanent progression does not grant run money or temporary modules")
 	game.score = 1234
@@ -73,7 +73,7 @@ func run() -> void:
 	check(game.progression.coins == before + 12 and game.progression.remainder == 34, "repeated finish and result navigation cannot duplicate rewards")
 	game.start_run()
 	game.player.set_physics_process(false)
-	check(game.player.max_health == 6 and is_equal_approx(game.player.damage, 1.05), "permanent bonuses persist without compounding on restart")
+	check(game.player.max_health == 6 and is_equal_approx(game.player.damage, 1.10), "permanent bonuses persist without compounding on restart")
 	game.score = 66
 	game.start_run()
 	game.player.set_physics_process(false)

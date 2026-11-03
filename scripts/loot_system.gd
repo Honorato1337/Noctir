@@ -1,6 +1,7 @@
 extends Node2D
 
 const Economy = preload("res://scripts/economy.gd")
+const VisualCategory = preload("res://scripts/item_visual_category.gd")
 
 const ITEMS = {
 	"medkit": {"name": "Kit médico", "short": "+", "color": Color("81edac")},
@@ -19,13 +20,13 @@ var bomb_pulses: Array[Dictionary] = []
 
 const ITEM_DROP_CHANCE := 0.025
 const ICONS = {
-	"medkit": preload("res://assets/icons/medkit.svg"),
-	"bomb": preload("res://assets/icons/bomb.svg"),
-	"shield": preload("res://assets/icons/shield.svg"),
-	"overdrive": preload("res://assets/icons/overdrive.svg"),
-	"mine": preload("res://assets/icons/mine.svg"),
-	"turret": preload("res://assets/icons/turret.svg"),
-	"beacon": preload("res://assets/icons/beacon.svg")
+	"medkit": preload("res://assets/drafts/items/medkit-v2.svg"),
+	"bomb": preload("res://assets/drafts/items/bomb-v2.svg"),
+	"shield": preload("res://assets/drafts/items/shield-v2.svg"),
+	"overdrive": preload("res://assets/drafts/items/overdrive-v2.svg"),
+	"mine": preload("res://assets/drafts/items/mine-v2.svg"),
+	"turret": preload("res://assets/drafts/items/turret-v2.svg"),
+	"beacon": preload("res://assets/drafts/items/beacon-v2.svg")
 }
 var game: Node2D
 var coins := 0
@@ -100,7 +101,7 @@ func bomb_factor(distance: float) -> float:
 func detonate_bomb() -> void:
 	var origin: Vector2 = game.player.position
 	var targets: Array[Dictionary] = []
-	for enemy in game.enemies.get_children():
+	for enemy in game.damage_targets():
 		if enemy.is_queued_for_deletion() or enemy.health <= 0: continue
 		var distance: float = origin.distance_to(enemy.position)
 		if distance <= BOMB_RADIUS: targets.append({"enemy":enemy,"distance":distance})
@@ -121,6 +122,8 @@ func collect(index: int, allow_bonus: bool = true) -> bool:
 		var quick: bool = allow_bonus and float(drop.get("age", 0.0)) <= Economy.QUICK_WINDOW and game.state == "playing"
 		var value: int = int(drop.value) + (1 if quick else 0)
 		coins += value
+		if int(drop.get("mineral",0)) > 0 and game.experimental_mode and is_instance_valid(game.expedition):
+			game.expedition.minerals += int(drop.mineral)
 		game.play_sfx("coin_bonus" if quick or int(drop.value) >= 5 else "coin", drop.pos)
 		game.fx.sparks(drop.pos, Color("ffdf72"), 5, 70)
 		if quick:
@@ -148,9 +151,9 @@ func _physics_process(delta: float) -> void:
 		bomb_pulses[i].life -= delta
 		if bomb_pulses[i].life <= 0: bomb_pulses.remove_at(i)
 	clock += delta
-	if Input.is_action_just_pressed("slot_one"):
+	if game.combat_input_allowed("slot_one") and Input.is_action_just_pressed("slot_one"):
 		if not swap_nearby(0): use_slot(0)
-	if Input.is_action_just_pressed("slot_two"):
+	if game.combat_input_allowed("slot_two") and Input.is_action_just_pressed("slot_two"):
 		if not swap_nearby(1): use_slot(1)
 	if game.state in ["cleared", "exit"] and Input.is_action_just_pressed("slot_three"):
 		swap_device_nearby()
@@ -188,10 +191,9 @@ func _draw() -> void:
 			draw_rect(Rect2(at - Vector2(4, 6), Vector2(8, 10)), Color("ffe292"))
 			draw_line(at - Vector2(0, 3), at + Vector2(0, 2), Color("d9a854"), 2)
 		else:
-			var color: Color = ITEMS[drop.type].color
-			draw_rect(Rect2(at - Vector2(18, 18), Vector2(36, 36)), Color(0, 0, 0, 0.85))
-			draw_rect(Rect2(at - Vector2(18, 18), Vector2(36, 36)), Color(color, 0.65), false, 2)
-			draw_texture_rect(ICONS[drop.type], Rect2(at - Vector2(16, 16), Vector2(32, 32)), false)
+			VisualCategory.draw_marker(self,at,drop.type)
+			draw_rect(Rect2(at - Vector2(18, 18), Vector2(36, 36)), Color("111b2a"))
+			VisualCategory.draw_icon(self,ICONS[drop.type],at)
 
 func nearby_drop(device: bool = false) -> int:
 	if game.state not in ["cleared", "exit"]: return -1

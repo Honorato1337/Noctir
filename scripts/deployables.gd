@@ -1,5 +1,7 @@
 extends Node2D
 
+const VisualCategory = preload("res://scripts/item_visual_category.gd")
+
 const DATA := {
 	"mine": {"name": "Mina orbital", "life": 24.0, "color": Color("ffbd70")},
 	"turret": {"name": "Torreta", "life": 18.0, "color": Color("91eaff")},
@@ -69,7 +71,7 @@ func visible_target(at: Vector2, reach: float) -> Node2D:
 	return target
 
 func detonate(device: Dictionary) -> void:
-	for enemy in game.enemies.get_children():
+	for enemy in game.damage_targets():
 		if not enemy.is_queued_for_deletion() and enemy.position.distance_to(device.pos) <= 240 + enemy.radius:
 			enemy.hurt(device.damage * (32 if enemy.boss else 18))
 	game.fx.explosion(device.pos, Color("ffbd70"), 140)
@@ -79,7 +81,7 @@ func detonate(device: Dictionary) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(game) or game.state != "playing":
 		return
-	if Input.is_action_just_pressed("slot_three"):
+	if game.combat_input_allowed("slot_three") and Input.is_action_just_pressed("slot_three"):
 		place()
 	for index in range(placed.size() - 1, -1, -1):
 		var device: Dictionary = placed[index]
@@ -121,15 +123,15 @@ func _draw() -> void:
 		var at: Vector2 = device.pos.snapped(Vector2(2, 2))
 		var color: Color = DATA[device.kind].color
 		draw_circle(at + Vector2(0, 5), 20, Color(0, 0, 0, .4))
-		draw_rect(Rect2(at - Vector2(14, 10), Vector2(28, 20)), Color("152333"))
-		draw_rect(Rect2(at - Vector2(14, 10), Vector2(28, 20)), color, false, 3)
+		VisualCategory.draw_marker(self,at,device.kind,true)
+		# Installed devices retain the same silhouette as their inventory icon.
+		VisualCategory.draw_icon(self,game.loot.ICONS[device.kind],at,64)
 		if device.kind == "turret":
-			draw_line(at, at + device.aim * 25, color, 7)
+			# A small aiming indicator supplements the recognizable fixed body.
+			draw_line(at + device.aim * 26,at + device.aim * 34,VisualCategory.EQUIPMENT,3)
 		elif device.kind == "mine":
-			draw_circle(at, 5, color if fmod(device.age, .4) < .2 else Color("fff1b8"))
 			draw_arc(at, 105, 0, TAU, 36, Color(color, .15), 2)
 		else:
-			draw_line(at + Vector2(0, -6), at + Vector2(0, -27), color, 5)
 			draw_arc(at, BEACON_RADIUS, device.age, device.age + TAU * .9, 40, Color(color, .35), 2)
 		draw_rect(Rect2(at + Vector2(-15, 20), Vector2(30 * device.life / DATA[device.kind].life, 3)), color)
 	for ring in rings:

@@ -68,6 +68,8 @@ A transação é desfeita por completo se o salvamento falhar. Cancelar a confir
 
 ## Compatibilidade dos saves
 
+A proteção atual do perfil, backups, checksum, migração e sessão temporária está descrita em [Salvamento seguro](SALVAMENTO_SEGURO.md). Recompensas com falha de gravação ficam pendentes e não são apresentadas como crédito confirmado.
+
 O arquivo mantém `wallet.coins`, `wallet.remainder` e a seção `upgrades`. Foram acrescentados `wallet.space_coins`, `wallet.prestige` e `wallet.prestige_cycles`. Um save antigo recebe zero nas novas carteiras, preservando os valores anteriores. Todas as compras, recompensas e resets salvam as novas carteiras junto das antigas.
 
 `tests/spacecoin_prestige.gd` verifica migração, salvamento, isolamento das moedas, falha de gravação, requisitos, confirmação/cancelamento, resets repetidos, atributos da próxima run e permanência da SpaceCoin após derrota. Usa um perfil isolado em `tmp/`, sem alterar o save real.

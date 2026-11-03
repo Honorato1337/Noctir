@@ -39,10 +39,16 @@ func capture(name: String) -> void:
  await RenderingServer.frame_post_draw
  root.get_texture().get_image().save_png("res://docs/preview-"+name+".png")
 func run() -> void:
+ # Always finish with a failure instead of hanging after an unexpected script error.
+ create_timer(60.0).timeout.connect(func():
+  push_error("PLATFORM CONTROLS TIMEOUT: test did not complete")
+  quit(1))
  var game = load("res://scenes/main.tscn").instantiate()
  game.smoke_mode = true
  root.add_child(game)
  game.set_physics_process(false)
+ # Synthetic pointer events need the same completed Control layout as real input.
+ for frame in 2: await process_frame
  game.show_settings()
  game.panel.find_child("MusicSlider", true, false).value = 24
  game.panel.find_child("SfxSlider", true, false).value = 61
@@ -97,7 +103,7 @@ func run() -> void:
  await process_frame
  button(JOY_BUTTON_A, false)
  await process_frame
- check(game.state == "difficulty", "controller A navigates authored menu buttons")
+ check(game.state == "station", "controller A opens the station from the main menu")
  if game.preferences.desktop_video_available():
   game.set_resolution(0)
   for frame in 3: await process_frame
@@ -107,6 +113,7 @@ func run() -> void:
   check(DisplayServer.window_get_size() == Vector2i(1152,720), "desktop resolution can be restored")
  game.start_run()
  game.player.set_physics_process(false)
+ for frame in 2: await process_frame
  game.player.immunity = 1000
  var before: Vector2 = game.player.position
  axis(JOY_AXIS_LEFT_X, 1)
@@ -128,7 +135,15 @@ func run() -> void:
  check(game.player.dash_cd > 0, "controller A activates dash")
  game.on_joy_connection_changed(0, false)
  check(game.state == "paused", "controller disconnect pauses active run")
- game.panel.find_child("ResumeButton", true, false).pressed.emit()
+ var controller_resume = game.panel.find_child("ResumeButton", true, false) if is_instance_valid(game.panel) else null
+ check(is_instance_valid(controller_resume), "controller disconnect exposes the resume button")
+ if is_instance_valid(controller_resume):
+  controller_resume.pressed.emit()
+ else:
+  # Keep reporting independent touch checks after the failed pause prerequisite.
+  game.start_run()
+  game.player.set_physics_process(false)
+ for frame in 2: await process_frame
  game.preferences.touch_mode = 1
  game.touch_controls._process(0)
  game.player.dash_time = 0
@@ -158,12 +173,17 @@ func run() -> void:
  game.touch_controls._process(0)
  check(game.state == "paused" and game.touch_controls.fingers.is_empty(), "touch pause opens menu and clears held actions")
  for frame in 3: await process_frame
- var resume_point: Vector2 = game.panel.find_child("ResumeButton", true, false).get_global_rect().get_center()
- touch(0, resume_point, true)
- await process_frame
- touch(0, resume_point, false)
- await process_frame
- check(game.state == "playing", "touch can activate GUI resume button")
+ var touch_resume = game.panel.find_child("ResumeButton", true, false) if is_instance_valid(game.panel) else null
+ check(is_instance_valid(touch_resume), "touch pause exposes the resume button")
+ if is_instance_valid(touch_resume):
+  var resume_point: Vector2 = touch_resume.get_global_rect().get_center()
+  touch(0, resume_point, true)
+  await process_frame
+  touch(0, resume_point, false)
+  await process_frame
+  check(game.state == "playing", "touch can activate GUI resume button")
+ else:
+  print("SKIP: GUI resume interaction requires a valid pause panel (failure recorded above)")
  game.queue_free()
  await process_frame
  DirAccess.remove_absolute(ProjectSettings.globalize_path("res://tmp/platform-settings.cfg"))

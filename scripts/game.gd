@@ -14,6 +14,9 @@ const StationServices = preload("res://scripts/station_services.gd")
 var bar_stories: Dictionary = {}
 var selected_destination := 0
 var station_expedition := false
+var experimental_mode := false
+var expedition: Node2D
+var terrain_layout: Node2D
 var station_last_room := 3
 const Enemy = preload("res://scenes/actors/enemy.tscn")
 const Projectile = preload("res://scenes/actors/projectile.tscn")
@@ -104,13 +107,15 @@ var hazards: Array[Vector2] = []
 var portal := Vector2(1038, 386)
 var layer: CanvasLayer
 var panel: Control
-var font: Font = preload("res://fonts/w95fa/W95F.otf")
+var font: Font = preload("res://fonts/interface_readable.tres")
 var visor_style := StyleBoxFlat.new()
 var rng := RandomNumberGenerator.new()
 var chosen_upgrades: Array[String] = []
 var smoke_mode := false
 const DEVELOPER_PASSWORD_HASH := "36247c6dbfe4bea703caf8208399b5689bd983227ca42bfedd47013ccd60bcb6"
 var developer_unlocked := false
+var developer_session: Node
+var developer_run := false
 var practice_mode := false
 var practice_invincible := true
 var practice_equipment := "mine"
@@ -118,6 +123,8 @@ var room_spawn_index := 0
 var progression := Progression.new()
 var run_active := false
 var run_reward := 0
+var run_banked_score := 0
+var save_status: CanvasLayer
 var run_space_reward := 0
 var permanent_tab := "attributes"
 var preferences := UserSettings.new()
@@ -171,6 +178,10 @@ func projectile_limit(hostile: bool = true) -> int:
 	return (120 if hostile else 160) if mobile_optimized() else (480 if hostile else 900)
 
 func _ready() -> void:
+	developer_session = preload("res://scripts/developer_session.gd").new()
+	developer_session.game = self
+	add_child(developer_session)
+	get_tree().auto_accept_quit = false
 	add_child(preload("res://scripts/game_cursor.gd").new())
 	if mobile_optimized():
 		get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
@@ -234,6 +245,9 @@ func _ready() -> void:
 	if save.load("user://record.cfg") == OK:
 		best = int(save.get_value("score", "best", 0))
 	show_menu()
+	save_status = preload("res://scripts/save_status.gd").new()
+	save_status.game = self
+	add_child(save_status)
 	if "--smoke" in OS.get_cmdline_user_args():
 		smoke_mode = true
 		start_run()
@@ -247,9 +261,19 @@ const SURVIVAL_PLANET := {"name":"PLUTÃO","subtitle":"Planície do Exílio","fl
 func planet() -> Dictionary:
 	return SURVIVAL_PLANET if run_mode == "endless" else Planets.DATA[planet_index]
 
-func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = "medium", game_mode: String = "campaign") -> void:
+func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = "medium", game_mode: String = "campaign", last_room: int = -1, experimental: bool = false) -> void:
+	developer_session.sync()
+	developer_run = developer_unlocked
 	if as_practice and not developer_unlocked: return
-	station_expedition = false
+	if run_active: bank_run_score()
+	if not progression.store.temporary and progression.pending_score_points > 0 and not retry_profile_save(): return
+	# Do not discard a completed contract whose payment has not reached disk.
+	if not progression.store.temporary and contracts.save_pending and not contracts.claim_reward():
+		if is_instance_valid(panel) and panel.find_child("Note", true, false) != null:
+			panel.find_child("Note", true, false).text = "Pagamento pendente: libere espaço/permissão de gravação antes de embarcar."
+		return
+	station_expedition = last_room >= 0 and not as_practice and game_mode != "endless"
+	station_last_room = clampi(last_room, initial_room, total_rooms()-1) if station_expedition else total_rooms()-1
 	if is_instance_valid(station):
 		remove_child(station)
 		station.queue_free()
@@ -257,6 +281,11 @@ func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = 
 	$Camera2D.zoom = Vector2.ONE
 	$Arena.show()
 	settle_run()
+	if is_instance_valid(expedition):
+		remove_child(expedition)
+		expedition.queue_free()
+		expedition = null
+	experimental_mode = experimental
 	run_mode = "endless" if game_mode == "endless" and not as_practice else "campaign"
 	practice_mode = as_practice
 	run_difficulty = mode if DIFFICULTIES.has(mode) and not as_practice else "medium"
@@ -266,7 +295,7 @@ func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = 
 	echo_cd = 0
 	run_chances_left = RUN_CHANCES
 	rewarded_superboss_rooms.clear()
-	contracts.enabled = not smoke_mode and not practice_mode and run_difficulty != "easy"
+	contracts.enabled = not smoke_mode and not practice_mode and not experimental_mode and not developer_run and run_difficulty != "easy"
 	menu_intro_completed = true
 	$MenuMusic.stop()
 	$GameAudio.death_voice.stop()
@@ -294,9 +323,11 @@ func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = 
 		deployables.inventory = practice_equipment
 	contracts.reset_run()
 	run_reward = 0
+	run_banked_score = 0
 	run_space_reward = 0
 	run_active = true
 	start_room()
+	if developer_unlocked: loot.coins = developer_session.BALANCE
 
 func start_room() -> void:
 	room_cleared = false
@@ -322,6 +353,7 @@ func start_room() -> void:
 	play_planet_music()
 	contracts.start_room()
 	var next_scene: PackedScene = preload("res://scenes/world/pluto_survival.tscn") if run_mode == "endless" else arena_scenes[room]
+	if experimental_mode: next_scene = preload("res://scenes/world/mars_experimental.tscn")
 	if $Arena.scene_file_path != next_scene.resource_path:
 		var old_arena := $Arena
 		remove_child(old_arena)
@@ -331,6 +363,7 @@ func start_room() -> void:
 		next_arena.z_index = -1
 		add_child(next_arena)
 	$Arena.apply_to(self)
+	terrain_layout = $Arena if experimental_mode else null
 	configure_camera()
 	player.history.clear()
 	player.echo_frames.clear()
@@ -351,6 +384,11 @@ func start_room() -> void:
 	message = $Arena.layout_name
 	message_time = 3
 	state = "playing"
+	if experimental_mode:
+		expedition = preload("res://scripts/open_expedition.gd").new()
+		expedition.game = self
+		add_child(expedition)
+		expedition.setup()
 	if run_mode == "endless":
 		survival.start_wave()
 
@@ -375,7 +413,7 @@ func _physics_process(delta: float) -> void:
 				start_room()
 		return
 	flash = maxf(0, flash - delta)
-	if Input.is_action_just_pressed("pause"):
+	if Input.is_action_just_pressed("pause") and not (experimental_mode and is_instance_valid(expedition) and expedition.radio.cancel_frame >= Engine.get_physics_frames()):
 		if state in ["playing", "cleared", "exit", "station"]:
 			pause_run()
 		elif state == "paused":
@@ -394,7 +432,10 @@ func _physics_process(delta: float) -> void:
 			play_sfx("frost_warning")
 			message = "GEADA CHEGANDO • saia das áreas marcadas ou use o dash!"
 			message_time = 1.5
-		if run_mode == "endless":
+		if experimental_mode:
+			message_time = maxf(0,message_time-delta)
+			expedition.tick(delta)
+		elif run_mode == "endless":
 			message_time -= delta
 			survival.tick(delta)
 		else:
@@ -446,7 +487,7 @@ func clear_container(container: Node) -> void:
 		container.remove_child(child)
 		child.queue_free()
 
-func spawn_enemy(is_boss: bool = false) -> void:
+func spawn_enemy(is_boss: bool = false, spawn_at: Vector2 = Vector2.INF, superboss_override: bool = false) -> void:
 	var enemy := Enemy.instantiate()
 	enemy.game = self
 	enemy.kind = room_spawn_index % 3 if room == 12 and not is_boss else int(planet().kind)
@@ -455,7 +496,7 @@ func spawn_enemy(is_boss: bool = false) -> void:
 	if run_mode == "endless":
 		enemy.kind = survival.enemy_kind(is_boss)
 	enemy.boss = is_boss
-	enemy.superboss = is_boss and ((room + 1) % ARENAS_PER_PLANET == 0 or room == 12)
+	enemy.superboss = is_boss and (superboss_override or (room + 1) % ARENAS_PER_PLANET == 0 or room == 12)
 	enemy.god = is_boss and room == 12
 	if run_mode == "endless":
 		enemy.superboss = is_boss and survival.boss_number % 3 == 0
@@ -514,8 +555,13 @@ func spawn_enemy(is_boss: bool = false) -> void:
 	if run_mode == "endless":
 		enemy.position = survival.spawn_position(enemy.radius)
 	enemy.shot_cd = rng.randf_range(0.6, 2.0)
+	if spawn_at.is_finite(): enemy.position = spawn_at
 	enemies.add_child(enemy)
 	burst(enemy.position, planet().accent)
+
+func combat_input_allowed(action: String) -> bool:
+	if $UI/HUD.has_method("blocks_combat_action") and $UI/HUD.blocks_combat_action(action): return false
+	return not experimental_mode or not is_instance_valid(expedition) or not expedition.radio.blocks_action(action)
 
 func shoot(origin: Vector2, direction: Vector2, amount: float, hostile: bool, is_echo: bool = false) -> Node2D:
 	if bullets.get_child_count() >= projectile_limit(hostile):
@@ -536,20 +582,29 @@ func shoot(origin: Vector2, direction: Vector2, amount: float, hostile: bool, is
 	return bullet
 
 func blocked(point: Vector2, radius: float) -> bool:
+	if is_instance_valid(terrain_layout) and terrain_layout.terrain_blocked(point,radius): return true
 	for obstacle in obstacles:
 		var nearest := point.clamp(obstacle.position, obstacle.end)
 		if nearest.distance_squared_to(point) < radius * radius:
 			return true
 	return false
 
+func damage_targets() -> Array:
+	var result := enemies.get_children()
+	if experimental_mode and is_instance_valid(expedition) and is_instance_valid(expedition.targets):
+		result.append_array(expedition.targets.get_children())
+	return result
+
 func projectile_targets(at: Vector2) -> Array:
 	# One broad-phase grid per physics tick, shared by every friendly projectile.
 	var frame := Engine.get_physics_frames()
-	if target_grid_frame != frame or target_grid_count != enemies.get_child_count():
+	var target_count := enemies.get_child_count()
+	if experimental_mode and is_instance_valid(expedition) and is_instance_valid(expedition.targets): target_count += expedition.targets.get_child_count()
+	if target_grid_frame != frame or target_grid_count != target_count:
 		target_grid_frame = frame
-		target_grid_count = enemies.get_child_count()
+		target_grid_count = target_count
 		target_grid.clear()
-		for enemy in enemies.get_children():
+		for enemy in damage_targets():
 			if enemy.is_queued_for_deletion(): continue
 			var reach: float = enemy.radius + (13 if enemy.shield > 0 else 0) + 8
 			var first := Vector2i(((enemy.position - Vector2.ONE * reach) / TARGET_CELL_SIZE).floor())
@@ -638,6 +693,7 @@ func roll_shop_stock() -> void:
 	for upgrade: Dictionary in Planets.UPGRADES:
 		if upgrade.key == "spread" and player.spread >= 3:
 			continue
+		if not upgrade_compatible(upgrade.key): continue
 		var already_bought := false
 		for index in shop_stock.size():
 			if shop_purchased[index] and shop_stock[index].key == upgrade.key:
@@ -659,10 +715,10 @@ func reroll_shop() -> bool:
 	if state != "shop" or shop_left <= 0 or shop_rerolls >= 2 or not shop_purchased.has(false):
 		return false
 	var cost := Economy.reroll_price(room, shop_rerolls)
-	if loot.coins < cost:
+	if not developer_unlocked and loot.coins < cost:
 		shop_notice("Moedas insuficientes para trocar as ofertas.")
 		return false
-	loot.coins -= cost
+	if not developer_unlocked: loot.coins -= cost
 	shop_rerolls += 1
 	roll_shop_stock()
 	shop_notice("Novas ofertas. Trocar novamente custa mais; não há garantia de desconto.")
@@ -676,7 +732,7 @@ func shop_notice(text: String) -> void:
 
 func refresh_shop() -> void:
 	update_shop_clock()
-	panel.find_child("Wallet", true, false).text = "MOEDAS   %03d" % loot.coins
+	panel.find_child("Wallet", true, false).text = "MOEDAS   " + ("∞" if developer_unlocked else "%03d" % loot.coins)
 	panel.find_child("ShopPhase", true, false).text = "%s  /  ARENA %02d CONCLUÍDA" % [planet().name, room + 1]
 	if run_mode == "endless":
 		panel.find_child("ShopPhase", true, false).text = "SOBREVIVÊNCIA / HORDA %d CONCLUÍDA" % survival.wave
@@ -712,6 +768,7 @@ func refresh_shop() -> void:
 		price.modulate = Color("71e4c5") if shop_purchased[i] else (Color.WHITE if loot.coins >= int(stock.cost) else Color("b37777"))
 		button.disabled = shop_purchased[i]
 		button.tooltip_text = "%s\n%s\n\n%s" % [stock.name, stock.desc, "Instalado nesta expedição." if shop_purchased[i] else "Custa %d moedas. Módulos repetidos ficam mais caros." % stock.cost]
+		button.tooltip_text += "\n" + upgrade_comparison(stock.key)
 		if stock.bargain and not shop_purchased[i]:
 			button.tooltip_text += " Oferta: desconto de 35% sobre o preço atual."
 	var supplies := {"repair": ["RepairButton", "Reparo +%d" % (2 + progression.prestige_cycles)], "bomb": ["BombButton", "Bomba"], "shield": ["ShieldButton", "Escudo"], "overdrive": ["OverdriveButton", "Sobrecarga"]}
@@ -742,10 +799,10 @@ func buy_upgrade(index: int) -> bool:
 	if state != "shop" or shop_left <= 0 or index < 0 or index >= shop_stock.size() or shop_purchased[index]:
 		return false
 	var stock: Dictionary = shop_stock[index]
-	if loot.coins < int(stock.cost):
+	if not developer_unlocked and loot.coins < int(stock.cost):
 		shop_notice("Moedas insuficientes.")
 		return false
-	loot.coins -= int(stock.cost)
+	if not developer_unlocked: loot.coins -= int(stock.cost)
 	shop_purchased[index] = true
 	apply_upgrade(stock.key)
 	play_sfx("purchase")
@@ -757,7 +814,7 @@ func buy_supply(kind: String) -> bool:
 	if state != "shop" or shop_left <= 0 or kind not in ["repair", "bomb", "shield", "overdrive", "mine", "turret", "beacon"] or shop_supplies.has(kind):
 		return false
 	var cost := Economy.supply_price(kind, room)
-	if loot.coins < cost:
+	if not developer_unlocked and loot.coins < cost:
 		shop_notice("Moedas insuficientes.")
 		return false
 	if kind == "repair":
@@ -771,7 +828,7 @@ func buy_supply(kind: String) -> bool:
 	elif not loot.add_item(kind):
 		shop_notice("Os dois slots estão cheios. Use seus itens na próxima arena.")
 		return false
-	loot.coins -= cost
+	if not developer_unlocked: loot.coins -= cost
 	shop_supplies.append(kind)
 	play_sfx("purchase")
 	shop_notice("Compra concluída.")
@@ -792,12 +849,30 @@ func leave_shop() -> void:
 		player.position = portal
 		start_transfer()
 
+func upgrade_compatible(key: String) -> bool:
+	if key == "time" and experimental_mode: return false
+	if key == "time" and run_mode == "endless": return player.health < player.max_health
+	if key == "spread":
+		return player.spread < 3 and (player.sidearm != "melee" or not player.primary.is_empty())
+	if key == "rate": return player.interval > 0.07
+	return true
+
+func upgrade_comparison(key: String) -> String:
+	match key:
+		"spread": return "Disparos: +2 projéteis; dano por projétil ×0,85.\nCorpo a corpo não é afetado. Pares extras: %d → %d" % [player.spread, mini(3,player.spread+1)]
+		"rate": return "Todas as armas: intervalo base %.3fs → %.3fs\nMovimento %.0f → %.0f px/s" % [player.interval,maxf(.07,player.interval*.8),player.speed,player.speed*.95]
+		"damage": return "Todas as armas: dano base %.2f → %.2f" % [player.damage,player.damage*1.35]
+		"health": return "Personagem: vida máxima %d → %d; recupera vida." % [player.max_health,player.max_health+1]
+		"speed": return "Personagem: movimento %.0f → %.0f px/s; dash %.2f → %.2fs" % [player.speed,player.speed*1.18,player.dash_recharge,maxf(.6,player.dash_recharge*.85)]
+		"time": return "Indisponível: o cronômetro experimental apenas mede a duração." if experimental_mode else "Expedição: tempo adicional %.0f → %.0fs; recupera 1 de vida." % [time_bonus,time_bonus+8]
+	return ""
+
 func apply_upgrade(key: String) -> void:
 	chosen_upgrades.append(key)
 	match key:
 		"spread":
 			player.spread = mini(player.spread + 1, 3)
-			player.damage *= 0.85
+			player.spread_damage_factor *= 0.85
 		"rate":
 			player.interval = maxf(0.07, player.interval * 0.8)
 			player.speed *= 0.95
@@ -820,8 +895,8 @@ func finish(won: bool, reason: String, result_sound: bool = true) -> void:
 	if won:
 		score += player.health * 200
 	settle_run()
-	best = maxi(score, best) if not practice_mode else best
-	if not smoke_mode and not practice_mode:
+	best = maxi(score, best) if not practice_mode and not experimental_mode and not developer_run else best
+	if not smoke_mode and not practice_mode and not experimental_mode and not developer_run:
 		var save := ConfigFile.new()
 		save.set_value("score", "best", best)
 		save.save("user://record.cfg")
@@ -836,9 +911,8 @@ func finish(won: bool, reason: String, result_sound: bool = true) -> void:
 	panel.find_child("TimeValue", true, false).text = "%s / TEMPO %02d:%02d" % [difficulty().name, int(elapsed) / 60, int(elapsed) % 60]
 	panel.find_child("RewardValue", true, false).text = "+%d COINS PERMANENTES  /  SALDO %d\nProgresso para o próximo coin: %d/%d pontos" % [run_reward, progression.coins, progression.remainder, Progression.POINTS_PER_COIN]
 	panel.find_child("RewardValue", true, false).text += " / COINS %s×" % str(difficulty().reward)
-	panel.find_child("RewardValue", true, false).text += "\n+%d SPACECOIN NOS CONTRATOS  /  SALDO %d" % [run_space_reward, progression.space_coins]
-	if progression.last_save_error != OK:
-		panel.find_child("RewardValue", true, false).text += "\nFalha ao salvar. Saldo mantido nesta sessão."
+	panel.find_child("RewardValue", true, false).set_meta("contract_reward_base", panel.find_child("RewardValue", true, false).text)
+	refresh_contract_result()
 	bind_button("RestartButton", restart_current_run)
 	bind_button("MenuButton", show_station if station_expedition else show_menu)
 	if station_expedition: panel.find_child("MenuButton",true,false).text = "VOLTAR À ESTAÇÃO"
@@ -853,20 +927,66 @@ func finish(won: bool, reason: String, result_sound: bool = true) -> void:
 		bind_button("PermanentShopButton",func(): show_station(); open_station_service("upgrades"))
 	else:
 		bind_button("PermanentShopButton", show_permanent_shop)
+	if experimental_mode:
+		panel.find_child("RewardValue",true,false).text = "EXPERIMENTAL / SEM RECOMPENSAS PERMANENTES"
+		panel.find_child("MenuButton",true,false).text = "VOLTAR À ESTAÇÃO"
+		var back: Button = panel.find_child("MenuButton",true,false)
+		for connection in back.pressed.get_connections(): back.pressed.disconnect(connection.callable)
+		back.pressed.connect(show_station)
+		var workshop: Button = panel.find_child("PermanentShopButton",true,false)
+		workshop.hide()
+
+func refresh_contract_result() -> void:
+	if state != "ended" or not is_instance_valid(panel) or practice_mode or experimental_mode: return
+	if developer_run:
+		panel.find_child("RewardValue",true,false).text = "DESENVOLVEDOR / MOEDAS ∞ / PERFIL TEMPORÁRIO"
+		return
+	var label: Label = panel.find_child("RewardValue", true, false)
+	if label == null or not label.has_meta("contract_reward_base"): return
+	label.text = "+%d COINS PERMANENTES / SALDO %d\nProgresso para o próximo coin: %d/%d pontos / COINS %s×" % [run_reward, progression.coins, progression.remainder, Progression.POINTS_PER_COIN, str(difficulty().reward)]
+	label.text += "\n" + contracts.result_text() + " / SALDO %d SC" % progression.space_coins
+	if progression.pending_score_points > 0: label.text += "\nPontos aguardando gravação: %d" % progression.pending_score_points
+	label.tooltip_text = contracts.status_text()
+	if progression.last_save_error != OK:
+		label.text += "\nFalha ao salvar. Verifique o armazenamento antes de sair."
 
 func settle_run() -> void:
 	if not run_active:
 		return
+	bank_run_score()
 	run_active = false
-	run_reward = 0 if practice_mode else progression.award_score(floori(score * float(difficulty().reward)), not smoke_mode)
 	save_preferences()
+
+func bank_run_score() -> void:
+	if not run_active or practice_mode or experimental_mode or developer_run: return
+	var earned := floori(score * float(difficulty().reward))
+	var points := maxi(0, earned - run_banked_score)
+	if points > 0:
+		run_reward += progression.award_score(points, not smoke_mode)
+		run_banked_score = earned
+
+func has_pending_rewards() -> bool:
+	return progression.pending_score_points > 0 or contracts.save_pending
+
+func retry_profile_save() -> bool:
+	if progression.store.temporary: return false
+	run_reward += progression.retry_score_reward()
+	if contracts.save_pending: contracts.claim_reward()
+	var success := not has_pending_rewards() and progression.save_profile() == OK
+	refresh_contract_result()
+	if state == "paused" and is_instance_valid(panel):
+		var label: Label = panel.find_child("SaveStatus", true, false)
+		if label != null: label.text = "Perfil salvo." if success else "Falha ao salvar. Verifique o armazenamento."
+	return success
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and not smoke_mode and state in ["playing", "cleared", "exit", "station"]:
 		pause_run()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		settle_run()
-		save_preferences()
+		if smoke_mode:
+			settle_run()
+			save_preferences()
+		else: quit_game()
 
 func show_menu() -> void:
 	settle_run()
@@ -882,12 +1002,26 @@ func show_menu() -> void:
 	update_menu_clock()
 
 func quit_game() -> void:
-	settle_run()
+	# Bank only the new score; canceling an exit must not duplicate rewards later.
+	bank_run_score()
 	save_preferences()
+	if has_pending_rewards() or progression.last_save_error != OK or progression.store.temporary:
+		save_status.resume_after_exit = state in ["playing", "cleared", "exit", "station"]
+		if save_status.resume_after_exit: pause_run()
+		save_status.confirm_exit()
+		return
+	force_quit()
+
+func force_quit() -> void:
 	get_tree().quit()
 
 func show_station() -> void:
 	settle_run()
+	terrain_layout = null
+	if is_instance_valid(expedition):
+		remove_child(expedition)
+		expedition.queue_free()
+		expedition = null
 	close_panel()
 	touch_controls.release_all()
 	clear_container(enemies)
@@ -931,7 +1065,7 @@ func show_station() -> void:
 	planet_music_index = -1
 	$GameAudio.stop_alarm()
 	if not $MenuMusic.playing: on_menu_music_finished()
-	$Camera2D.zoom = Vector2.ONE * 0.85
+	$Camera2D.zoom = Vector2.ONE
 	configure_camera()
 	queue_redraw()
 
@@ -996,6 +1130,7 @@ func show_destination_difficulty() -> void:
 	panel.find_child("Title",true,false).text = ("PLUTÃO" if infinite else Planets.DATA[selected_destination].name) + " / DIFICULDADE"
 	panel.find_child("Description",true,false).text = "Rota confirmada. Escolha o risco da expedição."
 	select_game_mode(1 if infinite else 0)
+	panel.find_child("Note",true,false).text += "\nContrato sorteado ao embarcar: até 1 SpaceCoin. Fácil: sem contrato."
 	for key: String in DIFFICULTIES:
 		var button: Button = panel.find_child(key.capitalize()+"Button",true,false)
 		for connection in button.pressed.get_connections(): button.pressed.disconnect(connection.callable)
@@ -1008,9 +1143,7 @@ func show_destination_difficulty() -> void:
 func launch_station_expedition(mode: String) -> void:
 	if state != "difficulty": return
 	var first_room := 0 if selected_destination == 4 else selected_destination*ARENAS_PER_PLANET
-	start_run(false,first_room,mode,"endless" if selected_destination == 4 else "campaign")
-	station_expedition = selected_destination != 4
-	station_last_room = mini(first_room+ARENAS_PER_PLANET-1,total_rooms()-1)
+	start_run(false,first_room,mode,"endless" if selected_destination == 4 else "campaign", mini(first_room+ARENAS_PER_PLANET-1,total_rooms()-1) if selected_destination != 4 else -1)
 
 func show_difficulty_menu() -> void:
 	settle_run()
@@ -1106,7 +1239,7 @@ func refresh_developer_settings() -> void:
 	panel.find_child("UnlockDeveloperButton",true,false).visible = not developer_unlocked
 	panel.find_child("DeveloperTestsButton",true,false).visible = developer_unlocked
 	panel.find_child("LockDeveloperButton",true,false).visible = developer_unlocked
-	panel.find_child("DeveloperNotice",true,false).text = "Acesso liberado nesta sessão." if developer_unlocked else "Área restrita ao desenvolvedor. Digite a senha para acessar os testes."
+	panel.find_child("DeveloperNotice",true,false).text = "JOGO COMPLETO / TODAS AS MOEDAS INFINITAS / PERFIL TEMPORÁRIO." if developer_unlocked else "Área restrita ao desenvolvedor. Digite a senha para acessar os testes."
 
 func unlock_developer() -> void:
 	if state != "settings" or not is_instance_valid(panel): return
@@ -1119,12 +1252,14 @@ func unlock_developer() -> void:
 		password.grab_focus()
 		return
 	developer_unlocked = true
+	developer_session.sync()
 	refresh_developer_settings()
 	panel.find_child("DeveloperTestsButton",true,false).grab_focus()
 	play_sfx("purchase")
 
 func lock_developer() -> void:
 	developer_unlocked = false
+	developer_session.sync()
 	if state == "settings":
 		panel.find_child("DeveloperPassword",true,false).clear()
 		refresh_developer_settings()
@@ -1188,7 +1323,7 @@ func show_permanent_shop() -> void:
 	refresh_permanent_shop()
 
 func refresh_permanent_shop() -> void:
-	panel.find_child("PermanentWallet", true, false).text = "COINS %d    SPACECOIN %d    PRESTÍGIO %d" % [progression.coins, progression.space_coins, progression.prestige]
+	panel.find_child("PermanentWallet", true, false).text = "COINS %s    SPACECOIN %s    PRESTÍGIO %s" % [progression.currency_text("coins"), progression.currency_text("space_coins"), progression.currency_text("prestige")]
 	for index in Progression.UPGRADES.size():
 		var upgrade: Dictionary = Progression.UPGRADES[index]
 		panel.find_child("PermanentBuy%d" % (index + 1), true, false).find_child("Effect", true, false).text = upgrade.effect
@@ -1199,7 +1334,7 @@ func refresh_permanent_shop() -> void:
 		panel.find_child("PermanentCost%d" % (index + 1), true, false).text = "NÍVEL MÁXIMO" if cost < 0 else "COMPRAR   /   %d COINS" % cost
 		button.disabled = cost < 0 or progression.coins < cost
 		button.get_node("Margin").modulate = Color(1, 1, 1, 0.75) if button.disabled else Color.WHITE
-		button.tooltip_text = "Melhoria permanente. Ativa a partir da próxima expedição."
+		button.tooltip_text = progression.upgrade_preview(upgrade.key) + "\nAtiva a partir da próxima expedição."
 	panel.find_child("PermanentProgress", true, false).text = "100 PONTOS = 1 COIN  /  Progresso acumulado: %d/100 pontos" % progression.remainder
 	panel.find_child("PrestigeRequirements", true, false).text = "ATRIBUTOS NO MÁXIMO %d/%d  /  COINS %d/%d" % [progression.maxed_attributes(), Progression.UPGRADES.size(), progression.coins, Progression.PRESTIGE_COST]
 	panel.find_child("PrestigeButton", true, false).disabled = not progression.can_prestige()
@@ -1212,6 +1347,8 @@ func refresh_permanent_shop() -> void:
 		panel.find_child("AbilityBuy%d" % (index + 1), true, false).disabled = price < 0 or progression.space_coins < price
 	for key: String in Progression.Skins.DATA:
 		var prefix := "Astronaut" if key == "astronaut" else "Guanapo"
+		panel.find_child(prefix,true,false).get_node("Title").hide()
+		panel.find_child(prefix,true,false).get_node("Preview/Sprite").sprite_frames = Progression.Skins.DATA[key].frames
 		var button: Button = panel.find_child(prefix+"SkinButton",true,false)
 		button.text = "EQUIPADA" if progression.selected_skin == key else ("EQUIPAR" if key in progression.owned_skins else "COMPRAR / 1 PRESTÍGIO")
 		button.disabled = progression.selected_skin == key or (key not in progression.owned_skins and progression.prestige < 1)
@@ -1257,7 +1394,7 @@ func equip_player_skin(key: String) -> bool:
 		play_sfx("error")
 		return false
 	refresh_permanent_shop()
-	panel.find_child("PermanentNotice",true,false).text = "Skin equipada: "+str(Progression.Skins.DATA[key].title)
+	panel.find_child("PermanentNotice",true,false).text = "Aparência equipada."
 	play_sfx("purchase")
 	return true
 
@@ -1450,11 +1587,12 @@ func enemy_damage() -> int:
 	return 1 + progression.prestige_cycles / 4
 
 func restart_current_run() -> void:
+	if experimental_mode:
+		start_run(false,0,run_difficulty,"campaign",-1,true)
+		return
 	if station_expedition:
 		var first := selected_destination*ARENAS_PER_PLANET
-		start_run(false,first,run_difficulty,run_mode)
-		station_expedition = true
-		station_last_room = mini(first+ARENAS_PER_PLANET-1,total_rooms()-1)
+		start_run(false,first,run_difficulty,run_mode,mini(first+ARENAS_PER_PLANET-1,total_rooms()-1))
 		return
 	start_run(practice_mode, room if practice_mode else 0, run_difficulty, run_mode)
 
@@ -1534,7 +1672,7 @@ func handle_player_death() -> void:
 	show_screen("death")
 	panel.find_child("Chances", true, false).text = "%d CHANCES RESTANTES NA RUN" % run_chances_left
 	bind_button("ContinueButton", continue_after_death)
-	bind_button("MenuButton", show_menu)
+	bind_button("MenuButton", show_station if experimental_mode else show_menu)
 
 func continue_after_death() -> void:
 	if state != "death" or not run_active or run_chances_left <= 0:
@@ -1547,6 +1685,8 @@ func continue_after_death() -> void:
 	var safest: Vector2 = $Arena/PlayerSpawn.global_position
 	var best_distance := -1.0
 	for candidate in candidates:
+		if experimental_mode and is_instance_valid(expedition) and not expedition.respawn_allowed(candidate):
+			continue
 		if blocked(candidate, 18) or not arena.grow(-18).has_point(candidate):
 			continue
 		var nearest := INF
@@ -1653,9 +1793,13 @@ func pause_run() -> void:
 	state = "paused"
 	touch_controls.release_all()
 	show_screen("pause")
+	if previous != "station":
+		panel.find_child("Description",true,false).text = contracts.details_text() if not contracts.kind.is_empty() else contracts.unavailable_text()
+	if is_instance_valid(save_status): save_status.add_pause_controls(panel.get_node("Center/Card/Box"))
 	bind_button("ResumeButton", func(): state = previous; close_panel())
 	bind_button("RestartButton", restart_current_run)
-	bind_button("MenuButton", show_menu)
+	bind_button("MenuButton", show_menu if previous == "station" else show_station)
+	if previous != "station": panel.find_child("MenuButton",true,false).text = "VOLTAR À ESTAÇÃO"
 	if previous == "station": panel.find_child("RestartButton",true,false).hide()
 
 func on_joy_connection_changed(_device: int, connected: bool) -> void:

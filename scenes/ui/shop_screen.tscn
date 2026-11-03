@@ -4,13 +4,16 @@
 [ext_resource type="Script" path="res://scripts/pixel_backdrop.gd" id="2"]
 
 
-[ext_resource type="Texture2D" path="res://assets/icons/medkit.svg" id="medkit"]
+[ext_resource type="Texture2D" path="res://assets/drafts/items/medkit-v2.svg" id="medkit"]
 
-[ext_resource type="Texture2D" path="res://assets/icons/bomb.svg" id="bomb"]
+[ext_resource type="Texture2D" path="res://assets/drafts/items/bomb-v2.svg" id="bomb"]
 
-[ext_resource type="Texture2D" path="res://assets/icons/shield.svg" id="shield"]
+[ext_resource type="Texture2D" path="res://assets/drafts/items/shield-v2.svg" id="shield"]
 
-[ext_resource type="Texture2D" path="res://assets/icons/overdrive.svg" id="overdrive"]
+[ext_resource type="Texture2D" path="res://assets/drafts/items/overdrive-v2.svg" id="overdrive"]
+[ext_resource type="Texture2D" path="res://assets/drafts/items/mine-v2.svg" id="mine"]
+[ext_resource type="Texture2D" path="res://assets/drafts/items/turret-v2.svg" id="turret"]
+[ext_resource type="Texture2D" path="res://assets/drafts/items/beacon-v2.svg" id="beacon"]
 
 [ext_resource type="Script" path="res://scripts/shop_details.gd" id="details"]
 
@@ -271,7 +274,7 @@ custom_minimum_size = Vector2(0, 58)
 text = "Reparo +2  /  16"
 size_flags_horizontal = 3
 icon = ExtResource("medkit")
-icon_max_width = 24
+theme_override_constants/icon_max_width = 32
 theme_override_constants/h_separation = 10
 
 [node name="BombButton" type="Button" parent="Center/Card/Box/Supplies"]
@@ -280,7 +283,7 @@ custom_minimum_size = Vector2(0, 58)
 text = "Bomba  /  20"
 size_flags_horizontal = 3
 icon = ExtResource("bomb")
-icon_max_width = 24
+theme_override_constants/icon_max_width = 32
 theme_override_constants/h_separation = 10
 
 [node name="ShieldButton" type="Button" parent="Center/Card/Box/Supplies"]
@@ -289,7 +292,7 @@ custom_minimum_size = Vector2(0, 58)
 text = "Escudo  /  20"
 size_flags_horizontal = 3
 icon = ExtResource("shield")
-icon_max_width = 24
+theme_override_constants/icon_max_width = 32
 theme_override_constants/h_separation = 10
 
 [node name="OverdriveButton" type="Button" parent="Center/Card/Box/Supplies"]
@@ -298,7 +301,7 @@ custom_minimum_size = Vector2(0, 58)
 text = "Sobrecarga  /  20"
 size_flags_horizontal = 3
 icon = ExtResource("overdrive")
-icon_max_width = 24
+theme_override_constants/icon_max_width = 32
 theme_override_constants/h_separation = 10
 
 [node name="GroundEquipment" type="HBoxContainer" parent="Center/Card/Box"]
@@ -308,16 +311,22 @@ theme_override_constants/separation = 8
 custom_minimum_size = Vector2(0,46)
 size_flags_horizontal = 3
 text = "Mina orbital"
+icon = ExtResource("mine")
+theme_override_constants/icon_max_width = 32
 
 [node name="TurretButton" type="Button" parent="Center/Card/Box/GroundEquipment"]
 custom_minimum_size = Vector2(0,46)
 size_flags_horizontal = 3
 text = "Torreta"
+icon = ExtResource("turret")
+theme_override_constants/icon_max_width = 32
 
 [node name="BeaconButton" type="Button" parent="Center/Card/Box/GroundEquipment"]
 custom_minimum_size = Vector2(0,46)
 size_flags_horizontal = 3
 text = "Baliza de contenção"
+icon = ExtResource("beacon")
+theme_override_constants/icon_max_width = 32
 
 [node name="Inventory" type="HBoxContainer" parent="Center/Card/Box"]
 layout_mode = 2

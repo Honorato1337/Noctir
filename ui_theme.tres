@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://srhhp5dd0das"]
 
-[ext_resource type="FontFile" uid="uid://baf1qkkm7ac5q" path="res://fonts/w95fa/W95F.otf" id="1_font"]
+[ext_resource type="FontVariation" path="res://fonts/interface_readable.tres" id="1_font"]
 [ext_resource type="Texture2D" uid="uid://bxgol24bwwcy7" path="res://assets/icons/slider_handle.svg" id="2_slider"]
 
 [sub_resource type="StyleBoxFlat" id="Disabled"]

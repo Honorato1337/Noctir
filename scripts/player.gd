@@ -13,6 +13,13 @@ var idle_fire := 1.0
 var precision_ready := false
 var swing_time := 0.0
 var last_shot_damage := 1.0
+var spread_damage_factor := 1.0
+var passive_notice_cd := 0.0
+
+func passive_notice(text: String) -> void:
+	if passive_notice_cd > 0: return
+	passive_notice_cd = 1.5
+	game.fx.floating(position + Vector2(-45, -35), text, Color("8bd7ca"))
 var skin_id := "astronaut"
 var facing_left := false
 var echo_flip_h := false
@@ -29,6 +36,8 @@ var health := 5
 @onready var echo_visual: Sprite2D = $EchoVisual
 @onready var weapon: Node2D = $Weapon
 @onready var weapon_sprite: Sprite2D = $Weapon/Sprite
+var weapon_body: Sprite2D
+var echo_weapon_body: Sprite2D
 @onready var echo_weapon: Node2D = $EchoWeapon
 @onready var echo_weapon_sprite: Sprite2D = $EchoWeapon/Sprite
 const SHOTGUN_FRAMES = [
@@ -52,6 +61,7 @@ var weapon_animation := 0.0
 var echo_weapon_frame := 0
 var echo_aim := Vector2.RIGHT
 var echo_frame := 0
+var echo_animation: StringName = &"walk"
 var spread := 0
 var cooldown := 0.0
 var immunity := 0.0
@@ -80,6 +90,20 @@ func _ready() -> void:
 	original_gun.atlas = ORIGINAL_GUN
 	original_gun.region = Rect2(7,12,10,9)
 	for key: String in Weapons.DATA: weapon_icons[key] = Weapons.icon(key)
+	weapon_body = Sprite2D.new()
+	weapon_body.texture = weapon_icons.shotgun
+	weapon_body.position = Vector2(22,0)
+	weapon_body.scale = Vector2(2,2)
+	weapon_body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	weapon.add_child(weapon_body)
+	weapon.move_child(weapon_body,0)
+	echo_weapon_body = Sprite2D.new()
+	echo_weapon_body.texture = weapon_icons.shotgun
+	echo_weapon_body.position = Vector2(22,0)
+	echo_weapon_body.scale = Vector2(2,2)
+	echo_weapon_body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	echo_weapon.add_child(echo_weapon_body)
+	echo_weapon.move_child(echo_weapon_body,0)
 	update_animation()
 
 func set_skin(key: String) -> void:
@@ -100,7 +124,7 @@ func update_animation() -> void:
 	var horizontal: float = game.controls.movement().x
 	if absf(horizontal) < 0.1: horizontal = aim.x
 	if absf(horizontal) >= 0.1: facing_left = horizontal < 0
-	visual.flip_h = skin_id == "guanapo" and facing_left
+	visual.flip_h = bool(Skins.DATA[skin_id].get("mirror_walk",skin_id == "guanapo")) and facing_left
 	var active: bool = game.state in ["playing", "cleared", "exit", "station"]
 	var blink: bool = game.state == "playing" and immunity > 0 and immunity <= 1.2 and int(clock * 16) % 2 == 0
 	visual.visible = not use_placeholder_graphics and not blink
@@ -110,19 +134,30 @@ func update_animation() -> void:
 	weapon_sprite.flip_v = aim.x < 0
 	weapon_sprite.texture = SHOTGUN_FRAMES[weapon_frame()] if weapon_id == "shotgun" else weapon_icons.get(weapon_id,original_gun)
 	weapon_sprite.flip_h = weapon_id == "shotgun"
+	var draft_guns := Weapons.using_draft_icons()
+	weapon_body.visible = draft_guns and weapon_id == "shotgun"
+	weapon_body.flip_v = aim.x < 0
+	weapon_sprite.visible = not weapon_body.visible or weapon_animation > 0
+	weapon_sprite.position.x = 50 if weapon_body.visible else 22
 	if active:
 		var moving: bool = game.controls.movement().length_squared() > 0.01 or dash_time > 0
 		var animation: StringName = &"walk" if moving else &"idle"
+		var direction: Vector2 = dash_dir if dash_time > 0 else game.controls.movement()
+		if direction.length_squared() < .01: direction = aim
+		if direction.y < -absf(direction.x) and visual.sprite_frames.has_animation(&"walk_back"):
+			animation = &"walk_back" if moving else &"idle_back"
+			visual.flip_h = false
 		visual.speed_scale = 1.8 if dash_time > 0 else 1.0
 		if visual.animation != animation:
 			visual.play(animation)
-		elif animation == &"walk" and not visual.is_playing():
+		elif moving and not visual.is_playing():
 			visual.play()
 	else:
 		visual.pause()
 	echo_visual.visible = not use_placeholder_graphics and not echo_frames.is_empty()
 	echo_visual.position = echo_pos - position + Vector2(0, -8)
-	echo_visual.texture = visual.sprite_frames.get_frame_texture(&"walk", clampi(echo_frame, 0, visual.sprite_frames.get_frame_count(&"walk")-1))
+	var echo_state: StringName = echo_animation if visual.sprite_frames.has_animation(echo_animation) else &"walk"
+	echo_visual.texture = visual.sprite_frames.get_frame_texture(echo_state, clampi(echo_frame, 0, visual.sprite_frames.get_frame_count(echo_state)-1))
 	echo_visual.flip_h = echo_flip_h
 	echo_weapon.visible = echo_visual.visible
 	echo_weapon.position = echo_pos - position + Vector2(0, 4)
@@ -131,18 +166,23 @@ func update_animation() -> void:
 	echo_weapon_sprite.flip_v = echo_aim.x < 0
 	echo_weapon_sprite.texture = SHOTGUN_FRAMES[clampi(echo_weapon_frame,0,9)] if echo_weapon_id == "shotgun" else weapon_icons.get(echo_weapon_id,original_gun)
 	echo_weapon_sprite.flip_h = echo_weapon_id == "shotgun"
+	echo_weapon_body.visible = draft_guns and echo_weapon_id == "shotgun"
+	echo_weapon_body.flip_v = echo_aim.x < 0
+	echo_weapon_sprite.visible = not echo_weapon_body.visible or echo_weapon_frame < 9
+	echo_weapon_sprite.position.x = 50 if echo_weapon_body.visible else 22
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit", "station"]:
 		return
 	var combat_active: bool = game.state == "playing"
-	if combat_active and Input.is_action_just_pressed("switch_weapon"): switch_weapon()
+	if combat_active and game.combat_input_allowed("switch_weapon") and Input.is_action_just_pressed("switch_weapon"): switch_weapon()
 	clock += delta
 	if combat_active:
 		cooldown -= delta
 		immunity -= delta
 		swing_time = maxf(0,swing_time-delta)
 		idle_fire += delta
+		passive_notice_cd = maxf(0, passive_notice_cd - delta)
 		if idle_fire > 0.5: spin = 0
 	var dash_was_cooling := dash_cd > 0
 	dash_cd -= delta
@@ -152,7 +192,7 @@ func _physics_process(delta: float) -> void:
 	if combat_active:
 		overdrive_time = maxf(0, overdrive_time - delta)
 		berserk_time = maxf(0, berserk_time - delta)
-	if combat_active and Input.is_action_just_pressed("berserk"):
+	if combat_active and game.combat_input_allowed("berserk") and Input.is_action_just_pressed("berserk"):
 		game.activate_berserk()
 	trail_cd -= delta
 	var move: Vector2 = game.controls.movement()
@@ -161,7 +201,7 @@ func _physics_process(delta: float) -> void:
 		aim = keyboard_aim.normalized()
 	elif game.controls.last_device == "keyboard" and not game.controls.touch_enabled() and get_global_mouse_position().distance_to(position) > 4:
 		aim = position.direction_to(get_global_mouse_position())
-	if Input.is_action_just_pressed("dash") and dash_cd <= 0:
+	if game.combat_input_allowed("dash") and Input.is_action_just_pressed("dash") and dash_cd <= 0:
 		game.play_sfx("dash", position)
 		if combat_active: game.contracts.record("dash")
 		dash_dir = move if move != Vector2.ZERO else aim
@@ -189,17 +229,18 @@ func _physics_process(delta: float) -> void:
 		queue_redraw()
 		return
 	var shots: Array[Vector2] = []
-	if berserk_time > 0 and cooldown <= 0:
+	var selecting_radio: bool = not game.combat_input_allowed("fire")
+	if berserk_time > 0 and cooldown <= 0 and not selecting_radio:
 		cooldown = .1
 		shots = fire_berserk()
-	elif (game.controls.wants_fire() or keyboard_aim != Vector2.ZERO) and cooldown <= 0:
+	elif not selecting_radio and (game.controls.wants_fire() or keyboard_aim != Vector2.ZERO) and cooldown <= 0:
 		cooldown = fire_interval() * (0.45 if overdrive_time > 0 else 1.0)
 		shots = fire(position, aim, false)
 	# Store every physics frame: exact fire events must survive into the echo.
-	history.append({"t": clock, "pos": position, "health": health, "shots": shots, "damage": last_shot_damage, "shot_number":shot_number, "berserk":berserk_time > 0, "visual_frame": visual.frame, "weapon_frame": weapon_frame(), "weapon_id": weapon_id, "flip_h": visual.flip_h, "aim": aim})
+	history.append({"t": clock, "pos": position, "health": health, "shots": shots, "damage": last_shot_damage, "shot_number":shot_number, "berserk":berserk_time > 0, "visual_frame": visual.frame, "visual_animation":visual.animation, "weapon_frame": weapon_frame(), "weapon_id": weapon_id, "flip_h": visual.flip_h, "aim": aim})
 	while not history.is_empty() and clock - float(history[0].t) > 5.0:
 		history.pop_front()
-	if Input.is_action_just_pressed("rewind"):
+	if game.combat_input_allowed("rewind") and Input.is_action_just_pressed("rewind"):
 		rewind()
 	if not echo_frames.is_empty():
 		echo_clock += delta
@@ -207,6 +248,7 @@ func _physics_process(delta: float) -> void:
 			var frame: Dictionary = echo_frames.pop_front()
 			echo_pos = frame.pos
 			echo_frame = int(frame.get("visual_frame", 0))
+			echo_animation = StringName(frame.get("visual_animation","walk"))
 			echo_weapon_frame = int(frame.get("weapon_frame", 0))
 			echo_weapon_id = str(frame.get("weapon_id", "original"))
 			echo_flip_h = bool(frame.get("flip_h",false))
@@ -230,7 +272,7 @@ func equip_weapon(key: String) -> bool:
 func fire_interval() -> float:
 	# Keep upgrades on the shared base rate, so changing weapons cannot erase them.
 	var base: float = Weapons.DATA[weapon_id].interval
-	return interval * (base / 0.18) / (1.0 + minf(spin / 15.0,1.0)*0.25 if weapon_id == "machinegun" else 1.0)
+	return interval * (base / 0.18) / (1.0 + minf(spin / 15.0,1.0)*0.50 if weapon_id == "machinegun" else 1.0)
 
 func switch_weapon() -> void:
 	var target := primary if weapon_id == sidearm else sidearm
@@ -244,6 +286,11 @@ func fire(origin: Vector2, direction: Vector2, is_echo: bool) -> Array[Vector2]:
 	spin = mini(15,spin+1)
 	idle_fire = 0
 	last_shot_damage = shot_damage()
+	if not is_echo:
+		if weapon_id == "original" and precision_ready: passive_notice("SANGUE-FRIO")
+		elif weapon_id == "rifle" and shot_number % 4 == 0: passive_notice("PERFURAÇÃO")
+		elif weapon_id == "smg" and shot_number % 8 == 0: passive_notice("SOBRESSALTO")
+		elif weapon_id == "machinegun" and spin == 15: passive_notice("VOLANTE MÁXIMO")
 	if not is_echo:
 		game.play_sfx("shot", origin)
 		weapon_animation = 0.5
@@ -260,6 +307,7 @@ func fire(origin: Vector2, direction: Vector2, is_echo: bool) -> Array[Vector2]:
 	for vector in directions:
 		if spawn_weapon_shot(origin, vector, shot_damage(), is_echo, weapon_id, shot_number) != null:
 			fired.append(vector)
+	if weapon_id == "shotgun" and not is_echo and not fired.is_empty(): passive_notice("ABRE-ALAS")
 	precision_ready = false
 	return fired
 
@@ -274,7 +322,7 @@ func spawn_weapon_shot(origin: Vector2, direction: Vector2, amount: float, is_ec
 
 func melee_attack(origin: Vector2, direction: Vector2, is_echo: bool, amount: float) -> void:
 	var hit := false
-	for enemy in game.enemies.get_children():
+	for enemy in game.damage_targets():
 		if not is_instance_valid(enemy) or enemy.is_queued_for_deletion(): continue
 		var offset: Vector2 = enemy.position-origin
 		if offset.length() <= 100+enemy.radius and (offset.length() < 20 or direction.dot(offset.normalized()) > 0.3):
@@ -282,12 +330,15 @@ func melee_attack(origin: Vector2, direction: Vector2, is_echo: bool, amount: fl
 			hit = true
 	if not is_echo:
 		swing_time = 0.18
-		if hit: dash_cd = maxf(0,dash_cd-0.25)
+		if hit:
+			dash_cd = maxf(0,dash_cd-0.25)
+			passive_notice("CONTRAPESO")
 	game.fx.sparks(origin+direction*65,Color("ebbd83"),6,80)
 
 func shot_damage() -> float:
 	var multiplier := 1.5 if overdrive_time > 0 else 1.0
 	multiplier *= float(Weapons.DATA[weapon_id].damage) * (1.0+int(weapon_levels.get(weapon_id,0))*0.06)
+	if weapon_id != "melee": multiplier *= spread_damage_factor
 	if weapon_id == "original" and precision_ready: multiplier *= 1.6
 	if weapon_id == "rifle" and shot_number > 0 and shot_number % 4 == 0: multiplier *= 1.6
 	multiplier *= 1.25 if berserk_time > 0 else 1.0
@@ -319,6 +370,7 @@ func rewind() -> void:
 	echo_clock = float(first.t)
 	echo_pos = first.pos
 	echo_frame = int(first.get("visual_frame", 0))
+	echo_animation = StringName(first.get("visual_animation","walk"))
 	echo_weapon_frame = int(first.get("weapon_frame", 0))
 	echo_weapon_id = str(first.get("weapon_id", "original"))
 	echo_flip_h = bool(first.get("flip_h",false))

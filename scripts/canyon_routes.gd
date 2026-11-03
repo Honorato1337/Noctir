@@ -1,0 +1,172 @@
+@tool
+extends "res://scripts/arena_layout.gd"
+
+const Terrain = preload("res://scripts/planet_terrain.gd")
+const Colony = preload("res://scripts/mars_colony.gd")
+# Sample smooth routes once; all collision, navigation and rendering share them.
+var PATHS: Array = []
+const ROOMS = [Rect2(2700,6990,1200,920),Rect2(1490,5030,1520,1240),Rect2(2450,3740,1800,1220),Rect2(930,2570,1040,1260),Rect2(2660,1770,1380,1060),Rect2(2460,100,1280,940),Rect2(260,4660,780,780),Rect2(5720,4060,1060,1120),Rect2(4980,630,940,840),Rect2(4090,5240,1260,1260)]
+var areas: Array[PackedVector2Array] = []
+var area_bounds: Array[Rect2] = []
+const AREA_CELL_SIZE := 512.0
+var area_cells: Dictionary = {}
+var edges: Array[Vector2] = []
+var rubble: Array[Vector2] = []
+var tile: Texture2D
+var colony: Node2D
+var ore_positions: Array[Vector2] = []
+
+func curved(points: Array) -> Array:
+	var result: Array = []
+	for segment in range(0,points.size()-1,3):
+		var a: Vector2 = points[segment]
+		var b: Vector2 = points[segment+1]
+		var c: Vector2 = points[segment+2]
+		var d: Vector2 = points[segment+3]
+		var samples := maxi(8,ceili((a.distance_to(b)+b.distance_to(c)+c.distance_to(d))/96))
+		for step in samples:
+			var t := float(step)/samples
+			result.append(a.bezier_interpolate(b,c,d,t).snapped(Vector2(4,4)))
+	result.append(points.back())
+	return result
+
+func add_area(polygon: PackedVector2Array) -> void:
+	areas.append(polygon)
+	var bounds := Rect2(polygon[0],Vector2.ZERO)
+	for point in polygon: bounds = bounds.expand(point)
+	area_bounds.append(bounds)
+	# Broad phase only: retain the authored polygons for the exact final test.
+	var first := Vector2i((bounds.position/AREA_CELL_SIZE).floor())
+	var last := Vector2i((bounds.end/AREA_CELL_SIZE).floor())
+	for x in range(first.x,last.x+1):
+		for y in range(first.y,last.y+1):
+			var key := Vector2i(x,y)
+			if not area_cells.has(key): area_cells[key] = []
+			area_cells[key].append(areas.size()-1)
+
+func _init() -> void:
+	PATHS = [
+		curved([Vector2(3300,7450),Vector2(2900,7100),Vector2(2350,6650),Vector2(2250,6050),Vector2(2100,5350),Vector2(2100,5350),Vector2(2680,4880),Vector2(3600,4460),Vector2(3600,4460),Vector2(3600,3820),Vector2(3930,3130),Vector2(3930,3130),Vector2(3500,2710),Vector2(3220,2070),Vector2(3220,2070),Vector2(3220,1660),Vector2(3160,1370),Vector2(3100,1150),Vector2(3100,570)]),
+		curved([Vector2(3300,7450),Vector2(3950,7180),Vector2(4630,6500),Vector2(4720,5870),Vector2(4780,4880),Vector2(4780,4880),Vector2(4070,4530),Vector2(3850,4460),Vector2(3580,4390),Vector2(3350,4350)]),
+		curved([Vector2(2680,4880),Vector2(2180,4540),Vector2(1530,4380),Vector2(1320,3790),Vector2(1180,3050),Vector2(1180,3050),Vector2(1740,2650),Vector2(2570,2520),Vector2(2570,2520),Vector2(3350,2300)]),
+		curved([Vector2(2350,5500),Vector2(1840,5390),Vector2(1260,5650),Vector2(920,5380),Vector2(560,5090),Vector2(560,5090),Vector2(650,5050)]),
+		curved([Vector2(3500,2710),Vector2(3810,2320),Vector2(4330,2100),Vector2(4650,1660),Vector2(5150,1280),Vector2(5150,1280),Vector2(5450,1050)]),
+		curved([Vector2(4720,5870),Vector2(5350,5660),Vector2(5720,5390),Vector2(5940,5010),Vector2(6230,4710),Vector2(6230,4710),Vector2(6250,4620)])]
+	for index in PATHS.size():
+		for polygon in Geometry2D.offset_polyline(PackedVector2Array(PATHS[index]),[325,290,275,215,215,225][index],Geometry2D.JOIN_ROUND,Geometry2D.END_ROUND): add_area(polygon)
+	for room: Rect2 in ROOMS:
+		var polygon := PackedVector2Array()
+		for index in 32:
+			var angle := index*TAU/32
+			var variation := 1+.06*sin(index*1.7+room.position.x)
+			polygon.append((room.get_center()+Vector2(cos(angle),sin(angle))*room.size*.5*variation).snapped(Vector2(4,4)))
+		add_area(polygon)
+	# Cache only exposed edge segments: overlapping corridors remain seamless.
+	for polygon in areas:
+		for index in polygon.size():
+			var a := polygon[index]
+			var b := polygon[(index+1)%polygon.size()]
+			var count := maxi(1,ceili(a.distance_to(b)/48))
+			for step in count:
+				var first := a.lerp(b,float(step)/count)
+				var last := a.lerp(b,float(step+1)/count)
+				var normal := (last-first).normalized().orthogonal()
+				var midpoint := (first+last)*.5
+				if contains(midpoint+normal*6) != contains(midpoint-normal*6):
+					edges.append(first.snapped(Vector2(4,4)))
+					edges.append(last.snapped(Vector2(4,4)))
+	for y in range(96,8000,96):
+		for x in range(0,6900,96):
+			var point := Vector2(x+posmod(x*7+y*3,91),y+posmod(x*3+y,77))
+			var near_edge := terrain_blocked(point,100)
+			if contains(point) and (near_edge or posmod(x+y,5) == 0): rubble.append(point.snapped(Vector2(4,4)))
+	for index in range(0,edges.size(),30):
+		var midpoint := (edges[index]+edges[index+1])*.5
+		var normal := (edges[index+1]-edges[index]).normalized().orthogonal()
+		for side in [-1,1]:
+			var point: Vector2 = (midpoint+normal*92*side).snapped(Vector2(4,4))
+			if not terrain_blocked(point,28):
+				var crowded := false
+				for existing in ore_positions:
+					if existing.distance_to(point) < 100: crowded = true; break
+				if not crowded: ore_positions.append(point)
+	for center in [Vector2(6530,4700),Vector2(2680,5450),Vector2(5540,1260)]:
+		for index in 10:
+			var point: Vector2 = (center+Vector2.from_angle(index*TAU/10)*Vector2(120+posmod(index*71,100),100+posmod(index*43,100))).snapped(Vector2(4,4))
+			if not terrain_blocked(point,28): ore_positions.append(point)
+
+func contains(point: Vector2) -> bool:
+	for index: int in area_cells.get(Vector2i((point/AREA_CELL_SIZE).floor()),[]):
+		if area_bounds[index].has_point(point) and Geometry2D.is_point_in_polygon(point,areas[index]): return true
+	return false
+
+func terrain_blocked(point: Vector2, radius: float) -> bool:
+	if not contains(point): return true
+	for index in 8:
+		if not contains(point+Vector2.from_angle(index*TAU/8)*radius): return true
+	return false
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	var source: Texture2D = Terrain.floor_texture()
+	if source != null: tile = ImageTexture.create_from_image(source.get_image().get_region(Rect2i(0,0,32,32)))
+	$Floor.hide()
+	colony = Colony.new()
+	add_child(colony)
+	for rect: Rect2 in colony.solid_rects():
+		var core := ColorRect.new()
+		core.position = rect.position
+		core.size = rect.size
+		core.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		core.color = Color.TRANSPARENT
+		$Obstacles.add_child(core)
+	queue_redraw()
+
+func apply_to(game: Node2D) -> void:
+	super.apply_to(game)
+	colony.font = game.font
+	colony.queue_redraw()
+	$Floor.hide()
+
+func build_navigation(game: Node2D, grid: AStarGrid2D, clearance: float) -> void:
+	grid.region = Rect2i(0,0,int(game.arena.size.x/64),int(game.arena.size.y/64))
+	grid.cell_size = Vector2(64,64)
+	grid.offset = game.arena.position+Vector2(32,32)
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	for x in grid.region.size.x:
+		for y in grid.region.size.y:
+			var cell := Vector2i(x,y)
+			var point := grid.get_point_position(cell)
+			var solid := terrain_blocked(point,clearance+12)
+			for obstacle in game.obstacles:
+				if obstacle.grow(clearance+12).has_point(point): solid = true
+			grid.set_point_solid(cell,solid)
+
+func nearest_open(point: Vector2, grid: AStarGrid2D) -> Vector2i:
+	var cell := Vector2i(((point-grid.offset)/grid.cell_size).round()).clamp(grid.region.position,grid.region.end-Vector2i.ONE)
+	for distance in 10:
+		for x in range(-distance,distance+1):
+			for y in range(-distance,distance+1):
+				var candidate := cell+Vector2i(x,y)
+				if grid.region.has_point(candidate) and not grid.is_point_solid(candidate): return candidate
+	return super.nearest_open(point,grid)
+
+func _draw() -> void:
+	draw_rect(Rect2(-4096,-4096,16384,16384),Color("12173d"))
+	for polygon in areas:
+		draw_colored_polygon(polygon,Color("351c2a"))
+		if tile != null:
+			var uv := PackedVector2Array()
+			for point in polygon: uv.append(point/64.0)
+			draw_polygon(polygon,PackedColorArray([Color(.8,.8,.8)]),uv,tile)
+	for index in range(0,edges.size(),2):
+		draw_line(edges[index],edges[index+1],Color("721c2f"),44)
+		draw_line(edges[index],edges[index+1],Color("b23c40"),12)
+	for index in rubble.size():
+		var point := rubble[index]
+		if index%3 == 0: Terrain.draw_rubble(self,point,0,index)
+		else:
+			draw_line(point,point+Vector2(24,12),Color("4b2535"),4)
+			draw_rect(Rect2(point+Vector2(16,16),Vector2(8,4)),Color("b23c40"))

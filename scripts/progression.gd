@@ -2,6 +2,22 @@ extends RefCounted
 
 const Skins = preload("res://scripts/skin_catalog.gd")
 const Weapons = preload("res://scripts/weapon_catalog.gd")
+const Store = preload("res://scripts/profile_store.gd")
+var store := Store.new()
+var pending_score_points := 0
+var developer_mode := false
+
+func refill_developer() -> void:
+	if developer_mode:
+		coins = 1000000000000
+		space_coins = 1000000000000
+		prestige = 1000000000000
+		for key: String in levels: levels[key] = max_level(key)
+		for ability: Dictionary in ABILITIES: abilities[ability.key] = ability.prices.size()
+		for key: String in Weapons.DATA: weapon_levels[key] = 3
+
+func currency_text(currency: String) -> String:
+	return "∞" if developer_mode else str(get(currency))
 const SHOTGUN_COST := 3
 var owned_weapons: Array[String] = ["original"]
 var selected_weapon := "original"
@@ -18,7 +34,7 @@ const ABILITIES = [
 ]
 const UPGRADES = [
 	{"key": "health", "name": "BLINDAGEM", "effect": "+1 de vida máxima por nível", "prices": [45, 100, 180]},
-	{"key": "damage", "name": "NÚCLEO DE PLASMA", "effect": "+5% de dano inicial por nível", "prices": [30, 55, 90, 140, 210]},
+	{"key": "damage", "name": "NÚCLEO DE PLASMA", "effect": "+10% de dano inicial por nível", "prices": [30, 55, 90, 140, 210]},
 	{"key": "rate", "name": "GATILHO REFINADO", "effect": "+4% de cadência inicial por nível", "prices": [35, 75, 135]},
 	{"key": "speed", "name": "BOTAS ORBITAIS", "effect": "Movimento com retornos menores", "prices": [25, 60, 110]},
 	{"key": "dash", "name": "PROPULSOR AUXILIAR", "effect": "Reduz a recarga sem zerá-la", "prices": [30, 65, 120]},
@@ -42,10 +58,11 @@ func _init() -> void:
 		levels[upgrade.key] = 0
 
 func load_profile() -> Error:
-	var file := ConfigFile.new()
-	var error := file.load(save_path)
-	if error != OK:
-		return error
+	var loaded := store.load_file(save_path)
+	if loaded.error != OK:
+		last_save_error = loaded.error if store.temporary else OK
+		return loaded.error
+	var file: ConfigFile = loaded.config
 	coins = valid_int(file.get_value("wallet", "coins", 0), 0, MAX_WALLET)
 	space_coins = valid_int(file.get_value("wallet", "space_coins", 0), 0, MAX_WALLET)
 	prestige = valid_int(file.get_value("wallet", "prestige", 0), 0, MAX_WALLET)
@@ -76,12 +93,18 @@ func load_profile() -> Error:
 	if selected_weapon not in [sidearm,primary]: selected_weapon = sidearm
 	for key: String in Weapons.DATA:
 		weapon_levels[key] = valid_int(file.get_value("weapon_upgrades",key,0),0,3)
+	if int(loaded.version) == 0 or not store.recovery_source.is_empty():
+		save_profile()
 	return OK
 
 func valid_int(value: Variant, minimum: int, maximum: int) -> int:
 	return clampi(value, minimum, maximum) if typeof(value) == TYPE_INT else minimum
 
 func save_profile() -> Error:
+	if developer_mode:
+		refill_developer()
+		last_save_error = OK
+		return OK
 	var file := ConfigFile.new()
 	file.set_value("equipment","owned",PackedStringArray(owned_weapons))
 	file.set_value("equipment","selected",selected_weapon)
@@ -99,10 +122,7 @@ func save_profile() -> Error:
 		file.set_value("upgrades", key, levels[key])
 	for key: String in abilities:
 		file.set_value("abilities", key, abilities[key])
-	# Replace the old profile only after the complete new file has been written.
-	last_save_error = file.save(save_path + ".tmp")
-	if last_save_error == OK:
-		last_save_error = DirAccess.rename_absolute(ProjectSettings.globalize_path(save_path + ".tmp"), ProjectSettings.globalize_path(save_path))
+	last_save_error = store.write_file(save_path, file)
 	return last_save_error
 
 func equip_weapon(key: String, persist: bool = true) -> bool:
@@ -159,13 +179,25 @@ func equip_skin(key: String, persist: bool = true) -> bool:
 	return true
 
 func award_score(points: int, persist: bool = true) -> int:
+	if developer_mode: return 0
+	var previous_coins := coins
+	var previous_remainder := remainder
 	var total := maxi(0, points) + remainder
 	var reward := total / POINTS_PER_COIN
 	remainder = total % POINTS_PER_COIN
 	coins += reward
-	if persist:
-		save_profile()
+	if persist and save_profile() != OK:
+		coins = previous_coins
+		remainder = previous_remainder
+		pending_score_points += maxi(0, points)
+		return 0
 	return reward
+
+func retry_score_reward() -> int:
+	var points := pending_score_points
+	if points <= 0: return 0
+	pending_score_points = 0
+	return award_score(points)
 
 func price(index: int) -> int:
 	if index < 0 or index >= UPGRADES.size():
@@ -177,10 +209,14 @@ func price(index: int) -> int:
 	return int(upgrade.prices[level]) if level < upgrade.prices.size() else int(upgrade.prices[-1]) + (level - upgrade.prices.size() + 1) * 80
 
 func award_space_coins(amount: int, persist: bool = true) -> int:
+	if developer_mode:
+		refill_developer()
+		return maxi(0,amount)
 	var before := space_coins
 	space_coins += mini(maxi(0, amount), MAX_WALLET - space_coins)
-	if persist:
-		save_profile()
+	if persist and save_profile() != OK:
+		space_coins = before
+		return 0
 	return space_coins - before
 
 func maxed_attributes() -> int:
@@ -234,7 +270,7 @@ func apply_to(player: Node2D) -> void:
 	# Called only on a fresh player instance; temporary run modules stay separate.
 	player.max_health += int(levels.health) + prestige_cycles
 	player.health = player.max_health
-	player.damage *= 1.0 + int(levels.damage) * 0.05 + prestige_cycles * 0.10
+	player.damage *= 1.0 + int(levels.damage) * 0.10 + prestige_cycles * 0.10
 	player.interval /= 1.0 + int(levels.rate) * 0.04
 	player.speed *= movement_factor(int(levels.speed))
 	player.dash_recharge *= dash_factor(int(levels.dash))
@@ -260,11 +296,23 @@ func buy_ability(index: int, persist: bool = true) -> bool:
 		return false
 	return true
 
+func upgrade_preview(key: String) -> String:
+	var level: int = levels[key]
+	if level >= max_level(key): return "Nível máximo."
+	match key:
+		"damage": return "Todas as armas: dano permanente +%d%% → +%d%%" % [level*10,(level+1)*10]
+		"health": return "Personagem: vida adicional %d → %d" % [level,level+1]
+		"rate": return "Todas as armas: cadência adicional %d%% → %d%%" % [level*4,(level+1)*4]
+		"speed": return "Personagem: movimento ×%.2f → ×%.2f" % [movement_factor(level),movement_factor(level+1)]
+		"dash": return "Personagem: tempo de recarga ×%.2f → ×%.2f" % [dash_factor(level),dash_factor(level+1)]
+		"time": return "Expedição: segundos adicionais %d → %d" % [level*2,(level+1)*2]
+	return ""
+
 func bonus_text(key: String) -> String:
 	var level: int = levels[key]
 	match key:
 		"health": return "Bônus atual: +%d de vida" % level
-		"damage": return "Bônus atual: +%d%% de dano" % (level * 5)
+		"damage": return "Bônus atual: +%d%% de dano" % (level * 10)
 		"rate": return "Bônus atual: +%d%% de cadência" % (level * 4)
 		"speed": return "Bônus atual: +%d%% de movimento" % roundi((movement_factor(level) - 1) * 100)
 		"dash": return "Bônus atual: -%d%% de recarga" % roundi((1 - dash_factor(level)) * 100)

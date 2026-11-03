@@ -196,8 +196,10 @@ func _physics_process(delta: float) -> void:
 	var chase := direction
 	route_clock -= delta
 	obstruction_tick -= delta
-	if not game.mobile_optimized() or obstruction_tick <= 0:
-		obstruction_tick = .2
+	# Perception can be sampled; actor/projectile collision stays immediate.
+	# Staggered caches avoid every enemy tracing the whole canyon every frame.
+	if obstruction_tick <= 0:
+		obstruction_tick = .2 if game.mobile_optimized() else (.05 if boss else .1)
 		cached_obstructed = false
 		for step in range(1, int(distance / 16) + 1):
 			if game.blocked(position + direction * step * 16, radius + 4):
