@@ -26,7 +26,7 @@ No código-fonte, **Iniciar expedição** leva à estação Última Órbita: át
 - **Armas:** comece com a arma original de tiro simples. Desbloqueie a espingarda por 3 SpaceCoins em Loja → Equipamentos: três projéteis, cadência menor e animação própria. Escolha a arma das próximas runs na aba Equipamentos; compra e seleção ficam salvas.
 - **Campanha:** quatro arenas em Marte, quatro em Netuno, quatro em Júpiter e o confronto final no Nexo.
 - **Sobrevivência:** hordas crescentes em Plutão, inimigos dos três planetas e loja de dez segundos entre ondas.
-- **Superchefes:** ataques próprios, escudos, investidas e eventos de arena. Cada superchefe planetário da campanha devolve uma chance.
+- **Bosses:** ataques próprios, escudos, investidas e eventos de arena. Cada boss planetário da campanha devolve uma chance.
 - **Bomba com alcance limitado:** no máximo 12 alvos próximos, com dano de 100%/50%/25% nas faixas de 120/240/360 px.
 - **Extração urgente:** quinze segundos para coletar e embarcar. Atrasar custa os três slots e um terço das moedas da run.
 - **Escolhas entre partidas:** melhorias permanentes, contratos por SpaceCoin, habilidades, Prestígio e skins.
@@ -65,7 +65,7 @@ Inclui movimento, espingarda comprada, movimento com a arma original, Prisma, da
 
 ## Habitantes de cada órbita
 
-| Local | Inimigos | Chefe | Superchefe |
+| Local | Inimigos | Miniboss | Boss |
 | --- | --- | --- | --- |
 | Marte | Gosma Rubra | Devorador de Sucata | Mandíbula Ferrugem |
 | Netuno | Espinho Boreal | Lanceiro Boreal | Cervo Abissal |
@@ -129,7 +129,7 @@ Testes de referência: `tests/smoke.gd`, `tests/enemy_art.gd`, `tests/shotgun.gd
 
 ## Arte e áudio
 
-Os sprites do astronauta, Guanapo, espingarda e inimigos foram criados pelo autor do projeto. As artes originais ficam preservadas em `assets/` e `asssets/astronauta/`. Os chefes de Júpiter usam os sprites autorais `mob_jupiter2` e `mob_jupiter3`, com animações e transformações durante ataques. Há cenários e efeitos gerados durante o desenvolvimento. O menu usa o áudio fornecido pelo autor, e as trilhas planetárias originais combinam eletrônica espacial com identidades próprias: Marte a 128 BPM, Netuno com post-punk a 160 BPM e Júpiter a 216 BPM.
+Os sprites do astronauta, Guanapo, espingarda e inimigos foram criados pelo autor do projeto. As artes originais ficam preservadas em `assets/` e `asssets/astronauta/`. O miniboss e o boss de Júpiter usam os sprites autorais `mob_jupiter2` e `mob_jupiter3`, com animações e transformações durante ataques. Há cenários e efeitos gerados durante o desenvolvimento. O menu usa o áudio fornecido pelo autor, e as trilhas planetárias originais combinam eletrônica espacial com identidades próprias: Marte a 128 BPM, Netuno com post-punk a 160 BPM e Júpiter a 216 BPM.
 
 Projeto em desenvolvimento. As capturas mostram o estado atual da branch principal; os instaladores seguem a versão indicada na release.
 

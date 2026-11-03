@@ -22,7 +22,7 @@ Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Conf
 - Arma original gratuita e espingarda comprável por SpaceCoin; dois slots de consumíveis e um exclusivo de equipamento de chão.
 - Eco, dash, Berserk, contratos, melhorias permanentes, Prestígio e skins.
 - Quinze segundos para coletar e extrair; perder o prazo remove os itens e um terço das moedas. Loja da campanha com vinte segundos; sobrevivência com dez.
-- Chefes de Júpiter usam as artes `mob_jupiter2` e `mob_jupiter3`. O menu tem Sair e as descrições de equipamento aparecem em caixas.
+- Minibosses de Júpiter usam as artes `mob_jupiter2` e `mob_jupiter3`. O menu tem Sair e as descrições de equipamento aparecem em caixas.
 - Windows atual: **0.3.3**, com as otimizações da 0.3.1, novas molduras dos slots e Eco no canto inferior. Mantém dano de 1000× no modo Teste, exclusivo de desenvolvedor. O dano normal não recebe esse multiplicador.
 - Android disponível: **0.3.0**. O código atual contém otimizações adicionais para o perfil móvel; um novo APK ainda não foi exportado. Não houve teste em aparelho nesta etapa. O autor suspeita que o encerramento relatado era do próprio celular; não há diagnóstico confirmado por log.
 - A página do itch.io foi trabalhada como rascunho, conforme pedido. Verifique o painel da conta antes de qualquer publicação; o estado do site não faz parte do Git.
@@ -33,7 +33,7 @@ Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Conf
 | --- | --- |
 | Fluxo da partida, menu, loja e exportação de resultados | `scripts/game.gd` |
 | Jogador, arma e dano | `scripts/player.gd` |
-| Inimigos e comportamento dos chefes | `scripts/enemy.gd`, `scenes/actors/enemy.tscn` |
+| Inimigos e comportamento dos minibosses | `scripts/enemy.gd`, `scenes/actors/enemy.tscn` |
 | Tiros e busca espacial | `scripts/projectile.gd`, `scripts/game.gd` |
 | Partículas e clima | `scripts/combat_fx.gd`, `scripts/arena_weather.gd` |
 | Cenas editáveis | `scenes/ui/`, `scenes/world/` |

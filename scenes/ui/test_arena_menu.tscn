@@ -23,7 +23,7 @@ custom_minimum_size = Vector2(1024,0)
 [node name="Box" type="VBoxContainer" parent="Center/Card"]
 theme_override_constants/separation = 12
 [node name="Title" type="Label" parent="Center/Card/Box"]
-text = "TESTE / ARENAS E CHEFES"
+text = "TESTE / MINIBOSSES E BOSSES"
 theme_override_font_sizes/font_size = 30
 [node name="Info" type="Label" parent="Center/Card/Box"]
 text = "Prévia jogável. Sem Coins, SpaceCoin ou recorde. Equipamento de chão: tecla [3]."
@@ -57,7 +57,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss1" type="Button" parent="Center/Card/Box/Arenas/Room1/Actions"]
-text = "CHEFE"
+text = "MINIBOSS"
 size_flags_horizontal = 3
 [node name="Room2" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -70,7 +70,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss2" type="Button" parent="Center/Card/Box/Arenas/Room2/Actions"]
-text = "CHEFE"
+text = "MINIBOSS"
 size_flags_horizontal = 3
 [node name="Room3" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -83,7 +83,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss3" type="Button" parent="Center/Card/Box/Arenas/Room3/Actions"]
-text = "CHEFE"
+text = "MINIBOSS"
 size_flags_horizontal = 3
 [node name="Room4" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -96,7 +96,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss4" type="Button" parent="Center/Card/Box/Arenas/Room4/Actions"]
-text = "CHEFE"
+text = "BOSS"
 size_flags_horizontal = 3
 [node name="Room5" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -109,7 +109,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss5" type="Button" parent="Center/Card/Box/Arenas/Room5/Actions"]
-text = "CHEFE"
+text = "MINIBOSS"
 size_flags_horizontal = 3
 [node name="Room6" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -122,7 +122,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss6" type="Button" parent="Center/Card/Box/Arenas/Room6/Actions"]
-text = "CHEFE"
+text = "MINIBOSS"
 size_flags_horizontal = 3
 [node name="Room7" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -135,7 +135,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss7" type="Button" parent="Center/Card/Box/Arenas/Room7/Actions"]
-text = "CHEFE"
+text = "MINIBOSS"
 size_flags_horizontal = 3
 [node name="Room8" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -148,7 +148,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss8" type="Button" parent="Center/Card/Box/Arenas/Room8/Actions"]
-text = "CHEFE"
+text = "BOSS"
 size_flags_horizontal = 3
 [node name="Room9" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -161,7 +161,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss9" type="Button" parent="Center/Card/Box/Arenas/Room9/Actions"]
-text = "CHEFE"
+text = "MINIBOSS"
 size_flags_horizontal = 3
 [node name="Room10" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -174,7 +174,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss10" type="Button" parent="Center/Card/Box/Arenas/Room10/Actions"]
-text = "CHEFE"
+text = "MINIBOSS"
 size_flags_horizontal = 3
 [node name="Room11" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -187,7 +187,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss11" type="Button" parent="Center/Card/Box/Arenas/Room11/Actions"]
-text = "CHEFE"
+text = "MINIBOSS"
 size_flags_horizontal = 3
 [node name="Room12" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -200,7 +200,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss12" type="Button" parent="Center/Card/Box/Arenas/Room12/Actions"]
-text = "CHEFE"
+text = "BOSS"
 size_flags_horizontal = 3
 [node name="Room13" type="VBoxContainer" parent="Center/Card/Box/Arenas"]
 custom_minimum_size = Vector2(236,88)
@@ -213,7 +213,7 @@ theme_override_font_sizes/font_size = 20
 text = "ARENA"
 size_flags_horizontal = 3
 [node name="TestBoss13" type="Button" parent="Center/Card/Box/Arenas/Room13/Actions"]
-text = "CHEFE"
+text = "BOSS"
 size_flags_horizontal = 3
 [node name="BackButton" type="Button" parent="Center/Card/Box"]
 custom_minimum_size = Vector2(0,52)

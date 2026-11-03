@@ -369,7 +369,7 @@ func tick_superboss(delta: float) -> void:
 	var phase := 3 if health < max_health * 0.25 else (2 if health < max_health * 0.55 else 1)
 	if phase != super_phase:
 		super_phase = phase
-		game.message = "%s • FASE %d" % [superboss_name(), phase]
+		game.message = "BOSS • %s • FASE %d" % [superboss_name(), phase]
 		game.message_time = 2.5
 		game.pending += ceili(8*game.wave_factor())
 		game.encounters.clear_owner(self)

@@ -57,7 +57,7 @@ func update_game(game: Node2D) -> void:
 	%SlotTwoIcon.texture = game.loot.ICONS.get(game.loot.slots[1], null)
 	%SlotThreeIcon.texture = game.loot.ICONS.get(game.deployables.inventory, null)
 	%Message.text = game.message if game.message_time > 0 and game.state == "playing" else ""
-	%Counters.text = "%d INIM. (+%d)%s" % [game.enemies.get_child_count(),game.pending," + CHEFE" if game.survival.boss_due else ""] if game.run_mode == "endless" else "%d INIM. (+%d)" % [game.enemies.get_child_count(), game.pending]
+	%Counters.text = "%d INIM. (+%d)%s" % [game.enemies.get_child_count(),game.pending," + " + game.survival.upcoming_rank() if game.survival.boss_due else ""] if game.run_mode == "endless" else "%d INIM. (+%d)" % [game.enemies.get_child_count(), game.pending]
 	%BossBar.visible = game.state == "playing" and is_instance_valid(game.boss_ref) and not game.boss_ref.is_queued_for_deletion()
 	%BossTitle.visible = %BossBar.visible and game.message_time <= 0
 	%BossShield.visible = %BossBar.visible and game.boss_ref.shield > 0
@@ -66,7 +66,7 @@ func update_game(game: Node2D) -> void:
 		%BossBar.value = game.boss_ref.health
 		%BossShield.max_value = maxf(1, game.boss_ref.max_shield)
 		%BossShield.value = game.boss_ref.shield
-		%BossTitle.text = "%s • %s" % [game.boss_ref.display_name(), "ESCUDO %d" % ceili(game.boss_ref.shield) if game.boss_ref.shield > 0 else "FASE %d" % game.boss_ref.super_phase]
+		%BossTitle.text = "%s • %s • %s" % ["BOSS" if game.boss_ref.superboss else "MINIBOSS",game.boss_ref.display_name(), "ESCUDO %d" % ceili(game.boss_ref.shield) if game.boss_ref.shield > 0 else "FASE %d" % game.boss_ref.super_phase]
 	%Cleanup.visible = game.state == "cleared"
 	%Cleanup.position = Vector2(296,164) if touch else Vector2(296,446)
 	%CleanupShopButton.disabled = game.state != "cleared" or game.player.position.distance_to(game.portal) >= game.EXTRACTION_RANGE

@@ -583,17 +583,17 @@ func begin_boss() -> void:
 	spawn_enemy(true)
 	pending += ceili((14 + room * 2)*wave_factor())
 	time_left += 20
-	message = boss_ref.display_name() + " • elimine o chefe e os reforços!"
+	message = "MINIBOSS • " + boss_ref.display_name() + " • elimine o miniboss e os reforços!"
 	message_time = 4
 	if planet_index == 1:
 		environment_clock = 3.5
-		message = boss_ref.display_name() + " • cuidado com a geada e os reforços!"
+		message = "MINIBOSS • " + boss_ref.display_name() + " • cuidado com a geada e os reforços!"
 	if boss_ref.superboss:
 		pending += ceili(10*wave_factor())
 		boss_summon_budget += 8
 		boss_summon_cd = 5.5
 		time_left += 100 if boss_ref.god else 50
-		message = "SUPERCHEFE • " + boss_ref.superboss_name()
+		message = "BOSS • " + boss_ref.superboss_name()
 		message_time = 4
 	play_sfx("boss_alert")
 	fx.explosion(boss_ref.position, planet().accent, 90)
@@ -696,7 +696,7 @@ func refresh_shop() -> void:
 		var cost := Economy.supply_price(kind, room)
 		button.text = "%s / %d" % [deployables.DATA[kind].name, cost]
 		button.disabled = not deployables.inventory.is_empty() or shop_supplies.has(kind) or loot.coins < cost
-		button.tooltip_text = {"mine": "Mina: explosão de raio 240 px. Arma após 0,65 s; dura 24 s.", "turret": "Torreta: atira automaticamente por 18 s, alcance 460 px.", "beacon": "Baliza: raio de 320 px, lentidão de 80% (50% nos chefes), limpa tiros a cada 0,35 s. Dura 20 s."}[kind] + "\nOcupa só o slot [3]. Coloque no chão durante o combate."
+		button.tooltip_text = {"mine": "Mina: explosão de raio 240 px. Arma após 0,65 s; dura 24 s.", "turret": "Torreta: atira automaticamente por 18 s, alcance 460 px.", "beacon": "Baliza: raio de 320 px, lentidão de 80% (50% em minibosses e bosses), limpa tiros a cada 0,35 s. Dura 20 s."}[kind] + "\nOcupa só o slot [3]. Coloque no chão durante o combate."
 	if extraction_penalty > 0 or collection_left <= 0 and extraction_boarded:
 		panel.find_child("ShopPhase", true, false).text = "ATRASO / INVENTÁRIO PERDIDO / -%d MOEDAS" % extraction_penalty
 	var full: bool = not loot.slots.has("")
@@ -722,7 +722,7 @@ func refresh_shop() -> void:
 		var unavailable: bool = player.health >= player.max_health if kind == "repair" else full
 		button.text = "%s / %s" % [supplies[kind][1], "X" if sold else str(cost)]
 		button.disabled = sold or unavailable or loot.coins < cost
-		button.tooltip_text = {"repair": "Recupera %d corações imediatamente." % (2 + progression.prestige_cycles), "bomb": "Até 12 inimigos mais próximos. Dano base 12 × seu dano: 100% até 120px, 50% até 240px e 25% até 360px. Chefes sem bônus. Limpa apenas tiros hostis nesse raio.", "shield": "Proteção por 5 segundos.", "overdrive": "Cadência e poder aumentados por 9 segundos."}[kind] + "\nUma unidade por parada. Custa %d moedas." % cost
+		button.tooltip_text = {"repair": "Recupera %d corações imediatamente." % (2 + progression.prestige_cycles), "bomb": "Até 12 inimigos mais próximos. Dano base 12 × seu dano: 100% até 120px, 50% até 240px e 25% até 360px. Minibosses e bosses sem bônus. Limpa apenas tiros hostis nesse raio.", "shield": "Proteção por 5 segundos.", "overdrive": "Cadência e poder aumentados por 9 segundos."}[kind] + "\nUma unidade por parada. Custa %d moedas." % cost
 		if sold:
 			button.tooltip_text += "\n%s esgotado nesta parada." % supplies[kind][1]
 		if unavailable:
@@ -1029,14 +1029,14 @@ func select_game_mode(index: int) -> void:
 	selected_run_mode = "endless" if index == 1 else "campaign"
 	var infinite := index == 1
 	panel.find_child("Description", true, false).text = "PLUTÃO / área 2× maior / hordas e anomalias sem fim." if infinite else "Escolha a dificuldade desta run. Você terá 3 chances por run."
-	panel.find_child("Note", true, false).text = "Hordas crescentes sem fim. Chefes a cada 3 hordas. Loja por 10s." if infinite else "Multiplicador aplicado aos Coins da loja permanente."
+	panel.find_child("Note", true, false).text = "Miniboss: 3 hordas / Boss: 9 hordas / Loja: 10s." if infinite else "Multiplicador aplicado aos Coins da loja permanente."
 	for key: String in DIFFICULTIES:
 		var button: Button = panel.find_child(key.capitalize() + "Button", true, false)
 		for connection: Dictionary in button.pressed.get_connections():
 			button.pressed.disconnect(connection.callable)
 		button.pressed.connect(start_run.bind(false, 0, key, selected_run_mode))
 		if infinite:
-			button.text = {"easy":"FÁCIL / 25% DOS COINS\nEscalada mais lenta, mas sem limite. Sem contratos.", "medium":"MÉDIO / 100% DOS COINS\nHordas crescentes, chefes a cada 3 hordas. Todas as espécies.", "hard":"DIFÍCIL / 150% DOS COINS\nMais inimigos desde o início. Hordas maiores e inimigos mais fortes."}[key]
+			button.text = {"easy":"FÁCIL / 25% DOS COINS\nEscalada mais lenta, mas sem limite. Sem contratos.", "medium":"MÉDIO / 100% DOS COINS\nHordas crescentes, minibosses e bosses. Todas as espécies.", "hard":"DIFÍCIL / 150% DOS COINS\nMais inimigos desde o início. Hordas maiores e inimigos mais fortes."}[key]
 		else:
 			button.text = {"easy":"FÁCIL / 25% DOS COINS\nHordas menores e inimigos mais fracos. Sem contratos.", "medium":"MÉDIO / 100% DOS COINS\nCombate padrão. Contratos disponíveis.", "hard":"DIFÍCIL / 150% DOS COINS\nHordas maiores e inimigos mais rápidos. Contratos disponíveis."}[key]
 
@@ -1421,7 +1421,7 @@ func reward_planet_superboss() -> void:
 	if run_mode != "campaign" or room >= 12 or (room + 1) % ARENAS_PER_PLANET != 0 or rewarded_superboss_rooms.has(room): return
 	rewarded_superboss_rooms.append(room)
 	run_chances_left += 1
-	message = "SUPERCHEFE VENCIDO / +1 CHANCE / %d RESTANTES" % run_chances_left
+	message = "BOSS VENCIDO / +1 CHANCE / %d RESTANTES" % run_chances_left
 	message_time = 4
 	fx.floating(player.position + Vector2(0, -40), "+1 CHANCE", Color("81edac"))
 
@@ -1466,6 +1466,7 @@ func show_test_menu() -> void:
 	for index in total_rooms():
 		bind_button("TestArena%d" % (index + 1), start_practice.bind(index, false))
 		bind_button("TestBoss%d" % (index + 1), start_practice.bind(index, true))
+		panel.find_child("TestBoss%d" % (index+1),true,false).text = "BOSS" if (index+1)%ARENAS_PER_PLANET == 0 or index == 12 else "MINIBOSS"
 	bind_button("BackButton", show_menu)
 
 func start_practice(index: int, boss_only: bool = false) -> void:

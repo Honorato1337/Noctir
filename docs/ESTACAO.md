@@ -27,7 +27,7 @@ Dois espaços de arma, independentes dos três slots de itens: reserva aceita pi
 | --- | --- | --- | --- | --- |
 | Pistola Vigia | Grátis | 0,18s | 1 | Primeiro tiro após dash causa +60%; alvo único |
 | Corpo a corpo / Chave | 2 | 0,55s | 2,8 | Acertar o arco reduz 0,25s do dash; alcance de 100px |
-| Escopeta Ferrugem | 3 | 0,46s | 5 × 0,72 | Chumbos empurram; alcance de aproximadamente 300px, chefes resistem ao empurrão |
+| Escopeta Ferrugem | 3 | 0,46s | 5 × 0,72 | Chumbos empurram; alcance de aproximadamente 300px, minibosses e bosses resistem ao empurrão |
 | Rifle Linha de Frente | 4 | 0,30s | 1,65 | Quarto tiro: +60% de dano e atravessa um alvo |
 | Submetralhadora Vaga-lume | 4 | 0,085s | 0,5 | Oitavo disparo vira leque de três balas; dispersão alternada |
 | Metralhadora Lastro | 5 | 0,16s | 0,75 | Até +25% de cadência após 15 tiros; -12% de movimento disparando, esfria após 0,5s sem atirar |

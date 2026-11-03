@@ -3,7 +3,7 @@ extends Node
 # One objective and at most one SpaceCoin for the entire run.
 const KINDS := ["bosses", "superbosses", "survivor"]
 const GOALS := {"bosses": 6, "superbosses": 2, "survivor": 4}
-const LABELS := {"bosses": "DERROTE CHEFES", "superbosses": "DERROTE SUPERCHEFES", "survivor": "CHEFES SEM MORRER"}
+const LABELS := {"bosses": "MINIBOSSES/BOSSES", "superbosses": "DERROTE BOSSES", "survivor": "MINIBOSSES/BOSSES SEM MORRER"}
 var game: Node2D
 var enabled := true
 var kind := ""
@@ -51,4 +51,4 @@ func status_text() -> String:
 		return ""
 	if completed:
 		return "CONTRATO CUMPRIDO / +1 SPACECOIN / LIMITE DA RUN"
-	return "CONTRATO • %s %d/%d / +1 SPACECOIN" % [LABELS.get(kind, "CHEFES"), progress, target]
+	return "CONTRATO • %s %d/%d / +1 SPACECOIN" % [LABELS.get(kind, "MINIBOSSES"), progress, target]

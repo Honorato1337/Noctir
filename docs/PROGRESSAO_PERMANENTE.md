@@ -49,7 +49,7 @@ O teste de progressão usa um arquivo separado dentro de `tmp`, que é removido 
 
 ## SpaceCoin dos contratos
 
-Cada run sorteia um único contrato: seis chefes, dois superchefes ou quatro chefes sem morrer entre eles. O progresso atravessa arenas; morrer zera somente a sequência do terceiro objetivo. Há um limite de **1 SpaceCoin por run**. Completar o contrato dá **1 SpaceCoin**, creditada e salva imediatamente em `user://progression.cfg`. Não é necessário vencer nem encerrar a run para guardar a recompensa. O mesmo contrato não paga duas vezes. O resultado mostra o ganho desta expedição e o saldo, e a Loja mostra as três carteiras permanentes.
+Cada run sorteia um único contrato: seis minibosses/bosses, dois bosses ou quatro minibosses/bosses sem morrer entre eles. O progresso atravessa arenas; morrer zera somente a sequência do terceiro objetivo. Há um limite de **1 SpaceCoin por run**. Completar o contrato dá **1 SpaceCoin**, creditada e salva imediatamente em `user://progression.cfg`. Não é necessário vencer nem encerrar a run para guardar a recompensa. O mesmo contrato não paga duas vezes. O resultado mostra o ganho desta expedição e o saldo, e a Loja mostra as três carteiras permanentes.
 
 A aba **Equipamentos / Teste** apresenta Trajes, Armas e Módulos como espaços reservados. As futuras compras darão habilidades e usarão SpaceCoin. Nesta versão não há preços, compras nem habilidades de equipamento; os cartões ficam desabilitados.
 

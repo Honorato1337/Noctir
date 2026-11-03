@@ -4,6 +4,8 @@
 
 Nomes definidos a partir das artes atuais. As imagens abaixo são os PNGs originais do autor, sem redesenho. Os caminhos dos assets foram preservados para manter as animações e referências.
 
+Classificação na interface: os antigos chefes são **minibosses**; os antigos superchefes são **bosses**. O boss final do Nexo continua sendo Argos. Esta alteração é de nomenclatura: vida, ataques, recompensas e ordem dos encontros permanecem iguais. Os identificadores internos `boss` e `superboss` foram preservados para compatibilidade.
+
 ## Gosma Rubra
 
 <img src="../assets/mobs_marte/mob_marte1/pixil-frame-0.png" width="106" alt="Gosma Rubra">
@@ -14,13 +16,13 @@ Nomes definidos a partir das artes atuais. As imagens abaixo são os PNGs origin
 
 <img src="../assets/mobs_marte/mob_marte2/pixil-frame-0.png" width="106" alt="Devorador de Sucata">
 
-**Marte · chefe.** Corpo robusto de ferrugem, boca aberta e dentes. Investidas, rajadas e reforços.
+**Marte · miniboss.** Corpo robusto de ferrugem, boca aberta e dentes. Investidas, rajadas e reforços.
 
 ## Mandíbula Ferrugem
 
 <img src="../assets/mobs_marte/mob_marte3/pixil-frame-0.png" width="106" alt="Mandíbula Ferrugem">
 
-**Marte · superchefe.** Uma grande mandíbula serrilhada, com espinhos e textura de sucata. Bombardeio, explosões marcadas e enxames.
+**Marte · boss.** Uma grande mandíbula serrilhada, com espinhos e textura de sucata. Bombardeio, explosões marcadas e enxames.
 
 ## Espinho Boreal
 
@@ -32,13 +34,13 @@ Nomes definidos a partir das artes atuais. As imagens abaixo são os PNGs origin
 
 <img src="../assets/mobs_netuno/mob_neturno2/pixil-frame-0.png" width="106" alt="Lanceiro Boreal">
 
-**Netuno · chefe.** Figura ereta com máscara, orelhas e uma arma alongada de gelo. Escudo, deslocamento lateral e disparos.
+**Netuno · miniboss.** Figura ereta com máscara, orelhas e uma arma alongada de gelo. Escudo, deslocamento lateral e disparos.
 
 ## Cervo Abissal
 
 <img src="../assets/mobs_netuno/mob_netuno3/pixil-frame-0.png" width="106" alt="Cervo Abissal">
 
-**Netuno · superchefe.** Quadrúpede ciano com longas extremidades semelhantes a chifres. Prisão de gelo, geadas e escudo.
+**Netuno · boss.** Quadrúpede ciano com longas extremidades semelhantes a chifres. Prisão de gelo, geadas e escudo.
 
 ## Cubos da Tormenta
 
@@ -52,21 +54,21 @@ Nomes definidos a partir das artes atuais. As imagens abaixo são os PNGs origin
 
 **Nexo · final.** Organismo vermelho com um grande olho central e olhos nas extremidades. Meteoros, atração, prisões, escudos, rajadas e dash. Gira durante investidas e ataques circulares.
 
-## Júpiter: funções e chefes
+## Júpiter: funções, miniboss e boss
 
 | Nome no jogo | Função e aparência |
 | --- | --- |
 | Cubo Investidor | Mesmo sprite cúbico; abre antes da investida e deixa minas elétricas. |
 | Cubo Artilheiro | Mesmo sprite, com marcador amarelo; abre antes da rajada. |
 | Cubo Gravitacional | Mesmo sprite, com aro ciano; cria atração e dispara. |
-| Núcleo da Tormenta | Chefe com núcleo cercado por placas flutuantes; escudo e investidas. Sprite autoral `mob_jupiter2`. |
-| Titã de Íons | Superchefe com sprite autoral `mob_jupiter3`, anéis, gravidade e explosões. |
+| Núcleo da Tormenta | Miniboss com núcleo cercado por placas flutuantes; escudo e investidas. Sprite autoral `mob_jupiter2`. |
+| Titã de Íons | Boss com sprite autoral `mob_jupiter3`, anéis, gravidade e explosões. |
 
-Os dois chefes usam suas próprias animações de 21 frames, com flutuação, pulsação e rotação durante ataques.
+O miniboss e o boss usam suas próprias animações de 21 frames, com flutuação, pulsação e rotação durante ataques.
 
 <img src="../assets/mobs_jupiter/mob_jupiter2/pixil-frame-0.png" width="128" alt="Núcleo da Tormenta">
 <img src="../assets/mobs_jupiter/mob_jupiter3/pixil-frame-0.png" width="128" alt="Titã de Íons">
 
 ## Nomes dentro do projeto
 
-O catálogo está em [`scripts/enemy_names.gd`](../scripts/enemy_names.gd). A HUD, os avisos de chegada e as fases dos superchefes usam os mesmos nomes. A sobrevivência usa os mesmos nomes quando essas espécies aparecem em Plutão.
+O catálogo está em [`scripts/enemy_names.gd`](../scripts/enemy_names.gd). A HUD, os avisos de chegada e as fases dos bosses usam os mesmos nomes. A sobrevivência usa os mesmos nomes quando essas espécies aparecem em Plutão.

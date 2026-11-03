@@ -29,9 +29,12 @@ func start_wave() -> void:
 	game.boss_ref = null
 	game.boss_summon_budget = ceili((12 + mini(48,tier*2))*game.wave_factor())
 	spawn_left = 0.2
-	game.message = "HORDA %d / %d INIMIGOS%s" % [wave,wave_total," + CHEFE" if boss_due else ""]
+	game.message = "HORDA %d / %d INIMIGOS%s" % [wave,wave_total," + " + upcoming_rank() if boss_due else ""]
 	game.message_time = 4
 	game.player.immunity = maxf(game.player.immunity,1.5)
+
+func upcoming_rank() -> String:
+	return "BOSS" if (boss_number+1)%3 == 0 else "MINIBOSS"
 
 func health_factor() -> float:
 	return pow(1.35,tier)*(1.0+tier*0.08)
@@ -68,7 +71,7 @@ func tick(delta: float) -> void:
 		boss_number += 1
 		game.spawn_enemy(true)
 		game.play_sfx("boss_alert")
-		game.message = "SUPERCHEFE NA HORDA!" if boss_number%3 == 0 else "CHEFE NA HORDA!"
+		game.message = "BOSS NA HORDA!" if boss_number%3 == 0 else "MINIBOSS NA HORDA!"
 		game.message_time = 4
 	if game.pending == 0 and not boss_due and game.enemies.get_child_count() == 0:
 		# Bank the wave's remaining loot before the short shopping interval.
