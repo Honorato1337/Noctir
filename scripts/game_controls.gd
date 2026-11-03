@@ -1,7 +1,7 @@
 extends Node
 
-const DEFAULT_KEYS := {"left": KEY_A, "right": KEY_D, "up": KEY_W, "down": KEY_S, "aim_left": KEY_LEFT, "aim_right": KEY_RIGHT, "aim_up": KEY_UP, "aim_down": KEY_DOWN, "fire": 0, "dash": KEY_SPACE, "rewind": KEY_Q, "interact": KEY_E, "pause": KEY_ESCAPE, "restart": KEY_R, "slot_one": KEY_1, "slot_two": KEY_2, "slot_three": KEY_3, "berserk": KEY_F}
-const LABELS := {"left": "Andar: esquerda", "right": "Andar: direita", "up": "Andar: cima", "down": "Andar: baixo", "aim_left": "Tiro: esquerda", "aim_right": "Tiro: direita", "aim_up": "Tiro: cima", "aim_down": "Tiro: baixo", "fire": "Atirar / mouse", "dash": "Dash", "rewind": "Eco", "interact": "Extrair", "pause": "Pausa", "restart": "Reiniciar", "slot_one": "Item 1", "slot_two": "Item 2", "slot_three": "Equipamento", "berserk": "Berserk"}
+const DEFAULT_KEYS := {"left": KEY_A, "right": KEY_D, "up": KEY_W, "down": KEY_S, "aim_left": KEY_LEFT, "aim_right": KEY_RIGHT, "aim_up": KEY_UP, "aim_down": KEY_DOWN, "fire": 0, "dash": KEY_SPACE, "rewind": KEY_Q, "interact": KEY_E, "pause": KEY_ESCAPE, "restart": KEY_R, "slot_one": KEY_1, "slot_two": KEY_2, "slot_three": KEY_3, "berserk": KEY_F, "switch_weapon": KEY_TAB}
+const LABELS := {"left": "Andar: esquerda", "right": "Andar: direita", "up": "Andar: cima", "down": "Andar: baixo", "aim_left": "Tiro: esquerda", "aim_right": "Tiro: direita", "aim_up": "Tiro: cima", "aim_down": "Tiro: baixo", "fire": "Atirar / mouse", "dash": "Dash", "rewind": "Eco", "interact": "Extrair", "pause": "Pausa", "restart": "Reiniciar", "slot_one": "Item 1", "slot_two": "Item 2", "slot_three": "Equipamento", "berserk": "Berserk", "switch_weapon": "Trocar arma"}
 var game: Node2D
 var last_device := "keyboard"
 var touch_move := Vector2.ZERO
@@ -34,7 +34,7 @@ func configure() -> void:
 	var mouse := InputEventMouseButton.new()
 	mouse.button_index = MOUSE_BUTTON_LEFT
 	InputMap.action_add_event("fire", mouse)
-	var buttons := {"dash": JOY_BUTTON_A, "rewind": JOY_BUTTON_LEFT_SHOULDER, "interact": JOY_BUTTON_X, "pause": JOY_BUTTON_START, "slot_one": JOY_BUTTON_Y, "slot_two": JOY_BUTTON_B, "slot_three": JOY_BUTTON_RIGHT_SHOULDER}
+	var buttons := {"dash": JOY_BUTTON_A, "rewind": JOY_BUTTON_LEFT_SHOULDER, "interact": JOY_BUTTON_X, "pause": JOY_BUTTON_START, "slot_one": JOY_BUTTON_Y, "slot_two": JOY_BUTTON_B, "slot_three": JOY_BUTTON_RIGHT_SHOULDER, "switch_weapon": JOY_BUTTON_RIGHT_STICK}
 	for action: String in buttons:
 		var button := InputEventJoypadButton.new()
 		button.device = -1
@@ -88,7 +88,7 @@ func _input(event: InputEvent) -> void:
 
 func hint(action: String) -> String:
 	if last_device == "joypad":
-		return {"dash": "A", "rewind": "LB", "berserk": "LT", "interact": "X", "pause": "START", "slot_one": "Y", "slot_two": "B", "slot_three": "RB"}.get(action, "RT")
+		return {"dash": "A", "rewind": "LB", "berserk": "LT", "interact": "X", "pause": "START", "slot_one": "Y", "slot_two": "B", "slot_three": "RB", "switch_weapon": "R3"}.get(action, "RT")
 	return key_text(action)
 
 func tutorial() -> String:

@@ -13,6 +13,8 @@ Não são necessários plugins para executar o projeto. A pasta `.godot` é recr
 
 ## Estado do jogo e das versões
 
+Atualização da estação em 02/11/2026: base compacta com átrio, quatro alas, escadarias e atalhos F1–F4; destinos Marte/Netuno/Júpiter/Nexo antes da dificuldade e retorno ao terminar a rota; arsenal com seis classes, passivas e dois espaços de arma (Tab/R3/botão HUD); oficina com personagem e calibração; ANDR-É, M-8 e ZÉ-K com identidade própria. Leia [ESTACAO.md](ESTACAO.md) para balanceamento, limites e testes. Somente código-fonte, sem novo EXE/APK. Windows 0.3.3; último APK 0.3.0 conforme indicação do autor.
+
 Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Configurações, Sair e versão; estação explorável com três robôs (oficina, suprimentos e bar) e foguete; dash corrigido durante coleta e extração. Esta etapa não gerou novos EXE/APK. Leia [ESTACAO.md](ESTACAO.md) antes de continuar esse fluxo. A campanha e a loja entre arenas continuam existentes.
 
 - Nome: **One More Orbit**; o nome do repositório continua Noctir.

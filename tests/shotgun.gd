@@ -36,7 +36,7 @@ func run() -> void:
 	player = game.player
 	game.clear_container(game.bullets)
 	var shots: Array[Vector2] = player.fire(player.position,Vector2.RIGHT,false)
-	check(shots.size() == 3 and game.bullets.get_child_count() == 3, "shotgun emits three pellets")
+	check(shots.size() == 5 and game.bullets.get_child_count() == 5, "shotgun emits five pellets")
 	check(shots[1].y > 0 and shots[2].y < 0, "pellets fan out on both sides")
 	check(player.fire_interval() >= .45, "slower base cadence")
 	player._process(.15)
@@ -47,11 +47,11 @@ func run() -> void:
 	check(player.weapon_frame() == 3, "shot animation freezes on pause")
 	game.state = "playing"
 	game.apply_upgrade("spread")
-	check(player.fire(player.position,Vector2.RIGHT,false).size() == 5, "Prisma adds two pellets")
+	check(player.fire(player.position,Vector2.RIGHT,false).size() == 7, "Prisma adds two pellets")
 	game.clear_container(game.bullets)
 	player.echo_frames.assign([{"t":0.0,"pos":player.position,"health":5,"shots":shots,"damage":1.0,"weapon_frame":4,"weapon_id":"shotgun"},{"t":100.0,"pos":player.position,"shots":[],"damage":1.0}])
 	player._physics_process(.01)
-	check(game.bullets.get_child_count() == 3 and player.echo_weapon_frame == 4, "Echo replays three pellets and original weapon frame")
+	check(game.bullets.get_child_count() == 5 and player.echo_weapon_frame == 4, "Echo replays five pellets and original weapon frame")
 	game.apply_upgrade("rate")
 	var shotgun_interval: float = player.fire_interval()
 	player.equip_weapon("original")

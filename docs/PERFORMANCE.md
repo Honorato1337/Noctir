@@ -11,6 +11,8 @@
 
 ## Verificação
 
+Estação (código-fonte de 02/11/2026): geometria pixelada redesenhada em intervalos de 0,15s, sem luzes dinâmicas ou partículas ambientais; polígonos de piso preparados na criação. Retratos dos robôs compartilham o desenho da estação. Ilustrações de destinos usam imagens de 128×88px. As novas armas continuam passando por `game.shoot`, respeitando os limites existentes de projéteis e efeitos; ataque corpo a corpo não cria balas. Os testes de campanha, coleta e orçamento de desempenho passaram após a integração. Isso não substitui medição de FPS em aparelho.
+
 O teste de grade comparou 1.000 posições com 60 inimigos: 1.435 candidatos contra 60.000 na busca completa, sem perder colisões, incluindo escudos. Esse resultado mede comparações, não um ganho de FPS.
 
 Passaram os testes de orçamento de efeitos, campanha, coleta após combate e transições de veículos no computador. O teste de carga com chefe final e tempestade manteve a partida ativa com 80 inimigos e centenas de projéteis. Não houve validação em aparelho Android; sem um log do dispositivo, a causa do encerramento relatado permanece sem confirmação.

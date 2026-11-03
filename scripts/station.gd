@@ -2,16 +2,17 @@ extends Node2D
 
 const THEME = preload("res://ui_theme.tres")
 const FONT = preload("res://fonts/w95fa/W95F.otf")
+const RobotArt = preload("res://scripts/station_robot_art.gd")
 const Vehicles = preload("res://scripts/expedition_vehicles.gd")
-const BOUNDS := Rect2(64, 96, 1792, 1216)
-const SPAWN := Vector2(960, 688)
-const ROOMS := [Rect2(128,192,448,352), Rect2(1344,192,448,352), Rect2(128,912,544,320), Rect2(1152,912,640,320), Rect2(640,448,640,416), Rect2(512,448,896,96), Rect2(896,832,128,256), Rect2(576,1008,704,96)]
-const SOLIDS := [Rect2(240,344,224,48), Rect2(1472,344,224,48), Rect2(240,1064,288,48), Rect2(1432,936,160,128), Rect2(688,580,64,96), Rect2(1168,700,64,96)]
+const BOUNDS := Rect2(0,0,1280,960)
+const SPAWN := Vector2(640,500)
+const ROOMS := [Rect2(128,144,432,304),Rect2(720,144,432,304),Rect2(96,608,464,304),Rect2(720,608,464,304),Rect2(400,352,480,320),Rect2(480,256,320,112),Rect2(480,656,320,112)]
+const SOLIDS := [Rect2(248,280,192,40),Rect2(840,280,192,40),Rect2(208,740,224,40),Rect2(896,652,144,144),Rect2(596,404,88,40)]
 const SERVICES := [
-	{"id":"upgrades", "title":"OFICINA", "name":"SOLDA / K-04", "at":Vector2(352,432), "robot":Vector2(352,310), "color":Color("81cabd"), "hint":"Atributos e habilidades"},
-	{"id":"shop", "title":"SUPRIMENTOS", "name":"ESTOQUE / M-8", "at":Vector2(1576,432), "robot":Vector2(1576,310), "color":Color("b9a5df"), "hint":"Armas e equipamentos"},
-	{"id":"bar", "title":"BAR DO ULTIMO TURNO", "name":"DOSADOR / B-AR", "at":Vector2(384,1168), "robot":Vector2(384,1030), "color":Color("e7b572"), "hint":"Uma conversa antes de partir"},
-	{"id":"launch", "title":"DOCA DE EXPEDICAO", "name":"FOGUETE", "at":Vector2(1512,1152), "robot":Vector2(1512,996), "color":Color("80bfda"), "hint":"Escolher dificuldade e embarcar"}
+	{"id":"upgrades","title":"01 / OFICINA","name":"ANDR-É / FERREIRO","at":Vector2(344,384),"robot":Vector2(344,246),"color":Color("8dc7ad"),"hint":"Personagem e equipamentos"},
+	{"id":"shop","title":"02 / ARSENAL","name":"M-8 / INTENDENTE","at":Vector2(936,384),"robot":Vector2(936,246),"color":Color("b7a5dc"),"hint":"Classes, armas e passivas"},
+	{"id":"bar","title":"03 / ÚLTIMO TURNO","name":"ZÉ-K / BARTENDER","at":Vector2(320,832),"robot":Vector2(320,704),"color":Color("e6b577"),"hint":"Histórias, rumores e um brinde"},
+	{"id":"launch","title":"04 / DOCA","name":"FOGUETE","at":Vector2(968,848),"robot":Vector2(968,724),"color":Color("85c9db"),"hint":"Destino, depois dificuldade"}
 ]
 var game: Node2D
 var ui: Control
@@ -20,14 +21,21 @@ var wallet: Label
 var use_button: Button
 var clock := 0.0
 var redraw_clock := 0.0
+var floor_polygons: Array[PackedVector2Array] = []
 
 func _ready() -> void:
+	for room: Rect2 in ROOMS: floor_polygons.append(outline(room))
 	build_ui()
+
+static func outline(rect: Rect2, inset: float = 0) -> PackedVector2Array:
+	var r := rect.grow(inset)
+	var c := 28.0
+	return PackedVector2Array([r.position+Vector2(c,0),Vector2(r.end.x-c,r.position.y),Vector2(r.end.x,r.position.y+c),r.end-Vector2(0,c),r.end-Vector2(c,0),Vector2(r.position.x+c,r.end.y),Vector2(r.position.x,r.end.y-c),r.position+Vector2(0,c)])
 
 func nearest_service() -> int:
 	if not is_instance_valid(game) or not is_instance_valid(game.player): return -1
 	for i in SERVICES.size():
-		if game.player.position.distance_to(SERVICES[i].at) < 125: return i
+		if game.player.position.distance_to(SERVICES[i].at) < 118: return i
 	return -1
 
 func interact() -> void:
@@ -36,10 +44,10 @@ func interact() -> void:
 	if index >= 0: game.open_station_service(SERVICES[index].id)
 
 func blocked(point: Vector2, radius: float) -> bool:
-	for offset in [Vector2.ZERO, Vector2.LEFT*radius, Vector2.RIGHT*radius, Vector2.UP*radius, Vector2.DOWN*radius]:
+	for offset in [Vector2.ZERO,Vector2.LEFT*radius,Vector2.RIGHT*radius,Vector2.UP*radius,Vector2.DOWN*radius]:
 		var on_floor := false
-		for room: Rect2 in ROOMS:
-			if room.has_point(point + offset): on_floor = true; break
+		for polygon: PackedVector2Array in floor_polygons:
+			if Geometry2D.is_point_in_polygon(point+offset,polygon): on_floor = true; break
 		if not on_floor: return true
 	return false
 
@@ -49,18 +57,15 @@ func _process(delta: float) -> void:
 	if game.state != "station": return
 	clock += delta
 	redraw_clock += delta
-	if redraw_clock > 0.15:
-		redraw_clock = 0
-		queue_redraw()
-	wallet.text = "COINS %d   /   SPACECOIN %d" % [game.progression.coins, game.progression.space_coins]
+	if redraw_clock > 0.15: redraw_clock = 0; queue_redraw()
+	wallet.text = "%d COINS  /  %d SC" % [game.progression.coins,game.progression.space_coins]
 	var service := nearest_service()
 	use_button.disabled = service < 0
+	prompt.text = "Aqui, você tem tempo. Prepare-se antes de partir."
+	use_button.text = "APROXIME-SE"
 	if service >= 0:
-		prompt.text = "[%s] %s / %s" % [game.controls.hint("interact"), SERVICES[service].name, SERVICES[service].hint]
-		use_button.text = "EMBARCAR" if SERVICES[service].id == "launch" else "CONVERSAR"
-	else:
-		prompt.text = "OFICINA e SUPRIMENTOS: norte  /  BAR e FOGUETE: sul"
-		use_button.text = "APROXIME-SE"
+		prompt.text = "[%s] %s  /  %s" % [game.controls.hint("interact"),SERVICES[service].name,SERVICES[service].hint]
+		use_button.text = "DESTINOS" if SERVICES[service].id == "launch" else "CONVERSAR"
 
 func build_ui() -> void:
 	var layer := CanvasLayer.new()
@@ -72,160 +77,154 @@ func build_ui() -> void:
 	ui.theme = THEME
 	layer.add_child(ui)
 	var top := PanelContainer.new()
+	var chrome := StyleBoxFlat.new()
+	chrome.bg_color = Color("0a111c")
+	chrome.border_color = Color("3e5967")
+	chrome.set_border_width_all(2)
+	chrome.content_margin_left = 18
+	chrome.content_margin_right = 18
+	chrome.content_margin_top = 8
+	chrome.content_margin_bottom = 8
+	top.add_theme_stylebox_override("panel",chrome)
 	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top.offset_bottom = 76
+	top.offset_bottom = 58
 	ui.add_child(top)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 24)
+	row.add_theme_constant_override("separation",20)
 	top.add_child(row)
 	var title := Label.new()
-	title.text = "ESTACAO / ULTIMA ORBITA\nSETOR HABITAVEL / ENERGIA DE EMERGENCIA"
-	title.add_theme_font_size_override("font_size", 20)
+	title.text = "ÚLTIMA ÓRBITA  /  O LAR QUE SOBROU"
+	title.add_theme_font_size_override("font_size",20)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(title)
 	wallet = Label.new()
-	wallet.add_theme_font_size_override("font_size", 20)
+	wallet.add_theme_font_size_override("font_size",20)
 	row.add_child(wallet)
 	var menu := Button.new()
 	menu.text = "MENU"
 	menu.pressed.connect(game.show_menu)
 	row.add_child(menu)
 	var bottom := PanelContainer.new()
+	bottom.add_theme_stylebox_override("panel",chrome)
 	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom.offset_top = -78
+	bottom.offset_top = -116
 	ui.add_child(bottom)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation",8)
+	bottom.add_child(box)
+	var shortcuts := HBoxContainer.new()
+	shortcuts.add_theme_constant_override("separation",8)
+	box.add_child(shortcuts)
+	for spec in [["F1 / DESTINOS","launch"],["F2 / ARSENAL","shop"],["F3 / OFICINA","upgrades"],["F4 / BAR","bar"]]:
+		var button := Button.new()
+		button.text = spec[0]
+		button.custom_minimum_size.y = 40
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(game.open_station_service.bind(spec[1]))
+		shortcuts.add_child(button)
 	var footer := HBoxContainer.new()
-	footer.add_theme_constant_override("separation", 18)
-	bottom.add_child(footer)
+	box.add_child(footer)
 	prompt = Label.new()
-	prompt.add_theme_font_size_override("font_size", 20)
-	prompt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prompt.add_theme_font_size_override("font_size",20)
 	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	prompt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(prompt)
 	use_button = Button.new()
-	use_button.custom_minimum_size = Vector2(180, 48)
+	use_button.custom_minimum_size = Vector2(188,42)
 	use_button.pressed.connect(interact)
 	footer.add_child(use_button)
 
-func label_at(at: Vector2, text: String, color: Color, size: int = 22) -> void:
-	draw_string(FONT, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+func label_at(at: Vector2, text: String, color: Color, size: int = 20) -> void:
+	draw_string(FONT,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
+
+func slab(rect: Rect2, color: Color) -> void:
+	draw_rect(rect.grow(3),Color("151b29"))
+	draw_rect(rect,color)
+	draw_rect(Rect2(rect.position,Vector2(rect.size.x,4)),color.lightened(0.25))
 
 func _draw() -> void:
-	# The structure is deliberately code-native pixel art: original character
-	# sprites and font remain untouched, and no high-resolution bitmap is stretched.
-	for i in 180:
-		var at := Vector2(posmod(i*277, 2048), posmod(i*151, 1440))
-		draw_rect(Rect2(at, Vector2(2,2)), Color("384052"))
+	# Layered pixel geometry; no lights, shaders or per-frame particle systems.
+	for i in 150:
+		var at := Vector2(posmod(i*277,1280),posmod(i*151,960))
+		draw_rect(Rect2(at,Vector2(2,2)),Color("465568"))
 	for room: Rect2 in ROOMS:
-		draw_rect(room.grow(18), Color("141420"))
-		draw_rect(room.grow(12), Color("393344"))
-		draw_rect(room.grow(6), Color("646075"))
-	for room: Rect2 in ROOMS:
-		draw_rect(room, Color("343847"))
-		for y in range(int(room.position.y), int(room.end.y), 32):
-			for x in range(int(room.position.x), int(room.end.x), 32):
-				var cell := Rect2(x+2,y+2,28,28)
-				draw_rect(cell, Color("3c4050") if posmod(x*7+y*3,5) < 3 else Color("383b49"))
-				if posmod(x*11+y*7,13) == 0:
-					draw_rect(Rect2(x+8,y+12,12,2),Color("69616a"))
-				if posmod(x*3+y*11,19) == 0:
-					draw_rect(Rect2(x+6,y+6,16,10),Color("4d3d43"))
-	# Broken conduits, bolts, puddles and cables are decoration, not extra hazards.
-	for at in [Vector2(172,236), Vector2(1380,240), Vector2(174,944)]:
-		draw_rect(Rect2(at,Vector2(120,8)),Color("73627b"))
-		draw_rect(Rect2(at+Vector2(48,0),Vector2(12,8)),Color("252530"))
-		draw_line(at+Vector2(54,8),at+Vector2(68,32),Color("b88969"),2)
-	for i in 24:
-		var at := Vector2(800+posmod(i*127,368), 560+posmod(i*83,224))
-		if i % 3 == 0: draw_rect(Rect2(at,Vector2(8,4)),Color("655558"))
-	# Salvaged rooms: floor cracks, missing wall panels, oil and exposed wiring.
-	for at in [Vector2(158,470),Vector2(1700,470),Vector2(164,1148),Vector2(1720,1160),Vector2(1060,808)]:
-		draw_colored_polygon(PackedVector2Array([at,at+Vector2(36,-8),at+Vector2(62,4),at+Vector2(46,20),at+Vector2(10,24)]),Color("292d39"))
-		draw_polyline(PackedVector2Array([at+Vector2(-12,-32),at+Vector2(6,-20),at+Vector2(0,-8),at+Vector2(18,4)]),Color("22232e"),3)
-		for j in 4:
-			draw_rect(Rect2(at+Vector2(j*12-8,32+posmod(j*7,16)),Vector2(6,4)),Color("76646b"))
-	for at in [Vector2(464,202),Vector2(1370,202),Vector2(592,922)]:
-		draw_rect(Rect2(at,Vector2(64,22)),Color("191b29"))
-		for j in 4:
-			var origin: Vector2 = at+Vector2(12+j*10,6)
-			draw_polyline(PackedVector2Array([origin,origin+Vector2(0,22+j*3),origin+Vector2(12,32+j*3)]),Color("87645d"),2)
-	# Room-specific fittings: tool board, stock shelves and bottle silhouettes.
-	draw_rect(Rect2(160,272,48,96),Color("242735"))
-	for i in 3:
-		draw_line(Vector2(174+i*10,282),Vector2(174+i*10,320+i*8),Color("9ca9bf"),4)
-	for i in 3:
-		var shelf := Vector2(1712,284+i*50)
-		draw_rect(Rect2(shelf,Vector2(48,6)),Color("848397"))
-		draw_rect(Rect2(shelf-Vector2(0,22),Vector2(18,20)),Color("67617b"))
-		draw_rect(Rect2(shelf+Vector2(24,-18),Vector2(18,16)),Color("657f86"))
-	for i in 7:
-		var bottle := Vector2(160+i*18,970)
-		draw_rect(Rect2(bottle,Vector2(8,20)),Color("687b7b"))
-		draw_rect(Rect2(bottle+Vector2(2,-6),Vector2(4,6)),Color("9ca3aa"))
-	label_at(Vector2(160,1198),"CAFE: FORA DE SERVICO",Color("ae8960"),16)
-	label_at(Vector2(772,614), "ULTIMA ORBITA", Color("8b8496"), 30)
-	label_at(Vector2(822,648), "NINGUEM FICOU. NOS FICAMOS.", Color("797c88"), 16)
-	# Distant observation window and a damaged shutter.
-	draw_rect(Rect2(824,452,272,44),Color("171e31"))
-	for x in range(832,1090,64): draw_rect(Rect2(x,452,4,44),Color("7e7990"))
-	draw_rect(Rect2(1016,452,76,40),Color("484554"))
+		draw_colored_polygon(outline(Rect2(room.position+Vector2(0,20),room.size),22),Color("0c121e"))
+		draw_colored_polygon(outline(room,18),Color("262c3b"))
+		draw_colored_polygon(outline(room,10),Color("82869b"))
+		draw_colored_polygon(outline(room,5),Color("343b50"))
+	for index in ROOMS.size():
+		var room: Rect2 = ROOMS[index]
+		var floor_color := Color("303b49")
+		if index < 4: floor_color = SERVICES[index].color.darkened(0.76)
+		draw_colored_polygon(outline(room),floor_color)
+		for y in range(int(room.position.y)+32,int(room.end.y)-24,32):
+			for x in range(int(room.position.x)+32,int(room.end.x)-24,32):
+				draw_rect(Rect2(x,y,28,1),floor_color.lightened(0.07))
+				draw_rect(Rect2(x,y,1,28),floor_color.darkened(0.12))
+		draw_line(room.position+Vector2(42,10),Vector2(room.end.x-42,room.position.y+10),Color("171f2c"),8)
+		if index < 4:
+			var accent: Color = SERVICES[index].color
+			draw_rect(Rect2(room.position+Vector2(44,12),Vector2(room.size.x-88,4)),accent)
+			draw_rect(Rect2(room.position+Vector2(44,17),Vector2(room.size.x-88,5)),Color(accent,0.12))
+			if index != 3:
+				label_at(room.position+Vector2(32,55),SERVICES[index].title,accent,23)
+				label_at(room.position+Vector2(32,78),SERVICES[index].name,Color("a1a8b9"),16)
+	for at in [Vector2(440,400),Vector2(744,400),Vector2(440,612),Vector2(744,612)]:
+		draw_rect(Rect2(at,Vector2(96,48)),Color("141e2a"))
+		for step in 6:
+			draw_rect(Rect2(at+Vector2(0,step*8),Vector2(96,5)),Color("535d70"))
+			draw_rect(Rect2(at+Vector2(6,step*8+1),Vector2(84,1)),Color("8a93a1"))
+		for side in [0,92]: draw_rect(Rect2(at+Vector2(side,0),Vector2(4,48)),Color("d6ab68"))
+	slab(Rect2(512,270,256,62),Color("182c40"))
+	draw_circle(Vector2(643,301),23,Color("617987"))
+	draw_arc(Vector2(643,301),27,0.2,2.6,16,Color("8dbfc2"),2)
+	for x in range(524,760,48): draw_rect(Rect2(x,270,4,62),Color("667b8d"))
+	for radius in [100,108]: draw_arc(Vector2(640,520),radius,0,TAU,8,Color("586777"),2)
+	for service: Dictionary in SERVICES:
+		var direction := Vector2(640,520).direction_to(service.at)
+		for i in 3:
+			var at := Vector2(640,520)+direction*(122+i*22)
+			draw_rect(Rect2(at.snapped(Vector2(2,2)),Vector2(5,5)),service.color.darkened(0.15))
+	label_at(Vector2(552,568),"ÚLTIMA ÓRBITA",Color("abb7c5"),22)
+	label_at(Vector2(552,590),"RESPIRA. DEPOIS VAI.",Color("6f929d"),15)
+	for rect in [Rect2(148,356,48,52),Rect2(1084,336,40,60),Rect2(128,820,64,34),Rect2(1100,820,48,46)]:
+		slab(rect,Color("535c71"))
+		for i in 3: draw_rect(Rect2(rect.position+Vector2(8,12+i*8),Vector2(rect.size.x-16,2)),Color("303c4d"))
 	for solid: Rect2 in SOLIDS:
-		draw_rect(solid.grow(4),Color("171522"))
-		draw_rect(solid,Color("565567"))
-		draw_rect(Rect2(solid.position+Vector2(4,4),Vector2(solid.size.x-8,8)),Color("9697b4"))
-		draw_rect(Rect2(solid.position+Vector2(8,18),Vector2(solid.size.x-16,solid.size.y-24)),Color("30313f"))
-	for i in 3:
-		var service: Dictionary = SERVICES[i]
-		label_at(service.robot+Vector2(-184,-76),service.title,service.color)
-		label_at(service.robot+Vector2(-104,-48),service.name,Color("a3a3b9"),18)
-		draw_robot(service.robot, i, service.color)
-		var counter: Rect2 = SOLIDS[i]
-		for j in 3:
-			draw_rect(Rect2(counter.position+Vector2(22+j*48,12),Vector2(26,14)),service.color.darkened(0.35))
-		# Local ceiling lights: occasional dimming, no full-screen flashing.
-		var light: Color = service.color.darkened(0.4 if int(clock*2+i)%7 == 0 else 0.12)
-		draw_rect(Rect2(service.robot+Vector2(-76,-126),Vector2(152,4)),light)
-	label_at(Vector2(1232,952),"DOCA / EXPEDICAO",Color("80bfda"))
-	draw_rocket(Vector2(1512,1008))
-	label_at(Vector2(1360,1200),"[E] PREPARAR EMBARQUE",Color("b7cad6"),20)
-	for at in [Vector2(600,476), Vector2(1296,476), Vector2(944,960)]:
-		for i in 6: draw_rect(Rect2(at+Vector2(i*8,0),Vector2(4,24)),Color("ae8960"))
+		slab(solid,Color("65667c"))
+		draw_rect(Rect2(solid.position+Vector2(6,10),solid.size-Vector2(12,14)),Color("293443"))
+	# Furnace and tools; cargo rack; bottles, stools, rug and a little radio.
+	slab(Rect2(168,246,48,70),Color("4d5c65"))
+	draw_rect(Rect2(178,254,28,28),Color("d18b60"))
+	draw_rect(Rect2(184,258,16,18),Color("ffd69a"))
+	for i in 5: draw_line(Vector2(450+i*13,242),Vector2(450+i*13,274+i%2*8),Color("abb5c5"),3)
+	draw_colored_polygon(PackedVector2Array([Vector2(306,289),Vector2(380,289),Vector2(364,302),Vector2(350,302),Vector2(350,314),Vector2(334,314),Vector2(334,302),Vector2(314,302)]),Color("9196a6"))
+	for i in 4:
+		var at := Vector2(1056,246+i*20)
+		draw_rect(Rect2(at,Vector2(60,3)),Color("111b2a"))
+		draw_rect(Rect2(at+Vector2(4,-8),Vector2(28+i*5,5)),Color("a3acc4"))
+		draw_rect(Rect2(at+Vector2(12,-4),Vector2(4,9)),Color("88799f"))
+	draw_rect(Rect2(220,798,210,78),Color("5e4647"))
+	draw_rect(Rect2(228,806,194,62),Color("795b51"),false,2)
+	for i in 7:
+		var at := Vector2(140+i*20,682)
+		draw_rect(Rect2(at,Vector2(9,20)),Color("64897e") if i%2 else Color("b18a66"))
+		draw_rect(Rect2(at+Vector2(3,-6),Vector2(3,7)),Color("c0c2b8"))
+	for x in [240,320,400]: slab(Rect2(x-12,786,24,18),Color("9d7862"))
+	slab(Rect2(456,686,52,32),Color("6b5a5c"))
+	for i in 5: draw_rect(Rect2(462+i*6,694,3,12),Color("292f3d"))
+	for at in [Vector2(184,420),Vector2(1100,402),Vector2(168,878),Vector2(1100,878)]:
+		draw_rect(Rect2(at,Vector2(28,12)),Color("69534e"))
+		for x in [3,22]: draw_rect(Rect2(at+Vector2(x,3),Vector2(3,3)),Color("b09c83"))
+	for i in 3: draw_robot(SERVICES[i].robot,i,SERVICES[i].color)
+	for i in 9: draw_rect(Rect2(872+i*22,802,12,5),Color("b79c68"))
+	Vehicles.draw_vehicle(self,"rocket",Vector2(968,714),Vector2(192,192),0)
+	label_at(Vector2(1060,650),"04 / DOCA",Color("85c9db"),17)
+	label_at(Vector2(1060,672),"FOGUETE",Color("a1a8b9"),16)
+	label_at(Vector2(836,880),"ESCOLHA SEU PRÓXIMO CÉU",Color("85c9db"),17)
+	for at in [Vector2(410,472),Vector2(866,472),Vector2(410,574),Vector2(866,574)]:
+		draw_rect(Rect2(at-Vector2(4,4),Vector2(12,12)),Color("293345"))
+		draw_rect(Rect2(at,Vector2(4,4)),Color("e3c48e"))
 
 func draw_robot(at: Vector2, kind: int, accent: Color) -> void:
-	draw_set_transform(at,0,Vector2(2,2))
-	draw_rect(Rect2(-16,-10,32,24),Color("151824"))
-	draw_rect(Rect2(-14,-8,28,20),Color("aeb5d9"))
-	draw_rect(Rect2(-11,-6,22,12),Color("292940"))
-	draw_rect(Rect2(-9,-4,18,7),accent)
-	draw_rect(Rect2(-10,14,20,20),Color("161b2c"))
-	draw_rect(Rect2(-8,14,16,16),Color("aeb5d9"))
-	draw_rect(Rect2(-4,18,8,6),accent.darkened(0.25))
-	if kind == 0:
-		# Repair unit: square head, mismatched eye, welding arm and tread base.
-		draw_rect(Rect2(-9,-4,6,7),Color("e9bc7a"))
-		draw_rect(Rect2(-16,30,32,7),Color("24253a"))
-		draw_line(Vector2(-10,18),Vector2(-22,28),Color("c1c9e6"),4)
-		draw_line(Vector2(-22,28),Vector2(-22,16),accent,3)
-		draw_rect(Rect2(-2,-18,4,8),Color("838bae"))
-	elif kind == 1:
-		# Merchant: tall antenna, wide visor, inventory crate and one wheel.
-		draw_rect(Rect2(-2,30,7,10),Color("25253d"))
-		draw_line(Vector2(0,-10),Vector2(0,-22),Color("aeb5d9"),2)
-		draw_rect(Rect2(-3,-24,6,4),accent)
-		draw_rect(Rect2(14,16,12,16),Color("64637c"))
-		draw_rect(Rect2(16,18,8,4),accent)
-	else:
-		# Bartender: single round eye, bow tie, extra serving arm and cup.
-		draw_rect(Rect2(-7,-4,14,7),Color("161c2c"))
-		draw_rect(Rect2(-3,-4,6,6),accent)
-		draw_rect(Rect2(-6,14,12,4),Color("cc8180"))
-		for side in [-1,1]:
-			draw_line(Vector2(side*8,20),Vector2(side*24,14),Color("bac4df"),3)
-			draw_rect(Rect2(side*24-3,6,6,8),accent)
-		draw_rect(Rect2(-12,30,8,5),Color("25253d"))
-		draw_rect(Rect2(4,30,8,5),Color("25253d"))
-	draw_set_transform(Vector2.ZERO)
-
-func draw_rocket(at: Vector2) -> void:
-	# Shared renderer, texture and pixel scale with arena extraction rockets.
-	Vehicles.draw_vehicle(self, "rocket", at, Vector2(192,192), 0)
+	RobotArt.draw(self,at,kind,accent,clock)

@@ -11,13 +11,16 @@ func run() -> void:
  root.add_child(game)
  game.set_physics_process(false)
  game.panel.find_child("StartButton", true, false).pressed.emit()
- check(game.state == "difficulty" and game.panel.name == "DifficultyMenu" and not game.run_active, "start opens difficulty menu without launching run")
+ game.player.set_physics_process(false)
+ game.open_station_service("launch")
+ game.choose_destination(0)
+ check(game.state == "difficulty" and game.panel.name == "DifficultyMenu" and not game.run_active, "station destination opens difficulty without launching run")
  if "--preview" in OS.get_cmdline_user_args():
   for frame in 4: await process_frame
   await RenderingServer.frame_post_draw
   root.get_texture().get_image().save_png("res://docs/preview-difficulty.png")
  game.panel.find_child("BackButton", true, false).pressed.emit()
- check(game.state == "menu", "difficulty back returns to menu")
+ check(game.state == "destinations", "difficulty back returns to destination map")
  var waves: Array[int] = []
  var hp: Array[float] = []
  var speeds: Array[float] = []

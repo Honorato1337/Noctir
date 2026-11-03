@@ -9,6 +9,9 @@ var life := 2.5
 @export var radius := 4.0
 @export var use_placeholder_graphics := true
 var game: Node2D
+var knockback := 0.0
+var pierces := 0
+var hit_ids: Array[int] = []
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(game) or game.state != "playing":
@@ -26,10 +29,14 @@ func _physics_process(delta: float) -> void:
 	else:
 		for enemy in game.projectile_targets(position):
 			if not is_instance_valid(enemy) or enemy.is_queued_for_deletion(): continue
+			if enemy.get_instance_id() in hit_ids: continue
 			var reach: float = radius + enemy.radius + (13 if enemy.shield > 0 else 0)
 			if position.distance_squared_to(enemy.position) < reach * reach:
 				enemy.hurt(damage)
-				queue_free()
+				hit_ids.append(enemy.get_instance_id())
+				if knockback > 0 and not enemy.is_queued_for_deletion(): game.move_actor(enemy,velocity.normalized()*knockback*(0.2 if enemy.boss else 1.0),enemy.radius)
+				if pierces > 0: pierces -= 1
+				else: queue_free()
 				break
 	# Shape and color are fixed at spawn; moving the node needs no redraw.
 

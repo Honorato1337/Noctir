@@ -1,4 +1,4 @@
-# Primeira etapa da estacao espacial
+# Última Órbita / estação e preparação
 
 O menu principal possui Iniciar expedicao, Configuracoes, Sair e a versao lida de `project.godot`. Iniciar expedicao abre a estacao exploravel, antes da escolha de dificuldade.
 
@@ -6,27 +6,52 @@ O menu apresenta o titulo sem o retrato do astronauta. O foguete da doca utiliza
 
 ## Salas e atendentes
 
-- Oficina, a noroeste: SOLDA / K-04, robo de reparos com olho substituido, esteiras e braco de solda. Abre atributos, habilidades e Prestigio existentes.
-- Suprimentos, a nordeste: ESTOQUE / M-8, robo com antena, visor largo, roda e caixa de estoque. Abre equipamentos, compra/selecao de armas e skins existentes.
-- Bar, a sudoeste: DOSADOR / B-AR, robo com olho central, gravata e bracos de atendimento. Possui conversas curtas; ainda nao vende bebidas nem concede bonus.
-- Doca, a sudeste: foguete abre a selecao existente de campanha/sobrevivencia e dificuldade. Cancelar retorna a estacao, mantendo a posicao.
+- Oficina, a noroeste: **ANDR-É**, ferreiro robótico de ombros largos, barba de cabos, avental e martelo. Falas aleatórias sobre trabalho, memória e a tripulação antiga. Atende personagem (atributos, habilidades, Prestígio e skins) e equipamentos (calibração de armas).
+- Arsenal, a nordeste: **M-8**, intendente preciso, de antena, roda e caixa de inventário. Compra e seleção de seis classes por SpaceCoin, com vantagens, limitações e passivas visíveis.
+- Bar, a sudoeste: **ZÉ-K**, robô hospitaleiro de chapéu, colete, copo e pandeiro. Conversar, ouvir rumores e brindar; sorteio sem repetição consecutiva na mesma categoria. Falas originais, sem letras de músicas. Nenhum custo ou bônus de combate obrigatório.
+- Doca, a sudeste: carta com quatro destinos ilustrados (**Marte, Netuno, Júpiter e Nexo**), seguida da dificuldade. Plutão permanece como opção separada de sobrevivência infinita.
 
 Use os controles de movimento existentes e E (ou o botao de interacao configurado) perto de cada atendimento. O botao CONVERSAR/EMBARCAR permite a mesma acao pela interface. Dash funciona na estacao e na coleta/saida apos o combate. Tiros, Eco e Berserk continuam restritos ao combate. Pausa e controles por toque sao suportados; nao houve teste em aparelho Android.
 
+Atalhos de preparação: **F1 destinos, F2 arsenal, F3 oficina, F4 bar**. Os quatro botões fixos fazem o mesmo por mouse, toque ou navegação por controle, sem caminhar. Voltar de um serviço mantém a posição. A estação não tem cronômetro de atendimento.
+
+## Expedições por destino
+
+As rotas usam os mapas atuais: Marte (arenas 1–4), Netuno (5–8), Júpiter (9–12), Nexo (13). Ao concluir a rota, o relatório permite voltar à estação. Repetir mantém destino e dificuldade. A campanha completa continua disponível no fluxo interno e nos testes; as arenas e as lojas temporizadas entre elas permanecem existentes. Não houve expansão dos mapas planetários nesta etapa. Os quatro destinos estão selecionáveis, sem novas travas de desbloqueio.
+
+## Arsenal e calibração
+
+Dois espaços de arma, independentes dos três slots de itens: reserva aceita pistola ou corpo a corpo; principal aceita as demais classes. **Tab**, **R3** ou o botão da HUD alternam as armas no combate. A arma inicial gratuita continua usando o sprite autoral; a escopeta mantém seus dez quadros autorais. Os outros equipamentos usam pequenos desenhos pixelados próprios, gerados pelo código.
+
+| Classe | Compra em SC | Intervalo base | Dano base | Passiva e limite |
+| --- | --- | --- | --- | --- |
+| Pistola Vigia | Grátis | 0,18s | 1 | Primeiro tiro após dash causa +60%; alvo único |
+| Corpo a corpo / Chave | 2 | 0,55s | 2,8 | Acertar o arco reduz 0,25s do dash; alcance de 100px |
+| Escopeta Ferrugem | 3 | 0,46s | 5 × 0,72 | Chumbos empurram; alcance de aproximadamente 300px, chefes resistem ao empurrão |
+| Rifle Linha de Frente | 4 | 0,30s | 1,65 | Quarto tiro: +60% de dano e atravessa um alvo |
+| Submetralhadora Vaga-lume | 4 | 0,085s | 0,5 | Oitavo disparo vira leque de três balas; dispersão alternada |
+| Metralhadora Lastro | 5 | 0,16s | 0,75 | Até +25% de cadência após 15 tiros; -12% de movimento disparando, esfria após 0,5s sem atirar |
+
+Valores anteriores às melhorias permanentes e de run. A escopeta recompensa acertar o leque de perto; seu dano por alvo cai à distância. É um balanceamento inicial, validado funcionalmente, ainda sujeito a sessões de playtest.
+
+A oficina oferece três calibrações por arma: **+6% de dano por nível**, por **60 / 140 / 260 Coins**. Compra, dois espaços de arma e calibrações ficam salvos e sobrevivem ao Prestígio. Saves anteriores com a escopeta são migrados sem nova cobrança. Falha de gravação reverte compra, custo e seleção. Berserk conserva seu dano próprio; Eco reproduz os disparos e o ataque corpo a corpo.
+
+Munição permanece ilimitada nesta etapa. Airdrops, árvores especializadas, novos módulos defensivos e consumíveis do bar não foram implementados neste pedido.
+
 ## Direcao visual
 
-Estrutura original em 2D, com corredores e quatro setores, construida por desenho pixelado nativo do Godot. Paleta lilas, carcasas claras e detalhes azul-petroleo acompanham o astronauta e o rover do video de referencia fornecido pelo autor. Rachaduras, oxido, vazamentos, cabos expostos e iluminacao de emergencia representam o abandono. Os sprites autorais e a fonte w95fa permanecem preservados; After Burner Neue fica no titulo.
+Estrutura original em 2D inspirada na organização da referência fornecida: átrio central, quatro alas próximas, cantos chanfrados, cascos em camadas, escadarias largas, janela de observação e caminhos livres. Oficina verde com forja e ferramentas, arsenal lilás com armas organizadas, bar âmbar com tapete, rádio e bancos; doca azul com o foguete das arenas. Placas remendadas e ferrugem periférica mostram a idade da base, sem lixo nas rotas. Luzes suaves e estáveis, sem urgência visual. Sprites autorais e w95fa preservados. A estrutura é desenho pixelado nativo do Godot; os retratos planetários são ilustrações pequenas geradas por código, sem novos shaders ou partículas ambientais.
 
 ## Limites desta etapa
 
-A campanha planetaria e a loja temporizada entre arenas permanecem como antes. A mudanca desta etapa retira o acesso a loja do menu principal e distribui a progressao na estacao. Selecao livre de planetas, novas missoes, bebidas com efeitos e novos sistemas de inventario nao fazem parte desta entrega.
+Minigames e salas adicionais ficam para depois. A estação foca em preparação, progressão e narrativa. Não altera os cenários, pedras ou colisões dos planetas.
 
 O numero mostrado continua sendo 0.3.3, a versao atual do projeto. Esta etapa altera o codigo-fonte; nao cria uma nova release nem reexporta EXE ou APK. Referencia de continuidade: Windows 0.3.3; APK 0.3.0 conforme orientacao do autor.
 
 ## Verificacao
 
-`tests/station.gd` verifica menu, rotas para as quatro salas, colisao dos balcoes, compras na oficina, fornecedor, conversa do bar, pausa, embarque, retorno e dash apos o ultimo inimigo.
+`tests/station.gd` verifica menu, rotas, colisão dos balcões, oficina, arsenal, bar, pausa, embarque, retorno e dash após o último inimigo. `tests/station_expansion.gd` verifica as seis classes e passivas, troca de armas, calibração, persistência e rollback, quatro destinos, dificuldade, conclusão por planeta e sobrevivência em Plutão.
 
-Tambem foram executados os testes de campanha (`smoke.gd`), configuracoes (`interface_settings.gd`) e progressao (`progression.gd`). Os avisos antigos de encerramento de ObjectDB em alguns testes nao sao uma medicao de desempenho ou diagnostico de aparelho.
+Regressões: `shotgun.gd`, `smoke.gd`, `progression.gd`, `difficulty.gd`, `safe_collection.gd`, `interface_settings.gd` e `performance_budget.gd`. Troca de arma também pode ser remapeada em Configurações. Os avisos antigos de encerramento de ObjectDB em alguns testes não são uma medição de desempenho ou diagnóstico de aparelho.
 
 `tools/capture_station.gd` gera as capturas em `docs/media/station/`. A visao geral usa camera afastada para mostrar a planta; as capturas das salas aproximam a camera para revisao visual.

@@ -1,8 +1,18 @@
 extends Control
 
+var weapon_swap: Button
+
 func _ready() -> void:
 	# This rectangle is sized explicitly below to cover expanded aspect ratios.
 	%ScreenFlash.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	weapon_swap = Button.new()
+	weapon_swap.name = "WeaponSwap"
+	weapon_swap.custom_minimum_size = Vector2(250,40)
+	weapon_swap.add_theme_font_size_override("font_size",18)
+	weapon_swap.pressed.connect(func():
+		var game = get_parent().get_parent()
+		if game.state == "playing": game.player.switch_weapon())
+	add_child(weapon_swap)
 
 func update_game(game: Node2D) -> void:
 	# Keep the authored HUD centered while the world expands to fill the window.
@@ -12,6 +22,11 @@ func update_game(game: Node2D) -> void:
 	%ScreenFlash.position = -margin
 	%ScreenFlash.size = view_size
 	var touch: bool = game.controls.touch_enabled()
+	weapon_swap.position = Vector2(610,view_size.y-48)-margin
+	weapon_swap.visible = game.state == "playing" and is_instance_valid(game.player)
+	if is_instance_valid(game.player):
+		weapon_swap.text = "[%s] %s" % [game.controls.hint("switch_weapon"),game.player.Weapons.DATA[game.player.weapon_id].class]
+		weapon_swap.tooltip_text = "Trocar reserva / principal. " + game.player.Weapons.DATA[game.player.weapon_id].passive
 	$SlotOne.position = Vector2(872,20)
 	$SlotTwo.position = Vector2(944,20)
 	$SlotThree.position = Vector2(944,100) if touch else Vector2(1016,20)

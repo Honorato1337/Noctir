@@ -10,7 +10,11 @@ const MENU_LOOP = preload("res://musica/processed/SoundMenu.wav")
 const Player = preload("res://scenes/actors/player.tscn")
 const StationScene = preload("res://scenes/world/station.tscn")
 var station: Node2D
-var bar_line := 0
+const StationServices = preload("res://scripts/station_services.gd")
+var bar_stories: Dictionary = {}
+var selected_destination := 0
+var station_expedition := false
+var station_last_room := 3
 const Enemy = preload("res://scenes/actors/enemy.tscn")
 const Projectile = preload("res://scenes/actors/projectile.tscn")
 const SCREENS = {
@@ -245,10 +249,12 @@ func planet() -> Dictionary:
 
 func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = "medium", game_mode: String = "campaign") -> void:
 	if as_practice and not developer_unlocked: return
+	station_expedition = false
 	if is_instance_valid(station):
 		remove_child(station)
 		station.queue_free()
 		station = null
+	$Camera2D.zoom = Vector2.ONE
 	$Arena.show()
 	settle_run()
 	run_mode = "endless" if game_mode == "endless" and not as_practice else "campaign"
@@ -360,7 +366,9 @@ func _physics_process(delta: float) -> void:
 		travel_clock += delta
 		if travel_clock >= TRAVEL_DURATION:
 			close_panel()
-			if room >= total_rooms()-1:
+			if station_expedition and room >= station_last_room:
+				finish(true,"Expedição concluída. Sua estação espera por você.")
+			elif room >= total_rooms()-1:
 				finish(true, "O Deus Alienígena caiu. Treze arenas conquistadas!")
 			else:
 				room += 1
@@ -832,13 +840,17 @@ func finish(won: bool, reason: String, result_sound: bool = true) -> void:
 	if progression.last_save_error != OK:
 		panel.find_child("RewardValue", true, false).text += "\nFalha ao salvar. Saldo mantido nesta sessão."
 	bind_button("RestartButton", restart_current_run)
-	bind_button("MenuButton", show_menu)
+	bind_button("MenuButton", show_station if station_expedition else show_menu)
+	if station_expedition: panel.find_child("MenuButton",true,false).text = "VOLTAR À ESTAÇÃO"
 	if practice_mode:
 		panel.find_child("Title", true, false).text = "TESTE CONCLUÍDO"
 		panel.find_child("RewardValue", true, false).text = "MODO TESTE • Sem alteração de Coins, SpaceCoin ou recorde."
 		panel.find_child("RestartButton", true, false).text = "REPETIR TESTE"
 		panel.find_child("PermanentShopButton", true, false).text = "ESCOLHER OUTRA ARENA"
 		bind_button("PermanentShopButton", show_test_menu)
+	elif station_expedition:
+		panel.find_child("PermanentShopButton",true,false).text = "ESTAÇÃO / OFICINA"
+		bind_button("PermanentShopButton",func(): show_station(); open_station_service("upgrades"))
 	else:
 		bind_button("PermanentShopButton", show_permanent_shop)
 
@@ -919,7 +931,7 @@ func show_station() -> void:
 	planet_music_index = -1
 	$GameAudio.stop_alarm()
 	if not $MenuMusic.playing: on_menu_music_finished()
-	$Camera2D.zoom = Vector2.ONE
+	$Camera2D.zoom = Vector2.ONE * 0.85
 	configure_camera()
 	queue_redraw()
 
@@ -932,55 +944,73 @@ func station_back_button() -> void:
 func open_station_service(service: String) -> void:
 	if state != "station": return
 	touch_controls.release_all()
-	if service == "launch":
-		show_difficulty_menu()
-		station_back_button()
-	elif service in ["upgrades", "shop"]:
-		show_permanent_shop()
-		station_back_button()
-		var allowed := ["attributes", "skills", "prestige"] if service == "upgrades" else ["equipment", "skins"]
-		for tab: String in ["attributes", "skills", "prestige", "equipment", "skins"]:
-			panel.find_child(tab.capitalize()+"Tab", true, false).visible = tab in allowed
-		set_permanent_tab(allowed[0])
-		panel.find_child("Title", true, false).text = "SOLDA / OFICINA" if service == "upgrades" else "M-8 / SUPRIMENTOS"
-	elif service == "bar":
-		state = "station_bar"
-		var screen := Control.new()
-		screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		screen.theme = preload("res://ui_theme.tres")
-		$UI/ScreenHost.add_child(screen)
-		panel = screen
-		var shade := ColorRect.new()
-		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		shade.color = Color(0.025,0.025,0.05,0.88)
-		screen.add_child(shade)
-		var center := CenterContainer.new()
-		center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		screen.add_child(center)
-		var card := PanelContainer.new()
-		card.custom_minimum_size = Vector2(680,0)
-		center.add_child(card)
-		var box := VBoxContainer.new()
-		box.add_theme_constant_override("separation",24)
-		card.add_child(box)
-		var title := Label.new()
-		title.text = "DOSADOR / B-AR"
-		title.add_theme_font_size_override("font_size",30)
-		box.add_child(title)
-		var story := Label.new()
-		story.custom_minimum_size = Vector2(620,100)
-		story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		var lines := ["O último cliente pediu para eu guardar o lugar. Faz muito tempo.\n\nAinda está guardado.", "O filtro de café quebrou. O de oxigênio ainda funciona.\n\nEu chamaria isso de uma boa noite.", "A oficina conserta seu traje. Eu tento consertar o silêncio.\n\nVolte da próxima expedição, está bem?"]
-		story.text = lines[bar_line % lines.size()]
-		bar_line += 1
-		box.add_child(story)
-		var back := Button.new()
-		back.name = "BackButton"
-		back.text = "VOLTAR À ESTAÇÃO"
-		back.custom_minimum_size.y = 54
-		back.pressed.connect(show_station)
-		box.add_child(back)
-		back.grab_focus()
+	if service == "launch": StationServices.destinations(self)
+	elif service == "shop": StationServices.arsenal(self)
+	elif service == "upgrades": StationServices.workshop(self)
+	elif service == "bar": StationServices.bar(self)
+
+func open_character_workshop() -> void:
+	show_permanent_shop()
+	station_back_button()
+	for tab: String in ["attributes","skills","prestige","equipment","skins"]:
+		panel.find_child(tab.capitalize()+"Tab",true,false).visible = tab != "equipment"
+	panel.find_child("Title",true,false).text = "ANDR-É / PERSONAGEM"
+
+func open_equipment_workshop() -> void:
+	StationServices.arsenal(self,true)
+
+func calibrate_weapon(key: String) -> void:
+	if state != "station_workshop": return
+	if progression.upgrade_weapon(key,not smoke_mode):
+		play_sfx("purchase")
+		StationServices.arsenal(self,true)
+	else: play_sfx("error")
+
+func station_equip_weapon(key: String) -> void:
+	if state != "station_arsenal": return
+	if progression.equip_weapon(key,not smoke_mode):
+		play_sfx("purchase")
+		StationServices.arsenal(self)
+	else: play_sfx("error")
+
+func bartender_story(kind: String) -> void:
+	if state != "station_bar" or not StationServices.TALES.has(kind): return
+	var tales: Array = StationServices.TALES[kind]
+	var previous: int = bar_stories.get(kind,-1)
+	var next := rng.randi_range(0,tales.size()-2)
+	if next >= previous and previous >= 0: next += 1
+	bar_stories[kind] = next
+	panel.find_child("BarStory",true,false).text = tales[next]
+	play_sfx("ui_click")
+
+func choose_destination(index: int) -> void:
+	if state != "destinations": return
+	selected_destination = clampi(index,0,4)
+	show_destination_difficulty()
+
+func show_destination_difficulty() -> void:
+	show_difficulty_menu()
+	var infinite := selected_destination == 4
+	selected_run_mode = "endless" if infinite else "campaign"
+	panel.find_child("ModeSelector",true,false).hide()
+	panel.find_child("Title",true,false).text = ("PLUTÃO" if infinite else Planets.DATA[selected_destination].name) + " / DIFICULDADE"
+	panel.find_child("Description",true,false).text = "Rota confirmada. Escolha o risco da expedição."
+	select_game_mode(1 if infinite else 0)
+	for key: String in DIFFICULTIES:
+		var button: Button = panel.find_child(key.capitalize()+"Button",true,false)
+		for connection in button.pressed.get_connections(): button.pressed.disconnect(connection.callable)
+		button.pressed.connect(launch_station_expedition.bind(key))
+	var back: Button = panel.find_child("BackButton",true,false)
+	for connection in back.pressed.get_connections(): back.pressed.disconnect(connection.callable)
+	back.text = "VOLTAR AOS DESTINOS"
+	back.pressed.connect(func(): StationServices.destinations(self))
+
+func launch_station_expedition(mode: String) -> void:
+	if state != "difficulty": return
+	var first_room := 0 if selected_destination == 4 else selected_destination*ARENAS_PER_PLANET
+	start_run(false,first_room,mode,"endless" if selected_destination == 4 else "campaign")
+	station_expedition = selected_destination != 4
+	station_last_room = mini(first_room+ARENAS_PER_PLANET-1,total_rooms()-1)
 
 func show_difficulty_menu() -> void:
 	settle_run()
@@ -1189,7 +1219,7 @@ func refresh_permanent_shop() -> void:
 		var button: Button = panel.find_child("OriginalWeaponButton" if key == "original" else "ShotgunWeaponButton",true,false)
 		var owned: bool = key in progression.owned_weapons
 		var status := "EQUIPADA" if progression.selected_weapon == key else ("EQUIPAR" if owned else "COMPRAR / %d SPACECOIN" % Progression.SHOTGUN_COST)
-		button.text = ("ARMA ORIGINAL\nTIRO SIMPLES\n" if key == "original" else "ESPINGARDA\n3 PROJÉTEIS\n") + status
+		button.text = ("VIGIA / PISTOLA\nSANGUE-FRIO\n" if key == "original" else "ESCOPETA\n5 CHUMBOS / ABRE-ALAS\n") + status
 		button.disabled = progression.selected_weapon == key or (not owned and progression.space_coins < Progression.SHOTGUN_COST)
 	set_permanent_tab(permanent_tab)
 
@@ -1299,7 +1329,7 @@ func play_sfx(event: String, at: Vector2 = Vector2.INF) -> bool:
 
 func on_menu_music_finished() -> void:
 	menu_intro_completed = true
-	if state in ["menu", "settings", "permanent", "testing", "difficulty", "station", "station_bar"]:
+	if state in ["menu", "settings", "permanent", "testing", "difficulty", "station", "station_bar", "destinations", "station_workshop", "station_arsenal"]:
 		$MenuMusic.stream = menu_loop_stream
 		$MenuMusic.play()
 
@@ -1317,7 +1347,7 @@ func configure_camera() -> void:
 func _process(delta: float) -> void:
 	$PlanetMusic.pitch_scale = planet_music_rate()
 	$PlanetMusic.volume_db = -80.0 if smoke_mode else (-23.0 if state in ["shop", "paused", "death", "cleared", "travel"] else -16.0)
-	if state in ["menu", "settings", "permanent", "testing", "difficulty", "station", "station_bar"] and not $MenuMusic.playing:
+	if state in ["menu", "settings", "permanent", "testing", "difficulty", "station", "station_bar", "destinations", "station_workshop", "station_arsenal"] and not $MenuMusic.playing:
 		on_menu_music_finished()
 	if state in ["playing", "cleared", "exit", "station"]:
 		$Camera2D.position = player.position
@@ -1420,6 +1450,12 @@ func enemy_damage() -> int:
 	return 1 + progression.prestige_cycles / 4
 
 func restart_current_run() -> void:
+	if station_expedition:
+		var first := selected_destination*ARENAS_PER_PLANET
+		start_run(false,first,run_difficulty,run_mode)
+		station_expedition = true
+		station_last_room = mini(first+ARENAS_PER_PLANET-1,total_rooms()-1)
+		return
 	start_run(practice_mode, room if practice_mode else 0, run_difficulty, run_mode)
 
 func show_test_menu() -> void:
@@ -1594,8 +1630,14 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and state == "station":
+		var shortcuts := {KEY_F1:"launch",KEY_F2:"shop",KEY_F3:"upgrades",KEY_F4:"bar"}
+		if shortcuts.has(event.keycode):
+			open_station_service(shortcuts[event.keycode])
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("ui_cancel") and remap_action.is_empty():
-		if state in ["settings", "difficulty", "testing", "permanent", "station_bar"]:
+		if state in ["settings", "difficulty", "testing", "permanent", "station_bar", "destinations", "station_workshop", "station_arsenal"]:
 			if is_instance_valid(station) and station.visible: show_station()
 			else: show_menu()
 			get_viewport().set_input_as_handled()

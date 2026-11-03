@@ -613,7 +613,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 180)
 size_flags_horizontal = 3
 text = "ESPINGARDA\n3 PROJÉTEIS\nCOMPRAR / 3 SPACECOIN"
-tooltip_text = "Compra permanente por 3 SpaceCoin. Três projéteis em leque, intervalo base de 0,48s. Usa a arte animada gun2. Equipa para as próximas runs, sem ocupar slots de itens."
+tooltip_text = "Compra permanente por 3 SpaceCoin. Cinco chumbos em leque, intervalo base de 0,46s e alcance de 300px. Passiva Abre-alas empurra inimigos. Arte animada autoral gun2."
 
 [node name="Preview2" type="Button" parent="Center/Card/Box/Content/Equipment/Catalog"]
 layout_mode = 2

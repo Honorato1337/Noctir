@@ -16,7 +16,7 @@ O vídeo é uma demonstração controlada por script, com atributos e módulos e
 
 Vai continuar em outro computador? Leia o [guia de continuidade](docs/CONTINUAR_EM_OUTRO_PC.md).
 
-No código-fonte, **Iniciar expedição** agora leva à primeira versão da estação espacial: oficina, suprimentos e bar com três robôs distintos, além da doca para embarcar. O dash permanece disponível após limpar a arena. Esta etapa ainda não foi reexportada nos instaladores. [Fluxo, controles e limites desta etapa](docs/ESTACAO.md).
+No código-fonte, **Iniciar expedição** leva à estação Última Órbita: átrio com quatro alas próximas, escadarias, iluminação e atalhos F1–F4. A doca oferece Marte, Netuno, Júpiter e Nexo antes da dificuldade; o arsenal tem seis classes com passivas e dois espaços de arma; ANDR-É cuida do personagem e dos equipamentos, e ZÉ-K recebe o jogador no bar. O dash permanece disponível após limpar a arena. Esta etapa ainda não foi reexportada: Windows distribuído 0.3.3; último APK 0.3.0 conforme indicação do autor. [Fluxo, balanceamento, controles e limites](docs/ESTACAO.md).
 
 ![Argos, o Olho do Caos, cercado por hordas e rajadas](docs/media/gallery/06-caos-argos.png)
 

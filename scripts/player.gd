@@ -1,6 +1,18 @@
 extends Node2D
 
 const Skins = preload("res://scripts/skin_catalog.gd")
+const Weapons = preload("res://scripts/weapon_catalog.gd")
+var available_weapons: Array[String] = ["original"]
+var sidearm := "original"
+var primary := ""
+var weapon_levels: Dictionary = {}
+var weapon_icons: Dictionary = {}
+var shot_number := 0
+var spin := 0
+var idle_fire := 1.0
+var precision_ready := false
+var swing_time := 0.0
+var last_shot_damage := 1.0
 var skin_id := "astronaut"
 var facing_left := false
 var echo_flip_h := false
@@ -67,6 +79,7 @@ func _ready() -> void:
 	original_gun = AtlasTexture.new()
 	original_gun.atlas = ORIGINAL_GUN
 	original_gun.region = Rect2(7,12,10,9)
+	for key: String in Weapons.DATA: weapon_icons[key] = Weapons.icon(key)
 	update_animation()
 
 func set_skin(key: String) -> void:
@@ -95,7 +108,7 @@ func update_animation() -> void:
 	weapon.rotation = aim.angle()
 	weapon.z_index = -1 if aim.y < -0.25 else 1
 	weapon_sprite.flip_v = aim.x < 0
-	weapon_sprite.texture = SHOTGUN_FRAMES[weapon_frame()] if weapon_id == "shotgun" else original_gun
+	weapon_sprite.texture = SHOTGUN_FRAMES[weapon_frame()] if weapon_id == "shotgun" else weapon_icons.get(weapon_id,original_gun)
 	weapon_sprite.flip_h = weapon_id == "shotgun"
 	if active:
 		var moving: bool = game.controls.movement().length_squared() > 0.01 or dash_time > 0
@@ -116,17 +129,21 @@ func update_animation() -> void:
 	echo_weapon.rotation = echo_aim.angle()
 	echo_weapon.z_index = -1 if echo_aim.y < -0.25 else 1
 	echo_weapon_sprite.flip_v = echo_aim.x < 0
-	echo_weapon_sprite.texture = SHOTGUN_FRAMES[clampi(echo_weapon_frame,0,9)] if echo_weapon_id == "shotgun" else original_gun
+	echo_weapon_sprite.texture = SHOTGUN_FRAMES[clampi(echo_weapon_frame,0,9)] if echo_weapon_id == "shotgun" else weapon_icons.get(echo_weapon_id,original_gun)
 	echo_weapon_sprite.flip_h = echo_weapon_id == "shotgun"
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit", "station"]:
 		return
 	var combat_active: bool = game.state == "playing"
+	if combat_active and Input.is_action_just_pressed("switch_weapon"): switch_weapon()
 	clock += delta
 	if combat_active:
 		cooldown -= delta
 		immunity -= delta
+		swing_time = maxf(0,swing_time-delta)
+		idle_fire += delta
+		if idle_fire > 0.5: spin = 0
 	var dash_was_cooling := dash_cd > 0
 	dash_cd -= delta
 	if dash_was_cooling and dash_cd <= 0:
@@ -151,7 +168,9 @@ func _physics_process(delta: float) -> void:
 		dash_time = dash_duration
 		dash_cd = dash_recharge
 		immunity = maxf(immunity, dash_duration + .08)
+		precision_ready = true
 	var motion: Vector2 = move * speed
+	if combat_active and weapon_id == "machinegun" and idle_fire < 0.18: motion *= 0.88
 	if combat_active: motion *= game.frost_slowdown(position) * game.encounters.movement_multiplier(position)
 	if dash_time > 0:
 		motion = dash_dir * dash_speed
@@ -177,7 +196,7 @@ func _physics_process(delta: float) -> void:
 		cooldown = fire_interval() * (0.45 if overdrive_time > 0 else 1.0)
 		shots = fire(position, aim, false)
 	# Store every physics frame: exact fire events must survive into the echo.
-	history.append({"t": clock, "pos": position, "health": health, "shots": shots, "damage": shot_damage(), "visual_frame": visual.frame, "weapon_frame": weapon_frame(), "weapon_id": weapon_id, "flip_h": visual.flip_h, "aim": aim})
+	history.append({"t": clock, "pos": position, "health": health, "shots": shots, "damage": last_shot_damage, "shot_number":shot_number, "berserk":berserk_time > 0, "visual_frame": visual.frame, "weapon_frame": weapon_frame(), "weapon_id": weapon_id, "flip_h": visual.flip_h, "aim": aim})
 	while not history.is_empty() and clock - float(history[0].t) > 5.0:
 		history.pop_front()
 	if Input.is_action_just_pressed("rewind"):
@@ -193,51 +212,97 @@ func _physics_process(delta: float) -> void:
 			echo_flip_h = bool(frame.get("flip_h",false))
 			echo_aim = frame.get("aim", aim)
 			for direction in frame.shots:
-				game.shoot(echo_pos, direction, float(frame.damage), false, true)
+				if bool(frame.get("berserk",false)): game.shoot(echo_pos,direction,float(frame.damage),false,true)
+				elif echo_weapon_id == "melee": melee_attack(echo_pos,direction,true,float(frame.damage))
+				else: spawn_weapon_shot(echo_pos,direction,float(frame.damage),true,echo_weapon_id,int(frame.get("shot_number",0)))
 	queue_redraw()
 
 func equip_weapon(key: String) -> bool:
-	if key not in ["original","shotgun"] or (key == "shotgun" and not shotgun_owned): return false
+	if not Weapons.DATA.has(key) or (key not in available_weapons and not (key == "shotgun" and shotgun_owned)): return false
 	weapon_id = key
 	weapon_animation = 0
+	shot_number = 0
+	spin = 0
 	cooldown = maxf(cooldown, fire_interval())
 	update_animation()
 	return true
 
 func fire_interval() -> float:
 	# Keep upgrades on the shared base rate, so changing weapons cannot erase them.
-	return interval * (0.48 / 0.18 if weapon_id == "shotgun" else 1.0)
+	var base: float = Weapons.DATA[weapon_id].interval
+	return interval * (base / 0.18) / (1.0 + minf(spin / 15.0,1.0)*0.25 if weapon_id == "machinegun" else 1.0)
+
+func switch_weapon() -> void:
+	var target := primary if weapon_id == sidearm else sidearm
+	if not target.is_empty(): equip_weapon(target)
 
 func weapon_frame() -> int:
 	return clampi(int((0.5 - weapon_animation) * 20), 0, 9) if weapon_animation > 0 else 0
 
 func fire(origin: Vector2, direction: Vector2, is_echo: bool) -> Array[Vector2]:
+	shot_number += 1
+	spin = mini(15,spin+1)
+	idle_fire = 0
+	last_shot_damage = shot_damage()
 	if not is_echo:
 		game.play_sfx("shot", origin)
 		weapon_animation = 0.5
+	if weapon_id == "melee":
+		melee_attack(origin,direction,is_echo,shot_damage())
+		return [direction]
+	if weapon_id == "smg": direction = direction.rotated(0.07 if shot_number % 2 == 0 else -0.07)
 	var directions: Array[Vector2] = [direction]
-	var pellet_pairs: int = spread + (1 if weapon_id == "shotgun" else 0)
+	var pellet_pairs: int = spread + (2 if weapon_id == "shotgun" else 0) + (1 if weapon_id == "smg" and shot_number % 8 == 0 else 0)
 	for i in range(1, pellet_pairs + 1):
 		directions.append(direction.rotated(i * 0.16))
 		directions.append(direction.rotated(-i * 0.16))
 	var fired: Array[Vector2] = []
 	for vector in directions:
-		if game.shoot(origin, vector, shot_damage(), false, is_echo) != null:
+		if spawn_weapon_shot(origin, vector, shot_damage(), is_echo, weapon_id, shot_number) != null:
 			fired.append(vector)
+	precision_ready = false
 	return fired
+
+func spawn_weapon_shot(origin: Vector2, direction: Vector2, amount: float, is_echo: bool, key: String, sequence: int) -> Node2D:
+	var bullet: Node2D = game.shoot(origin,direction,amount,false,is_echo)
+	if bullet == null: return null
+	if key == "shotgun":
+		bullet.life = 0.45
+		bullet.knockback = 22.0
+	if key == "rifle" and sequence % 4 == 0: bullet.pierces = 1
+	return bullet
+
+func melee_attack(origin: Vector2, direction: Vector2, is_echo: bool, amount: float) -> void:
+	var hit := false
+	for enemy in game.enemies.get_children():
+		if not is_instance_valid(enemy) or enemy.is_queued_for_deletion(): continue
+		var offset: Vector2 = enemy.position-origin
+		if offset.length() <= 100+enemy.radius and (offset.length() < 20 or direction.dot(offset.normalized()) > 0.3):
+			enemy.hurt(amount)
+			hit = true
+	if not is_echo:
+		swing_time = 0.18
+		if hit: dash_cd = maxf(0,dash_cd-0.25)
+	game.fx.sparks(origin+direction*65,Color("ebbd83"),6,80)
 
 func shot_damage() -> float:
 	var multiplier := 1.5 if overdrive_time > 0 else 1.0
+	multiplier *= float(Weapons.DATA[weapon_id].damage) * (1.0+int(weapon_levels.get(weapon_id,0))*0.06)
+	if weapon_id == "original" and precision_ready: multiplier *= 1.6
+	if weapon_id == "rifle" and shot_number > 0 and shot_number % 4 == 0: multiplier *= 1.6
 	multiplier *= 1.25 if berserk_time > 0 else 1.0
 	if game.practice_mode:
 		multiplier *= 1000.0
 	return damage * multiplier
 
 func fire_berserk() -> Array[Vector2]:
+	# Berserk keeps its own damage independent of pellet/melee class multipliers.
+	last_shot_damage = damage * 1.25 * (1.5 if overdrive_time > 0 else 1.0) * (1.0+int(weapon_levels.get(weapon_id,0))*0.06)
+	if game.practice_mode: last_shot_damage *= 1000
 	var directions: Array[Vector2] = []
 	for index in 18:
 		var direction := Vector2.RIGHT.rotated(index * TAU / 18 + clock * .8)
-		if game.shoot(position, direction, shot_damage(), false) != null:
+		if game.shoot(position, direction, last_shot_damage, false) != null:
 			directions.append(direction)
 	game.play_sfx("shot", position)
 	game.fx.sparks(position, Color("ffad70"), 5, 100)
@@ -282,6 +347,8 @@ func hurt(amount: int) -> void:
 func _draw() -> void:
 	if not is_instance_valid(game):
 		return
+	if swing_time > 0 and game.state == "playing":
+		draw_arc(Vector2.ZERO,78,aim.angle()-1.1,aim.angle()+1.1,12,Color("ebbd83"),5)
 	if use_placeholder_graphics and not echo_frames.is_empty():
 		draw_astro(echo_pos - position, Color("63dbd3"), true)
 	if immunity > 1.5:

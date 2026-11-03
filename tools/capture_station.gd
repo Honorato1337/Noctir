@@ -20,8 +20,8 @@ func run() -> void:
 	var camera: Camera2D = game.get_node("Camera2D")
 	camera.limit_enabled = false
 	camera.position_smoothing_enabled = false
-	camera.zoom = Vector2.ONE * 0.43
-	camera.position = Vector2(960,720)
+	camera.zoom = Vector2.ONE * 0.60
+	camera.position = Vector2(640,525)
 	await shot("02-overview")
 	for i in game.station.SERVICES.size():
 		var service: Dictionary = game.station.SERVICES[i]
@@ -29,6 +29,19 @@ func run() -> void:
 		camera.zoom = Vector2.ONE * 1.2
 		camera.position = service.robot + Vector2(0,70)
 		await shot("%02d-%s" % [i+3, service.id])
+	game.show_station()
+	game.open_station_service("launch")
+	await shot("07-destinations")
+	game.show_station()
+	game.open_station_service("shop")
+	await shot("08-arsenal")
+	game.show_station()
+	game.open_station_service("upgrades")
+	await shot("09-workshop")
+	game.show_station()
+	game.open_station_service("bar")
+	game.bartender_story("talk")
+	await shot("10-bartender")
 	game.queue_free()
 	await process_frame
 	quit()

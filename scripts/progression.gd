@@ -1,9 +1,13 @@
 extends RefCounted
 
 const Skins = preload("res://scripts/skin_catalog.gd")
+const Weapons = preload("res://scripts/weapon_catalog.gd")
 const SHOTGUN_COST := 3
 var owned_weapons: Array[String] = ["original"]
 var selected_weapon := "original"
+var sidearm := "original"
+var primary := ""
+var weapon_levels: Dictionary = {}
 
 const POINTS_PER_COIN := 100
 const PRESTIGE_COST := 1000
@@ -62,9 +66,16 @@ func load_profile() -> Error:
 	var stored_weapons: Variant = file.get_value("equipment","owned",PackedStringArray())
 	if stored_weapons is Array or stored_weapons is PackedStringArray:
 		for key in stored_weapons:
-			if key is String and key == "shotgun" and key not in owned_weapons: owned_weapons.append(key)
+			if key is String and Weapons.DATA.has(key) and key not in owned_weapons: owned_weapons.append(key)
 	var equipped: Variant = file.get_value("equipment","selected","original")
 	selected_weapon = equipped if equipped is String and equipped in owned_weapons else "original"
+	var saved_side: Variant = file.get_value("equipment","sidearm","original")
+	sidearm = saved_side if saved_side in ["original","melee"] and saved_side in owned_weapons else "original"
+	var saved_primary: Variant = file.get_value("equipment","primary",selected_weapon)
+	primary = saved_primary if saved_primary is String and saved_primary in owned_weapons and saved_primary not in ["original","melee"] else ""
+	if selected_weapon not in [sidearm,primary]: selected_weapon = sidearm
+	for key: String in Weapons.DATA:
+		weapon_levels[key] = valid_int(file.get_value("weapon_upgrades",key,0),0,3)
 	return OK
 
 func valid_int(value: Variant, minimum: int, maximum: int) -> int:
@@ -74,6 +85,9 @@ func save_profile() -> Error:
 	var file := ConfigFile.new()
 	file.set_value("equipment","owned",PackedStringArray(owned_weapons))
 	file.set_value("equipment","selected",selected_weapon)
+	file.set_value("equipment","sidearm",sidearm)
+	file.set_value("equipment","primary",primary)
+	for key: String in weapon_levels: file.set_value("weapon_upgrades",key,weapon_levels[key])
 	file.set_value("cosmetics","owned",PackedStringArray(owned_skins))
 	file.set_value("cosmetics","selected",selected_skin)
 	file.set_value("wallet", "coins", coins)
@@ -92,18 +106,39 @@ func save_profile() -> Error:
 	return last_save_error
 
 func equip_weapon(key: String, persist: bool = true) -> bool:
-	if key not in ["original","shotgun"]: return false
-	var cost: int = SHOTGUN_COST if key == "shotgun" and key not in owned_weapons else 0
+	if not Weapons.DATA.has(key): return false
+	var cost: int = int(Weapons.DATA[key].cost) if key not in owned_weapons else 0
 	if space_coins < cost: return false
 	var previous_owned := owned_weapons.duplicate()
 	var previous_selected := selected_weapon
+	var previous_side := sidearm
+	var previous_primary := primary
 	space_coins -= cost
 	if key not in owned_weapons: owned_weapons.append(key)
 	selected_weapon = key
+	if key in ["original","melee"]: sidearm = key
+	else: primary = key
 	if persist and save_profile() != OK:
 		space_coins += cost
 		owned_weapons = previous_owned
 		selected_weapon = previous_selected
+		sidearm = previous_side
+		primary = previous_primary
+		return false
+	return true
+
+func weapon_price(key: String) -> int:
+	if key not in owned_weapons or int(weapon_levels.get(key,0)) >= 3: return -1
+	return [60,140,260][int(weapon_levels.get(key,0))]
+
+func upgrade_weapon(key: String, persist: bool = true) -> bool:
+	var cost := weapon_price(key)
+	if cost < 0 or coins < cost: return false
+	coins -= cost
+	weapon_levels[key] = int(weapon_levels.get(key,0)) + 1
+	if persist and save_profile() != OK:
+		coins += cost
+		weapon_levels[key] -= 1
 		return false
 	return true
 
@@ -191,6 +226,10 @@ func buy(index: int, persist: bool = true) -> bool:
 func apply_to(player: Node2D) -> void:
 	player.set_skin(selected_skin)
 	player.shotgun_owned = "shotgun" in owned_weapons
+	player.available_weapons = owned_weapons.duplicate()
+	player.sidearm = sidearm
+	player.primary = primary
+	player.weapon_levels = weapon_levels.duplicate()
 	player.equip_weapon(selected_weapon)
 	# Called only on a fresh player instance; temporary run modules stay separate.
 	player.max_health += int(levels.health) + prestige_cycles
