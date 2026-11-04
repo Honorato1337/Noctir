@@ -9,6 +9,9 @@ var fullscreen := false
 var keyboard_preset := 0
 var keybinds: Dictionary = {}
 var touch_mode := 0
+var tutorial_offer_seen := false
+var tutorial_completed := false
+var canyon_tips_completed := 0
 const RESOLUTIONS := [Vector2i(960, 600), Vector2i(1152, 720), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
 var muted := false
 var played_seconds := 0.0
@@ -40,6 +43,12 @@ func load_settings() -> Error:
 	var touch: Variant = config.get_value("controls", "touch", 0)
 	touch_mode = clampi(touch, 0, 2) if touch is int else 0
 	keybinds.clear()
+	var seen: Variant = config.get_value("tutorial","offer_seen",false)
+	var completed: Variant = config.get_value("tutorial","completed",false)
+	var tips: Variant = config.get_value("tutorial","canyon_tips",0)
+	tutorial_offer_seen = seen if seen is bool else false
+	tutorial_completed = completed if completed is bool else false
+	canyon_tips_completed = clampi(tips,0,7) if tips is int else 0
 	if config.has_section("keys"):
 		for action: String in config.get_section_keys("keys"):
 			var code: Variant = config.get_value("keys", action)
@@ -72,6 +81,9 @@ func save_settings() -> Error:
 	config.set_value("video", "fullscreen", fullscreen)
 	config.set_value("controls", "preset", keyboard_preset)
 	config.set_value("controls", "touch", touch_mode)
+	config.set_value("tutorial","offer_seen",tutorial_offer_seen)
+	config.set_value("tutorial","completed",tutorial_completed)
+	config.set_value("tutorial","canyon_tips",canyon_tips_completed)
 	for action: String in keybinds:
 		config.set_value("keys", action, keybinds[action])
 	var error := config.save(save_path + ".tmp")

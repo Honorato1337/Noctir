@@ -21,6 +21,7 @@ var wave_clock := 12.0
 var wave_number := 0
 var boss_started := false
 var final_boss: Node2D
+var gate_visual: Node2D
 
 func _ready() -> void:
 	radio = preload("res://scripts/field_radio.gd").new()
@@ -30,6 +31,20 @@ func _ready() -> void:
 	targets = Node2D.new()
 	targets.name = "FixedTargets"
 	add_child(targets)
+	gate_visual = marker("gate",GATE.position)
+	for index in FORKS.size():
+		var fork := marker("fork",FORKS[index])
+		fork.direction = [Vector2(-1,.2),Vector2(1,-.4),Vector2(1,-1)][index].normalized()
+	marker("exit",EXIT)
+
+func marker(kind: String, at: Vector2) -> Node2D:
+	var visual := preload("res://scripts/expedition_marker_art.gd").new()
+	visual.kind = kind
+	visual.position = at
+	visual.font = game.font
+	visual.show_behind_parent = true
+	add_child(visual)
+	return visual
 
 func setup() -> void:
 	game.pending = 0
@@ -46,6 +61,10 @@ func setup() -> void:
 		if clear: create_prop(point,"ore",false)
 	game.message = "EXPEDIÇÃO / 7 NINHOS PRINCIPAIS / [%s] COMUNICADOR" % game.controls.hint("radio")
 	game.message_time = 5
+	if not game.smoke_mode and game.preferences.canyon_tips_completed < 7:
+		game.canyon_guidance = preload("res://scripts/canyon_guidance.gd").new()
+		game.canyon_guidance.game = game
+		add_child(game.canyon_guidance)
 
 func create_prop(point: Vector2, kind: String, required: bool) -> Node2D:
 	var prop := Node2D.new()
@@ -124,6 +143,7 @@ func tick(delta: float) -> void:
 		game.fx.floating(CACHE,"ROTA OPCIONAL / +20 MOEDAS",Color("ffaa6e"))
 	if required_destroyed >= REQUIRED.size() and not gate_open and local_enemies(GATE.get_center(),900) == 0 and warnings.is_empty():
 		gate_open = true
+		gate_visual.hide()
 		game.obstacles.erase(GATE)
 		rebuild_navigation()
 		game.message = "PASSAGEM DO BOSS ABERTA / SIGA AO NORTE"
@@ -138,16 +158,6 @@ func tick(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if not gate_open:
-		draw_rect(GATE,Color("12173d"))
-		for x in range(int(GATE.position.x)+8,int(GATE.end.x),24): draw_rect(Rect2(x,GATE.position.y+6,8,28),Color("ff695a"))
-	for index in FORKS.size():
-		var at: Vector2 = FORKS[index]
-		var direction: Vector2 = [Vector2(-1,.2),Vector2(1,-.4),Vector2(1,-1)][index].normalized()
-		var tip := at+direction*80
-		draw_line(at,tip,Color("78fae6"),5)
-		draw_line(tip,tip-direction.rotated(.65)*28,Color("78fae6"),5)
-		draw_string(game.font,at+Vector2(-10,25),"OPCIONAL",HORIZONTAL_ALIGNMENT_LEFT,-1,18,Color("78fae6"))
 	var nearest: Node2D = null
 	var distance := INF
 	for prop in nests:
@@ -163,7 +173,6 @@ func _draw() -> void:
 	draw_line(tip,tip-direction.rotated(.6)*14,Color("78fae6"),4)
 	draw_line(tip,tip-direction.rotated(-.6)*14,Color("78fae6"),4)
 	for warning in warnings: draw_arc(warning.pos,30,0,TAU,24,Color("ffaa6e"),3)
-	draw_rect(Rect2(EXIT-Vector2(32,32),Vector2(64,64)),Color("78fae6"),false,4)
 	if is_instance_valid(radio) and (radio.menu_open or not radio.delivery.is_empty()):
 		var at: Vector2 = radio.anchor+Vector2(0,radio.emerge*60)
 		draw_rect(Rect2(at-Vector2(20,12),Vector2(40,24)),Color("12173d"))

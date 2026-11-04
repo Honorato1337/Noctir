@@ -21,7 +21,23 @@ const SITES = [
 	{"id":"abrigo","name":"07 / HAB-03 / SUPRIMENTOS","pos":Vector2(452,4952),"center":Vector2(650,5050)},
 	{"id":"mina","name":"08 / MINA SECUNDARIA","pos":Vector2(6452,4492),"center":Vector2(6250,4620)},
 	{"id":"antena","name":"09 / ESTACAO DE COMUNICACAO","pos":Vector2(5532,1032),"center":Vector2(5450,1050)}]
-var font: Font
+var site_index := -1
+var font: Font:
+	set(value):
+		font = value
+		for child in get_children():
+			child.font = value
+			child.queue_redraw()
+
+func _ready() -> void:
+	if site_index >= 0: return
+	for index in SITES.size():
+		var site := Node2D.new()
+		site.set_script(get_script())
+		site.site_index = index
+		site.position = SITES[index].pos
+		site.font = font
+		add_child(site)
 
 func bodies(kind: String) -> Array[Rect2]:
 	match kind:
@@ -79,8 +95,9 @@ func cables(points: PackedVector2Array) -> void:
 	draw_polyline(points,TEAL,4)
 
 func _draw() -> void:
-	for site: Dictionary in SITES:
-		draw_set_transform(site.pos)
+	if site_index < 0: return
+	for site: Dictionary in [SITES[site_index]]:
+		draw_set_transform(Vector2.ZERO)
 		# Footprints/labels are ground markings; only bodies() block movement.
 		for body in bodies(site.id):
 			plate(body)

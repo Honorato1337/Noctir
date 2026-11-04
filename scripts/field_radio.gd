@@ -182,6 +182,7 @@ func request(key: String) -> bool:
 	if cooldown > 0 or not delivery.is_empty() or not available(key) or (not game.developer_unlocked and game.loot.coins < price(key)): return false
 	if not game.developer_unlocked: game.loot.coins -= price(key)
 	delivery = key
+	if is_instance_valid(game.canyon_guidance): game.canyon_guidance.record_tip(4)
 	delivery_category = category
 	delivery_left = 1.2
 	cooldown = 5.0

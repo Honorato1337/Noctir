@@ -16,6 +16,9 @@ var selected_destination := 0
 var station_expedition := false
 var experimental_mode := false
 var expedition: Node2D
+var training: Node2D
+var canyon_guidance: CanvasLayer
+var performance_recorder: Node
 var terrain_layout: Node2D
 var station_last_room := 3
 const Enemy = preload("res://scenes/actors/enemy.tscn")
@@ -248,6 +251,9 @@ func _ready() -> void:
 	save_status = preload("res://scripts/save_status.gd").new()
 	save_status.game = self
 	add_child(save_status)
+	performance_recorder = preload("res://scripts/performance_recorder.gd").new()
+	performance_recorder.game = self
+	add_child(performance_recorder)
 	if "--smoke" in OS.get_cmdline_user_args():
 		smoke_mode = true
 		start_run()
@@ -261,9 +267,12 @@ const SURVIVAL_PLANET := {"name":"PLUTÃO","subtitle":"Planície do Exílio","fl
 func planet() -> Dictionary:
 	return SURVIVAL_PLANET if run_mode == "endless" else Planets.DATA[planet_index]
 
-func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = "medium", game_mode: String = "campaign", last_room: int = -1, experimental: bool = false) -> void:
-	developer_session.sync()
-	developer_run = developer_unlocked
+func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = "medium", game_mode: String = "campaign", last_room: int = -1, experimental: bool = false, as_training: bool = false) -> void:
+	if not as_training and not as_practice and not smoke_mode and not developer_unlocked and not run_active and not preferences.tutorial_offer_seen and not preferences.tutorial_completed:
+		preload("res://scripts/training_session.gd").offer(self,[as_practice,initial_room,mode,game_mode,last_room,experimental])
+		return
+	if not as_training: developer_session.sync()
+	developer_run = developer_unlocked or as_training
 	if as_practice and not developer_unlocked: return
 	if run_active: bank_run_score()
 	if not progression.store.temporary and progression.pending_score_points > 0 and not retry_profile_save(): return
@@ -287,7 +296,7 @@ func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = 
 		expedition = null
 	experimental_mode = experimental
 	run_mode = "endless" if game_mode == "endless" and not as_practice else "campaign"
-	practice_mode = as_practice
+	practice_mode = as_practice or as_training
 	run_difficulty = mode if DIFFICULTIES.has(mode) and not as_practice else "medium"
 	survival.reset(self)
 	berserk_used = false
@@ -325,9 +334,24 @@ func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = 
 	run_reward = 0
 	run_banked_score = 0
 	run_space_reward = 0
-	run_active = true
+	run_active = not as_training
 	start_room()
 	if developer_unlocked: loot.coins = developer_session.BALANCE
+
+func start_training(args: Array = []) -> void:
+	if run_active: return
+	stop_training()
+	training = preload("res://scripts/training_session.gd").new()
+	training.game = self
+	add_child(training)
+	training.begin(args)
+
+func stop_training() -> void:
+	if not is_instance_valid(training): training = null; return
+	var session := training
+	training = null
+	session.restore()
+	session.queue_free()
 
 func start_room() -> void:
 	room_cleared = false
@@ -422,6 +446,10 @@ func _physics_process(delta: float) -> void:
 	if state == "ended" and Input.is_action_just_pressed("restart"):
 		restart_current_run()
 	if state == "playing":
+		if is_instance_valid(training):
+			training.tick(delta)
+			tick_effects(delta)
+			return
 		if run_mode == "endless":
 			berserk_cd = maxf(0,berserk_cd-delta)
 			echo_cd = maxf(0,echo_cd-delta)
@@ -476,6 +504,9 @@ func _physics_process(delta: float) -> void:
 			if collection_left <= 0: board_after_clear(true)
 	elif state == "station" and Input.is_action_just_pressed("interact"):
 		station.interact()
+	tick_effects(delta)
+
+func tick_effects(delta: float) -> void:
 	for i in range(effects.size() - 1, -1, -1):
 		effects[i].life -= delta
 		if effects[i].life <= 0:
@@ -989,6 +1020,7 @@ func _notification(what: int) -> void:
 		else: quit_game()
 
 func show_menu() -> void:
+	stop_training()
 	settle_run()
 	if state == "settings":
 		save_preferences()
@@ -998,10 +1030,12 @@ func show_menu() -> void:
 	panel.find_child("Version", true, false).text = "v" + str(ProjectSettings.get_setting("application/config/version", "0.3.3"))
 	bind_button("StartButton", show_station)
 	bind_button("SettingsButton", show_settings)
+	bind_button("TrainingButton", start_training)
 	bind_button("QuitButton", quit_game)
 	update_menu_clock()
 
 func quit_game() -> void:
+	if is_instance_valid(training): show_station()
 	# Bank only the new score; canceling an exit must not duplicate rewards later.
 	bank_run_score()
 	save_preferences()
@@ -1016,6 +1050,7 @@ func force_quit() -> void:
 	get_tree().quit()
 
 func show_station() -> void:
+	stop_training()
 	settle_run()
 	terrain_layout = null
 	if is_instance_valid(expedition):
@@ -1230,8 +1265,22 @@ func show_settings() -> void:
 	refresh_developer_settings()
 	bind_button("TestSoundButton", test_volume)
 	bind_button("BackButton", show_menu)
+	var back: Button = panel.find_child("BackButton",true,false)
+	var reports := Button.new()
+	reports.name = "PerformanceReportsButton"
+	reports.text = "RELATÓRIOS DE DESEMPENHO"
+	reports.custom_minimum_size.y = 38
+	reports.add_theme_font_size_override("font_size",18)
+	reports.tooltip_text = "Registros locais das expedições, salvos ao encerrar ou trocar de arena."
+	reports.pressed.connect(open_performance_reports)
+	back.get_parent().add_child(reports)
+	back.get_parent().move_child(reports,back.get_index())
 	panel.find_child("Tabs", true, false).tab_changed.connect(settings_tab_changed)
 	refresh_audio_settings()
+
+func open_performance_reports() -> void:
+	var path := ProjectSettings.globalize_path("user://performance")
+	if DirAccess.make_dir_recursive_absolute(path) == OK: OS.shell_open(path)
 
 func refresh_developer_settings() -> void:
 	if state != "settings" or not is_instance_valid(panel): return
@@ -1587,6 +1636,11 @@ func enemy_damage() -> int:
 	return 1 + progression.prestige_cycles / 4
 
 func restart_current_run() -> void:
+	if is_instance_valid(training):
+		var args: Array = training.continuation.duplicate()
+		stop_training()
+		start_training(args)
+		return
 	if experimental_mode:
 		start_run(false,0,run_difficulty,"campaign",-1,true)
 		return
@@ -1799,6 +1853,9 @@ func pause_run() -> void:
 	bind_button("ResumeButton", func(): state = previous; close_panel())
 	bind_button("RestartButton", restart_current_run)
 	bind_button("MenuButton", show_menu if previous == "station" else show_station)
+	if is_instance_valid(training):
+		panel.find_child("Description",true,false).text = "Treino seguro. Você pode recomeçar ou voltar à estação."
+		panel.find_child("RestartButton",true,false).text = "RECOMEÇAR TREINO"
 	if previous != "station": panel.find_child("MenuButton",true,false).text = "VOLTAR À ESTAÇÃO"
 	if previous == "station": panel.find_child("RestartButton",true,false).hide()
 

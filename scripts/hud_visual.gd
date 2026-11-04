@@ -248,7 +248,9 @@ func update_game(current_game: Node2D) -> void:
 		info_text.text = "%s\nTempo  %s\n%s\n%s\nChances  %d / %d\n\n%s\n\n%s" % [game.planet().name,hud.get_node("Timer").text,hud.get_node("Score").text,hud.get_node("Coins").text,game.run_chances_left,game.RUN_CHANCES,game.contracts.details_text() if not game.contracts.kind.is_empty() else game.contracts.unavailable_text(),game.controls.tutorial()]
 	objective.position = Vector2(maxf(290,view.x*.5-220),24)
 	objective.size = Vector2(440,36)
-	if game.experimental_mode and is_instance_valid(game.expedition):
+	if is_instance_valid(game.training):
+		objective.text = "TREINO  %d / 6" % mini(6,game.training.step+1)
+	elif game.experimental_mode and is_instance_valid(game.expedition):
 		objective.text = "NINHOS  %d / 7" % game.expedition.required_destroyed
 		if game.expedition.boss_started: objective.text = "BOSS FINAL"
 		elif game.expedition.gate_open: objective.text = "PASSAGEM LIBERADA"

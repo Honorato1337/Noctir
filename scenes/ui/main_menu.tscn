@@ -50,6 +50,11 @@ layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "ENTRAR NA ESTAÇÃO"
 
+[node name="TrainingButton" type="Button" parent="Center/Box"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "TREINAMENTO"
+
 [node name="SettingsButton" type="Button" parent="Center/Box"]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2

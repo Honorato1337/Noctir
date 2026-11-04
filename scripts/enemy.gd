@@ -5,6 +5,7 @@ const Names = preload("res://scripts/enemy_names.gd")
 var visual_tick := 0.0
 var obstruction_tick := 0.0
 var cached_obstructed := false
+var perception_started := false
 var separation_tick := 0.0
 var cached_separation := Vector2.ZERO
 var attack_visual_time := 0.0
@@ -199,7 +200,9 @@ func _physics_process(delta: float) -> void:
 	# Perception can be sampled; actor/projectile collision stays immediate.
 	# Staggered caches avoid every enemy tracing the whole canyon every frame.
 	if obstruction_tick <= 0:
-		obstruction_tick = .2 if game.mobile_optimized() else (.05 if boss else .1)
+		var period := .2 if game.mobile_optimized() else (.05 if boss else .1)
+		obstruction_tick = period if perception_started else period*(.5+separation_tick*5)
+		perception_started = true
 		cached_obstructed = false
 		for step in range(1, int(distance / 16) + 1):
 			if game.blocked(position + direction * step * 16, radius + 4):

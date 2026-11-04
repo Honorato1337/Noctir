@@ -1,9 +1,11 @@
 extends Node
 var game: Node2D
 var original: RefCounted
+var suspended := false
 const BALANCE := 1000000000000
 
 func sync() -> void:
+	if suspended: return
 	if game.developer_unlocked and original == null:
 		game.settle_run()
 		original = game.progression
@@ -25,6 +27,7 @@ func sync() -> void:
 		game.clear_container(game.bullets)
 
 func _process(_delta: float) -> void:
+	if suspended: return
 	sync()
 	if game.developer_unlocked:
 		game.progression.refill_developer()

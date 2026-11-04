@@ -10,7 +10,7 @@
 
 ## Escolhas propostas
 
-Responder com os códigos, por exemplo: `1A, 2A, 3A...`. A coluna A contém as recomendações para esta etapa. Trata-se de proposta; a implementação do tutorial e das novas estratégias de otimização aguarda as escolhas.
+Decisão recebida em 03/11/2026: **todas A aprovadas**. A coluna A define o escopo desta etapa. Resultados e limites estão em `PLAYTEST_WINDOWS_0.3.4-dev1.md`.
 
 | Nº | Decisão | A — Recomendada | B — Alternativa |
 | --- | --- | --- | --- |

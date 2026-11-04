@@ -1,0 +1,69 @@
+{
+	"cases": [
+		{
+			"cpu_p95_ms": 63.133,
+			"draw_calls_mean": 41.0,
+			"enemies_initial": 0,
+			"fps": 277.739757846898,
+			"mean_frame_ms": 3.60049280575539,
+			"mode": "campaign",
+			"p95_ms": 5.341,
+			"p99_ms": 6.865,
+			"physics_p95_ms": 0.629,
+			"sample_count": 556,
+			"static_memory_peak_mb": 62.3496913909912,
+			"viewport": "(1152.0, 720.0)"
+		},
+		{
+			"cpu_p95_ms": 63.0,
+			"draw_calls_mean": 143.971428571429,
+			"enemies_initial": 48,
+			"fps": 69.7208030442095,
+			"mean_frame_ms": 14.3429214285714,
+			"mode": "campaign",
+			"p95_ms": 20.153,
+			"p99_ms": 23.337,
+			"physics_p95_ms": 17.311,
+			"sample_count": 140,
+			"static_memory_peak_mb": 64.1807994842529,
+			"viewport": "(1152.0, 720.0)"
+		},
+		{
+			"cpu_p95_ms": 28.035,
+			"draw_calls_mean": 89.0,
+			"enemies_initial": 0,
+			"fps": 194.906639719574,
+			"mean_frame_ms": 5.13066153846154,
+			"mode": "canyon",
+			"p95_ms": 8.417,
+			"p99_ms": 28.777,
+			"physics_p95_ms": 0.535,
+			"sample_count": 390,
+			"static_memory_peak_mb": 71.1670761108398,
+			"viewport": "(1152.0, 720.0)"
+		},
+		{
+			"cpu_p95_ms": 21.308,
+			"draw_calls_mean": 192.302325581395,
+			"enemies_initial": 48,
+			"fps": 64.3892183498291,
+			"mean_frame_ms": 15.5305503875969,
+			"mode": "canyon",
+			"p95_ms": 22.985,
+			"p99_ms": 32.864,
+			"physics_p95_ms": 14.794,
+			"sample_count": 129,
+			"static_memory_peak_mb": 72.6491661071777,
+			"viewport": "(1152.0, 720.0)"
+		}
+	],
+	"cpu": "Intel(R) Core(TM) i5-1035G1 CPU @ 1.00GHz",
+	"engine": "4.7.2-stable (official)",
+	"gpu": "Intel(R) UHD Graphics",
+	"minimum_samples": 120,
+	"phase": "mesh-after",
+	"sample_seconds": 2.0,
+	"target_fps": 60,
+	"vsync": false,
+	"warmup_seconds": 1.2
+}

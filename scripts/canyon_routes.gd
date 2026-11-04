@@ -3,6 +3,7 @@ extends "res://scripts/arena_layout.gd"
 
 const Terrain = preload("res://scripts/planet_terrain.gd")
 const Colony = preload("res://scripts/mars_colony.gd")
+const DrawChunk = preload("res://scripts/canyon_draw_chunk.gd")
 # Sample smooth routes once; all collision, navigation and rendering share them.
 var PATHS: Array = []
 const ROOMS = [Rect2(2700,6990,1200,920),Rect2(1490,5030,1520,1240),Rect2(2450,3740,1800,1220),Rect2(930,2570,1040,1260),Rect2(2660,1770,1380,1060),Rect2(2460,100,1280,940),Rect2(260,4660,780,780),Rect2(5720,4060,1060,1120),Rect2(4980,630,940,840),Rect2(4090,5240,1260,1260)]
@@ -10,6 +11,9 @@ var areas: Array[PackedVector2Array] = []
 var area_bounds: Array[Rect2] = []
 const AREA_CELL_SIZE := 512.0
 var area_cells: Dictionary = {}
+const COLLISION_CELL_SIZE := 32.0
+var boundary_cells: Dictionary = {}
+var interior_cells: Dictionary = {}
 var edges: Array[Vector2] = []
 var rubble: Array[Vector2] = []
 var tile: Texture2D
@@ -31,6 +35,7 @@ func curved(points: Array) -> Array:
 	return result
 
 func add_area(polygon: PackedVector2Array) -> void:
+	interior_cells.clear()
 	areas.append(polygon)
 	var bounds := Rect2(polygon[0],Vector2.ZERO)
 	for point in polygon: bounds = bounds.expand(point)
@@ -43,6 +48,15 @@ func add_area(polygon: PackedVector2Array) -> void:
 			var key := Vector2i(x,y)
 			if not area_cells.has(key): area_cells[key] = []
 			area_cells[key].append(areas.size()-1)
+	# A cell with no polygon edge crossing has constant membership. Mark the
+	# complete bounding box of every original edge, conservatively including
+	# adjacent cells on boundaries; uncertain cells always use exact geometry.
+	for index in polygon.size():
+		var edge_bounds := Rect2(polygon[index],Vector2.ZERO).expand(polygon[(index+1)%polygon.size()]).grow(.01)
+		var edge_first := Vector2i((edge_bounds.position/COLLISION_CELL_SIZE).floor())
+		var edge_last := Vector2i((edge_bounds.end/COLLISION_CELL_SIZE).floor())
+		for x in range(edge_first.x,edge_last.x+1):
+			for y in range(edge_first.y,edge_last.y+1): boundary_cells[Vector2i(x,y)] = true
 
 func _init() -> void:
 	PATHS = [
@@ -96,15 +110,34 @@ func _init() -> void:
 			if not terrain_blocked(point,28): ore_positions.append(point)
 
 func contains(point: Vector2) -> bool:
+	var key := Vector2i((point/COLLISION_CELL_SIZE).floor())
+	if boundary_cells.has(key): return contains_exact(point)
+	if not interior_cells.has(key):
+		interior_cells[key] = contains_exact((Vector2(key)+Vector2.ONE*.5)*COLLISION_CELL_SIZE)
+	return interior_cells[key]
+
+func contains_exact(point: Vector2) -> bool:
 	for index: int in area_cells.get(Vector2i((point/AREA_CELL_SIZE).floor()),[]):
 		if area_bounds[index].has_point(point) and Geometry2D.is_point_in_polygon(point,areas[index]): return true
 	return false
 
 func terrain_blocked(point: Vector2, radius: float) -> bool:
 	if not contains(point): return true
+	if radius >= 0 and radius <= 24 and clear_interior_box(point,radius): return false
 	for index in 8:
 		if not contains(point+Vector2.from_angle(index*TAU/8)*radius): return true
 	return false
+
+func clear_interior_box(point: Vector2, radius: float) -> bool:
+	var first := Vector2i(((point-Vector2.ONE*radius)/COLLISION_CELL_SIZE).floor())
+	var last := Vector2i(((point+Vector2.ONE*radius)/COLLISION_CELL_SIZE).floor())
+	for x in range(first.x,last.x+1):
+		for y in range(first.y,last.y+1):
+			var key := Vector2i(x,y)
+			if boundary_cells.has(key): return false
+			if not interior_cells.has(key): interior_cells[key] = contains_exact((Vector2(key)+Vector2.ONE*.5)*COLLISION_CELL_SIZE)
+			if not interior_cells[key]: return false
+	return true
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -112,6 +145,7 @@ func _ready() -> void:
 	var source: Texture2D = Terrain.floor_texture()
 	if source != null: tile = ImageTexture.create_from_image(source.get_image().get_region(Rect2i(0,0,32,32)))
 	$Floor.hide()
+	build_draw_chunks()
 	colony = Colony.new()
 	add_child(colony)
 	for rect: Rect2 in colony.solid_rects():
@@ -122,6 +156,34 @@ func _ready() -> void:
 		core.color = Color.TRANSPARENT
 		$Obstacles.add_child(core)
 	queue_redraw()
+
+func build_draw_chunks() -> void:
+	var wall_parent := Node2D.new()
+	wall_parent.name = "WallChunks"
+	add_child(wall_parent)
+	var walls := {}
+	for index in range(0,edges.size(),2):
+		var key := Vector2i((((edges[index]+edges[index+1])*.5)/512).floor())
+		if not walls.has(key):
+			var chunk := DrawChunk.new()
+			chunk.position = Vector2(key)*512
+			wall_parent.add_child(chunk)
+			walls[key] = chunk
+		walls[key].segments.append(edges[index]-walls[key].position)
+		walls[key].segments.append(edges[index+1]-walls[key].position)
+	var debris_parent := Node2D.new()
+	debris_parent.name = "RubbleChunks"
+	add_child(debris_parent)
+	var batches := {}
+	for index in rubble.size():
+		var key := Vector2i((rubble[index]/512).floor())
+		if not batches.has(key):
+			var chunk := DrawChunk.new()
+			chunk.position = Vector2(key)*512
+			debris_parent.add_child(chunk)
+			batches[key] = chunk
+		batches[key].debris.append({"pos":rubble[index]-batches[key].position,"index":index})
+	for chunk in walls.values()+batches.values(): chunk.finalize()
 
 func apply_to(game: Node2D) -> void:
 	super.apply_to(game)
@@ -161,12 +223,3 @@ func _draw() -> void:
 			var uv := PackedVector2Array()
 			for point in polygon: uv.append(point/64.0)
 			draw_polygon(polygon,PackedColorArray([Color(.8,.8,.8)]),uv,tile)
-	for index in range(0,edges.size(),2):
-		draw_line(edges[index],edges[index+1],Color("721c2f"),44)
-		draw_line(edges[index],edges[index+1],Color("b23c40"),12)
-	for index in rubble.size():
-		var point := rubble[index]
-		if index%3 == 0: Terrain.draw_rubble(self,point,0,index)
-		else:
-			draw_line(point,point+Vector2(24,12),Color("4b2535"),4)
-			draw_rect(Rect2(point+Vector2(16,16),Vector2(8,4)),Color("b23c40"))
