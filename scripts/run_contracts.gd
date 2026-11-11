@@ -34,6 +34,12 @@ func reset_run() -> void:
 	save_pending = false
 	retry_clock = 0.0
 	if enabled:
+		var saved: Dictionary = game.progression.mission_progress
+		if str(saved.get("kind","")) in KINDS and not saved.get("completed",false) and int(saved.get("target",0)) > 0:
+			kind = saved.kind
+			progress = mini(int(saved.progress),int(saved.target))
+			target = saved.target
+			return
 		var goals := goals_for_route()
 		var choices: Array = goals.keys()
 		if choices.size() > 1: choices.erase(previous_kind)
@@ -63,6 +69,13 @@ func claim_reward() -> bool:
 	if not enabled or game.practice_mode or game.run_difficulty == "easy": return false
 	if kind.is_empty() or target <= 0 or progress < target or game.run_space_reward > 0:
 		return false
+	if game.run_active and is_instance_valid(game.run_rewards) and game.run_rewards.active:
+		completed = true
+		save_pending = false
+		game.run_space_reward += reward
+		game.message = "MISSÃO CONCLUÍDA / RECOMPENSA AO FINAL DA RUN"
+		game.message_time = 3
+		return true
 	var paid: int = game.progression.award_space_coins(reward, not game.smoke_mode)
 	if paid <= 0:
 		if not save_pending:
@@ -98,7 +111,8 @@ func details_text() -> String:
 
 func result_text() -> String:
 	if kind.is_empty(): return unavailable_text()
-	var outcome := "CONCLUÍDO / +1 SPACECOIN" if completed else ("PAGAMENTO PENDENTE / +0 SPACECOIN" if save_pending else "INCOMPLETO / +0 SPACECOIN")
+	var unpaid: bool = save_pending or (is_instance_valid(game.run_rewards) and int(game.run_rewards.pending.get("space_coins",0)) > 0)
+	var outcome := "PAGAMENTO PENDENTE / +0 SPACECOIN" if unpaid else ("CONCLUÍDO / +1 SPACECOIN" if completed else "INCOMPLETO / +0 SPACECOIN")
 	return "CONTRATO %s / %d/%d" % [outcome, progress, target]
 
 func status_text(compact: bool = false) -> String:
@@ -107,6 +121,7 @@ func status_text(compact: bool = false) -> String:
 	if save_pending:
 		return "CONTRATO / %d/%d / PAGAMENTO PENDENTE" % [progress, target]
 	if completed:
+		if game.run_active: return "MISSÃO CUMPRIDA / CRÉDITO NO FIM"
 		return "CONTRATO CUMPRIDO / +1 SC" if compact else "CONTRATO CUMPRIDO / +1 SPACECOIN / LIMITE DA RUN"
 	if compact:
 		var label: String = {"bosses":"MINIBOSSES/BOSSES", "superbosses":"BOSS FINAL" if game.station_expedition else "BOSSES", "survivor":"SEM MORRER"}.get(kind, "OBJETIVO")

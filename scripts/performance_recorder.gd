@@ -60,11 +60,15 @@ func _process(delta: float) -> void:
 	var now := Time.get_ticks_usec()
 	var eligible: bool = game.run_active and not game.practice_mode
 	var key := "%s:%d:%s" % [game.run_mode,game.room,str(game.experimental_mode)]
+	var zone := "superfície"
+	if game.experimental_mode and is_instance_valid(game.expedition) and game.expedition.in_dungeon(): zone = "dungeon-%d" % game.expedition.dungeons.index
+	key += ":"+zone
 	if active and (not eligible or key != room_key): flush()
 	if eligible and game.state == "playing" and not active:
 		room_key = key
 		begin_session({"version":str(ProjectSettings.get_setting("application/config/version")),"mode":"canyon" if game.experimental_mode else game.run_mode,"room":game.room,"difficulty":game.run_difficulty,"viewport":str(get_viewport().get_visible_rect().size),"gpu":RenderingServer.get_video_adapter_name(),"developer":game.developer_unlocked})
 		previous_us = now
+		metadata["zone"] = zone
 	if active and game.state == "playing" and previous_us > 0: sample_ms(float(now-previous_us)/1000)
 	previous_us = now
 	monitor_clock += delta

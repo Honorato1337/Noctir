@@ -13,6 +13,7 @@ func sync() -> void:
 		game.progression.developer_mode = true
 		game.progression.owned_weapons.assign(game.progression.Weapons.DATA.keys())
 		game.progression.owned_skins.assign(game.progression.Skins.DATA.keys())
+		game.progression.lore_documents.assign(game.loot.DOCUMENTS.keys())
 		game.progression.primary = "shotgun"
 		for key: String in game.progression.levels: game.progression.levels[key] = game.progression.max_level(key)
 		for ability: Dictionary in game.progression.ABILITIES: game.progression.abilities[ability.key] = ability.prices.size()

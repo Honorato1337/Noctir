@@ -4,9 +4,10 @@ const Weapons = preload("res://scripts/weapon_catalog.gd")
 const Art = preload("res://scripts/destination_art.gd")
 const THEME = preload("res://ui_theme.tres")
 const Portrait = preload("res://scripts/station_robot_portrait.gd")
+const Icons = preload("res://scripts/menu_visuals.gd")
 const TALES := {
-	"talk":["Meu chassi é de carga, mas minha vocação é receber visita. Senta aí: ninguém precisa ser útil o tempo todo.","Eu era o robô do refeitório. Depois da evacuação, virei dono. O aluguel é ótimo; a clientela é que preocupa.","ANDR-É diz que meu pandeiro está desafinado. Eu digo que o martelo dele também. Trabalhamos juntos há quarenta anos.","Guardei a mesa da tripulação antiga. Não por tristeza. Vai que alguém chega atrasado?","Meu manual só tinha três receitas. Aprendi a quarta esperando alguém voltar. Chamei de Mais Uma Órbita."],
-	"rumor":["Marte: os pilares ainda seguram mais que o teto. Usa como cobertura. A ferrugem não pede licença.","Netuno: se o chão acender de frio, sai dançando com o dash. Parado ninguém ganha essa.","Júpiter tem vento até onde não devia ter ar. Não luta contra tudo: usa as paredes para se orientar.","O sinal do Nexo repete sempre a mesma nota. Meu rádio responde sozinho. Desliguei a antena... continuou.","M-8 conta cada bala. ANDR-É conta cada arranhão. Eu conto quem volta. Cada um tem seu inventário."],
+	"talk":["Meu chassi é de carga, mas minha vocação é receber visita. Senta aí: ninguém precisa ser útil o tempo todo.","Eu era o robô do refeitório. Depois da evacuação, virei dono. O aluguel é ótimo; a clientela é que preocupa.","M-8 achou uma gravação nossa de amanhã. Disse pra eu deixar o copo no mesmo lugar.","Guardei a mesa da tripulação antiga. Não por tristeza. Vai que alguém chega atrasado?","Meu manual só tinha três receitas. Aprendi a quarta esperando alguém voltar. Chamei de Mais Uma Órbita."],
+	"rumor":["Marte: os pilares ainda seguram mais que o teto. Usa como cobertura. A ferrugem não pede licença.","Netuno: se o chão acender de frio, sai dançando com o dash. Parado ninguém ganha essa.","Júpiter tem vento até onde não devia ter ar. Não luta contra tudo: usa as paredes para se orientar.","O sinal do Nexo repete sempre a mesma nota. Meu rádio responde sozinho. Desliguei a antena... continuou.","M-8 conta cada arranhão nas armas. Eu conto quem volta. Cada um tem seu inventário."],
 	"toast":["Um brinde a quem volta. Sem pressa de terminar o copo; lá fora já tem relógio demais.","Espuma sintética, copo limpo e companhia. Pela engenharia, isso já é um milagre.","Bati três vezes no balcão. Superstição? Não, sensor de pressão defeituoso. Mas dá sorte também."]
 }
 
@@ -26,6 +27,8 @@ static func button(box: Node, text: String, callback: Callable, name: String = "
 	node.text = text
 	node.custom_minimum_size.y = 44
 	node.add_theme_font_size_override("font_size",20)
+	var symbol := str(Icons.ACTION_ICONS.get(name,""))
+	if not symbol.is_empty(): Icons.decorate(node,symbol)
 	node.pressed.connect(callback)
 	box.add_child(node)
 	return node
@@ -48,13 +51,17 @@ static func screen(game: Node2D, state: String, title: String, subtitle: String,
 	for edge in ["left","right"]: margin.add_theme_constant_override("margin_"+edge,36)
 	for edge in ["top","bottom"]: margin.add_theme_constant_override("margin_"+edge,18)
 	root.add_child(margin)
-	var box := VBoxContainer.new()
+	var box := card(margin,Color("8bd7ca"))
 	box.add_theme_constant_override("separation",10)
-	margin.add_child(box)
-	label(box,title,30,Color("8bd7ca"))
-	label(box,subtitle,20,Color("9daebe"))
-	var wallet := label(box,"%s COINS  /  %s SPACECOIN" % [game.progression.currency_text("coins"),game.progression.currency_text("space_coins")],18,Color("ddbd86"))
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation",12)
+	box.add_child(header)
+	label(header,title,28,Color("8bd7ca"))
+	var wallet := label(header,"%s COINS  /  %s SC" % [game.progression.currency_text("coins"),game.progression.currency_text("space_coins")],16,Color("ddbd86"))
+	wallet.autowrap_mode = TextServer.AUTOWRAP_OFF
+	wallet.size_flags_horizontal = Control.SIZE_SHRINK_END
 	wallet.name = "ServiceWallet"
+	if not subtitle.is_empty(): label(box,subtitle,18,Color("9daebe"))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -64,7 +71,8 @@ static func screen(game: Node2D, state: String, title: String, subtitle: String,
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation",12)
 	scroll.add_child(content)
-	button(box,"VOLTAR À ESTAÇÃO",back,"BackButton").grab_focus()
+	var back_button := button(box,"VOLTAR À ESTAÇÃO",back,"BackButton")
+	back_button.grab_focus()
 	return content
 
 static func card(parent: Node, color: Color) -> VBoxContainer:
@@ -103,59 +111,133 @@ static func character_card(parent: Node, kind: int, color: Color) -> VBoxContain
 	row.add_child(words)
 	return words
 
-static func destinations(game: Node2D) -> void:
-	var content := screen(game,"destinations","CARTA DE NAVEGAÇÃO","01 / DESTINO     →     02 / DIFICULDADE     →     EMBARQUE",game.show_station)
+static func launch_modes(game: Node2D) -> void:
+	var content := screen(game,"launch_modes","DOCA / EMBARQUE","Escolha o modo da próxima run.",game.show_station)
 	var grid := GridContainer.new()
-	grid.columns = 4
-	grid.add_theme_constant_override("h_separation",14)
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation",16)
 	content.add_child(grid)
+	var classic := card(grid,Color("85c9db"))
+	label(classic,"CLÁSSICO",26,Color("85c9db"))
+	label(classic,"Campanha de arenas. Começa em Marte.",18)
+	button(classic,"ESCOLHER DIFICULDADE",game.choose_launch_mode.bind("classic"),"ClassicMode").grab_focus()
+	var experimental := card(grid,Color("ffaa8e"))
+	label(experimental,"EXPERIMENTAL",26,Color("ffaa8e"))
+	label(experimental,"Canyon aberto, ninhos e dungeons.",18)
+	button(experimental,"VER PLANETAS",game.choose_launch_mode.bind("experimental"),"ExperimentalMode")
+
+static func destinations(game: Node2D) -> void:
+	var content := screen(game,"destinations","EXPERIMENTAL / PLANETAS","Escolha o planeta da próxima expedição.",func(): launch_modes(game))
+	game.panel.find_child("BackButton",true,false).text = "VOLTAR AOS MODOS"
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation",14)
+	grid.add_theme_constant_override("v_separation",14)
+	content.add_child(grid)
+	grid.resized.connect(func(): grid.columns = 4 if grid.size.x >= 824 else 2)
 	for i in 4:
 		var planet: Dictionary = game.Planets.DATA[i]
 		var box := card(grid,planet.accent)
-		box.get_parent().custom_minimum_size.x = 246
-		label(box,"0%d / %s" % [i+1,planet.name],24,planet.accent)
+		box.get_parent().custom_minimum_size.x = 190
+		label(box,planet.name,24,planet.accent)
 		var image := TextureRect.new()
 		image.texture = Art.portrait(i)
-		image.custom_minimum_size = Vector2(0,158)
+		image.custom_minimum_size = Vector2(0,132)
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		if i != 0: image.modulate = Color(.62,.65,.72)
 		box.add_child(image)
-		label(box,planet.subtitle,20)
-		var info := label(box,["Ruínas e crateras.\nUse a cobertura.","Geada e ventos.\nLeia os sinais no chão.","Plataformas e tormentas.\nControle seu espaço.","Convergência alienígena.\nConfronto final."][i],20,Color("9daebe"))
-		info.custom_minimum_size.y = 78
-		info.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		button(box,"DEFINIR ROTA",game.choose_destination.bind(i),"Destination%d" % i)
-	label(content,"Cada rota termina com o retorno à estação. A dificuldade define o risco e os Coins recebidos.",20)
-	button(content,"PLUTÃO / SOBREVIVÊNCIA INFINITA",game.choose_destination.bind(4),"SurvivalDestination")
-	button(content,"MARTE EXPERIMENTAL / NINHO + COMUNICADOR / SEM RECOMPENSA PERMANENTE",game.start_run.bind(false,0,"medium","campaign",-1,true),"ExperimentalMars")
+		var action := button(box,"ESCOLHER" if i == 0 else "BLOQUEADO",game.choose_destination.bind(i),"Destination%d" % i)
+		action.disabled = i != 0
 	game.panel.find_child("Destination0",true,false).grab_focus()
 
 static func arsenal(game: Node2D, maintenance: bool = false) -> void:
 	var content := screen(game,"station_workshop" if maintenance else "station_arsenal","OFICINA / ARMAS" if maintenance else "ARSENAL","Selecione um slot para escolher o equipamento.",game.show_station)
+	if not maintenance:
+		button(content,"FALAR COM M-8",func(): armorer(game),"ArmorerTalkButton")
 	var board := preload("res://scripts/arsenal_panel.gd").new()
 	board.game = game
 	board.maintenance = maintenance
 	content.add_child(board)
 static func workshop(game: Node2D) -> void:
-	var content := screen(game,"station_workshop","ANDR-É / A ÚLTIMA FORJA","FERREIRO AUTÔNOMO  •  UNIDADE DE MANUTENÇÃO 04",game.show_station)
-	var box := character_card(content,0,Color("8dc7ad"))
-	var tales := ["Não confunda ferrugem com fraqueza. Essa estação já sobreviveu a três donos. Eu, a quatro.","Minha barba? Cabos de cobre. Sobrou da primeira antena que consertei. Ferro também guarda lembrança.","ZÉ-K diz que eu trabalho demais. Digo que ele conversa demais. Mas se o rádio dele para, eu venho ver.","O primeiro traje que reparei voltou vazio. Desde então, aperto cada parafuso duas vezes. Volte inteiro."]
-	label(box,tales[game.rng.randi_range(0,tales.size()-1)],26)
-	label(box,"Ele apoia o martelo na bigorna. O ruído da forja diminui para ouvir você.",20,Color("9daebe"))
-	button(content,"PERSONAGEM / ATRIBUTOS, HABILIDADES E PRESTÍGIO",game.open_character_workshop,"CharacterWorkshop")
-	button(content,"EQUIPAMENTOS / CALIBRAR ARMAS",game.open_equipment_workshop,"EquipmentWorkshop")
+	var content := screen(game,"station_workshop","BANCADA / MELHORIAS","Prepare a próxima expedição.",game.show_station)
+	var rows := GridContainer.new()
+	rows.columns = 2
+	rows.add_theme_constant_override("h_separation",16)
+	rows.add_theme_constant_override("v_separation",16)
+	content.add_child(rows)
+	var expedition := card(rows,Color("ffaa8e"))
+	label(expedition,"EXPEDIÇÃO",24,Color("ffaa8e"))
+	label(expedition,"Módulos de Marte Experimental, armaduras e equipamentos.",18)
+	button(expedition,"ABRIR DIAGRAMAS",func(): preload("res://scripts/fabrication_panel.gd").open(game,"mars_dampener"),"FabricationButton")
+	var pilot := card(rows,Color("8bd7ca"))
+	label(pilot,"ASTRONAUTA",24,Color("8bd7ca"))
+	label(pilot,"Atributos iniciais, habilidades, aparência e prestígio.",18)
+	button(pilot,"MELHORAR TRAJE",game.open_character_workshop,"CharacterWorkshop")
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation",16)
+	content.add_child(actions)
+	button(actions,"CALIBRAR ARMAS",game.open_equipment_workshop,"EquipmentWorkshop").size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button(actions,"CONSULTAR ACERVO",func(): archive(game),"ArchiveButton").size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 static func bar(game: Node2D) -> void:
-	var content := screen(game,"station_bar","ZÉ-K / BAR DO ÚLTIMO TURNO","MÓDULO DE HOSPITALIDADE  •  BOM HUMOR INSTALADO POR CONTA PRÓPRIA",game.show_station)
-	var box := character_card(content,2,Color("e6b577"))
-	label(box,"Um chapéu amassado, juntas de metal e um pandeiro preso ao braço. O rádio toca baixo. ZÉ-K limpa um copo que já estava limpo.",22,Color("aab9c9"))
-	var story := label(box,"Chega mais, viajante. Aqui a única contagem regressiva é a da cafeteira. E ela quebrou.",28,Color("e6c997"))
-	story.name = "BarStory"
-	story.custom_minimum_size.y = 130
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation",12)
-	content.add_child(row)
-	for spec in [["PUXAR CONVERSA","talk"],["OUVIR UM RUMOR","rumor"],["FAZER UM BRINDE","toast"]]:
-		var b := button(row,spec[0],game.bartender_story.bind(spec[1]),spec[1].capitalize()+"Button")
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label(content,"Sem custo, sem bônus obrigatório. Só um lugar para ficar um pouco.",20,Color("9daebe"))
+	conversation(game,false)
+
+static func armorer(game: Node2D) -> void:
+	conversation(game,true)
+
+static func conversation(game: Node2D, is_armorer: bool) -> void:
+	game.close_panel()
+	game.state = "station_arsenal" if is_armorer else "station_bar"
+	var dialogue := preload("res://scripts/station_dialogue.gd").new()
+	dialogue.game = game
+	dialogue.is_armorer = is_armorer
+	game.panel = dialogue
+	game.get_node("UI/ScreenHost").add_child(dialogue)
+
+static func archive(game: Node2D) -> void:
+	var content := screen(game,"station_archive","ACERVO","",game.show_station)
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation",8)
+	content.add_child(tabs)
+	var catalog = load("res://scripts/menu_inspector.gd").new()
+	catalog.name = "ArchiveCatalog"
+	content.add_child(catalog)
+	catalog.detail.name = "ArchiveDocument"
+	var group := ButtonGroup.new()
+	for section in ["RECURSOS","DIAGRAMAS","DOCUMENTOS"]:
+		var tab := button(tabs,section,func(): load_archive_section(game,catalog,section),section.capitalize()+"Tab")
+		tab.toggle_mode = true
+		tab.button_group = group
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab.button_pressed = section == "RECURSOS"
+	var mission: Dictionary = game.progression.mission_progress
+	if not str(mission.get("kind","")).is_empty():
+		label(content,"MISSÃO  ·  %s  %d/%d" % ["CONCLUÍDA" if mission.get("completed",false) else "EM CURSO",mission.get("progress",0),mission.get("target",0)],16,Color("9daebe"))
+	load_archive_section(game,catalog,"RECURSOS")
+
+static func load_archive_section(game: Node2D, catalog: Control, section: String) -> void:
+	var entries: Array[Dictionary] = []
+	var resources = preload("res://scripts/resource_catalog.gd")
+	var recipes = preload("res://scripts/fabrication.gd")
+	match section:
+		"RECURSOS":
+			for key: String in resources.NAMES:
+				var count: int = game.progression.materials.get(key,0)
+				var total := "∞" if game.developer_unlocked else str(count)
+				var origin := "Encontrado em depósitos." if key not in ["scrap","biomass"] else "Recuperado de inimigos e dungeons."
+				entries.append({"key":key,"title":resources.NAMES[key],"icon":resources.icon(key),"state":total,"detail":origin,"summary":"NO ACERVO  "+total})
+		"DIAGRAMAS":
+			for key: String in game.progression.blueprints:
+				if not recipes.recipes().has(key): continue
+				var data: Dictionary = recipes.recipes()[key]
+				entries.append({"key":key,"title":data.name,"icon":recipes.icon(key),"detail":data.effect,
+					"state":"CONCLUÍDO" if recipes.complete(game.progression,key) else "RECUPERADO",
+					"action":"ABRIR NA BANCADA","callback":func(): load("res://scripts/fabrication_panel.gd").open(game,key)})
+		"DOCUMENTOS":
+			for key: String in game.progression.lore_documents:
+				if not game.loot.DOCUMENTS.has(key): continue
+				var record: String = game.loot.DOCUMENTS[key]
+				var parts := record.split(": ",true,1)
+				entries.append({"key":key,"title":parts[0],"icon":Icons.icon("file"),"detail":parts[1] if parts.size() > 1 else record})
+	catalog.set_items(entries,"Explore as expedições para preencher esta seção.")

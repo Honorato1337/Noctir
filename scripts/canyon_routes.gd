@@ -16,6 +16,7 @@ var boundary_cells: Dictionary = {}
 var interior_cells: Dictionary = {}
 var edges: Array[Vector2] = []
 var rubble: Array[Vector2] = []
+var mesa_relics: Array[Dictionary] = []
 var tile: Texture2D
 var colony: Node2D
 var ore_positions: Array[Vector2] = []
@@ -27,7 +28,7 @@ func curved(points: Array) -> Array:
 		var b: Vector2 = points[segment+1]
 		var c: Vector2 = points[segment+2]
 		var d: Vector2 = points[segment+3]
-		var samples := maxi(8,ceili((a.distance_to(b)+b.distance_to(c)+c.distance_to(d))/96))
+		var samples := maxi(12,ceili((a.distance_to(b)+b.distance_to(c)+c.distance_to(d))/48))
 		for step in samples:
 			var t := float(step)/samples
 			result.append(a.bezier_interpolate(b,c,d,t).snapped(Vector2(4,4)))
@@ -70,9 +71,9 @@ func _init() -> void:
 		for polygon in Geometry2D.offset_polyline(PackedVector2Array(PATHS[index]),[325,290,275,215,215,225][index],Geometry2D.JOIN_ROUND,Geometry2D.END_ROUND): add_area(polygon)
 	for room: Rect2 in ROOMS:
 		var polygon := PackedVector2Array()
-		for index in 32:
-			var angle := index*TAU/32
-			var variation := 1+.06*sin(index*1.7+room.position.x)
+		for index in 64:
+			var angle := index*TAU/64
+			var variation := 1+.025*sin(index*1.7+room.position.x)
 			polygon.append((room.get_center()+Vector2(cos(angle),sin(angle))*room.size*.5*variation).snapped(Vector2(4,4)))
 		add_area(polygon)
 	# Cache only exposed edge segments: overlapping corridors remain seamless.
@@ -80,15 +81,16 @@ func _init() -> void:
 		for index in polygon.size():
 			var a := polygon[index]
 			var b := polygon[(index+1)%polygon.size()]
-			var count := maxi(1,ceili(a.distance_to(b)/48))
+			var count := maxi(1,ceili(a.distance_to(b)/16))
 			for step in count:
 				var first := a.lerp(b,float(step)/count)
 				var last := a.lerp(b,float(step+1)/count)
 				var normal := (last-first).normalized().orthogonal()
 				var midpoint := (first+last)*.5
 				if contains(midpoint+normal*6) != contains(midpoint-normal*6):
-					edges.append(first.snapped(Vector2(4,4)))
-					edges.append(last.snapped(Vector2(4,4)))
+					edges.append(first.snapped(Vector2(2,2)))
+					edges.append(last.snapped(Vector2(2,2)))
+	build_mesa_relics()
 	for y in range(96,8000,96):
 		for x in range(0,6900,96):
 			var point := Vector2(x+posmod(x*7+y*3,91),y+posmod(x*3+y,77))
@@ -120,6 +122,28 @@ func contains_exact(point: Vector2) -> bool:
 	for index: int in area_cells.get(Vector2i((point/AREA_CELL_SIZE).floor()),[]):
 		if area_bounds[index].has_point(point) and Geometry2D.is_point_in_polygon(point,areas[index]): return true
 	return false
+
+func build_mesa_relics() -> void:
+	# Locate a few old survey and transport remains on the mesa above the canyon.
+	# Their positions come from the actual smoothed cliff edge, so they stay outside
+	# the playable route if the layout is adjusted later.
+	var spacing := maxi(2,edges.size()/180)
+	for edge_index in range(0,edges.size(),spacing):
+		var first: Vector2 = edges[edge_index]
+		var last: Vector2 = edges[edge_index+1]
+		var tangent := (last-first).normalized()
+		if tangent.is_zero_approx(): continue
+		var normal := tangent.orthogonal()
+		var midpoint := (first+last)*.5
+		var outward := normal if not contains(midpoint+normal*12) else -normal
+		var at := (midpoint+outward*190).snapped(Vector2(4,4))
+		if Rect2(-300,-300,7600,8600).has_point(at) == false or contains(at): continue
+		var crowded := false
+		for relic in mesa_relics:
+			if relic.position.distance_squared_to(at) < 1050.0*1050.0: crowded = true; break
+		if crowded: continue
+		mesa_relics.append({"position":at,"kind":posmod(mesa_relics.size(),4),"angle":tangent.angle()})
+		if mesa_relics.size() >= 8: return
 
 func terrain_blocked(point: Vector2, radius: float) -> bool:
 	if not contains(point): return true
@@ -184,6 +208,15 @@ func build_draw_chunks() -> void:
 			batches[key] = chunk
 		batches[key].debris.append({"pos":rubble[index]-batches[key].position,"index":index})
 	for chunk in walls.values()+batches.values(): chunk.finalize()
+	var relic_parent := Node2D.new()
+	relic_parent.name = "MesaRemains"
+	add_child(relic_parent)
+	for relic in mesa_relics:
+		var prop = preload("res://scripts/canyon_remnant.gd").new()
+		prop.position = relic.position
+		prop.rotation = relic.angle
+		prop.kind = relic.kind
+		relic_parent.add_child(prop)
 
 func apply_to(game: Node2D) -> void:
 	super.apply_to(game)
@@ -216,7 +249,15 @@ func nearest_open(point: Vector2, grid: AStarGrid2D) -> Vector2i:
 	return super.nearest_open(point,grid)
 
 func _draw() -> void:
-	draw_rect(Rect2(-4096,-4096,16384,16384),Color("12173d"))
+	draw_rect(Rect2(-4096,-4096,16384,16384),Color("2b1829"))
+	if tile != null:
+		draw_texture_rect(tile,Rect2(-4096,-4096,16384,16384),true,Color(.72,.72,.72,1))
+	# Exposed plateau around the ravine: nested, rounded strata make the area
+	# outside the cliff read as a higher mesa instead of empty space.
+	for layer in [{"distance":780.0,"color":Color("2b1829")},{"distance":480.0,"color":Color("3c1e2d")},{"distance":240.0,"color":Color("4b2535")}]:
+		for polygon in areas:
+			for shelf in Geometry2D.offset_polygon(polygon,layer.distance,Geometry2D.JOIN_ROUND):
+				draw_colored_polygon(shelf,layer.color)
 	for polygon in areas:
 		draw_colored_polygon(polygon,Color("351c2a"))
 		if tile != null:

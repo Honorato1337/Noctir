@@ -16,13 +16,13 @@ func run() -> void:
 	root.add_child(game)
 	game.set_physics_process(false)
 	game.progression.save_path = TEST_PATH
+	game.preferences.tutorial_offer_seen = true
 	var contracts = game.contracts
 	for destination in 4:
 		game.show_station()
-		game.open_station_service("launch")
-		game.choose_destination(destination)
+		game.progression.mission_progress.clear()
 		game.smoke_mode = false
-		game.launch_station_expedition("medium")
+		game.start_run(false,destination*4,"medium","campaign",mini(destination*4+3,game.total_rooms()-1))
 		game.smoke_mode = true
 		game.player.set_physics_process(false)
 		check(contracts.target == (1 if destination == 3 or contracts.kind == "superbosses" else 4), "launch draws an attainable contract before the first arena")
@@ -42,11 +42,13 @@ func run() -> void:
 		contracts.reset_run()
 		check(game.station_expedition and contracts.target <= (1 if destination == 3 else 4), "restart retains route context before drawing its contract")
 
+	game.show_station(); game.progression.mission_progress.clear()
 	game.start_run()
 	game.player.set_physics_process(false)
 	contracts.enabled = true
 	contracts.reset_run()
 	check(contracts.target == contracts.GOALS[contracts.kind], "full campaign retains original goals")
+	game.show_station(); game.progression.mission_progress.clear()
 	game.start_run(false, 0, "medium", "endless")
 	game.player.set_physics_process(false)
 	contracts.enabled = true
@@ -70,18 +72,15 @@ func run() -> void:
 	var balance: int = game.progression.space_coins
 	game.smoke_mode = false
 	contracts.record("superboss")
-	check(contracts.save_pending and not contracts.completed and game.run_space_reward == 0 and game.progression.space_coins == balance, "failed save never reports or retains an unpaid currency credit")
+	check(contracts.completed and game.run_space_reward == 1 and game.progression.space_coins == balance, "completion stages SpaceCoin without attempting a mid-run save")
 	contracts.record("death")
 	check(contracts.progress == 1, "earned but unpaid contract survives subsequent death")
-	game.start_run()
-	check(contracts.save_pending and contracts.progress == 1, "new run cannot discard an unpaid completed objective")
-	game.smoke_mode = true
 	game.finish(false, "Teste de pagamento pendente")
+	check(not game.run_rewards.pending.is_empty() and game.progression.space_coins == balance, "failed final save retains the complete unpaid receipt")
 	check(game.panel.find_child("RewardValue", true, false).text.contains("PAGAMENTO PENDENTE / +0 SPACECOIN"), "final report never presents a failed payment as paid")
 	game.smoke_mode = false
 	game.progression.save_path = TEST_PATH
-	contracts._process(2.1)
-	check(contracts.completed, "pending payment retries automatically after storage recovers")
+	check(game.retry_profile_save() and contracts.completed, "pending payment retries after storage recovers")
 	check(contracts.completed and not contracts.save_pending and game.run_space_reward == 1 and game.progression.space_coins == balance + 1, "successful retry grants exactly one currency unit")
 	check(contracts.claim_reward() and game.progression.space_coins == balance + 1, "repeated claim cannot duplicate payment")
 	var restored = load("res://scripts/progression.gd").new()
@@ -94,7 +93,8 @@ func run() -> void:
 	game.player.set_physics_process(false)
 	check(contracts.kind.is_empty() and contracts.status_text().contains("FÁCIL"), "easy explains why no contract is offered")
 	game.pause_run()
-	check(game.panel.find_child("Description", true, false).text.contains("FÁCIL"), "pause explains unavailable contract")
+	var pause_contract: Label = game.panel.find_child("PauseList", true, false).get_child(0).get_child(1)
+	check(pause_contract.text.contains("FÁCIL"), "pause shows why no contract is available in its summary list")
 	game.queue_free()
 	await process_frame
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_PATH))

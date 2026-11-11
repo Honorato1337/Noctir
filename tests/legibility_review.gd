@@ -45,7 +45,7 @@ func run() -> void:
 		var station_fit := true
 		for button: Button in game.station.ui.find_children("*","Button",true,false):
 			if button.visible: station_fit = station_fit and fits(button)
-		check(station_fit,"station service shortcuts fit resolution "+str(resolution))
+		check(station_fit,"visible station controls fit resolution "+str(resolution))
 		if resolution == 1: await capture("station")
 		game.open_station_service("shop")
 		var arsenal = game.panel.find_child("ArsenalPanel",true,false)

@@ -3,6 +3,7 @@ extends Node2D
 const Names = preload("res://scripts/enemy_names.gd")
 
 var visual_tick := 0.0
+var mars_only := false
 var obstruction_tick := 0.0
 var cached_obstructed := false
 var perception_started := false
@@ -63,7 +64,7 @@ func _ready() -> void:
 	update_visual()
 
 func _process(_delta: float) -> void:
-	if is_instance_valid(game) and game.mobile_optimized():
+	if is_instance_valid(game) and (game.mobile_optimized() or (kind == 0 and not boss and not god)):
 		visual_tick += _delta
 		if visual_tick < 1.0/30: return
 		visual_tick = 0
@@ -72,6 +73,23 @@ func _process(_delta: float) -> void:
 func update_visual() -> void:
 	# Transform only artwork; movement, warnings and collision keep world axes.
 	var pulse := sin(age*7)
+	if kind == 0 and not boss and not god:
+		if not mars_only:
+			mars_only = true
+			for sprite in [mars_boss_visual,mars_super_visual,neptune_visual,neptune_boss_visual,neptune_super_visual,jupiter_visual,jupiter_boss_visual,jupiter_super_visual,final_visual]:
+				sprite.hide()
+				sprite.pause()
+			mars_visual.show()
+		mars_visual.scale = Vector2(2*(1+.07*pulse),2*(1-.07*pulse))
+		mars_visual.position.y = -absf(pulse)*3
+		if is_instance_valid(game) and is_instance_valid(game.player):
+			mars_visual.flip_h = game.player.position.x < position.x
+			mars_visual.modulate = Color(2,2,2) if hit_flash > 0 else Color.WHITE
+			if game.state == "playing":
+				if not mars_visual.is_playing(): mars_visual.play(&"walk")
+			else: mars_visual.pause()
+		return
+	mars_only = false
 	mars_visual.scale = Vector2(2*(1+.07*pulse),2*(1-.07*pulse))
 	mars_visual.position.y = -absf(pulse)*3
 	mars_boss_visual.rotation = sin(age*3)*.04
@@ -315,7 +333,7 @@ func hurt(amount: float) -> void:
 		game.score += 1000 if superboss else (500 if boss else 50)
 		game.play_sfx("bomb" if boss else "enemy_down", position)
 		game.burst(position, game.planet().enemy)
-		game.loot.enemy_died(position, boss)
+		game.loot.enemy_died(position, boss, superboss)
 		game.fx.explosion(position, game.planet().enemy, 100 if boss else 22)
 		queue_free()
 

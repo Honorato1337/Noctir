@@ -145,7 +145,7 @@ func run() -> void:
 	for drop in game.loot.drops:
 		if drop.type == "coin":
 			coin_drops += 1
-		else:
+		elif game.loot.ITEMS.has(drop.type):
 			item_drops += 1
 	check(coin_drops >= 1000 and coin_drops <= 1200 and item_drops >= 20 and item_drops <= 90, "seeded sample gives improved coin drops and rare consumables")
 	game.loot.collect_remaining()

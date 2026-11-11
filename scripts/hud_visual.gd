@@ -29,7 +29,7 @@ var style_cache: Dictionary = {}
 func panel_style(accent: Color = Color("45556c")) -> StyleBoxFlat:
 	if style_cache.has(accent): return style_cache[accent]
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("111b2aed")
+	style.bg_color = Color("141f2eed")
 	style.border_color = accent
 	style.set_border_width_all(1)
 	style.content_margin_left = 14
@@ -252,6 +252,8 @@ func update_game(current_game: Node2D) -> void:
 		objective.text = "TREINO  %d / 6" % mini(6,game.training.step+1)
 	elif game.experimental_mode and is_instance_valid(game.expedition):
 		objective.text = "NINHOS  %d / 7" % game.expedition.required_destroyed
+		if game.expedition.in_dungeon(): objective.text = "DUNGEON / GUARDIÃO"
+		elif not game.expedition.boss_started: objective.text += " / PRESSÃO %d" % game.expedition.director.pressure
 		if game.expedition.boss_started: objective.text = "BOSS FINAL"
 		elif game.expedition.gate_open: objective.text = "PASSAGEM LIBERADA"
 	elif game.run_mode == "endless": objective.text = "HORDA  %d" % game.survival.wave

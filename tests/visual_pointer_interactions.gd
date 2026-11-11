@@ -32,14 +32,25 @@ func run() -> void:
 	check(game.state == "station","real mouse click enters station from illustrated menu")
 	if game.state != "station": game.queue_free(); quit(1); return
 	game.player.set_physics_process(false)
-	for pair in [["F2","station_arsenal"],["F3","station_workshop"],["F4","station_bar"],["F1","destinations"]]:
-		var shortcut: Button
-		for button: Button in game.station.ui.find_children("*","Button",true,false):
-			if button.text.begins_with(pair[0]): shortcut = button; break
-		if shortcut == null: check(false,"station shortcut exists: "+pair[0]); continue
-		await click(shortcut)
-		check(game.state == pair[1],"real mouse opens station service "+pair[0])
+	for key in [KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F5]:
+		var event := InputEventKey.new()
+		event.keycode = key
+		event.pressed = true
+		Input.parse_input_event(event)
+		event = event.duplicate()
+		event.pressed = false
+		Input.parse_input_event(event)
+	Input.flush_buffered_events()
+	await frames()
+	check(game.state == "station","F1–F5 do not open services remotely")
+	var service_states := {"shop":"station_arsenal","upgrades":"station_workshop","bar":"station_bar","archive":"station_archive","launch":"launch_modes"}
+	for service in game.station.SERVICES:
+		game.player.position = service.at
+		await frames()
+		await click(game.station.use_button)
+		check(game.state == service_states[service.id],"real mouse opens nearby service "+service.id)
 		if game.state == "station_arsenal":
+			await click(game.panel.find_child("OpenEquipmentButton",true,false))
 			var arsenal = game.panel.find_child("ArsenalPanel",true,false)
 			arsenal.select_slot("sidearm")
 			var old: String = game.progression.sidearm

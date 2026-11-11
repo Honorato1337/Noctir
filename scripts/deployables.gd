@@ -37,7 +37,8 @@ func place() -> bool:
 		game.message_time = 2
 		return false
 	var kind := inventory
-	placed.append({"kind": kind, "pos": game.player.position, "life": DATA[kind].life, "age": 0.0, "cooldown": .65 if kind == "mine" else .15, "damage": game.player.shot_damage(), "aim": Vector2.RIGHT})
+	var duration: float = DATA[kind].life * game.progression.device_duration_factor(game.progression.levels.device_life)
+	placed.append({"kind": kind, "pos": game.player.position, "life": duration, "age": 0.0, "cooldown": .65 if kind == "mine" else .15, "damage": game.player.shot_damage(), "aim": Vector2.RIGHT})
 	inventory = ""
 	game.fx.sparks(game.player.position, DATA[kind].color, 16, 80)
 	game.play_sfx("item_pickup", game.player.position)
@@ -126,6 +127,16 @@ func _draw() -> void:
 		VisualCategory.draw_marker(self,at,device.kind,true)
 		# Installed devices retain the same silhouette as their inventory icon.
 		VisualCategory.draw_icon(self,game.loot.ICONS[device.kind],at,64)
+		var frame := int(float(device.age)*6)%4
+		if float(device.age) < .3:
+			draw_arc(at+Vector2(0,12),20+device.age*40,0,TAU,12,Color("ffaa6e"),2)
+		if device.kind == "mine":
+			draw_rect(Rect2(at+Vector2(-3,-6-frame%2*2),Vector2(6,4)),Color("ffaa6e") if frame < 2 else Color("b23c40"))
+		elif device.kind == "turret":
+			draw_line(at+Vector2(0,-8),at+device.aim*24+Vector2(0,-8),Color("6b74b2"),6)
+			draw_rect(Rect2(at+Vector2(-8,9),Vector2(4+frame*3,3)),Color("53a1ad"))
+		else:
+			draw_line(at+Vector2(0,-20),at+Vector2(-8+frame*6,-30),Color("78fae6"),3)
 		if device.kind == "turret":
 			# A small aiming indicator supplements the recognizable fixed body.
 			draw_line(at + device.aim * 26,at + device.aim * 34,VisualCategory.EQUIPMENT,3)

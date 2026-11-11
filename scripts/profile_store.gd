@@ -1,6 +1,6 @@
 extends RefCounted
 
-const VERSION := 1
+const VERSION := 2
 var temporary := false
 var notice := ""
 var recovery_source := ""
@@ -14,7 +14,7 @@ func inspect(path: String) -> Dictionary:
 	if typeof(version) != TYPE_INT or version < 0: return {"error":ERR_FILE_CORRUPT}
 	if version > VERSION: return {"error":ERR_UNAVAILABLE, "future":true}
 	if not config.has_section_key("wallet", "coins"): return {"error":ERR_FILE_CORRUPT}
-	if version == VERSION:
+	if version >= 1:
 		var checksum: Variant = config.get_value("meta", "checksum", "")
 		config.erase_section_key("meta", "checksum")
 		if not checksum is String or checksum.is_empty() or config.encode_to_text().sha256_text() != checksum:

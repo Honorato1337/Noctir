@@ -47,7 +47,7 @@ func _draw() -> void:
 	if game.travel_kind == "rover": draw_rover_trip(progress)
 	else: draw_rocket_trip(progress)
 	draw_rect(Rect2(0,48,size.x,124),Color(0.025,0.035,0.07,0.93))
-	centered("TRAVESSIA DE " + game.planet().name if game.travel_kind == "rover" else "VIAGEM INTERPLANETÁRIA",102,32,Color("c1d9f2"))
+	centered("TRAVESSIA DE " + game.planet().name if game.travel_kind == "rover" else "EM ÓRBITA",102,32,Color("8bd7ca"))
 	var destination: int = mini(game.room+1,game.total_rooms()-1)
 	var route: String = "ROVER / ARENA %02d > %02d" % [game.room+1,destination+1]
 	if game.travel_kind == "rocket":
@@ -57,7 +57,7 @@ func _draw() -> void:
 	var bar := Rect2(Vector2(size.x*0.5-200,size.y-110),Vector2(400,8))
 	draw_rect(Rect2(bar.position-Vector2(12,12),Vector2(424,78)),Color(0.025,0.035,0.07,0.95))
 	draw_rect(bar,Color("12173d"))
-	draw_rect(Rect2(bar.position,Vector2(floorf(bar.size.x*progress/4)*4,bar.size.y)),Color("909edd"))
+	draw_rect(Rect2(bar.position,Vector2(floorf(bar.size.x*progress/4)*4,bar.size.y)),Color("8bd7ca"))
 	centered("PERCURSO TERRESTRE" if game.travel_kind == "rover" else "TRANSFERÊNCIA ORBITAL",size.y-64,22,Color("c1d9f2"))
 
 func rocket_position(progress: float) -> Vector2:

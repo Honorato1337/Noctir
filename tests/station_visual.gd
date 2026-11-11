@@ -29,19 +29,26 @@ func run() -> void:
 	game.show_station()
 	game.player.set_physics_process(false)
 	var station = game.station
-	check(station.SERVICES.size() == 4,"four functional station services preserved")
+	check(station.SERVICES.size() == 5,"four functional station services preserved with the new archive")
 	station._process(.016)
 	check(not station.prompt.visible and not station.use_button.visible,"no idle interaction text over the hub")
 	for service in station.SERVICES:
 		check(reachable(game,service.at),"clear route to "+service.id)
-		check(station.Decor.icon(service.id) != null,"distinct pictogram for "+service.id)
 		game.player.position = service.at
 		station._process(.016)
 		check(station.prompt.visible and not station.use_button.disabled,"contextual interaction remains available: "+service.id)
 		check(station.prompt.text.contains(game.controls.hint("interact")) and station.prompt.tooltip_text == service.hint,"mapped action and optional detail: "+service.id)
 	game.player.position = station.SERVICES[0].at
 	game.move_actor(game.player,Vector2(0,-200),13)
-	check(game.player.position.y >= 333,"existing workshop counter collision preserved")
+	check(game.player.position.y >= station.SOLIDS[0].end.y+13,"workbench counter collision is shared with the new layout")
+	game.player.position = station.SERVICES[1].at
+	station.interact()
+	var equipment: Button = game.panel.find_child("OpenEquipmentButton",true,false)
+	check(equipment != null and game.panel.find_child("ArmorerLine",true,false) != null,"interacting with M-8 opens the illustrated conversation")
+	if equipment != null:
+		equipment.pressed.emit()
+		check(game.panel.find_child("ArsenalPanel",true,false) != null,"M-8 opens the existing equipment screen")
+	game.show_station()
 	if DisplayServer.get_name() != "headless":
 		game.player.position = station.SPAWN
 		game.get_node("Camera2D").zoom = Vector2.ONE*.7

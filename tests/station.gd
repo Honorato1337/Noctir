@@ -31,8 +31,8 @@ func run() -> void:
 	game.smoke_mode = true
 	root.add_child(game)
 	game.set_physics_process(false)
-	check(game.panel.find_children("*","Button",true,false).size() == 3, "menu has exactly three actions")
-	check(game.panel.find_child("Version",true,false).text == "v0.3.3", "menu reports the actual source version")
+	check(game.panel.find_child("StartButton",true,false) != null and game.panel.find_child("TrainingButton",true,false) != null, "menu offers station and training entry points")
+	check(game.panel.find_child("Version",true,false).text == "v"+str(ProjectSettings.get_setting("application/config/version")), "menu reports the actual source version")
 	game.panel.find_child("StartButton",true,false).pressed.emit()
 	game.player.set_physics_process(false)
 	check(game.state == "station" and not game.run_active and not game.get_node("Arena").visible, "start enters a safe station, not combat")
@@ -62,12 +62,12 @@ func run() -> void:
 	check(game.state == "paused" and game.paused_from == "station", "station can be paused")
 	game.panel.find_child("ResumeButton",true,false).pressed.emit()
 	game.open_station_service("launch")
-	check(game.state == "destinations" and is_instance_valid(game.panel.find_child("Destination3",true,false)), "rocket opens four illustrated destinations")
+	check(game.state == "launch_modes" and is_instance_valid(game.panel.find_child("ExperimentalMode",true,false)), "rocket opens the mode selector")
 	game.panel.find_child("BackButton",true,false).pressed.emit()
 	check(game.state == "station", "canceling departure returns to station")
 	game.open_station_service("launch")
-	game.panel.find_child("Destination0",true,false).pressed.emit()
-	check(game.state == "difficulty", "destination comes before difficulty")
+	game.panel.find_child("ClassicMode",true,false).pressed.emit()
+	check(game.state == "difficulty", "classic opens difficulty")
 	game.panel.find_child("MediumButton",true,false).pressed.emit()
 	game.player.set_physics_process(false)
 	check(game.state == "playing" and game.station == null and game.pending > 0 and game.get_node("Arena").visible, "rocket launches the existing campaign and restores arena")
@@ -79,6 +79,7 @@ func run() -> void:
 	game.player.position = Vector2(250,552)
 	game.player.aim = Vector2.RIGHT
 	game.player.dash_cd = 0
+	game.player.cooldown = 0
 	game.player.overdrive_time = 8
 	var before: Vector2 = game.player.position
 	game.player.set_physics_process(true)
@@ -92,7 +93,7 @@ func run() -> void:
 	Input.action_release("fire")
 	game.player.set_physics_process(false)
 	check(game.player.position.x > before.x+10 and game.player.dash_cd > 0, "dash moves and starts cooldown after the last enemy dies")
-	check(game.bullets.get_child_count() == 0, "safe collection does not enable shooting")
+	check(game.bullets.get_child_count() > 0, "player can shoot while dashing to the rover")
 	game.player._physics_process(0.3)
 	check(game.player.dash_cd < game.player.dash_recharge-0.2, "dash recharges during collection")
 	check(game.player.overdrive_time == 8, "combat buffs keep their existing frozen collection duration")

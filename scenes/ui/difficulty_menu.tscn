@@ -63,20 +63,27 @@ popup/item_1/id = 1
 layout_mode = 2
 text = "Escolha a dificuldade desta run. Você terá 3 chances por run."
 
-[node name="EasyButton" type="Button" parent="Center/Card/Box"]
+[node name="Choices" type="HBoxContainer" parent="Center/Card/Box"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 100)
-text = "FÁCIL / 25% DOS COINS\nHordas menores, inimigos mais fracos e lentos. Mais tempo.\nContratos desativados: sem SpaceCoin."
+theme_override_constants/separation = 10
+
+[node name="EasyButton" type="Button" parent="Center/Card/Box/Choices"]
+size_flags_horizontal = 3
+layout_mode = 2
+custom_minimum_size = Vector2(0, 76)
+text = "FÁCIL"
 theme_override_font_sizes/font_size = 22
-[node name="MediumButton" type="Button" parent="Center/Card/Box"]
+[node name="MediumButton" type="Button" parent="Center/Card/Box/Choices"]
+size_flags_horizontal = 3
 layout_mode = 2
-custom_minimum_size = Vector2(0, 100)
-text = "MÉDIO / 100% DOS COINS\nCombate e recompensas padrão.\nContrato por run disponível: até 1 SpaceCoin."
+custom_minimum_size = Vector2(0, 76)
+text = "MÉDIO"
 theme_override_font_sizes/font_size = 22
-[node name="HardButton" type="Button" parent="Center/Card/Box"]
+[node name="HardButton" type="Button" parent="Center/Card/Box/Choices"]
+size_flags_horizontal = 3
 layout_mode = 2
-custom_minimum_size = Vector2(0, 100)
-text = "DIFÍCIL / 150% DOS COINS\nHordas maiores, mais vida e velocidade. Tiros mais rápidos.\nMenos tempo. Contrato por run disponível: até 1 SpaceCoin."
+custom_minimum_size = Vector2(0, 76)
+text = "DIFÍCIL"
 theme_override_font_sizes/font_size = 22
 [node name="Note" type="Label" parent="Center/Card/Box"]
 layout_mode = 2

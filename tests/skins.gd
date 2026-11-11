@@ -39,7 +39,8 @@ func run() -> void:
 	game.progression = loaded
 	game.show_permanent_shop()
 	game.set_permanent_tab("skins")
-	check(game.panel.find_child("GuanapoSkinButton",true,false).text == "EQUIPADA", "skin shop reflects selected appearance")
+	var skins = game.panel.find_child("Skins",true,false)
+	check(skins.selected == "Skin_guanapo" and skins.action.text == "EQUIPADA", "skin shop reflects selected appearance")
 	await shot("12-guanapo-loja")
 	game.show_station()
 	check(game.player.visual.sprite_frames == Profile.Skins.DATA.guanapo.frames, "station player uses selected skin")

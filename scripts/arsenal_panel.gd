@@ -122,7 +122,12 @@ func build() -> void:
 		button.tooltip_text = "Selecionar arma reserva" if slot == "sidearm" else "Selecionar arma principal"
 	var future := surface(loadout)
 	words(future,"ARMADURA",16,1,MUTED)
-	words(future,"Espaço futuro",16,1,MUTED)
+	var armor := Button.new()
+	armor.text = "ESCOLHER ARMADURA" if game.progression.armor_id.is_empty() else str(preload("res://scripts/fabrication.gd").recipes()[game.progression.armor_id].name)
+	armor.add_theme_font_size_override("font_size",16)
+	armor.custom_minimum_size.y = 54
+	armor.pressed.connect(func(): preload("res://scripts/fabrication_panel.gd").open(game,"armor_laminate"))
+	future.add_child(armor)
 	var selection := VBoxContainer.new()
 	selection.custom_minimum_size.x = 340
 	selection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -164,7 +169,7 @@ func select_slot(slot: String, take_focus: bool = false) -> void:
 		var data: Dictionary = Weapons.DATA[key]
 		var button := Button.new()
 		button.name = ("Calibrate_" if maintenance else "Equip_")+key
-		button.custom_minimum_size = Vector2(164,180)
+		button.custom_minimum_size = Vector2(164,156)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.add_theme_stylebox_override("normal",box_style(key == candidate))
 		button.add_theme_stylebox_override("hover",box_style(true))
@@ -184,12 +189,12 @@ func select_slot(slot: String, take_focus: bool = false) -> void:
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_theme_constant_override("separation",8)
 		margin.add_child(box)
-		preview(box,Weapons.icon(key),Vector2(0,68))
+		preview(box,Weapons.icon(key),Vector2(0,48))
 		var title := words(box,str(data.name),20,2)
 		title.custom_minimum_size.y = 48
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var owned: bool = key in game.progression.owned_weapons
-		var status := "EQUIPADA" if key == current else ("" if owned else "%d SC" % int(data.cost))
+		var status := "EQUIPADA" if key == current else ("" if owned else "DIAGRAMA / BANCADA")
 		var badge := words(box,status,16,1,ACCENT if owned else Color("ffaa8e"))
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inspect(candidate)
@@ -258,13 +263,12 @@ func inspect(key: String) -> void:
 	confirm_button.pressed.connect(confirm)
 	inspector.add_child(confirm_button)
 	if maintenance:
-		var cost: int = game.progression.weapon_price(key)
-		confirm_button.text = "ADQUIRA NO ARSENAL" if key not in game.progression.owned_weapons else ("CALIBRAÇÃO MÁXIMA" if cost < 0 else "MELHORAR · %d COINS" % cost)
-		confirm_button.disabled = cost < 0 or game.progression.coins < cost
+		confirm_button.text = "ABRIR BANCADA"
+		confirm_button.disabled = false
 	else:
 		var owned: bool = key in game.progression.owned_weapons
-		confirm_button.text = "EQUIPADA" if key == old else ("EQUIPAR" if owned else "DESBLOQUEAR · %d SC" % int(data.cost))
-		confirm_button.disabled = key == old or (not owned and game.progression.space_coins < int(data.cost))
+		confirm_button.text = "EQUIPADA" if key == old else ("EQUIPAR" if owned else "VER FABRICAÇÃO")
+		confirm_button.disabled = key == old
 	action_feedback = words(inspector,"",16,2,ACCENT)
 	action_feedback.hide()
 	call_deferred("update_layout")
@@ -286,6 +290,9 @@ func confirm() -> void:
 	if confirm_button.disabled: return
 	var key := candidate
 	var slot := selected_slot
+	if maintenance or key not in game.progression.owned_weapons:
+		preload("res://scripts/fabrication_panel.gd").open(game,("tune_" if maintenance else "weapon_")+key)
+		return
 	if maintenance: game.calibrate_weapon(key)
 	else: game.station_equip_weapon(key)
 	if not is_instance_valid(game.panel): return

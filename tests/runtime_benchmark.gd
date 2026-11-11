@@ -20,6 +20,7 @@ func run() -> void:
 	game.set_physics_process(false)
 	for experimental in [false,true]:
 		for count in [0,48]: await measure(experimental,count)
+	await measure(true,80)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://tmp/performance"))
 	var path := "res://tmp/performance/runtime-"+phase+".json"
 	var file := FileAccess.open(path,FileAccess.WRITE)

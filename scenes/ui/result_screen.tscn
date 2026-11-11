@@ -145,18 +145,28 @@ text = "+0 COINS PERMANENTES / SALDO 0
 Progresso para o próximo coin: 0/100 pontos"
 autowrap_mode = 2
 
-[node name="RestartButton" type="Button" parent="Center/Card/Box" unique_id=548557242]
+[node name="Actions" type="HBoxContainer" parent="Center/Card/Box"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RestartButton" type="Button" parent="Center/Card/Box/Actions" unique_id=548557242]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
-text = "MAIS UMA TENTATIVA   >"
+text = "MAIS UMA RUN"
 
-[node name="PermanentShopButton" type="Button" parent="Center/Card/Box" unique_id=1250615983]
+[node name="PermanentShopButton" type="Button" parent="Center/Card/Box/Actions" unique_id=1250615983]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-text = "GASTAR COINS NA LOJA"
+text = "MELHORIAS"
 
-[node name="MenuButton" type="Button" parent="Center/Card/Box" unique_id=1477384354]
+[node name="MenuButton" type="Button" parent="Center/Card/Box/Actions" unique_id=1477384354]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 text = "VOLTAR AO MENU"

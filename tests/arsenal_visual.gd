@@ -11,6 +11,7 @@ func check(ok: bool, message: String) -> void:
 func board(game: Node): return game.panel.find_child("ArsenalPanel",true,false)
 func run() -> void:
 	var game = Stub.new()
+	game.progression.owned_weapons.append("melee")
 	root.add_child(game)
 	Services.arsenal(game)
 	await process_frame
@@ -27,18 +28,24 @@ func run() -> void:
 	view.confirm_button.pressed.emit()
 	await process_frame
 	view = board(game)
-	check(game.progression.sidearm == "melee" and game.progression.space_coins == before-2,"explicit confirmation uses existing weapon purchase")
+	check(game.progression.sidearm == "melee" and game.progression.space_coins == before,"explicit confirmation equips a previously built weapon without charging")
 	check(view.selected_slot == "sidearm" and view.candidate == "melee","rebuild preserves inspected slot and weapon")
 	check(get_root().gui_get_focus_owner() == view.choices.get_node("Equip_melee"),"equipment confirmation restores controller focus")
 	view.select_slot("primary",false)
 	game.panel.find_child("Equip_rifle",true,false).focus_entered.emit()
-	check(view.candidate == "rifle" and view.confirm_button.text == "DESBLOQUEAR · 4 SC","keyboard focus reveals same inspector and catalog price")
+	check(view.candidate == "rifle" and view.confirm_button.text == "VER FABRICAÇÃO","keyboard focus reveals the same blueprint action")
 	view.confirm_button.pressed.emit()
+	await process_frame
+	check(game.state == "station_workshop" and game.panel.find_child("BuildRecipe",true,false).disabled,"locked rifle leads to the bench without buying a weapon")
+	game.progression.owned_weapons.append("rifle")
+	Services.arsenal(game)
+	view = board(game)
+	view.select_slot("primary",false); view.inspect("rifle"); view.confirm_button.pressed.emit()
 	await process_frame
 	view = board(game)
 	var paid: int = game.progression.space_coins
 	view.confirm_button.pressed.emit()
-	check(game.progression.primary == "rifle" and paid == before-6 and game.progression.space_coins == paid,"equipped weapon cannot be charged twice")
+	check(game.progression.primary == "rifle" and paid == before and game.progression.space_coins == paid,"equipped weapon cannot be charged twice")
 	await process_frame
 	var separate := true
 	var words_complete := true
@@ -70,7 +77,8 @@ func run() -> void:
 	check(game.progression.primary == "rifle" and game.progression.space_coins == double_balance and "machinegun" not in game.progression.owned_weapons,"double click on a locked weapon reveals details without purchasing")
 	game.progression.save_path = "res://tmp/arsenal-unavailable-dir/profile.cfg"
 	game.fail_saves = true
-	view.inspect("machinegun")
+	game.progression.owned_weapons.append("shotgun")
+	view.inspect("shotgun")
 	var previous: int = game.progression.space_coins
 	view.confirm_button.pressed.emit()
 	check(game.progression.primary == "rifle" and game.progression.space_coins == previous and view.action_feedback.text.contains("não confirmada"),"failed profile save preserves equipment and funds")
@@ -79,14 +87,14 @@ func run() -> void:
 	await process_frame
 	view = board(game)
 	view.inspect("rifle")
-	check(view.confirm_button.text == "MELHORAR · 60 COINS","maintenance keeps existing calibration price")
+	check(view.confirm_button.text == "ABRIR BANCADA","maintenance leads to resource-based calibration")
 	view.choices.get_node("Calibrate_rifle").gui_input.emit(click)
 	check(game.progression.weapon_levels.get("rifle",0) == 0 and game.progression.coins == 300,"double click in workshop cannot accidentally buy calibration")
 	view.confirm_button.pressed.emit()
 	await process_frame
-	view = board(game)
-	check(game.progression.weapon_levels.rifle == 1 and game.progression.coins == 240,"calibration still uses existing progression transaction")
-	check(view.maintenance and view.candidate == "rifle","calibration retains selected weapon")
+	var fabrication = game.panel.find_child("FabricationPanel",true,false)
+	check(game.progression.weapon_levels.get("rifle",0) == 0 and game.progression.coins == 300,"opening calibration does not consume currency or upgrade without a diagram")
+	check(fabrication != null and fabrication.selected == "tune_rifle","fabrication retains selected weapon")
 	if "--preview" in OS.get_cmdline_user_args():
 		Services.arsenal(game)
 		await process_frame

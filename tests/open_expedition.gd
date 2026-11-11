@@ -41,7 +41,7 @@ func run() -> void:
 	check(ore.is_queued_for_deletion(),"ore destroyed through real projectile collision")
 	check(game.loot.drops.size() == 1,"destroyed ore drops collectible resource")
 	game.loot.collect(0,false)
-	check(exp.minerals == 3 and game.loot.coins == 43,"mineral pickup grants temporary resources")
+	check(exp.minerals == 2 and game.loot.coins == 40 and game.run_rewards.materials.get(ore.resource_key,0) == 2,"mineral pickup enters the run's crafting bag without directly crediting the station")
 	exp.tick(1.1)
 	check(not exp.warnings.is_empty(),"nearby nest telegraphs spawn")
 	exp.tick(1)

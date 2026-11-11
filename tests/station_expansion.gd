@@ -19,10 +19,13 @@ func run() -> void:
 	var profile = game.progression
 	profile.space_coins = 40
 	profile.coins = 1000
+	var Recipes = load("res://scripts/fabrication.gd")
+	profile.blueprints.assign(Recipes.recipes().keys())
+	for material in load("res://scripts/resource_catalog.gd").NAMES: profile.materials[material] = 1000
 	for key: String in Weapons.DATA:
-		check(profile.equip_weapon(key,false),"acquire class "+key)
+		check((key == "original" or Recipes.build(profile,"weapon_"+key,false)) and profile.equip_weapon(key,false),"fabricate and equip class "+key)
 	check(profile.sidearm == "melee" and profile.primary == "machinegun", "loadout separates sidearms and primary weapons")
-	check(profile.upgrade_weapon("rifle",false) and profile.weapon_levels.rifle == 1 and profile.coins == 940,"workshop calibration uses Coins")
+	check(profile.upgrade_weapon("rifle",false) and profile.weapon_levels.rifle == 1 and profile.coins == 1000,"workshop calibration uses materials instead of Coins")
 	profile.save_path = "res://tmp/station-expansion.cfg"
 	check(profile.save_profile() == OK,"save extended loadout")
 	var restored = Profile.new()
@@ -33,6 +36,9 @@ func run() -> void:
 	rollback.coins = 100
 	rollback.space_coins = 10
 	rollback.save_path = "res://nonexistent-station-test/profile.cfg"
+	rollback.owned_weapons.append("rifle")
+	rollback.blueprints.append("tune_original")
+	for material in load("res://scripts/resource_catalog.gd").NAMES: rollback.materials[material] = 1000
 	check(not rollback.equip_weapon("rifle") and rollback.primary.is_empty() and rollback.space_coins == 10,"failed weapon save refunds currency and loadout")
 	check(not rollback.upgrade_weapon("original") and rollback.coins == 100 and rollback.weapon_levels.get("original",0) == 0,"failed calibration save rolls back level and cost")
 	game.start_run()
@@ -84,10 +90,7 @@ func run() -> void:
 	check(player.weapon_id == "melee","swap returns to reserve")
 	for destination in 4:
 		game.show_station()
-		game.open_station_service("launch")
-		game.choose_destination(destination)
-		check(game.state == "difficulty" and not game.panel.find_child("ModeSelector",true,false).visible,"destination difficulty isolates route %d" % destination)
-		game.launch_station_expedition("hard")
+		game.start_run(false,destination*4,"hard","campaign",mini(destination*4+3,game.total_rooms()-1))
 		game.player.set_physics_process(false)
 		check(game.room == destination*4 and game.planet_index == destination and game.station_expedition and game.run_difficulty == "hard" and game.get_node("Camera2D").zoom == Vector2.ONE,"destination %d loads the correct planet and difficulty" % destination)
 		game.room = game.station_last_room
@@ -103,9 +106,7 @@ func run() -> void:
 	game.bartender_story("rumor")
 	check(game.panel.find_child("BarStory",true,false).text != first,"bartender avoids consecutive repeated rumors")
 	game.show_station()
-	game.open_station_service("launch")
-	game.choose_destination(4)
-	game.launch_station_expedition("medium")
+	game.start_run(false,0,"medium","endless")
 	game.player.set_physics_process(false)
 	check(game.run_mode == "endless" and game.room == 0 and not game.station_expedition,"Pluto keeps the existing endless progression")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(profile.save_path))

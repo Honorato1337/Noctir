@@ -1,11 +1,15 @@
 extends Node2D
 const Progression = preload("res://scripts/progression.gd")
 const Services = preload("res://scripts/station_services.gd")
+const StationServices = Services
 var progression := Progression.new()
 var player: Node2D
 var panel: Control
 var state := "station"
 var fail_saves := false
+var smoke_mode := true
+var developer_unlocked := false
+func play_sfx(_key: String) -> void: pass
 
 func _ready() -> void:
 	var ui := CanvasLayer.new()

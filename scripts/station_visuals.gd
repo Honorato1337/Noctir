@@ -12,6 +12,7 @@ static var icons: Dictionary = {}
 static func icon(kind: String) -> Texture2D:
 	if icons.has(kind): return icons[kind]
 	if kind == "shop": icons[kind] = Weapons.icon("rifle")
+	elif kind == "archive": icons[kind] = preload("res://scripts/resource_catalog.gd").icon("quartz")
 	elif kind == "upgrades": icons[kind] = Weapons.icon("melee")
 	elif kind == "launch":
 		var image := AtlasTexture.new()

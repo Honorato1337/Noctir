@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="16" viewBox="0 0 64 16" shape-rendering="crispEdges">
+  <!-- Front, right, back and left on the original astronaut palette. -->
+  <path fill="#12173d" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2zM21 2h6v1h2v2h1v6h-1v2h-2v1h-6v-1h-2v-2h-1V5h1V3h2zM37 2h6v1h2v2h1v6h-1v2h-2v1h-6v-1h-2v-2h-1V5h1V3h2zM53 2h6v1h2v2h1v6h-1v2h-2v1h-6v-1h-2v-2h-1V5h1V3h2z"/>
+  <path fill="#c1d9f2" d="M5 3h6v1h2v7h-2v2H5v-1H3V6h1V4h1zM21 3h6v1h2v7h-2v2h-6v-1h-2V6h1V4h1zM37 3h6v1h2v7h-2v2h-6v-1h-2V6h1V4h1zM53 3h6v1h2v7h-2v2h-6v-1h-2V6h1V4h1z"/>
+  <path fill="#909edd" d="M5 11h7v1h-1v1H5zM21 10h7v2h-1v1h-6zM36 9h2v2h5v2h-6v-1h-1zM52 10h7v3h-6v-1h-1z"/>
+  <path fill="#12173d" d="M5 5h6v1h1v4h-1v1H5v-1H4V7h1zM25 5h3v1h1v4h-1v1h-3zM52 5h3v6h-3v-1h-1V6h1z"/>
+  <path fill="#ffffff" d="M5 7h1v1H5zm1-1h2v1H6zm20 0h2v1h-2zm26 0h2v1h-2zm-15-1h2v1h-2z"/>
+  <path fill="#6b74b2" d="M21 7h2v2h-2zm16 1h6v1h-6zm20-1h2v2h-2z"/>
+</svg>

@@ -1,9 +1,14 @@
 param(
     [Parameter(Mandatory=$true)][string]$GodotConsole,
-    [string]$Version = '0.3.4-dev1'
+    [string]$Version = ''
 )
 $ErrorActionPreference = 'Stop'
 $projectRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+if ([string]::IsNullOrEmpty($Version)) {
+    $config = [IO.File]::ReadAllText((Join-Path $projectRoot 'project.godot'))
+    $Version = [regex]::Match($config,'(?m)^config/version="([^"]+)"').Groups[1].Value
+}
+if ($Version -notmatch '^[0-9][A-Za-z0-9._-]*$') { throw 'Invalid playtest version' }
 $template = Join-Path $projectRoot '.godot/export-tools/templates/windows_release_x86_64.exe'
 if (-not (Test-Path -LiteralPath $template)) { throw 'Run tools/fetch_windows_template.ps1 first.' }
 $presetsPath = Join-Path $projectRoot 'export_presets.cfg'

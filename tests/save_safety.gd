@@ -71,7 +71,12 @@ func run() -> void:
 	var legacy_hash := FileAccess.get_sha256(legacy_path)
 	var migrated = fresh(legacy_path)
 	check(migrated.load_profile() == OK and migrated.coins == 123 and migrated.space_coins == 7 and migrated.levels.damage == 2, "legacy profile migrates without losing progress")
-	check(FileAccess.get_sha256(legacy_path + ".pre-v1.cfg") == legacy_hash and migrated.store.inspect(legacy_path).version == 1, "migration preserves exact legacy source and writes current format")
+	check(FileAccess.get_sha256(legacy_path + ".pre-v1.cfg") == legacy_hash and migrated.store.inspect(legacy_path).version == Profile.Store.VERSION, "migration preserves exact legacy source and writes current format")
+	var v1_path := base+"version-one.cfg"
+	var v1 := ConfigFile.new(); v1.set_value("wallet","coins",77); v1.set_value("meta","version",1); v1.set_value("meta","checksum",v1.encode_to_text().sha256_text()); v1.save(v1_path)
+	var v1_hash := FileAccess.get_sha256(v1_path)
+	var previous_format = fresh(v1_path)
+	check(previous_format.load_profile() == OK and previous_format.coins == 77 and previous_format.blueprints.is_empty() and FileAccess.get_sha256(v1_path) == v1_hash,"version 1 is checked and read without changing its data before a confirmed save")
 
 	var failure_path := base + "missing/profile.cfg"
 	var pending = fresh(failure_path)
@@ -103,19 +108,23 @@ func run() -> void:
 	game.start_run()
 	game.player.set_physics_process(false)
 	game.smoke_mode = false
-	game.score = 120
+	game.score = 400
 	game.quit_game()
-	check(game.run_active and game.state == "paused" and game.save_status.exit_dialog.visible, "exit with failed reward opens confirmation while preserving active run")
+	check(not game.run_active and game.state == "paused" and game.save_status.exit_dialog.visible and is_instance_valid(game.player), "exit closes the Loop and preserves a failed receipt behind confirmation")
+	check(not game.save_status.indicator.visible,"failed autosaves do not show the confirmation helmet")
+	var pause_buttons: Array[Node] = game.panel.find_children("*","Button",true,false)
+	check(not pause_buttons.any(func(button): return button.text in ["TENTAR SALVAR","PASTA DO SAVE"]),"pause has no manual save controls")
 	game.save_status.exit_dialog.hide()
 	game.save_status.exit_dialog.canceled.emit()
-	check(game.run_active and game.state == "playing", "continuing from exit confirmation resumes the active expedition")
+	check(not game.run_active and game.state == "station", "canceling exit resumes the station without a mid-run checkpoint")
 	game.bank_run_score()
-	check(game.progression.pending_score_points == 120, "canceling exit cannot bank the same score twice")
+	check(game.run_rewards.pending.get("coins",0) == 2, "canceling exit cannot duplicate the half-Coins receipt")
 	game.progression.save_path = base + "game.cfg"
-	check(game.retry_profile_save() and game.progression.coins == 1 and game.run_reward == 1, "retry button confirms queued reward")
+	check(game.retry_profile_save() and game.progression.coins == 2 and game.run_reward == 2, "automatic save confirms the exact queued receipt")
+	check(game.save_status.indicator.visible,"a confirmed profile write starts the helmet animation")
 	game.score = 220
 	game.settle_run()
-	check(game.progression.coins == 2 and game.progression.remainder == 20, "continuing after canceled exit banks only new score at settlement")
+	check(game.progression.coins == 2 and game.progression.remainder == 0, "a closed Loop cannot credit later mutations of its score")
 	game.smoke_mode = true
 	game.queue_free()
 	await process_frame

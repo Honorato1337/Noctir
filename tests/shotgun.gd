@@ -21,16 +21,19 @@ func run() -> void:
 	game.progression.space_coins = 2
 	game.progression.coins = 777
 	game.loot.coins = 100
-	check(not game.equip_player_weapon("shotgun"), "equipment requires enough SpaceCoin")
-	game.progression.space_coins = 3
-	game.refresh_permanent_shop()
+	check(not game.equip_player_weapon("shotgun") and game.state == "station_workshop", "undiscovered weapon opens the fabrication screen")
+	var Recipes = load("res://scripts/fabrication.gd")
+	game.progression.blueprints.append("weapon_shotgun")
+	for material in Recipes.cost(game.progression,"weapon_shotgun"): game.progression.materials[material] = 100
+	check(Recipes.build(game.progression,"weapon_shotgun",false),"shotgun is built with its diagram and materials")
+	game.show_permanent_shop(); game.set_permanent_tab("equipment")
 	if "--preview" in OS.get_cmdline_user_args():
 		for i in 4: await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://tmp/weapon-equipment-purchase.png")
-	check(game.equip_player_weapon("shotgun") and game.progression.space_coins == 0, "equipment purchase charges three SpaceCoin")
+	check(game.equip_player_weapon("shotgun") and game.progression.space_coins == 2, "equipping the crafted shotgun preserves SpaceCoin")
 	check(game.progression.coins == 777 and game.loot.coins == 100, "equipment never spends ordinary coins")
-	check(game.equip_player_weapon("original") and game.equip_player_weapon("shotgun") and game.progression.space_coins == 0, "owned weapon re-equips without another charge")
+	check(game.equip_player_weapon("original") and game.equip_player_weapon("shotgun") and game.progression.space_coins == 2, "owned weapon re-equips without another charge")
 	game.start_run()
 	game.player.set_physics_process(false)
 	player = game.player
@@ -40,8 +43,8 @@ func run() -> void:
 	check(shots[1].y > 0 and shots[2].y < 0, "pellets fan out on both sides")
 	check(player.fire_interval() >= .45, "slower base cadence")
 	player._process(.15)
-	check(player.weapon_frame() == 3 and player.weapon_sprite.texture.resource_path.contains("gun2"), "authored ten-frame shotgun animation advances")
-	check(player.weapon_sprite.flip_h, "left-facing source art is aligned to rightward aim")
+	check(player.weapon_frame() == 3 and not player.weapon_body.visible and player.weapon_sprite.texture == player.Weapons.icon("shotgun"), "shotgun timing advances with a single body")
+	check(not player.weapon_sprite.flip_h, "right-facing draft stays aligned to rightward aim")
 	game.state = "paused"
 	player._process(1)
 	check(player.weapon_frame() == 3, "shot animation freezes on pause")
@@ -87,15 +90,17 @@ func run() -> void:
 	var saved = Profile.new()
 	saved.save_path = "res://tmp/weapon-test.cfg"
 	saved.space_coins = 5
-	check(saved.equip_weapon("shotgun") and saved.space_coins == 2, "permanent equipment saves atomically")
+	saved.owned_weapons.append("shotgun")
+	check(saved.equip_weapon("shotgun") and saved.space_coins == 5, "permanent equipment saves atomically without a new charge")
 	var loaded = Profile.new()
 	loaded.save_path = saved.save_path
 	loaded.load_profile()
-	check(loaded.selected_weapon == "shotgun" and "shotgun" in loaded.owned_weapons and loaded.space_coins == 2, "ownership and selection survive save/load")
+	check(loaded.selected_weapon == "shotgun" and "shotgun" in loaded.owned_weapons and loaded.space_coins == 5, "ownership and selection survive save/load")
 	var failure = Profile.new()
 	failure.space_coins = 5
 	failure.save_path = "res://missing-weapon-directory/profile.cfg"
-	check(not failure.equip_weapon("shotgun") and failure.space_coins == 5 and failure.selected_weapon == "original" and "shotgun" not in failure.owned_weapons, "failed save refunds SpaceCoin and rolls back equipment")
+	failure.owned_weapons.append("shotgun")
+	check(not failure.equip_weapon("shotgun") and failure.space_coins == 5 and failure.selected_weapon == "original" and "shotgun" in failure.owned_weapons, "failed save rolls back selection without removing owned equipment")
 	var legacy := ConfigFile.new()
 	legacy.set_value("wallet","coins",123)
 	legacy.save("res://tmp/weapon-legacy.cfg")

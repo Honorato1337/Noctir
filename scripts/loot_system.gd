@@ -2,6 +2,9 @@ extends Node2D
 
 const Economy = preload("res://scripts/economy.gd")
 const VisualCategory = preload("res://scripts/item_visual_category.gd")
+const Resources = preload("res://scripts/resource_catalog.gd")
+const Fabrication = preload("res://scripts/fabrication.gd")
+const DOCUMENTS := {"mars_log":"HAB-03 / O último turno: A antena repete a chamada das 04:17. Ontem escrevi que hoje partiríamos. Este bilhete já estava aqui quando acordei.","evacuation_log":"CARGA 77 / Evacuação: Deixamos os trajes junto das camas, como se alguém pudesse voltar do lado de fora. O manifesto tem mais nomes do que assentos.","signal_log":"TELEMETRIA / Mais uma órbita: A pedra mudou de posição. O sinal não. O relógio termina sempre na mesma nota. Não apague esta gravação."}
 
 const ITEMS = {
 	"medkit": {"name": "Kit médico", "short": "+", "color": Color("81edac")},
@@ -29,19 +32,39 @@ const ICONS = {
 	"beacon": preload("res://assets/drafts/items/beacon-v2.svg")
 }
 var game: Node2D
-var coins := 0
+var launch_credit := 0
+var coins := 0:
+	set(value):
+		launch_credit = maxi(0,launch_credit-maxi(0,coins-value))
+		coins = value
 var slots: Array[String] = ["", ""]
 var drops: Array[Dictionary] = []
 var clock := 0.0
+var resource_rng := RandomNumberGenerator.new()
 
 func reset_run() -> void:
+	resource_rng.seed = game.rng.seed ^ 0x42A1D5
+	launch_credit = 0
 	coins = 0
 	slots = ["", ""]
+	if int(game.progression.crafted.get("map_supply",0)) > 0: slots[0] = "medkit"
+	if game.experimental_mode and not game.practice_mode and int(game.progression.crafted.get("mars_kit",0)) > 0:
+		add_item("shield")
 	drops.clear()
 	bomb_pulses.clear()
 	queue_redraw()
 
-func enemy_died(at: Vector2, boss: bool) -> void:
+func earned_coins() -> int:
+	return maxi(0,coins-launch_credit)
+
+func enemy_died(at: Vector2, boss: bool, superboss: bool = false) -> void:
+	if is_instance_valid(game.run_rewards) and game.run_rewards.active:
+		var in_dungeon: bool = game.experimental_mode and is_instance_valid(game.expedition) and game.expedition.in_dungeon()
+		if boss or resource_rng.randf() < .24:
+			var material := "scrap" if resource_rng.randf() < .6 else "biomass"
+			drops.append({"pos":at+Vector2(0,14),"type":"material","key":material,"value":(4 if boss else 1)*(2 if in_dungeon else 1),"age":0.0})
+		if boss: roll_diagram(at,.01 if superboss else .005)
+		roll_document(at,.01 if boss else .0005)
 	if boss or game.rng.randf() < Economy.COIN_CHANCE:
 		var value: int = 12 + game.room if boss else Economy.coin_value(game.rng)
 		if boss and (game.room + 1) % game.ARENAS_PER_PLANET == 0:
@@ -118,7 +141,17 @@ func detonate_bomb() -> void:
 
 func collect(index: int, allow_bonus: bool = true) -> bool:
 	var drop: Dictionary = drops[index]
-	if drop.type == "coin":
+	if drop.type == "material":
+		if not game.developer_unlocked and not game.run_rewards.collect_material(str(drop.key),int(drop.value)): return false
+		if int(drop.get("mineral",0)) > 0 and game.experimental_mode and is_instance_valid(game.expedition): game.expedition.minerals += int(drop.mineral)
+		game.fx.floating(drop.pos,"+%d %s" % [drop.value,Resources.NAMES.get(drop.key,drop.key)],Resources.COLORS.get(drop.key,Color.WHITE))
+	elif drop.type == "diagram":
+		game.run_rewards.discover(drop.key)
+		game.fx.floating(drop.pos,"DIAGRAMA / "+str(Fabrication.recipes()[drop.key].name),Color("ffaa6e"))
+	elif drop.type == "document":
+		if drop.key not in game.run_rewards.documents: game.run_rewards.documents.append(drop.key)
+		game.fx.floating(drop.pos,"DOCUMENTO RECUPERADO",Color("78fae6"))
+	elif drop.type == "coin":
 		var quick: bool = allow_bonus and float(drop.get("age", 0.0)) <= Economy.QUICK_WINDOW and game.state == "playing"
 		var value: int = int(drop.value) + (1 if quick else 0)
 		coins += value
@@ -166,7 +199,7 @@ func _physics_process(delta: float) -> void:
 				continue
 		var distance: float = drop.pos.distance_to(game.player.position)
 		var radius: float = (Economy.MAGNET_RADIUS if drop.type == "coin" else 24.0) + game.player.pickup_bonus
-		var available: bool = drop.type == "coin" or (game.deployables.inventory.is_empty() if game.deployables.DATA.has(drop.type) else slots.has(""))
+		var available: bool = drop.type in ["coin","material","diagram","document"] or (game.deployables.inventory.is_empty() if game.deployables.DATA.has(drop.type) else slots.has(""))
 		if available and distance < radius:
 			drop.pos = drop.pos.move_toward(game.player.position, delta * 360)
 		if distance < 24:
@@ -174,12 +207,22 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	var camera: Camera2D = game.get_node("Camera2D")
+	var extent: Vector2 = get_viewport_rect().size/camera.zoom*.5+Vector2(64,64)
 	for pulse in bomb_pulses:
 		for ring in 3:
 			draw_arc(pulse.pos,BOMB_STEP*(ring+1),0,TAU,64,Color(1,.65,.3,float(pulse.life)*(0.9-ring*.2)),2)
 	for drop in drops:
 		var at: Vector2 = drop.pos + Vector2(0, sin(clock * 5 + drop.pos.x) * 2)
-		if drop.type == "coin":
+		if absf(at.x-camera.position.x) > extent.x or absf(at.y-camera.position.y) > extent.y: continue
+		if drop.type == "material":
+			draw_texture_rect(Resources.icon(drop.key),Rect2(at-Vector2(16,16),Vector2(32,32)),false)
+		elif drop.type in ["diagram","document"]:
+			var color := Color("ffaa6e") if drop.type == "diagram" else Color("78fae6")
+			draw_rect(Rect2(at-Vector2(12,15),Vector2(24,30)),Color("12173d"))
+			draw_rect(Rect2(at-Vector2(8,11),Vector2(16,22)),color)
+			for row in 3: draw_rect(Rect2(at+Vector2(-5,-6+row*5),Vector2(10,2)),Color("12173d"))
+		elif drop.type == "coin":
 			var age: float = drop.get("age", 0.0)
 			if game.state == "playing" and not drop.get("boss", false) and age > Economy.COIN_LIFETIME - 2 and int(clock * 10) % 2 == 0:
 				continue
@@ -201,7 +244,7 @@ func nearby_drop(device: bool = false) -> int:
 	var found := -1
 	for index in drops.size():
 		var drop: Dictionary = drops[index]
-		if drop.type == "coin" or game.deployables.DATA.has(drop.type) != device: continue
+		if drop.type in ["coin","material","diagram","document"] or game.deployables.DATA.has(drop.type) != device: continue
 		var distance: float = game.player.position.distance_to(drop.pos)
 		if distance < nearest:
 			nearest = distance
@@ -241,3 +284,20 @@ func discard_remaining() -> Dictionary:
 	drops.clear()
 	queue_redraw()
 	return lost
+
+func roll_diagram(at: Vector2,chance: float) -> bool:
+	if not game.run_rewards.active or resource_rng.randf() >= chance: return false
+	var recipes := Fabrication.recipes()
+	var pool: Array = recipes.keys().filter(func(key):
+		return (game.experimental_mode or recipes[key].kind != "mars") and key not in game.progression.blueprints and key not in game.run_rewards.diagrams)
+	if pool.is_empty(): return false
+	var key: String = pool[resource_rng.randi_range(0,pool.size()-1)]
+	drops.append({"pos":at+Vector2(24,0),"type":"diagram","key":key,"value":1})
+	return true
+
+func roll_document(at: Vector2,chance: float) -> bool:
+	if not game.run_rewards.active or resource_rng.randf() >= chance: return false
+	var pool: Array = DOCUMENTS.keys().filter(func(key): return key not in game.progression.lore_documents and key not in game.run_rewards.documents)
+	if pool.is_empty(): return false
+	drops.append({"pos":at-Vector2(24,0),"type":"document","key":pool[resource_rng.randi_range(0,pool.size()-1)],"value":1})
+	return true

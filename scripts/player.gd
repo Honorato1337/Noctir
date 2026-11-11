@@ -38,6 +38,8 @@ var health := 5
 @onready var weapon_sprite: Sprite2D = $Weapon/Sprite
 var weapon_body: Sprite2D
 var echo_weapon_body: Sprite2D
+var muzzle: Node2D
+var echo_muzzle: Node2D
 @onready var echo_weapon: Node2D = $EchoWeapon
 @onready var echo_weapon_sprite: Sprite2D = $EchoWeapon/Sprite
 const SHOTGUN_FRAMES = [
@@ -104,6 +106,10 @@ func _ready() -> void:
 	echo_weapon_body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	echo_weapon.add_child(echo_weapon_body)
 	echo_weapon.move_child(echo_weapon_body,0)
+	muzzle = preload("res://scripts/weapon_muzzle.gd").new()
+	weapon.add_child(muzzle)
+	echo_muzzle = preload("res://scripts/weapon_muzzle.gd").new()
+	echo_weapon.add_child(echo_muzzle)
 	update_animation()
 
 func set_skin(key: String) -> void:
@@ -114,7 +120,7 @@ func set_skin(key: String) -> void:
 	update_animation()
 
 func _process(_delta: float) -> void:
-	if is_instance_valid(game) and game.state == "playing":
+	if is_instance_valid(game) and game.firing_allowed():
 		weapon_animation = maxf(0, weapon_animation - _delta)
 	update_animation()
 
@@ -130,15 +136,16 @@ func update_animation() -> void:
 	visual.visible = not use_placeholder_graphics and not blink
 	weapon.visible = not use_placeholder_graphics and not blink and game.state != "station"
 	weapon.rotation = aim.angle()
-	weapon.z_index = -1 if aim.y < -0.25 else 1
+	weapon.position = orbit_offset(aim)-aim*(2 if weapon_animation > .4 else 0)
+	weapon.z_index = 2
 	weapon_sprite.flip_v = aim.x < 0
-	weapon_sprite.texture = SHOTGUN_FRAMES[weapon_frame()] if weapon_id == "shotgun" else weapon_icons.get(weapon_id,original_gun)
-	weapon_sprite.flip_h = weapon_id == "shotgun"
 	var draft_guns := Weapons.using_draft_icons()
-	weapon_body.visible = draft_guns and weapon_id == "shotgun"
-	weapon_body.flip_v = aim.x < 0
-	weapon_sprite.visible = not weapon_body.visible or weapon_animation > 0
-	weapon_sprite.position.x = 50 if weapon_body.visible else 22
+	weapon_sprite.texture = SHOTGUN_FRAMES[weapon_frame()] if weapon_id == "shotgun" and not draft_guns else weapon_icons.get(weapon_id,original_gun)
+	weapon_sprite.flip_h = weapon_id == "shotgun" and not draft_guns
+	weapon_body.hide()
+	weapon_sprite.show()
+	weapon_sprite.position = Vector2.ZERO
+	if is_instance_valid(muzzle): muzzle.lit = weapon_animation > .4 and weapon_id != "melee" and (draft_guns or weapon_id != "shotgun")
 	if active:
 		var moving: bool = game.controls.movement().length_squared() > 0.01 or dash_time > 0
 		var animation: StringName = &"walk" if moving else &"idle"
@@ -160,25 +167,29 @@ func update_animation() -> void:
 	echo_visual.texture = visual.sprite_frames.get_frame_texture(echo_state, clampi(echo_frame, 0, visual.sprite_frames.get_frame_count(echo_state)-1))
 	echo_visual.flip_h = echo_flip_h
 	echo_weapon.visible = echo_visual.visible
-	echo_weapon.position = echo_pos - position + Vector2(0, 4)
+	echo_weapon.position = echo_pos-position+orbit_offset(echo_aim)
 	echo_weapon.rotation = echo_aim.angle()
-	echo_weapon.z_index = -1 if echo_aim.y < -0.25 else 1
+	echo_weapon.z_index = 2
 	echo_weapon_sprite.flip_v = echo_aim.x < 0
-	echo_weapon_sprite.texture = SHOTGUN_FRAMES[clampi(echo_weapon_frame,0,9)] if echo_weapon_id == "shotgun" else weapon_icons.get(echo_weapon_id,original_gun)
-	echo_weapon_sprite.flip_h = echo_weapon_id == "shotgun"
-	echo_weapon_body.visible = draft_guns and echo_weapon_id == "shotgun"
-	echo_weapon_body.flip_v = echo_aim.x < 0
-	echo_weapon_sprite.visible = not echo_weapon_body.visible or echo_weapon_frame < 9
-	echo_weapon_sprite.position.x = 50 if echo_weapon_body.visible else 22
+	echo_weapon_sprite.texture = SHOTGUN_FRAMES[clampi(echo_weapon_frame,0,9)] if echo_weapon_id == "shotgun" and not draft_guns else weapon_icons.get(echo_weapon_id,original_gun)
+	echo_weapon_sprite.flip_h = echo_weapon_id == "shotgun" and not draft_guns
+	echo_weapon_body.hide()
+	echo_weapon_sprite.show()
+	echo_weapon_sprite.position = Vector2.ZERO
+	if is_instance_valid(echo_muzzle): echo_muzzle.lit = echo_weapon_frame < 2 and echo_weapon_id != "melee" and (draft_guns or echo_weapon_id != "shotgun")
+
+static func orbit_offset(direction: Vector2) -> Vector2:
+	return Vector2(direction.x*34,direction.y*18+4)
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit", "station"]:
 		return
 	var combat_active: bool = game.state == "playing"
-	if combat_active and game.combat_input_allowed("switch_weapon") and Input.is_action_just_pressed("switch_weapon"): switch_weapon()
+	var can_fire: bool = game.firing_allowed()
+	if can_fire and game.combat_input_allowed("switch_weapon") and Input.is_action_just_pressed("switch_weapon"): switch_weapon()
 	clock += delta
+	if can_fire: cooldown -= delta
 	if combat_active:
-		cooldown -= delta
 		immunity -= delta
 		swing_time = maxf(0,swing_time-delta)
 		idle_fire += delta
@@ -225,17 +236,20 @@ func _physics_process(delta: float) -> void:
 		motion += (game.encounters.player_force(position) + game.weather.player_force(position)).limit_length(170)
 	velocity = motion
 	game.move_actor(self, motion * delta, 13)
-	if not combat_active:
+	if not can_fire:
 		queue_redraw()
 		return
 	var shots: Array[Vector2] = []
 	var selecting_radio: bool = not game.combat_input_allowed("fire")
-	if berserk_time > 0 and cooldown <= 0 and not selecting_radio:
+	if combat_active and berserk_time > 0 and cooldown <= 0 and not selecting_radio:
 		cooldown = .1
 		shots = fire_berserk()
 	elif not selecting_radio and (game.controls.wants_fire() or keyboard_aim != Vector2.ZERO) and cooldown <= 0:
-		cooldown = fire_interval() * (0.45 if overdrive_time > 0 else 1.0)
+		cooldown = fire_interval() * (0.45 if combat_active and overdrive_time > 0 else 1.0)
 		shots = fire(position, aim, false)
+	if not combat_active:
+		queue_redraw()
+		return
 	# Store every physics frame: exact fire events must survive into the echo.
 	history.append({"t": clock, "pos": position, "health": health, "shots": shots, "damage": last_shot_damage, "shot_number":shot_number, "berserk":berserk_time > 0, "visual_frame": visual.frame, "visual_animation":visual.animation, "weapon_frame": weapon_frame(), "weapon_id": weapon_id, "flip_h": visual.flip_h, "aim": aim})
 	while not history.is_empty() and clock - float(history[0].t) > 5.0:

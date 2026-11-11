@@ -1,11 +1,21 @@
 extends RefCounted
 
+signal profile_saved
+
 const Skins = preload("res://scripts/skin_catalog.gd")
 const Weapons = preload("res://scripts/weapon_catalog.gd")
 const Store = preload("res://scripts/profile_store.gd")
 var store := Store.new()
 var pending_score_points := 0
 var developer_mode := false
+var run_in_progress := false
+var materials: Dictionary = {}
+var blueprints: Array[String] = []
+var crafted: Dictionary = {}
+var armor_id := ""
+var lore_documents: Array[String] = []
+var mission_progress: Dictionary = {}
+var best_record := 0
 
 func refill_developer() -> void:
 	if developer_mode:
@@ -15,6 +25,10 @@ func refill_developer() -> void:
 		for key: String in levels: levels[key] = max_level(key)
 		for ability: Dictionary in ABILITIES: abilities[ability.key] = ability.prices.size()
 		for key: String in Weapons.DATA: weapon_levels[key] = 3
+		for key: String in preload("res://scripts/resource_catalog.gd").NAMES: materials[key] = 1000000000000
+		for key: String in preload("res://scripts/fabrication.gd").recipes():
+			if key not in blueprints: blueprints.append(key)
+			if preload("res://scripts/fabrication.gd").recipes()[key].kind in ["armor","map","mars"]: crafted[key] = 1
 
 func currency_text(currency: String) -> String:
 	return "∞" if developer_mode else str(get(currency))
@@ -32,14 +46,19 @@ const ABILITIES = [
 	{"key": "pickup", "name": "CAMPO MAGNÉTICO", "effect": "+40 px de atração de moedas e itens por nível.", "prices": [1, 2, 3, 4, 5]},
 	{"key": "berserk", "name": "BERSERK", "effect": "[F] Disparos automáticos em 360° por 6 s. Uma ativação por run.", "prices": [3]}
 ]
-const UPGRADES = [
+const CORE_UPGRADES = [
 	{"key": "health", "name": "BLINDAGEM", "effect": "+1 de vida máxima por nível", "prices": [45, 100, 180]},
 	{"key": "damage", "name": "NÚCLEO DE PLASMA", "effect": "+10% de dano inicial por nível", "prices": [30, 55, 90, 140, 210]},
 	{"key": "rate", "name": "GATILHO REFINADO", "effect": "+4% de cadência inicial por nível", "prices": [35, 75, 135]},
 	{"key": "speed", "name": "BOTAS ORBITAIS", "effect": "Movimento com retornos menores", "prices": [25, 60, 110]},
 	{"key": "dash", "name": "PROPULSOR AUXILIAR", "effect": "Reduz a recarga sem zerá-la", "prices": [30, 65, 120]},
-	{"key": "time", "name": "RESERVA TEMPORAL", "effect": "+2 segundos por arena por nível", "prices": [25, 55, 100]}
+	{"key": "time", "name": "RESERVA TEMPORAL", "effect": "Aumenta o tempo das arenas com cronômetro.", "prices": [25, 55, 100]}
 ]
+const FIELD_UPGRADES = [
+	{"key": "mining", "name": "PERFURAÇÃO", "effect": "Tiros causam mais dano a depósitos de minério.", "prices": [40, 100]},
+	{"key": "device_life", "name": "BATERIA DE CAMPO", "effect": "Minas, torretas e balizas ficam ativas por mais tempo.", "prices": [35, 80, 145]}
+]
+const UPGRADES = CORE_UPGRADES + FIELD_UPGRADES
 
 var owned_skins: Array[String] = ["astronaut"]
 var selected_skin := "astronaut"
@@ -93,6 +112,26 @@ func load_profile() -> Error:
 	if selected_weapon not in [sidearm,primary]: selected_weapon = sidearm
 	for key: String in Weapons.DATA:
 		weapon_levels[key] = valid_int(file.get_value("weapon_upgrades",key,0),0,3)
+	var ResourceCatalog = preload("res://scripts/resource_catalog.gd")
+	materials.clear()
+	for key: String in ResourceCatalog.NAMES: materials[key] = valid_int(file.get_value("materials",key,0),0,1000000000)
+	blueprints.clear()
+	var saved_diagrams: Variant = file.get_value("fabrication","blueprints",PackedStringArray())
+	if saved_diagrams is Array or saved_diagrams is PackedStringArray:
+		for key in saved_diagrams:
+			if key is String and key.length() <= 80 and key not in blueprints: blueprints.append(key)
+	crafted.clear()
+	if file.has_section("crafted"):
+		for key in file.get_section_keys("crafted"): crafted[key] = valid_int(file.get_value("crafted",key,0),0,3)
+	var saved_armor: Variant = file.get_value("fabrication","armor","")
+	armor_id = saved_armor if saved_armor is String and saved_armor in ["armor_laminate","armor_thermal"] and int(crafted.get(saved_armor,0)) > 0 else ""
+	lore_documents.clear()
+	var saved_lore: Variant = file.get_value("archive","documents",PackedStringArray())
+	if saved_lore is Array or saved_lore is PackedStringArray:
+		for key in saved_lore:
+			if key is String and key.length() <= 80 and key not in lore_documents: lore_documents.append(key)
+	mission_progress = {"kind":str(file.get_value("mission","kind","")),"progress":valid_int(file.get_value("mission","progress",0),0,1000000),"target":valid_int(file.get_value("mission","target",0),0,1000000),"completed":file.get_value("mission","completed",false) == true,"reward":1}
+	best_record = valid_int(file.get_value("record","best",0),0,MAX_WALLET)
 	if int(loaded.version) == 0 or not store.recovery_source.is_empty():
 		save_profile()
 	return OK
@@ -101,11 +140,19 @@ func valid_int(value: Variant, minimum: int, maximum: int) -> int:
 	return clampi(value, minimum, maximum) if typeof(value) == TYPE_INT else minimum
 
 func save_profile() -> Error:
+	if run_in_progress: return ERR_BUSY
 	if developer_mode:
 		refill_developer()
 		last_save_error = OK
 		return OK
 	var file := ConfigFile.new()
+	for key: String in materials: file.set_value("materials",key,materials[key])
+	file.set_value("fabrication","blueprints",PackedStringArray(blueprints))
+	file.set_value("fabrication","armor",armor_id)
+	for key: String in crafted: file.set_value("crafted",key,crafted[key])
+	file.set_value("archive","documents",PackedStringArray(lore_documents))
+	for key: String in mission_progress: file.set_value("mission",key,mission_progress[key])
+	file.set_value("record","best",best_record)
 	file.set_value("equipment","owned",PackedStringArray(owned_weapons))
 	file.set_value("equipment","selected",selected_weapon)
 	file.set_value("equipment","sidearm",sidearm)
@@ -123,10 +170,12 @@ func save_profile() -> Error:
 	for key: String in abilities:
 		file.set_value("abilities", key, abilities[key])
 	last_save_error = store.write_file(save_path, file)
+	if last_save_error == OK: profile_saved.emit()
 	return last_save_error
 
 func equip_weapon(key: String, persist: bool = true) -> bool:
 	if not Weapons.DATA.has(key): return false
+	if key not in owned_weapons and not developer_mode: return false
 	var cost: int = int(Weapons.DATA[key].cost) if key not in owned_weapons else 0
 	if space_coins < cost: return false
 	var previous_owned := owned_weapons.duplicate()
@@ -152,15 +201,7 @@ func weapon_price(key: String) -> int:
 	return [60,140,260][int(weapon_levels.get(key,0))]
 
 func upgrade_weapon(key: String, persist: bool = true) -> bool:
-	var cost := weapon_price(key)
-	if cost < 0 or coins < cost: return false
-	coins -= cost
-	weapon_levels[key] = int(weapon_levels.get(key,0)) + 1
-	if persist and save_profile() != OK:
-		coins += cost
-		weapon_levels[key] -= 1
-		return false
-	return true
+	return preload("res://scripts/fabrication.gd").build(self,"tune_"+key,persist)
 
 func equip_skin(key: String, persist: bool = true) -> bool:
 	if not Skins.DATA.has(key): return false
@@ -221,13 +262,13 @@ func award_space_coins(amount: int, persist: bool = true) -> int:
 
 func maxed_attributes() -> int:
 	var total := 0
-	for upgrade: Dictionary in UPGRADES:
+	for upgrade: Dictionary in CORE_UPGRADES:
 		if int(levels[upgrade.key]) == max_level(upgrade.key):
 			total += 1
 	return total
 
 func can_prestige() -> bool:
-	return coins >= PRESTIGE_COST and maxed_attributes() == UPGRADES.size()
+	return coins >= PRESTIGE_COST and maxed_attributes() == CORE_UPGRADES.size()
 
 func reset_for_prestige(persist: bool = true) -> bool:
 	if not can_prestige():
@@ -236,8 +277,8 @@ func reset_for_prestige(persist: bool = true) -> bool:
 	coins -= PRESTIGE_COST
 	prestige += 1
 	prestige_cycles += 1
-	for key: String in levels:
-		levels[key] = 0
+	for upgrade: Dictionary in CORE_UPGRADES:
+		levels[upgrade.key] = 0
 	if persist and save_profile() != OK:
 		coins += PRESTIGE_COST
 		prestige -= 1
@@ -247,6 +288,7 @@ func reset_for_prestige(persist: bool = true) -> bool:
 	return true
 
 func buy(index: int, persist: bool = true) -> bool:
+	if run_in_progress: return false
 	var cost := price(index)
 	if cost < 0 or coins < cost:
 		return false
@@ -275,6 +317,9 @@ func apply_to(player: Node2D) -> void:
 	player.speed *= movement_factor(int(levels.speed))
 	player.dash_recharge *= dash_factor(int(levels.dash))
 	player.pickup_bonus = int(abilities.pickup) * 40.0
+	if armor_id in ["armor_laminate","armor_thermal"]:
+		player.max_health += 2 if armor_id == "armor_thermal" else 1
+		player.health = player.max_health
 
 func ability_price(index: int) -> int:
 	if index < 0 or index >= ABILITIES.size():
@@ -299,28 +344,31 @@ func buy_ability(index: int, persist: bool = true) -> bool:
 func upgrade_preview(key: String) -> String:
 	var level: int = levels[key]
 	if level >= max_level(key): return "Nível máximo."
+	return "%s → %s" % [attribute_value(key,level),attribute_value(key,level+1)]
+
+func attribute_value(key: String, level: int) -> String:
 	match key:
-		"damage": return "Todas as armas: dano permanente +%d%% → +%d%%" % [level*10,(level+1)*10]
-		"health": return "Personagem: vida adicional %d → %d" % [level,level+1]
-		"rate": return "Todas as armas: cadência adicional %d%% → %d%%" % [level*4,(level+1)*4]
-		"speed": return "Personagem: movimento ×%.2f → ×%.2f" % [movement_factor(level),movement_factor(level+1)]
-		"dash": return "Personagem: tempo de recarga ×%.2f → ×%.2f" % [dash_factor(level),dash_factor(level+1)]
-		"time": return "Expedição: segundos adicionais %d → %d" % [level*2,(level+1)*2]
+		"health": return "+%d vida" % level
+		"damage": return "+%d%%" % (level * 10)
+		"rate": return "+%d%%" % (level * 4)
+		"speed": return "+%d%%" % roundi((movement_factor(level) - 1) * 100)
+		"dash": return "−%d%%" % roundi((1 - dash_factor(level)) * 100)
+		"time": return "+%d s" % (level * 2)
+		"mining": return ("+%.1f" % mining_bonus(level)).replace(".",",")
+		"device_life": return "+%d%%" % roundi((device_duration_factor(level)-1.0)*100.0)
 	return ""
 
-func bonus_text(key: String) -> String:
-	var level: int = levels[key]
-	match key:
-		"health": return "Bônus atual: +%d de vida" % level
-		"damage": return "Bônus atual: +%d%% de dano" % (level * 10)
-		"rate": return "Bônus atual: +%d%% de cadência" % (level * 4)
-		"speed": return "Bônus atual: +%d%% de movimento" % roundi((movement_factor(level) - 1) * 100)
-		"dash": return "Bônus atual: -%d%% de recarga" % roundi((1 - dash_factor(level)) * 100)
-		"time": return "Bônus atual: +%ds por arena" % (level * 2)
-	return ""
+func mining_bonus(level: int) -> float:
+	return level * .5
+
+func device_duration_factor(level: int) -> float:
+	return 1.0 + level * .15
 
 func max_level(key: String) -> int:
-	for upgrade: Dictionary in UPGRADES:
+	for upgrade: Dictionary in FIELD_UPGRADES:
+		if upgrade.key == key:
+			return upgrade.prices.size()
+	for upgrade: Dictionary in CORE_UPGRADES:
 		if upgrade.key == key:
 			return upgrade.prices.size() + prestige_cycles
 	return 0

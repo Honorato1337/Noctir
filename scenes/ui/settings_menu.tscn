@@ -40,21 +40,21 @@ custom_minimum_size = Vector2(1000, 0)
 
 [node name="Box" type="VBoxContainer" parent="Center/Card"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="Center/Card/Box"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 text = "CONFIGURAÇÕES"
 
 [node name="Description" type="Label" parent="Center/Card/Box"]
 layout_mode = 2
-text = "Áudio, tela e controles. Os ajustes são salvos automaticamente."
+text = "Áudio, vídeo e controles."
 
 [node name="Tabs" type="TabContainer" parent="Center/Card/Box"]
 layout_mode = 2
-custom_minimum_size = Vector2(952, 440)
+custom_minimum_size = Vector2(952, 380)
 [node name="Áudio" type="VBoxContainer" parent="Center/Card/Box/Tabs"]
 layout_mode = 2
 theme_override_constants/separation = 6
@@ -143,7 +143,7 @@ text = "TELA / COMPUTADOR"
 theme_override_font_sizes/font_size = 28
 [node name="ResolutionLabel" type="Label" parent="Center/Card/Box/Tabs/Vídeo"]
 layout_mode = 2
-text = "Resolução da janela (mantém a proporção do jogo)"
+text = "RESOLUÇÃO"
 [node name="Resolution" type="OptionButton" parent="Center/Card/Box/Tabs/Vídeo"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
@@ -197,7 +197,7 @@ text = "ACESSO DO DESENVOLVEDOR"
 [node name="DeveloperNotice" type="Label" parent="Center/Card/Box/Tabs/Desenvolvedor"]
 layout_mode = 2
 autowrap_mode = 2
-text = "Área restrita ao desenvolvedor. Digite a senha para acessar os testes."
+text = "Digite a senha para abrir os testes."
 
 [node name="DeveloperPassword" type="LineEdit" parent="Center/Card/Box/Tabs/Desenvolvedor"]
 layout_mode = 2
@@ -238,7 +238,7 @@ theme_override_font_sizes/font_size = 22
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
 theme_type_variation = &"PrimaryButton"
-text = "< VOLTAR AO MENU"
+text = "VOLTAR AO MENU"
 [node name="PreviewSound" type="AudioStreamPlayer" parent="."]
 volume_db = -8.0
 bus = &"SFX"

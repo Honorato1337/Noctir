@@ -198,5 +198,25 @@ func _draw() -> void:
 				cables(PackedVector2Array([Vector2(-12,32),Vector2(-76,92),Vector2(-136,72)]))
 				plate(Rect2(-160,48,56,48),TEAL)
 				lettering(Vector2(-176,132),"REDE COLONIAL / OFF",16)
+		human_traces(site.id)
 		lettering(Vector2(-156,312 if site.id == "evacuacao" else 228),site.name)
 	draw_set_transform(Vector2.ZERO)
+
+func human_traces(kind: String) -> void:
+	# Flat environmental evidence: no invisible collision or extra simulation.
+	if kind in ["pouso","colonia","abrigo"]:
+		var at := Vector2(-128,140)
+		draw_rect(Rect2(at,Vector2(28,24)),DARK)
+		draw_rect(Rect2(at+Vector2(4,4),Vector2(20,12)),EDGE)
+		draw_rect(Rect2(at+Vector2(8,6),Vector2(14,8)),TEAL)
+		for step in 5:
+			draw_rect(Rect2(at+Vector2(40+step*20,10+step%2*8),Vector2(8,4)),RUST)
+	if kind in ["lavra","mina","patio"]:
+		for index in 3:
+			var at := Vector2(104+index*16,-76+index%2*8)
+			plate(Rect2(at,Vector2(12,36)),LIGHT)
+			draw_rect(Rect2(at+Vector2(4,0),Vector2(4,8)),TEAL)
+		cables(PackedVector2Array([Vector2(92,-28),Vector2(128,-8),Vector2(164,-16),Vector2(180,12)]))
+	if kind in ["agua","antena","evacuacao"]:
+		for index in 5: draw_line(Vector2(108+index*8,68),Vector2(112+index*8,92),EDGE,2)
+		draw_line(Vector2(104,88),Vector2(152,72),EDGE,2)

@@ -44,6 +44,7 @@ func _process(delta: float) -> void:
 	if clock < .25: return
 	clock = 0
 	var expedition = game.expedition
+	if expedition.in_dungeon(): card.hide(); return
 	if expedition.minerals > 0: record_tip(1)
 	if expedition.destroyed_nests > 0: record_tip(2)
 	if expedition.radio.menu_open: card.hide(); return

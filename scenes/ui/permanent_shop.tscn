@@ -2,15 +2,8 @@
 [ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
 [ext_resource type="Script" path="res://scripts/pixel_backdrop.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/shop_details.gd" id="details"]
-
-[ext_resource type="SpriteFrames" path="res://asssets/astronauta/astronaut_frames.tres" id="skin_astro"]
-[ext_resource type="SpriteFrames" path="res://assets/guanapo/guanapo_frames.tres" id="skin_guanapo"]
-
-[ext_resource type="Texture2D" path="res://assets/gun/gun.png" id="weapon_original"]
-[ext_resource type="Texture2D" path="res://assets/gun2/pixil-frame-0.png" id="weapon_shotgun"]
-[sub_resource type="AtlasTexture" id="OriginalWeaponIcon"]
-atlas = ExtResource("weapon_original")
-region = Rect2(7,12,10,9)
+[ext_resource type="Script" path="res://scripts/attribute_panel.gd" id="attributes"]
+[ext_resource type="Script" path="res://scripts/menu_inspector.gd" id="inspector"]
 
 [node name="PermanentShop" type="Control"]
 script = ExtResource("details")
@@ -71,14 +64,6 @@ theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
 
 
-[node name="PermanentProgress" type="Label" parent="Center/Card/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "100 PONTOS = 1 COIN  /  Progresso acumulado: 0/100 pontos"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-
-
 [node name="Tabs" type="HBoxContainer" parent="Center/Card/Box"]
 layout_mode = 2
 theme_override_constants/separation = 8
@@ -99,7 +84,7 @@ text = "HABILIDADES"
 layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 size_flags_horizontal = 3
-text = "EQUIPAMENTOS"
+text = "ARMAS"
 
 [node name="PrestigeTab" type="Button" parent="Center/Card/Box/Tabs"]
 layout_mode = 2
@@ -111,619 +96,81 @@ text = "PRESTÍGIO"
 layout_mode = 2
 custom_minimum_size = Vector2(0, 44)
 size_flags_horizontal = 3
-text = "SKINS"
+text = "APARÊNCIA"
 
 [node name="Content" type="VBoxContainer" parent="Center/Card/Box"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 368)
+custom_minimum_size = Vector2(0, 290)
 
 
-[node name="Skills" type="VBoxContainer" parent="Center/Card/Box/Content"]
+[node name="Skills" type="HBoxContainer" parent="Center/Card/Box/Content"]
+visible = false
+layout_mode = 2
+script = ExtResource("inspector")
+
+[node name="Attributes" type="HBoxContainer" parent="Center/Card/Box/Content"]
+layout_mode = 2
+script = ExtResource("attributes")
+
+[node name="Equipment" type="HBoxContainer" parent="Center/Card/Box/Content"]
+visible = false
+layout_mode = 2
+script = ExtResource("inspector")
+
+[node name="Skins" type="HBoxContainer" parent="Center/Card/Box/Content"]
+visible = false
+layout_mode = 2
+script = ExtResource("inspector")
+
+[node name="Prestige" type="HBoxContainer" parent="Center/Card/Box/Content"]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 16
-[node name="Title" type="Label" parent="Center/Card/Box/Content/Skills"]
-layout_mode = 2
-text = "HABILIDADES / SPACECOIN"
-theme_override_font_sizes/font_size = 28
-[node name="Description" type="Label" parent="Center/Card/Box/Content/Skills"]
-layout_mode = 2
-text = "Complete contratos para ganhar SpaceCoin. Habilidades sobrevivem ao Prestígio."
-theme_override_font_sizes/font_size = 22
-[node name="Cards" type="HBoxContainer" parent="Center/Card/Box/Content/Skills"]
-layout_mode = 2
-theme_override_constants/separation = 16
 
-[node name="AbilityBuy1" type="Button" parent="Center/Card/Box/Content/Skills/Cards"]
+[node name="Requirements" type="PanelContainer" parent="Center/Card/Box/Content/Prestige"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 260)
 size_flags_horizontal = 3
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy1"]
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = -16.0
-mouse_filter = 2
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy1/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 12
-[node name="Name" type="Label" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy1/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "CAMPO MAGNÉTICO"
-theme_override_font_sizes/font_size = 26
-autowrap_mode = 2
-size_flags_vertical = 3
-[node name="Effect" type="Label" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy1/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "+40 px de atração por nível.\nRecolhe moedas e itens próximos."
-theme_override_font_sizes/font_size = 22
-autowrap_mode = 2
-size_flags_vertical = 3
-[node name="AbilityLevel1" type="Label" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy1/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "NÍVEL 0"
-theme_override_font_sizes/font_size = 22
-autowrap_mode = 2
-size_flags_vertical = 3
-[node name="AbilityCost1" type="Label" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy1/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "COMPRAR"
-theme_override_font_sizes/font_size = 22
-autowrap_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 0
 
-[node name="AbilityBuy2" type="Button" parent="Center/Card/Box/Content/Skills/Cards"]
+[node name="List" type="VBoxContainer" parent="Center/Card/Box/Content/Prestige/Requirements"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 260)
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Center/Card/Box/Content/Prestige/Requirements/List"]
+layout_mode = 2
+text = "REQUISITOS"
+theme_override_font_sizes/font_size = 23
+
+[node name="PrestigeRequirements" type="Label" parent="Center/Card/Box/Content/Prestige/Requirements/List"]
+layout_mode = 2
+text = "ATRIBUTOS BÁSICOS 0/6"
+autowrap_mode = 2
+
+[node name="Preview" type="PanelContainer" parent="Center/Card/Box/Content/Prestige"]
+layout_mode = 2
 size_flags_horizontal = 3
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy2"]
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = -16.0
-mouse_filter = 2
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy2/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 12
-[node name="Name" type="Label" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "BERSERK"
-theme_override_font_sizes/font_size = 26
-autowrap_mode = 2
-size_flags_vertical = 3
-[node name="Effect" type="Label" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "[F] Dispare em todas as direções por 6 s.\nUma ativação por run inteira."
-theme_override_font_sizes/font_size = 22
-autowrap_mode = 2
-size_flags_vertical = 3
-[node name="AbilityLevel2" type="Label" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "NÍVEL 0"
-theme_override_font_sizes/font_size = 22
-autowrap_mode = 2
-size_flags_vertical = 3
-[node name="AbilityCost2" type="Label" parent="Center/Card/Box/Content/Skills/Cards/AbilityBuy2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "COMPRAR"
-theme_override_font_sizes/font_size = 22
-autowrap_mode = 2
-size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+size_flags_vertical = 0
 
-[node name="Attributes" type="VBoxContainer" parent="Center/Card/Box/Content"]
+[node name="List" type="VBoxContainer" parent="Center/Card/Box/Content/Prestige/Preview"]
 layout_mode = 2
+theme_override_constants/separation = 10
 
-[node name="Upgrades" type="GridContainer" parent="Center/Card/Box/Content/Attributes"]
+[node name="Heading" type="Label" parent="Center/Card/Box/Content/Prestige/Preview/List"]
 layout_mode = 2
-columns = 3
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 12
-
-[node name="PermanentBuy1" type="Button" parent="Center/Card/Box/Content/Attributes/Upgrades"]
-layout_mode = 2
-custom_minimum_size = Vector2(312, 178)
-size_flags_horizontal = 3
-text = ""
-
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy1"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 16.0
-offset_top = 14.0
-offset_right = -16.0
-offset_bottom = -14.0
-mouse_filter = 2
-
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy1/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Name" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy1/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "BLINDAGEM"
-theme_override_font_sizes/font_size = 24
+text = "PRÓXIMO CICLO"
 theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 23
 
-
-[node name="Effect" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy1/Margin/Box"]
+[node name="Description" type="Label" parent="Center/Card/Box/Content/Prestige/Preview/List"]
 layout_mode = 2
-mouse_filter = 2
-text = "+1 de vida máxima por nível"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.88, 0.94, 0.96, 1)
-autowrap_mode = 2
-custom_minimum_size = Vector2(0, 44)
-
-[node name="PermanentLevel1" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy1/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "NÍVEL 0/3"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-autowrap_mode = 2
-size_flags_vertical = 3
-
-[node name="PermanentCost1" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy1/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "COMPRAR / 0 COINS"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
-
-
-[node name="PermanentBuy2" type="Button" parent="Center/Card/Box/Content/Attributes/Upgrades"]
-layout_mode = 2
-custom_minimum_size = Vector2(312, 178)
-size_flags_horizontal = 3
-text = ""
-
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy2"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 16.0
-offset_top = 14.0
-offset_right = -16.0
-offset_bottom = -14.0
-mouse_filter = 2
-
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy2/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Name" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "NÚCLEO DE PLASMA"
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-
-
-[node name="Effect" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "+5% de dano inicial por nível"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.88, 0.94, 0.96, 1)
-autowrap_mode = 2
-custom_minimum_size = Vector2(0, 44)
-
-[node name="PermanentLevel2" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "NÍVEL 0/3"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-autowrap_mode = 2
-size_flags_vertical = 3
-
-[node name="PermanentCost2" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "COMPRAR / 0 COINS"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
-
-
-[node name="PermanentBuy3" type="Button" parent="Center/Card/Box/Content/Attributes/Upgrades"]
-layout_mode = 2
-custom_minimum_size = Vector2(312, 178)
-size_flags_horizontal = 3
-text = ""
-
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy3"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 16.0
-offset_top = 14.0
-offset_right = -16.0
-offset_bottom = -14.0
-mouse_filter = 2
-
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy3/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Name" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy3/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "GATILHO REFINADO"
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-
-
-[node name="Effect" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy3/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "+4% de cadência inicial por nível"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.88, 0.94, 0.96, 1)
-autowrap_mode = 2
-custom_minimum_size = Vector2(0, 44)
-
-[node name="PermanentLevel3" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy3/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "NÍVEL 0/3"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-autowrap_mode = 2
-size_flags_vertical = 3
-
-[node name="PermanentCost3" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy3/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "COMPRAR / 0 COINS"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
-
-
-[node name="PermanentBuy4" type="Button" parent="Center/Card/Box/Content/Attributes/Upgrades"]
-layout_mode = 2
-custom_minimum_size = Vector2(312, 178)
-size_flags_horizontal = 3
-text = ""
-
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy4"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 16.0
-offset_top = 14.0
-offset_right = -16.0
-offset_bottom = -14.0
-mouse_filter = 2
-
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy4/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Name" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy4/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "BOTAS ORBITAIS"
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-
-
-[node name="Effect" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy4/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "+4% de movimento por nível"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.88, 0.94, 0.96, 1)
-autowrap_mode = 2
-custom_minimum_size = Vector2(0, 44)
-
-[node name="PermanentLevel4" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy4/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "NÍVEL 0/3"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-autowrap_mode = 2
-size_flags_vertical = 3
-
-[node name="PermanentCost4" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy4/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "COMPRAR / 0 COINS"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
-
-
-[node name="PermanentBuy5" type="Button" parent="Center/Card/Box/Content/Attributes/Upgrades"]
-layout_mode = 2
-custom_minimum_size = Vector2(312, 178)
-size_flags_horizontal = 3
-text = ""
-
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy5"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 16.0
-offset_top = 14.0
-offset_right = -16.0
-offset_bottom = -14.0
-mouse_filter = 2
-
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy5/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Name" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy5/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "PROPULSOR AUXILIAR"
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-
-
-[node name="Effect" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy5/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "-6% de recarga do dash por nível"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.88, 0.94, 0.96, 1)
-autowrap_mode = 2
-custom_minimum_size = Vector2(0, 44)
-
-[node name="PermanentLevel5" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy5/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "NÍVEL 0/3"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-autowrap_mode = 2
-size_flags_vertical = 3
-
-[node name="PermanentCost5" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy5/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "COMPRAR / 0 COINS"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
-
-
-[node name="PermanentBuy6" type="Button" parent="Center/Card/Box/Content/Attributes/Upgrades"]
-layout_mode = 2
-custom_minimum_size = Vector2(312, 178)
-size_flags_horizontal = 3
-text = ""
-
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy6"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_left = 16.0
-offset_top = 14.0
-offset_right = -16.0
-offset_bottom = -14.0
-mouse_filter = 2
-
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy6/Margin"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Name" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy6/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "RESERVA TEMPORAL"
-theme_override_font_sizes/font_size = 24
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-
-
-[node name="Effect" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy6/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "+2 segundos por arena por nível"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.88, 0.94, 0.96, 1)
-autowrap_mode = 2
-custom_minimum_size = Vector2(0, 44)
-
-[node name="PermanentLevel6" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy6/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "NÍVEL 0/3"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-autowrap_mode = 2
-size_flags_vertical = 3
-
-[node name="PermanentCost6" type="Label" parent="Center/Card/Box/Content/Attributes/Upgrades/PermanentBuy6/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "COMPRAR / 0 COINS"
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
-
-
-[node name="Equipment" type="VBoxContainer" parent="Center/Card/Box/Content"]
-visible = false
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="Heading" type="Label" parent="Center/Card/Box/Content/Equipment"]
-layout_mode = 2
-text = "EQUIPAMENTOS"
-theme_override_font_sizes/font_size = 28
-
-[node name="Description" type="Label" parent="Center/Card/Box/Content/Equipment"]
-layout_mode = 2
-text = "Desbloqueie a espingarda com SpaceCoin e escolha a arma inicial. A compra e a seleção ficam salvas."
+text = "+1 Prestígio · Limites básicos maiores.\nOs atributos de campo permanecem."
 autowrap_mode = 2
 
-[node name="Catalog" type="HBoxContainer" parent="Center/Card/Box/Content/Equipment"]
+[node name="PrestigeButton" type="Button" parent="Center/Card/Box/Content/Prestige/Preview/List"]
 layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="OriginalWeaponButton" type="Button" parent="Center/Card/Box/Content/Equipment/Catalog"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 180)
-size_flags_horizontal = 3
-disabled = true
-text = "ARMA ORIGINAL\nTIRO SIMPLES\nEQUIPADA"
-tooltip_text = "Arma inicial gratuita. Um projétil, intervalo base de 0,18s. Reequipar é grátis."
-
-[node name="ShotgunWeaponButton" type="Button" parent="Center/Card/Box/Content/Equipment/Catalog"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 180)
-size_flags_horizontal = 3
-text = "ESPINGARDA\n3 PROJÉTEIS\nCOMPRAR / 3 SPACECOIN"
-tooltip_text = "Compra permanente por 3 SpaceCoin. Cinco chumbos em leque, intervalo base de 0,46s e alcance de 300px. Passiva Abre-alas empurra inimigos. Arte animada autoral gun2."
-
-[node name="Preview2" type="Button" parent="Center/Card/Box/Content/Equipment/Catalog"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 180)
-size_flags_horizontal = 3
-disabled = true
-text = "MÓDULOS\n\nEM BREVE"
-tooltip_text = "Prévia do catálogo. Compras ainda indisponíveis."
-
-[node name="Skins" type="VBoxContainer" parent="Center/Card/Box/Content"]
-visible = false
-layout_mode = 2
-theme_override_constants/separation = 12
-[node name="Heading" type="Label" parent="Center/Card/Box/Content/Skins"]
-layout_mode = 2
-text = "SKINS"
-theme_override_font_sizes/font_size = 28
-[node name="Description" type="Label" parent="Center/Card/Box/Content/Skins"]
-layout_mode = 2
-text = "Aparências para o personagem. Sem alteração de atributos."
-autowrap_mode = 2
-[node name="Catalog" type="HBoxContainer" parent="Center/Card/Box/Content/Skins"]
-layout_mode = 2
-theme_override_constants/separation = 18
-
-[node name="Astronaut" type="VBoxContainer" parent="Center/Card/Box/Content/Skins/Catalog"]
-layout_mode = 2
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(440,0)
-theme_override_constants/separation = 8
-[node name="Preview" type="Control" parent="Center/Card/Box/Content/Skins/Catalog/Astronaut"]
-layout_mode = 2
-custom_minimum_size = Vector2(0,132)
-mouse_filter = 2
-[node name="Sprite" type="AnimatedSprite2D" parent="Center/Card/Box/Content/Skins/Catalog/Astronaut/Preview"]
-position = Vector2(220,66)
-scale = Vector2(3,3)
-texture_filter = 1
-sprite_frames = ExtResource("skin_astro")
-animation = &"walk"
-autoplay = "walk"
-[node name="Title" type="Label" parent="Center/Card/Box/Content/Skins/Catalog/Astronaut"]
-layout_mode = 2
-custom_minimum_size = Vector2(0,52)
-text = "Astronauta"
-horizontal_alignment = 1
-autowrap_mode = 2
-theme_override_font_sizes/font_size = 22
-[node name="AstronautSkinButton" type="Button" parent="Center/Card/Box/Content/Skins/Catalog/Astronaut"]
-layout_mode = 2
-custom_minimum_size = Vector2(0,52)
-text = "EQUIPAR"
-
-[node name="Guanapo" type="VBoxContainer" parent="Center/Card/Box/Content/Skins/Catalog"]
-layout_mode = 2
-size_flags_horizontal = 3
-custom_minimum_size = Vector2(440,0)
-theme_override_constants/separation = 8
-[node name="Preview" type="Control" parent="Center/Card/Box/Content/Skins/Catalog/Guanapo"]
-layout_mode = 2
-custom_minimum_size = Vector2(0,132)
-mouse_filter = 2
-[node name="Sprite" type="AnimatedSprite2D" parent="Center/Card/Box/Content/Skins/Catalog/Guanapo/Preview"]
-position = Vector2(220,66)
-scale = Vector2(3,3)
-texture_filter = 1
-sprite_frames = ExtResource("skin_guanapo")
-animation = &"walk"
-autoplay = "walk"
-[node name="Title" type="Label" parent="Center/Card/Box/Content/Skins/Catalog/Guanapo"]
-layout_mode = 2
-custom_minimum_size = Vector2(0,52)
-text = "\"Isso é uma lhama ou uma alpaca?\""
-horizontal_alignment = 1
-autowrap_mode = 2
-theme_override_font_sizes/font_size = 22
-[node name="GuanapoSkinButton" type="Button" parent="Center/Card/Box/Content/Skins/Catalog/Guanapo"]
-layout_mode = 2
-custom_minimum_size = Vector2(0,52)
-text = "EQUIPAR"
-
-[node name="Prestige" type="VBoxContainer" parent="Center/Card/Box/Content"]
-visible = false
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="Heading" type="Label" parent="Center/Card/Box/Content/Prestige"]
-layout_mode = 2
-text = "UM NOVO CICLO"
-theme_override_font_sizes/font_size = 28
-
-[node name="Description" type="Label" parent="Center/Card/Box/Content/Prestige"]
-layout_mode = 2
-text = "Todos os atributos no máximo + 1.000 Coins.\nReset: +1 Prestígio, +1 nível máximo por atributo e inimigos mais fortes."
-autowrap_mode = 2
-
-[node name="PrestigeRequirements" type="Label" parent="Center/Card/Box/Content/Prestige"]
-layout_mode = 2
-text = "ATRIBUTOS NO MÁXIMO 0/6  /  COINS 0/1000"
-autowrap_mode = 2
-
-[node name="Keep" type="Label" parent="Center/Card/Box/Content/Prestige"]
-layout_mode = 2
-text = "SpaceCoin, Prestígio anterior e Coins excedentes são mantidos."
-autowrap_mode = 2
-
-[node name="PrestigeButton" type="Button" parent="Center/Card/Box/Content/Prestige"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 64)
-text = "RESETAR ATRIBUTOS / +1 PRESTÍGIO"
+custom_minimum_size = Vector2(0, 56)
+text = "INICIAR NOVO CICLO"
 theme_type_variation = &"PrimaryButton"
 disabled = true
 
@@ -746,32 +193,6 @@ text = "<   VOLTAR AO MENU"
 title = "CONFIRMAR PRESTÍGIO"
 size = Vector2i(680, 240)
 exclusive = true
-dialog_text = "Gastar 1.000 Coins e zerar todos os atributos permanentes?\nVocê receberá 1 Prestígio. Os limites e a dificuldade aumentarão.\nSpaceCoin e Coins excedentes serão mantidos."
+dialog_text = "Gastar 1.000 Coins e zerar os seis atributos básicos?\nVocê receberá 1 Prestígio. Os limites básicos e a dificuldade aumentarão.\nPerfuração, Bateria de Campo e SpaceCoin serão mantidos."
 ok_button_text = "CONFIRMAR RESET"
 cancel_button_text = "CANCELAR"
-
-[node name="Icon" type="TextureRect" parent="Center/Card/Box/Content/Equipment/Catalog/OriginalWeaponButton"]
-texture_filter = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -32.0
-offset_top = 14.0
-offset_right = 32.0
-offset_bottom = 54.0
-mouse_filter = 2
-texture = SubResource("OriginalWeaponIcon")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Icon" type="TextureRect" parent="Center/Card/Box/Content/Equipment/Catalog/ShotgunWeaponButton"]
-texture_filter = 1
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -32.0
-offset_top = 14.0
-offset_right = 32.0
-offset_bottom = 54.0
-mouse_filter = 2
-texture = ExtResource("weapon_shotgun")
-expand_mode = 1
-stretch_mode = 5

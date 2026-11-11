@@ -40,8 +40,7 @@ func capture() -> void:
 	game.buy_upgrade(0)
 	game.buy_supply("shield")
 	await shot("shop-purchased")
-	game.state = "paused"
-	game.show_screen("pause")
+	game.pause_run()
 	await shot("pause")
 	game.score = 12560
 	game.kills = 163

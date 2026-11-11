@@ -63,14 +63,14 @@ theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 22
-text = "Continue nesta arena com vida cheia e 3s de proteção.\nAs chances valem pela run inteira e não voltam entre mapas."
+text = "Volte com vida cheia e 3 s de proteção."
 autowrap_mode = 2
 custom_minimum_size = Vector2(590, 64)
 
 [node name="ContinueButton" type="Button" parent="Center/Card/Box"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 58)
-text = "CONTINUAR EXPEDIÇÃO   >"
+text = "USAR UMA CHANCE"
 theme_type_variation = &"PrimaryButton"
 
 
@@ -90,6 +90,6 @@ text = "VOLTAR AO MENU"
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 22
-text = "Voltar ao menu encerra a run e guarda os Coins ganhos."
+text = "Encerrar guarda o progresso do Loop."
 theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 

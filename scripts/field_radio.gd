@@ -107,6 +107,8 @@ func build_menu() -> void:
 		button.add_theme_font_size_override("font_size",18)
 		button.text = {"consumiveis":"CONSUMÍVEIS","municao":"MUNIÇÃO","equipamentos":"EQUIPAMENTOS","melhorias":"MELHORIAS"}.get(key,key) if category.is_empty() else item_name(key)+"\n%d MOEDAS" % price(key)
 		if category.is_empty():
+			var icon_key: String = {"consumiveis":"bag","municao":"scope","equipamentos":"wrench","melhorias":"bolt"}[key]
+			preload("res://scripts/menu_visuals.gd").decorate(button,icon_key)
 			button.pressed.connect(select_category.bind(key))
 		else:
 			button.set_meta("item",key)
