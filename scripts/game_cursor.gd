@@ -7,6 +7,7 @@ var previous_mouse_mode: Input.MouseMode
 
 func _ready() -> void:
  if OS.has_feature("mobile") or DisplayServer.get_name() == "headless": return
+ process_mode = Node.PROCESS_MODE_ALWAYS
  layer = 128
  previous_mouse_mode = Input.mouse_mode
  Input.mouse_mode = Input.MOUSE_MODE_HIDDEN

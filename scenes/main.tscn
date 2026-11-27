@@ -18,6 +18,8 @@
 
 [ext_resource type="Script" path="res://scripts/extraction_rover.gd" id="rover"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/cutscene_player.tscn" id="cutscenes"]
+
 [node name="Noctir" type="Node2D" unique_id=2116867217]
 script = ExtResource("1")
 
@@ -99,3 +101,5 @@ script = ExtResource("weather")
 z_index = 1
 texture_filter = 1
 script = ExtResource("rover")
+
+[node name="CutscenePlayer" parent="." instance=ExtResource("cutscenes")]

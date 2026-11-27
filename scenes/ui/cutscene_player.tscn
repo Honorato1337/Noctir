@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscene_player.gd" id="player"]
+[ext_resource type="Theme" path="res://ui_theme.tres" id="theme"]
+[ext_resource type="FontFile" path="res://fonts/after_burner_neue/After Burner Neue.ttf" id="title"]
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+resource_local_to_scene = true
+bg_color = Color(0.05, 0.08, 0.13, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+content_margin_left = 20.0
+content_margin_right = 20.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+
+[node name="CutscenePlayer" type="CanvasLayer"]
+process_mode = 3
+layer = 16
+visible = false
+script = ExtResource("player")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_filter = 1
+theme = ExtResource("theme")
+color = Color(0.018, 0.027, 0.05, 1)
+
+[node name="Layout" type="VBoxContainer" parent="Backdrop"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 24.0
+offset_right = -36.0
+offset_bottom = -24.0
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Backdrop/Layout"]
+
+[node name="Act" type="Label" parent="Backdrop/Layout/Header"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+
+[node name="Badge" type="Label" parent="Backdrop/Layout/Header"]
+unique_name_in_owner = true
+
+[node name="Title" type="Label" parent="Backdrop/Layout"]
+unique_name_in_owner = true
+theme_override_fonts/font = ExtResource("title")
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
+[node name="Frame" type="PanelContainer" parent="Backdrop/Layout"]
+unique_name_in_owner = true
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("frame")
+
+[node name="Art" type="TextureRect" parent="Backdrop/Layout/Frame"]
+unique_name_in_owner = true
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Storyboard" type="HBoxContainer" parent="Backdrop/Layout/Frame"]
+unique_name_in_owner = true
+theme_override_constants/separation = 24
+
+[node name="Portrait" type="TextureRect" parent="Backdrop/Layout/Frame/Storyboard"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="VBoxContainer" parent="Backdrop/Layout/Frame/Storyboard"]
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="Heading" type="Label" parent="Backdrop/Layout/Frame/Storyboard/Caption"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+
+[node name="Body" type="Label" parent="Backdrop/Layout/Frame/Storyboard/Caption"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+
+[node name="Navigation" type="HBoxContainer" parent="Backdrop/Layout"]
+theme_override_constants/separation = 12
+
+[node name="Back" type="Button" parent="Backdrop/Layout/Navigation"]
+unique_name_in_owner = true
+text = "Voltar"
+
+[node name="Skip" type="Button" parent="Backdrop/Layout/Navigation"]
+unique_name_in_owner = true
+text = "Pular"
+
+[node name="Hint" type="Label" parent="Backdrop/Layout/Navigation"]
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Segure Espaço ou A para pular"
+horizontal_alignment = 1
+
+[node name="Next" type="Button" parent="Backdrop/Layout/Navigation"]
+unique_name_in_owner = true
+theme_type_variation = &"PrimaryButton"
+text = "Avançar"
+
+[node name="Hold" type="Timer" parent="."]
+wait_time = 0.65
+one_shot = true
+
+[connection signal="pressed" from="Backdrop/Layout/Navigation/Back" to="." method="previous_page"]
+[connection signal="pressed" from="Backdrop/Layout/Navigation/Skip" to="." method="finish_cutscene"]
+[connection signal="pressed" from="Backdrop/Layout/Navigation/Next" to="." method="advance"]
+[connection signal="timeout" from="Hold" to="." method="finish_cutscene"]

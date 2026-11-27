@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Cutscenes = preload("res://scripts/cutscene_catalog.gd")
 const Skins = preload("res://scripts/skin_catalog.gd")
 const Weapons = preload("res://scripts/weapon_catalog.gd")
 const SHOTGUN_COST := 3
@@ -25,6 +26,7 @@ const UPGRADES = [
 	{"key": "time", "name": "RESERVA TEMPORAL", "effect": "+2 segundos por arena por nível", "prices": [25, 55, 100]}
 ]
 
+var seen_cutscenes: Array[String] = []
 var owned_skins: Array[String] = ["astronaut"]
 var selected_skin := "astronaut"
 var coins := 0
@@ -55,6 +57,12 @@ func load_profile() -> Error:
 		levels[upgrade.key] = valid_int(file.get_value("upgrades", upgrade.key, 0), 0, max_level(upgrade.key))
 	for ability: Dictionary in ABILITIES:
 		abilities[ability.key] = valid_int(file.get_value("abilities", ability.key, 0), 0, ability.prices.size())
+	seen_cutscenes.clear()
+	var seen: Variant = file.get_value("narrative", "seen_cutscenes", [])
+	if seen is Array or seen is PackedStringArray:
+		for id in seen:
+			if id is String and Cutscenes.has_cutscene(id) and id not in seen_cutscenes:
+				seen_cutscenes.append(id)
 	owned_skins = ["astronaut"]
 	var stored: Variant = file.get_value("cosmetics","owned",PackedStringArray())
 	if stored is Array or stored is PackedStringArray:
@@ -83,6 +91,7 @@ func valid_int(value: Variant, minimum: int, maximum: int) -> int:
 
 func save_profile() -> Error:
 	var file := ConfigFile.new()
+	file.set_value("narrative", "seen_cutscenes", PackedStringArray(seen_cutscenes))
 	file.set_value("equipment","owned",PackedStringArray(owned_weapons))
 	file.set_value("equipment","selected",selected_weapon)
 	file.set_value("equipment","sidearm",sidearm)
@@ -104,6 +113,17 @@ func save_profile() -> Error:
 	if last_save_error == OK:
 		last_save_error = DirAccess.rename_absolute(ProjectSettings.globalize_path(save_path + ".tmp"), ProjectSettings.globalize_path(save_path))
 	return last_save_error
+
+func mark_cutscene_seen(id: String) -> bool:
+	if not Cutscenes.has_cutscene(id):
+		return false
+	if id in seen_cutscenes:
+		return true
+	seen_cutscenes.append(id)
+	if save_profile() != OK:
+		seen_cutscenes.erase(id)
+		return false
+	return true
 
 func equip_weapon(key: String, persist: bool = true) -> bool:
 	if not Weapons.DATA.has(key): return false
