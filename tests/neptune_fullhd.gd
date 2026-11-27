@@ -26,7 +26,7 @@ func run() -> void:
 	check(menu.get_global_rect().position.is_zero_approx() and menu.get_global_rect().size.is_equal_approx(logical),"menu and backdrop reach every viewport edge")
 	await capture("fullhd-menu")
 	game.start_run()
-	game.room = 4
+	game.room = 8
 	game.start_room()
 	game.player.set_physics_process(false)
 	game.player.position = Vector2(650,430)

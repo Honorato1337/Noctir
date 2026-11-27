@@ -173,7 +173,9 @@ func run() -> void:
 	for room_index in game.total_rooms():
 		game.room = room_index
 		game.start_room()
-		check(game.planet_index == room_index / game.ARENAS_PER_PLANET, "planet mapping arena %d" % (room_index + 1))
+		var expected_planet: String = ["MARTE", "JÚPITER", "NETUNO", "NEXO"][room_index / 4]
+		var expected_sector: int = [0, 2, 1, 4][room_index / 4]
+		check(game.planet().name == expected_planet and game.get_node("Arena").sector_index == expected_sector, "planet mapping arena %d" % (room_index + 1))
 		var layout = game.get_node("Arena")
 		layouts.append(layout.scene_file_path)
 		check(not game.blocked(game.player.position, 16) and not game.blocked(game.portal, 16), "spawn and extraction are clear %d" % (room_index + 1))

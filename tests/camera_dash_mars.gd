@@ -11,6 +11,8 @@ func check(ok: bool, detail: String) -> void:
 		failures += 1
 
 func run() -> void:
+	root.size = Vector2i(1152, 720)
+	await process_frame
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
 	root.add_child(game)
@@ -20,6 +22,7 @@ func run() -> void:
 	check(game.arena.size == Vector2(1536, 896), "arena is larger than the 1152x720 viewport")
 	var camera: Camera2D = game.get_node("Camera2D")
 	var hud = game.get_node("UI/HUD")
+	await process_frame
 	var hud_position: Vector2 = hud.get_node("Health").get_global_transform_with_canvas().origin
 	game.player.position = Vector2(250, 300)
 	for i in 8:
@@ -56,7 +59,7 @@ func run() -> void:
 	game.state = "paused"
 	mob.update_visual()
 	check(not mob.mars_visual.is_playing(), "pause freezes the new enemy animation")
-	game.room = 4
+	game.room = 8
 	game.start_room()
 	game.spawn_enemy()
 	var neptune = game.enemies.get_child(0)

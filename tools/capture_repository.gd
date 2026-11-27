@@ -41,7 +41,7 @@ func capture_all() -> void:
 		quit()
 		return
 	for sector in 3:
-		game.start_run(false,[2,4,11][sector],"medium")
+		game.start_run(false,[2,8,7][sector],"medium")
 		game.player.immunity = 999
 		var center: Vector2 = game.arena.get_center()
 		for shift: Vector2 in [Vector2(-140,80),Vector2(0,140),Vector2(-100,-100),Vector2.ZERO]:

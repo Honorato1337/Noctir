@@ -190,12 +190,12 @@ func run() -> void:
 	mars.age = 3.0
 	check(mars.boss_motion(Vector2.LEFT, Vector2.LEFT, 300, false).length() > 500, "boss executes its fast dash after telegraphing")
 	var neptune_shield := 0.0
-	for room in [7, 11]:
+	for room in [11, 7]:
 		game.room = room
 		game.start_room()
 		game.begin_boss()
 		game.boss_ref.set_physics_process(false)
-		if room == 7:
+		if room == 11:
 			neptune_shield = game.boss_ref.shield / game.boss_ref.health
 		else:
 			check(game.boss_ref.shield / game.boss_ref.health > neptune_shield, "Jupiter has proportionally more shield than Neptune")

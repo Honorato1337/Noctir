@@ -11,18 +11,18 @@ func run() -> void:
  game.set_physics_process(false)
  game.start_run()
  game.player.set_physics_process(false)
- for room in [8, 11]:
+ for room in [4, 7]:
   game.room = room
   game.start_room()
   game.begin_boss()
   var boss = game.boss_ref
   boss.set_physics_process(false)
   boss.update_visual()
-  var sprite = boss.jupiter_super_visual if room == 11 else boss.jupiter_boss_visual
-  var other = boss.jupiter_boss_visual if room == 11 else boss.jupiter_super_visual
+  var sprite = boss.jupiter_super_visual if room == 7 else boss.jupiter_boss_visual
+  var other = boss.jupiter_boss_visual if room == 7 else boss.jupiter_super_visual
   check(sprite.visible and not other.visible and not boss.jupiter_visual.visible and not boss.final_visual.visible, "correct Jupiter boss artwork in arena " + str(room+1))
   check(sprite.sprite_frames.get_frame_count(&"walk") == 21, "all twenty-one supplied frames load")
-  var expected := "mob_jupiter3" if room == 11 else "mob_jupiter2"
+  var expected := "mob_jupiter3" if room == 7 else "mob_jupiter2"
   check(sprite.sprite_frames.get_frame_texture(&"walk",0).resource_path.contains(expected), "resource uses supplied " + expected)
   boss.age = .5
   boss.update_visual()
@@ -36,7 +36,7 @@ func run() -> void:
   boss._physics_process(.5)
   boss.update_visual()
   check(sprite.transform == before and sprite.frame == frame, "pause freezes the full animation")
-  check(boss.shield > 0 and boss.radius == (40 if room == 11 else 32), "shield and collision remain unchanged")
+  check(boss.shield > 0 and boss.radius == (40 if room == 7 else 32), "shield and collision remain unchanged")
   game.state = "playing"
  game.room = 12
  game.start_room()

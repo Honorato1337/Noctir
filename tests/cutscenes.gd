@@ -162,6 +162,30 @@ func check_routes() -> void:
 			reader.finish_cutscene()
 			await settle_input()
 
+func read_pending_cutscenes(order: Array[String]) -> void:
+	while not reader.current_id.is_empty():
+		order.append(reader.current_id)
+		reader.finish_cutscene()
+	if reader.visible:
+		await settle_input()
+
+func check_full_campaign() -> void:
+	game.progression = Profile.new()
+	game.progression.save_path = directory + "/full-campaign.cfg"
+	var order: Array[String] = []
+	game.start_run()
+	await read_pending_cutscenes(order)
+	for room in 12:
+		game.finish_arena()
+		await read_pending_cutscenes(order)
+		game.player.position = game.portal
+		game.board_after_clear()
+		game.leave_shop()
+		await read_pending_cutscenes(order)
+		game._physics_process(game.TRAVEL_DURATION)
+		check(game.room == room + 1 and game.state == "playing", "campaign arrives at arena %d" % (room + 2))
+	check(game.planet().name == "NEXO" and order == Catalog.ORDER, "continuous campaign plays cs01 through cs09 in order")
+
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(directory)
 	check_catalog()
@@ -175,9 +199,10 @@ func run() -> void:
 	reader = game.get_node("CutscenePlayer")
 	await check_prologue()
 	await check_routes()
+	await check_full_campaign()
 	game.progression = Profile.new()
 	game.progression.save_path = directory + "/campaign.cfg"
-	check(game.progression.load_profile() == OK and game.progression.seen_cutscenes.size() == 9, "all nine cutscenes survive a profile reload")
+	check(game.progression.load_profile() == OK and game.progression.seen_cutscenes == Catalog.ORDER, "all nine cutscenes are saved in narrative order")
 	game.start_run(false, 12)
 	check(not reader.visible and not paused, "reload suppresses both prologue and Nexo replay")
 	game.progression.seen_cutscenes.erase("cs09")

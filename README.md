@@ -16,7 +16,7 @@ O vídeo é uma demonstração controlada por script, com atributos e módulos e
 
 Vai continuar em outro computador? Leia o [guia de continuidade](docs/CONTINUAR_EM_OUTRO_PC.md).
 
-No código-fonte, **Iniciar expedição** leva à estação Última Órbita: átrio com quatro alas próximas, escadarias, iluminação e atalhos F1–F4. A doca oferece Marte, Netuno, Júpiter e Nexo antes da dificuldade; o arsenal tem seis classes com passivas e dois espaços de arma; ANDR-É cuida do personagem e dos equipamentos, e ZÉ-K recebe o jogador no bar. O dash permanece disponível após limpar a arena. Esta etapa ainda não foi reexportada: Windows distribuído 0.3.3; último APK 0.3.0 conforme indicação do autor. [Fluxo, balanceamento, controles e limites](docs/ESTACAO.md).
+No código-fonte, **Iniciar expedição** leva à estação Última Órbita: átrio com quatro alas próximas, escadarias, iluminação e atalhos F1–F4. A doca oferece Marte, Júpiter, Netuno e Nexo antes da dificuldade; o arsenal tem seis classes com passivas e dois espaços de arma; ANDR-É cuida do personagem e dos equipamentos, e ZÉ-K recebe o jogador no bar. O dash permanece disponível após limpar a arena. Esta etapa ainda não foi reexportada: Windows distribuído 0.3.3; último APK 0.3.0 conforme indicação do autor. [Fluxo, balanceamento, controles e limites](docs/ESTACAO.md).
 
 ![Argos, o Olho do Caos, cercado por hordas e rajadas](docs/media/gallery/06-caos-argos.png)
 
@@ -24,7 +24,7 @@ No código-fonte, **Iniciar expedição** leva à estação Última Órbita: át
 
 - **Eco temporal:** volte até cinco segundos e deixe uma cópia repetindo seus movimentos e disparos.
 - **Armas:** comece com a arma original de tiro simples. Desbloqueie a espingarda por 3 SpaceCoins em Loja → Equipamentos: três projéteis, cadência menor e animação própria. Escolha a arma das próximas runs na aba Equipamentos; compra e seleção ficam salvas.
-- **Campanha:** quatro arenas em Marte, quatro em Netuno, quatro em Júpiter e o confronto final no Nexo.
+- **Campanha:** quatro arenas em Marte, quatro em Júpiter, quatro em Netuno e o confronto final no Nexo.
 - **Sobrevivência:** hordas crescentes em Plutão, inimigos dos três planetas e loja de dez segundos entre ondas.
 - **Bosses:** ataques próprios, escudos, investidas e eventos de arena. Cada boss planetário da campanha devolve uma chance.
 - **Bomba com alcance limitado:** no máximo 12 alvos próximos, com dano de 100%/50%/25% nas faixas de 120/240/360 px.

@@ -15,7 +15,7 @@ func capture() -> void:
 	root.get_texture().get_image().save_png("res://docs/preview-menu.png")
 	game.start_run()
 	game.player.set_physics_process(false)
-	game.room = 5
+	game.room = 9
 	game.start_room()
 	game.player.position = Vector2(552, 384)
 	game.player.immunity = 100
@@ -92,7 +92,7 @@ func capture() -> void:
 		await process_frame
 		await RenderingServer.frame_post_draw
 		var shot := root.get_texture().get_image()
-		if index == 7:
+		if index == 11:
 			shot.save_png("res://docs/preview-neptune.png")
 		if index == game.total_rooms() - 1:
 			shot.save_png("res://docs/preview-boss.png")

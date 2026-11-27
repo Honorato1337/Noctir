@@ -7,7 +7,7 @@ func capture() -> void:
 	root.size = Vector2i(1920,1080)
 	game.preferences.touch_mode = 2
 	game.set_physics_process(false)
-	game.start_run(false,7,"hard")
+	game.start_run(false,11,"hard")
 	game.player.set_physics_process(false)
 	game.player.position = Vector2(800,560)
 	game.player.aim = Vector2.RIGHT

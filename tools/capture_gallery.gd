@@ -77,7 +77,7 @@ func run() -> void:
 	game.progression.abilities.berserk = 1
 	await shot("01-menu","Menu principal e astronauta")
 	for sector in 3:
-		prepare([3,7,11][sector])
+		prepare([3,11,7][sector])
 		populate(42)
 		boss_at()
 		shoot_scene()
@@ -120,7 +120,7 @@ func run() -> void:
 	game.loot.coins = 93
 	game.board_after_clear(true)
 	await shot("08-loja","Loja com prazo de 20 segundos e penalidade por atraso")
-	prepare(8)
+	prepare(4)
 	populate(35)
 	game.player.rewind_ready = false
 	game.deployables.inventory = "turret"

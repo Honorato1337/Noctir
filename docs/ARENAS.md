@@ -8,15 +8,17 @@ Quatro arenas por planeta, seguidas pelo Nexo final. Cada entrada abaixo é uma 
 | 2 | Marte / Pedreira | `mars_quarry.tscn` | Quatro ilhas e corredor central |
 | 3 | Marte / Hangares | `mars_hangars.tscn` | Duas barreiras horizontais |
 | 4 | Marte / Reator | `mars_reactor.tscn` | Bloco central e duas coberturas menores |
-| 5 | Netuno / Posto Boreal | `neptune_outpost.tscn` | Barreiras verticais desencontradas e geada |
-| 6 | Netuno / Campos de Geada | `neptune_frostfields.tscn` | Ilhas simétricas e duas zonas de geada centrais |
-| 7 | Netuno / Corredores de Vento | `neptune_windways.tscn` | Passagens alternadas e geada nas extremidades |
-| 8 | Netuno / Núcleo da Tempestade | `neptune_storm_core.tscn` | Quatro coberturas ao redor da zona de geada central |
-| 9 | Júpiter / Docas | `jupiter_docks.tscn` | Duas barreiras verticais e vento |
-| 10 | Júpiter / Relés | `jupiter_relays.tscn` | Coberturas em zigue-zague |
-| 11 | Júpiter / Olho do Ciclone | `jupiter_eye.tscn` | Quatro coberturas ao redor de uma área aberta |
-| 12 | Júpiter / Coração da Tempestade | `jupiter_heart.tscn` | Centro aberto para o Titã com escudo |
+| 5 | Júpiter / Docas | `jupiter_docks.tscn` | Duas barreiras verticais e vento |
+| 6 | Júpiter / Relés | `jupiter_relays.tscn` | Coberturas em zigue-zague |
+| 7 | Júpiter / Olho do Ciclone | `jupiter_eye.tscn` | Quatro coberturas ao redor de uma área aberta |
+| 8 | Júpiter / Coração da Tempestade | `jupiter_heart.tscn` | Centro aberto para o Titã com escudo |
+| 9 | Netuno / Posto Boreal | `neptune_outpost.tscn` | Barreiras verticais desencontradas e geada |
+| 10 | Netuno / Campos de Geada | `neptune_frostfields.tscn` | Ilhas simétricas e duas zonas de geada centrais |
+| 11 | Netuno / Corredores de Vento | `neptune_windways.tscn` | Passagens alternadas e geada nas extremidades |
+| 12 | Netuno / Núcleo da Tempestade | `neptune_storm_core.tscn` | Quatro coberturas ao redor da zona de geada central |
 | 13 | Nexo / Trono da Convergência | `alien_throne.tscn` | Arena de 1792 × 1088 px, mobs mistos e Deus Alienígena |
+
+A velocidade-base dos inimigos comuns sobe de 76 px/s em Marte para 82 em Júpiter e 88 em Netuno. Nas docas de Júpiter, os cubos já usam seus três papéis e o Titã de Íons anuncia o poço gravitacional por 1,3 s. Em Netuno, as ondas maiores e a vida dos inimigos das arenas 9–12 se somam à geada e aos disparos de estilhaços.
 
 ## Editar a sequência
 

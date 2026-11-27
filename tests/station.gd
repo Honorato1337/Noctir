@@ -63,6 +63,15 @@ func run() -> void:
 	game.panel.find_child("ResumeButton",true,false).pressed.emit()
 	game.open_station_service("launch")
 	check(game.state == "destinations" and is_instance_valid(game.panel.find_child("Destination3",true,false)), "rocket opens four illustrated destinations")
+	var route := ["MARTE", "JÚPITER", "NETUNO", "NEXO"]
+	var portrait_ids := ["mars", "jupiter", "neptune", "nexo"]
+	for index in route.size():
+		var launch: Button = game.panel.find_child("Destination%d" % index, true, false)
+		var heading: Label = launch.get_parent().get_child(0)
+		check(heading.text == "0%d / %s" % [index + 1, route[index]], "dock route card for " + route[index])
+		var portrait: TextureRect = launch.get_parent().get_child(1)
+		var expected := preload("res://scripts/destination_art.gd").portrait(portrait_ids[index])
+		check(portrait.texture.get_image().get_data() == expected.get_image().get_data(), "dock portrait for " + route[index])
 	game.panel.find_child("BackButton",true,false).pressed.emit()
 	check(game.state == "station", "canceling departure returns to station")
 	game.open_station_service("launch")

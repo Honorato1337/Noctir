@@ -20,6 +20,7 @@ func run() -> void:
 	game.encounters.set_physics_process(false)
 	game.contracts.set_physics_process(false)
 	var encounter = game.encounters
+	var previous_boss_durability := 0.0
 	for sector in 3:
 		game.room = sector * 4 + 3
 		game.start_room()
@@ -32,12 +33,18 @@ func run() -> void:
 		game.begin_boss()
 		var boss = game.boss_ref
 		boss.set_physics_process(false)
+		var durability: float = boss.health + boss.shield
+		check(durability > previous_boss_durability, "each planetary boss has more combined health and shield")
+		previous_boss_durability = durability
+		var theme: String = ["mars", "jupiter", "neptune"][sector]
+		var expected_music := load("res://assets/audio/music/%s.wav" % theme) as AudioStreamWAV
+		check(game.planet_music_stream.data == expected_music.data, "campaign plays the " + theme + " track")
 		boss.super_phase = 3
 		encounter.super_attack(boss, 0)
 		var types: Array[String] = []
 		for field in encounter.fields:
 			types.append(field.kind)
-		check(types.has(["blast", "cage", "gravity"][sector]), "planet %d has a distinct primary boss mechanic" % sector)
+		check(types.has(["blast", "gravity", "cage"][sector]), "planet %d has a distinct primary boss mechanic" % sector)
 		if sector == 0:
 			var budget: int = game.boss_summon_budget
 			var pending: int = game.pending
@@ -50,7 +57,7 @@ func run() -> void:
 			check(game.player.health == health, "bombardment cannot hurt during its warning")
 			encounter._physics_process(.6)
 			check(game.player.health == health - 1, "marked Mars explosion actually deals damage after warning")
-		elif sector == 1:
+		elif sector == 2:
 			var cage: Dictionary = encounter.fields[0]
 			cage.age = cage.warning + .01
 			var gap: Vector2 = cage.pos + Vector2.RIGHT.rotated(cage.gap) * cage.radius
@@ -80,7 +87,7 @@ func run() -> void:
 		boss.hurt(99999)
 		check(encounter.fields.is_empty(), "killing the boss immediately removes its environmental hazards")
 		await process_frame
-	game.room = 8
+	game.room = 4
 	game.start_room()
 	for role in 3:
 		game.spawn_enemy()

@@ -24,6 +24,8 @@ func verify_loop(stream: AudioStreamWAV, label: String) -> void:
 	print("LOOP SEAM "+label+": max quiet %.3fs" % longest)
 	check(longest < 0.08 and stream.format == AudioStreamWAV.FORMAT_16_BITS,label+" loops in PCM without audible silent pause")
 func run() -> void:
+	root.size = Vector2i(1152, 720)
+	await process_frame
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
 	root.add_child(game)
@@ -37,7 +39,7 @@ func run() -> void:
 		game.room = sector*4
 		game.start_room()
 		game.play_planet_music()
-		verify_loop(game.planet_music_stream,["mars","neptune","jupiter"][sector])
+		verify_loop(game.planet_music_stream,["mars","jupiter","neptune"][sector])
 	var original_mute := AudioServer.is_bus_mute(0)
 	AudioServer.set_bus_mute(0,true)
 	game.start_run()

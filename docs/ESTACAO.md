@@ -9,7 +9,7 @@ O menu apresenta o titulo sem o retrato do astronauta. O foguete da doca utiliza
 - Oficina, a noroeste: **ANDR-É**, ferreiro robótico de ombros largos, barba de cabos, avental e martelo. Falas aleatórias sobre trabalho, memória e a tripulação antiga. Atende personagem (atributos, habilidades, Prestígio e skins) e equipamentos (calibração de armas).
 - Arsenal, a nordeste: **M-8**, intendente preciso, de antena, roda e caixa de inventário. Compra e seleção de seis classes por SpaceCoin, com vantagens, limitações e passivas visíveis.
 - Bar, a sudoeste: **ZÉ-K**, robô hospitaleiro de chapéu, colete, copo e pandeiro. Conversar, ouvir rumores e brindar; sorteio sem repetição consecutiva na mesma categoria. Falas originais, sem letras de músicas. Nenhum custo ou bônus de combate obrigatório.
-- Doca, a sudeste: carta com quatro destinos ilustrados (**Marte, Netuno, Júpiter e Nexo**), seguida da dificuldade. Plutão permanece como opção separada de sobrevivência infinita.
+- Doca, a sudeste: carta com quatro destinos ilustrados (**Marte, Júpiter, Netuno e Nexo**), seguida da dificuldade. Plutão permanece como opção separada de sobrevivência infinita.
 
 Use os controles de movimento existentes e E (ou o botao de interacao configurado) perto de cada atendimento. O botao CONVERSAR/EMBARCAR permite a mesma acao pela interface. Dash funciona na estacao e na coleta/saida apos o combate. Tiros, Eco e Berserk continuam restritos ao combate. Pausa e controles por toque sao suportados; nao houve teste em aparelho Android.
 
@@ -17,7 +17,7 @@ Atalhos de preparação: **F1 destinos, F2 arsenal, F3 oficina, F4 bar**. Os qua
 
 ## Expedições por destino
 
-As rotas usam os mapas atuais: Marte (arenas 1–4), Netuno (5–8), Júpiter (9–12), Nexo (13). Ao concluir a rota, o relatório permite voltar à estação. Repetir mantém destino e dificuldade. A campanha completa continua disponível no fluxo interno e nos testes; as arenas e as lojas temporizadas entre elas permanecem existentes. Não houve expansão dos mapas planetários nesta etapa. Os quatro destinos estão selecionáveis, sem novas travas de desbloqueio.
+As rotas usam os mapas atuais: Marte (arenas 1–4), Júpiter (5–8), Netuno (9–12), Nexo (13). Ao concluir a rota, o relatório permite voltar à estação. Repetir mantém destino e dificuldade. A campanha completa continua disponível no fluxo interno e nos testes; as arenas e as lojas temporizadas entre elas permanecem existentes. Não houve expansão dos mapas planetários nesta etapa. Os quatro destinos estão selecionáveis, sem novas travas de desbloqueio.
 
 ## Arsenal e calibração
 

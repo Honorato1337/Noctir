@@ -18,7 +18,7 @@ func run() -> void:
 	game.set_physics_process(false)
 	game.start_run()
 	game.player.set_physics_process(false)
-	for room in range(4, 8):
+	for room in range(8, 12):
 		game.room = room
 		game.start_room()
 		check(game.planet().name == "NETUNO" and game.get_node("Arena").scene_file_path.contains("neptune_"), "arena %d belongs to Neptune" % (room + 1))

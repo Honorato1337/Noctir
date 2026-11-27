@@ -11,7 +11,7 @@ func run() -> void:
 	game.set_physics_process(false)
 	game.start_run()
 	game.player.set_physics_process(false)
-	game.room = 8
+	game.room = 4
 	game.start_room()
 	game.spawn_enemy()
 	var mob = game.enemies.get_child(-1)

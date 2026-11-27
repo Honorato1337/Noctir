@@ -18,7 +18,7 @@ Atualização da estação em 02/11/2026: base compacta com átrio, quatro alas,
 Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Configurações, Sair e versão; estação explorável com três robôs (oficina, suprimentos e bar) e foguete; dash corrigido durante coleta e extração. Esta etapa não gerou novos EXE/APK. Leia [ESTACAO.md](ESTACAO.md) antes de continuar esse fluxo. A campanha e a loja entre arenas continuam existentes.
 
 - Nome: **One More Orbit**; o nome do repositório continua Noctir.
-- Campanha de 13 arenas: Marte, Netuno, Júpiter e Nexo. Sobrevivência infinita em Plutão.
+- Campanha de 13 arenas no código-fonte: Marte, Júpiter, Netuno e Nexo. Sobrevivência infinita em Plutão.
 - Arma original gratuita e espingarda comprável por SpaceCoin; dois slots de consumíveis e um exclusivo de equipamento de chão.
 - Eco, dash, Berserk, contratos, melhorias permanentes, Prestígio e skins.
 - Quinze segundos para coletar e extrair; perder o prazo remove os itens e um terço das moedas. Loja da campanha com vinte segundos; sobrevivência com dez.

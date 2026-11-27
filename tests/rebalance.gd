@@ -17,6 +17,8 @@ func run() -> void:
 	game.start_room()
 	game.spawn_enemy()
 	check(game.enemies.get_child(-1).health > 7, "late campaign resistance rises beyond opening enemies")
+	game.room = 7
+	game.start_room()
 	game.spawn_enemy(true)
 	var boss = game.boss_ref
 	boss.set_physics_process(false)

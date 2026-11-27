@@ -48,7 +48,7 @@ func run() -> void:
   game._physics_process(game.TRAVEL_DURATION)
   check(game.run_chances_left == 1 and game.berserk_used and game.state == ("ended" if room_index == 12 else "playing"), "travel preserves run state %d" % (room_index+1))
   if room_index == 12: game.start_run()
- game.room = 4
+ game.room = 8
  game.start_room()
  game.spawn_enemy()
  var neptune = game.enemies.get_child(-1)

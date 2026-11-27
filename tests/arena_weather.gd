@@ -21,8 +21,8 @@ func run() -> void:
   delays.append(weather.wait)
   check(not weather.active and weather.wait >= 8 and weather.wait <= 13, "arena schedules weather with opening grace %d" % sector)
   weather._physics_process(weather.wait + 0.01)
-  check(weather.active and weather.event == ["sand", "ice", "jupiter", "chaos"][sector] and weather.motes.size() == 180, "correct random event and bounded ambient particles %d" % sector)
-  if sector in [0,2,3]:
+  check(weather.active and weather.event == ["sand", "jupiter", "ice", "chaos"][sector] and weather.motes.size() == 180, "correct random event and bounded ambient particles %d" % sector)
+  if sector in [0,1,3]:
    var vortex: Dictionary = weather.vortices[0]
    var before: Vector2 = vortex.pos
    game.player.position = before
@@ -47,7 +47,7 @@ func run() -> void:
    weather.strikes.clear()
    game.player.position = game.arena.get_center()
    var at: Vector2 = game.player.position
-   weather.add_strike("ice" if sector == 1 else "lightning", at)
+   weather.add_strike("ice" if sector == 2 else "lightning", at)
    weather.pulse = 99
    game.player.immunity = 0
    var health: int = game.player.health
@@ -105,7 +105,7 @@ func run() -> void:
    weather.pulse = 0
    weather._physics_process(0.05)
    if sector > 0:
-    weather.add_strike("ice" if sector == 1 else "lightning", game.player.position+Vector2(-90,-60))
+    weather.add_strike("ice" if sector == 2 else "lightning", game.player.position+Vector2(-90,-60))
     weather.strikes[-1].age = 1.15
    weather.queue_redraw()
    for frame in 4: await process_frame

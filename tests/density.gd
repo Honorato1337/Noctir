@@ -8,7 +8,7 @@ func run() -> void:
 	game.smoke_mode = true
 	root.add_child(game)
 	game.start_run()
-	game.room = 12 if "--god" in OS.get_cmdline_user_args() else 11 if "--jupiter" in OS.get_cmdline_user_args() else 7
+	game.room = 12 if "--god" in OS.get_cmdline_user_args() else 7 if "--jupiter" in OS.get_cmdline_user_args() else 11
 	game.start_room()
 	game.player.immunity = 10000
 	game.player.spread = 2

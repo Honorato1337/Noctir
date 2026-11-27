@@ -89,7 +89,7 @@ func run() -> void:
 		check(game.state == "difficulty" and not game.panel.find_child("ModeSelector",true,false).visible,"destination difficulty isolates route %d" % destination)
 		game.launch_station_expedition("hard")
 		game.player.set_physics_process(false)
-		check(game.room == destination*4 and game.planet_index == destination and game.station_expedition and game.run_difficulty == "hard" and game.get_node("Camera2D").zoom == Vector2.ONE,"destination %d loads the correct planet and difficulty" % destination)
+		check(game.room == destination*4 and game.planet().name == ["MARTE", "JÚPITER", "NETUNO", "NEXO"][destination] and game.station_expedition and game.run_difficulty == "hard" and game.get_node("Camera2D").zoom == Vector2.ONE,"destination %d loads the correct planet and difficulty" % destination)
 		game.room = game.station_last_room
 		game.state = "travel"
 		game.travel_clock = game.TRAVEL_DURATION

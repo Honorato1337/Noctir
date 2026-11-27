@@ -63,7 +63,7 @@ func capture() -> void:
 		game.get_node("Camera2D").reset_smoothing()
 		game.queue_redraw()
 		boss.queue_redraw()
-		await shot("encounter-" + ["mars", "neptune", "jupiter"][sector])
+		await shot("encounter-" + ["mars", "jupiter", "neptune"][sector])
 	game.room = 2
 	game.start_room()
 	game.player.position = Vector2(970, 650)

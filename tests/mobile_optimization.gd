@@ -34,7 +34,7 @@ func run() -> void:
 	boss.set_physics_process(false)
 	check(boss.final_visual.scale == Vector2(4,4) and boss.radius == 88,"final boss doubles both artwork and collision radius")
 	check(not game.get_node("Arena").route(boss.position,game.player.position,88).is_empty(),"enlarged final boss has a navigable route")
-	game.room = 8
+	game.room = 4
 	game.start_room()
 	game.spawn_enemy()
 	var mob = game.enemies.get_child(-1)
