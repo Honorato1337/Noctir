@@ -25,12 +25,13 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ### `TASK-002` — Alinhar ordem da campanha e estação para a sequência narrativa (`Marte → Júpiter → Netuno → Nexo`)
 - **Responsável sugerido:** Codex (`Principal / high`) · Branch sugerida: `codex/ordem-planetas-narrativa`
-- **Dependência:** pode rodar após `TASK-001` (ou em paralelo se coordenado).
+- **Dependência:** `TASK-001` concluída na `main`.
 - **Escopo:**
-  1. Reordenar a progressão planetária de `Marte (1–4) → Netuno (5–8) → Júpiter (9–12) → Nexo (13)` para **`Marte (1–4) → Júpiter (5–8) → Netuno (9–12) → Nexo (13)`** em `scripts/planets.gd`, `scripts/station.gd`, `scripts/station_services.gd` e pontos de campanha em `scripts/game.gd` / `scripts/planet_encounters.gd`.
-  2. Revisar curva de dificuldade (velocidade, hazards, HP/dano de inimigos e bosses) para que **Júpiter** funcione como Ato 2 Parte 1 e **Netuno** escale adequadamente como Ato 2 Parte 2 antes do **Nexo**.
-  3. Atualizar testes que assumem índices antigos de planeta (`planet_mechanics.gd`, `station.gd`, `station_expansion.gd`, `neptune.gd`, `jupiter_boss_art.gd`, `smoke.gd`) e documentação (`README.md`, `docs/ESTACAO.md`, `docs/ARENAS.md`).
-- **Critérios de aceite:** toda a suíte headless passando e sequência Marte → Júpiter → Netuno → Nexo consistente na doca da estação, na campanha completa e nas cutscenes `cs03`–`cs09`.
+  1. Reordenar a progressão planetária de `Marte (1–4) → Netuno (5–8) → Júpiter (9–12) → Nexo (13)` para **`Marte (1–4) → Júpiter (5–8) → Netuno (9–12) → Nexo (13)`** em `scripts/planets.gd`, `scripts/station.gd`, `scripts/station_services.gd`, `scripts/planet_encounters.gd` e pontos de campanha em `scripts/game.gd`.
+  2. Verificar e alinhar todos os módulos que indexam planetas ou artes por ordem/kind (`scripts/destination_art.gd`, `scripts/planet_terrain.gd`, `scripts/arena_weather.gd`, `scripts/game_audio.gd`, `PORTRAITS` em `scripts/cutscene_player.gd`) para que cada planeta conserve seu visual, clima, trilha sonora e retrato corretos.
+  3. Revisar curva de dificuldade (velocidade, hazards, HP/dano de inimigos e bosses) para que **Júpiter** funcione como Ato 2 Parte 1 e **Netuno** escale adequadamente como Ato 2 Parte 2 antes do **Nexo**.
+  4. Atualizar testes que assumem índices antigos de planeta (`tests/planet_mechanics.gd`, `tests/station.gd`, `tests/station_expansion.gd`, `tests/neptune.gd`, `tests/jupiter_boss_art.gd`, `tests/smoke.gd`, `tests/cutscenes.gd`) e documentação (`README.md`, `docs/ESTACAO.md`, `docs/ARENAS.md`).
+- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd`, `performance_budget.gd`, `cutscenes.gd`, `planet_mechanics.gd`, `neptune.gd`, `jupiter_boss_art.gd`, `difficulty.gd` e `safe_collection.gd` passando em `godot --headless`, com sequência Marte → Júpiter → Netuno → Nexo consistente na doca da estação, na campanha completa e nas cutscenes `cs03`–`cs09`.
 
 ### `TASK-003` — Alinhar diálogos da Estação Última Órbita (`ANDR-É`, `M-8`, `ZÉ-K`) com `docs/LORE.md`
 - **Responsável sugerido:** Antigravity (`Pro`) para redação + Codex (`Mini / medium`) para integração · Branch: `codex/dialogos-estacao-lore`
