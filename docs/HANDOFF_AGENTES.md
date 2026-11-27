@@ -23,15 +23,21 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## BACKLOG PRIORIZADO
 
-### `TASK-002` — Alinhar ordem da campanha e estação para a sequência narrativa (`Marte → Júpiter → Netuno → Nexo`)
+### `TASK-002` — Alinhar ordem da campanha (`Marte → Júpiter → Netuno → Nexo`) e integrar novos tilesets autorais dos planetas
 - **Responsável sugerido:** Codex (`Principal / high`) · Branch sugerida: `codex/ordem-planetas-narrativa`
 - **Dependência:** `TASK-001` concluída na `main`.
 - **Escopo:**
   1. Reordenar a progressão planetária de `Marte (1–4) → Netuno (5–8) → Júpiter (9–12) → Nexo (13)` para **`Marte (1–4) → Júpiter (5–8) → Netuno (9–12) → Nexo (13)`** em `scripts/planets.gd`, `scripts/station.gd`, `scripts/station_services.gd`, `scripts/planet_encounters.gd` e pontos de campanha em `scripts/game.gd`.
   2. Verificar e alinhar todos os módulos que indexam planetas ou artes por ordem/kind (`scripts/destination_art.gd`, `scripts/planet_terrain.gd`, `scripts/arena_weather.gd`, `scripts/game_audio.gd`, `PORTRAITS` em `scripts/cutscene_player.gd`) para que cada planeta conserve seu visual, clima, trilha sonora e retrato corretos.
-  3. Revisar curva de dificuldade (velocidade, hazards, HP/dano de inimigos e bosses) para que **Júpiter** funcione como Ato 2 Parte 1 e **Netuno** escale adequadamente como Ato 2 Parte 2 antes do **Nexo**.
-  4. Atualizar testes que assumem índices antigos de planeta (`tests/planet_mechanics.gd`, `tests/station.gd`, `tests/station_expansion.gd`, `tests/neptune.gd`, `tests/jupiter_boss_art.gd`, `tests/smoke.gd`, `tests/cutscenes.gd`) e documentação (`README.md`, `docs/ESTACAO.md`, `docs/ARENAS.md`).
-- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd`, `performance_budget.gd`, `cutscenes.gd`, `planet_mechanics.gd`, `neptune.gd`, `jupiter_boss_art.gd`, `difficulty.gd` e `safe_collection.gd` passando em `godot --headless`, com sequência Marte → Júpiter → Netuno → Nexo consistente na doca da estação, na campanha completa e nas cutscenes `cs03`–`cs09`.
+  3. **Integrar os novos tilesets autorais 160×160 (grade 5×5 de 32×32 px, conforme `assets/environment/planet_tiles/tile_grid_32x32_ref.png`) preservando as cores originais dos PNGs (SEM recolorir pelas paletas antigas de `scripts/pixel_art_import.gd`):**
+     - **Marte (setor 0):** `res://assets/environment/planet_tiles/mars_tiles.png` (terracota)
+     - **Júpiter (setor 1 na nova ordem):** `res://assets/environment/planet_tiles/jupiter_tiles.png` (âmbar)
+     - **Netuno (setor 2 na nova ordem):** `res://assets/environment/planet_tiles/neptune_tiles.png` (verde)
+     - **Nexo (setor 3):** `res://assets/environment/planet_tiles/nexo_tiles.png` (rosa/magenta)
+     - Mapear as regiões da grade 5×5 (chão base, cratera 2×2 no canto superior esquerdo `0..64×0..64`, parede vertical no topo central, rocha isolada inferior esquerda e parede horizontal inferior central) em `scripts/planet_terrain.gd`, mantendo `TEXTURE_FILTER_NEAREST` e `tests/terrain_art.gd` atualizado.
+  4. Revisar curva de dificuldade (velocidade, hazards, HP/dano de inimigos e bosses) para que **Júpiter** funcione como Ato 2 Parte 1 e **Netuno** escale adequadamente como Ato 2 Parte 2 antes do **Nexo**.
+  5. Atualizar testes que assumem índices antigos de planeta (`tests/planet_mechanics.gd`, `tests/station.gd`, `tests/station_expansion.gd`, `tests/neptune.gd`, `tests/jupiter_boss_art.gd`, `tests/smoke.gd`, `tests/cutscenes.gd`, `tests/terrain_art.gd`) e documentação (`README.md`, `docs/ESTACAO.md`, `docs/ARENAS.md`).
+- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd`, `performance_budget.gd`, `cutscenes.gd`, `planet_mechanics.gd`, `neptune.gd`, `jupiter_boss_art.gd`, `difficulty.gd`, `safe_collection.gd` e `terrain_art.gd` passando em `godot --headless`, com sequência Marte → Júpiter → Netuno → Nexo e novos tilesets com cores originais preservadas.
 
 ### `TASK-003` — Alinhar diálogos da Estação Última Órbita (`ANDR-É`, `M-8`, `ZÉ-K`) com `docs/LORE.md`
 - **Responsável sugerido:** Antigravity (`Pro`) para redação + Codex (`Mini / medium`) para integração · Branch: `codex/dialogos-estacao-lore`
