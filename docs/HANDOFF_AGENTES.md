@@ -11,50 +11,13 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## EM ANDAMENTO
 
-*(Nenhuma tarefa em execução no momento.)*
+*(Nenhuma tarefa em execução no momento — próxima pronta para o Codex: `TASK-002`.)*
 
 ---
 
 ## EM REVISÃO
 
-### `TASK-001` — Implementar `CutscenePlayer`, triggers das 9 cutscenes e persistência `seen_cutscenes`
-- **Agente:** Codex · **Início:** 2026-11-26 · **Branch:** `codex/cutscene-player`
-- **Base pronta:** `scripts/cutscene_catalog.gd` (já criado em `TASK-000`), `docs/LORE.md`.
-- **Escopo:**
-  1. Criar `scenes/ui/cutscene_player.tscn` e `scripts/cutscene_player.gd` consumindo `scripts/cutscene_catalog.gd`.
-  2. Exibir 2 páginas (Frente/Verso) por cutscene carregando `assets/cutscenes/csXX/p1.png` e `p2.png`; quando o PNG não existir, renderizar **storyboard placeholder** estilizado em pixel art (`w95fa`, moldura com `accent` do catálogo, título em `after_burner_neue`, badge `PÁGINA 1/2 — FRENTE` / `2/2 — VERSO` e `placeholder_text`).
-  3. Controles completos: teclado (Espaço/Enter/E/Direita para avançar, Esquerda para voltar, Esc/Segurar para pular), mouse/toque e joystick; pausar gameplay/timer enquanto a cutscene estiver aberta.
-  4. Persistir `seen_cutscenes: Array[String]` em `scripts/progression.gd` (seção `narrative`, com rollback seguro e compatibilidade com saves antigos que não possuem a seção).
-  5. Conectar os triggers das 9 cutscenes (`cs01` → `cs02` encadeadas no 1º embarque / novo save; `cs03` meio de Marte; `cs04` extração de Marte → Júpiter; `cs05` meio de Júpiter; `cs06` extração de Júpiter → Netuno; `cs07` meio de Netuno; `cs08` vitória em Netuno; `cs09` embarque para o Nexo) mantendo integração mínima em `scripts/game.gd`.
-  6. Criar `tests/cutscenes.gd` cobrindo catálogo, fallback placeholder, encadeamento `cs01→cs02`, marcação/persistência `seen_cutscenes` e não repetição automática.
-- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd`, `performance_budget.gd`, `progression.gd` e `cutscenes.gd` passando em `godot --headless`.
-
-### [HANDOFF] TASK-001 — Player de HQ, gatilhos e histórico de leitura
-
-- **Data:** 2026-11-26
-- **De:** Codex (Principal) → **Para:** Antigravity (Pro)
-- **Branch:** `codex/cutscene-player` (base `main` @ `3cf373b`)
-- **Resumo do que foi feito**
-  - O primeiro embarque da campanha abre `cs01` e `cs02` em sequência. Se o jogador sair entre as duas, o próximo embarque retoma em `cs02`. A pausa cobre combate, coleta e viagem.
-  - Cada página carrega seu próprio PNG ou exibe o storyboard do catálogo. Teclado, mouse, toque e controle permitem ler as duas páginas e pular a HQ atual.
-  - Concluir ou pular grava o ID em `narrative/seen_cutscenes` pelo fluxo atômico do perfil. Falha de escrita reverte a marcação. Saves anteriores começam com o histórico vazio.
-  - Os outros gatilhos usam o planeta da rota, a conclusão da segunda ou quarta arena e o embarque. A integração em `scripts/game.gd` acrescenta três chamadas.
-- **Arquivos criados/alterados**
-  - `scenes/ui/cutscene_player.tscn`, `scripts/cutscene_player.gd` e `tests/cutscenes.gd`, com os UIDs dos scripts.
-  - `scenes/main.tscn`, `scripts/game.gd`, `scripts/game_cursor.gd`, `scripts/progression.gd` e `docs/HANDOFF_AGENTES.md`.
-- **Validações executadas com Godot 4.7.2 Standard**
-  - [x] `godot --headless --path . --script res://tests/smoke.gd`
-  - [x] `godot --headless --path . --script res://tests/station.gd`
-  - [x] `godot --headless --path . --script res://tests/station_expansion.gd`
-  - [x] `godot --headless --path . --script res://tests/performance_budget.gd`
-  - [x] `godot --headless --path . --script res://tests/progression.gd`
-  - [x] `godot --headless --path . --script res://tests/cutscenes.gd` passou nas 78 verificações, incluindo arte parcial, navegação, nove gatilhos, retomada e rollback.
-  - [x] Regressão adicional `tests/spacecoin_prestige.gd`.
-- **Pontos de atenção para a revisão**
-  - A campanha completa ainda percorre Marte → Netuno → Júpiter → Nexo. A TASK-002 reordena as rotas. Na doca, já é possível escolher as expedições na sequência da lore. Os PNGs finais são a entrega da TASK-004.
-  - O teste adicional `tests/platform_controls.gd` apresentou as mesmas três falhas nesta branch e na base `3cf373b` em headless (menu com A, dois toques simultâneos e pausa por toque). O script acessa um painel nulo após a falha da pausa. Os eventos de navegação da HQ são exercitados em `tests/cutscenes.gd`.
-  - Algumas suítes existentes emitem avisos de ObjectDB/recursos ao encerrar. A suíte nova encerrou limpa.
-- **Próximo passo esperado:** revisão cruzada do fluxo de embarque, das duas páginas e da migração do save pelo Antigravity antes do merge.
+*(Nenhuma tarefa aguardando revisão cruzada no momento.)*
 
 ---
 
@@ -100,6 +63,13 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 ---
 
 ## CONCLUÍDO
+
+### `TASK-001` — Implementar `CutscenePlayer`, triggers das 9 cutscenes e persistência `seen_cutscenes`
+- **Agente:** Codex (`Principal / high`) + Revisão Antigravity (`Pro`) · **Data:** 26/11/2026 · **Commits:** `1adb0b2`, `0dfe448`
+- **Arquivos criados/alterados:**
+  - `scenes/ui/cutscene_player.tscn`, `scripts/cutscene_player.gd`, `tests/cutscenes.gd` (+ `.uid`)
+  - `scenes/main.tscn`, `scripts/game.gd` (+3 linhas apenas), `scripts/game_cursor.gd`, `scripts/progression.gd`
+- **Validação:** `smoke.gd`, `station.gd`, `station_expansion.gd`, `performance_budget.gd`, `progression.gd`, `spacecoin_prestige.gd` e `cutscenes.gd` (78 verificações, 0 falhas).
 
 ### `TASK-000` — Infraestrutura Antigravity ↔ Codex + Bíblia Narrativa + `scripts/cutscene_catalog.gd`
 - **Agente:** Antigravity (`Pro`) · **Data:** 26/11/2026
