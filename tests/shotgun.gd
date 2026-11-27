@@ -68,7 +68,7 @@ func run() -> void:
 	game.run_mode = "campaign"
 	game.room = 12
 	game.start_room()
-	check(game.arena.size == survival_size and game.obstacles == survival_obstacles and game.get_node("Arena").sector_index == survival_sector, "arena 13 matches original survival dimensions, rocks and visual sector")
+	check(game.arena.size == survival_size and game.obstacles == survival_obstacles and game.get_node("Arena").sector_index != survival_sector, "arena 13 keeps survival geometry and uses a dedicated Nexo tileset")
 	check(not game.blocked(game.player.position,20) and not game.get_node("Arena").route(game.player.position,game.portal,46).is_empty(), "final arena has clear spawn and navigable extraction")
 	if "--preview" in OS.get_cmdline_user_args():
 		game.show_permanent_shop()

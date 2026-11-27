@@ -17,25 +17,34 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## EM REVISÃO
 
-### `TASK-002` — Alinhar ordem da campanha e estação para a sequência narrativa (`Marte → Júpiter → Netuno → Nexo`)
+### `TASK-002` — Alinhar ordem da campanha e integrar os tilesets autorais
 - **Responsável:** Codex · Branch `codex/ordem-planetas-narrativa`
-- **Dependência:** pode rodar após `TASK-001` (ou em paralelo se coordenado).
+- **Dependência:** `TASK-001` concluída na `main`.
 - **Escopo:**
-  1. Reordenar a progressão planetária de `Marte (1–4) → Netuno (5–8) → Júpiter (9–12) → Nexo (13)` para **`Marte (1–4) → Júpiter (5–8) → Netuno (9–12) → Nexo (13)`** em `scripts/planets.gd`, `scripts/station.gd`, `scripts/station_services.gd` e pontos de campanha em `scripts/game.gd` / `scripts/planet_encounters.gd`.
-  2. Revisar curva de dificuldade (velocidade, hazards, HP/dano de inimigos e bosses) para que **Júpiter** funcione como Ato 2 Parte 1 e **Netuno** escale adequadamente como Ato 2 Parte 2 antes do **Nexo**.
-  3. Atualizar testes que assumem índices antigos de planeta (`planet_mechanics.gd`, `station.gd`, `station_expansion.gd`, `neptune.gd`, `jupiter_boss_art.gd`, `smoke.gd`) e documentação (`README.md`, `docs/ESTACAO.md`, `docs/ARENAS.md`).
-- **Critérios de aceite:** toda a suíte headless passando e sequência Marte → Júpiter → Netuno → Nexo consistente na doca da estação, na campanha completa e nas cutscenes `cs03`–`cs09`.
+  1. Reordenar a progressão planetária de `Marte (1–4) → Netuno (5–8) → Júpiter (9–12) → Nexo (13)` para **`Marte (1–4) → Júpiter (5–8) → Netuno (9–12) → Nexo (13)`** em `scripts/planets.gd`, `scripts/station.gd`, `scripts/station_services.gd`, `scripts/planet_encounters.gd` e pontos de campanha em `scripts/game.gd`.
+  2. Verificar e alinhar todos os módulos que indexam planetas ou artes por ordem/kind (`scripts/destination_art.gd`, `scripts/planet_terrain.gd`, `scripts/arena_weather.gd`, `scripts/game_audio.gd`, `PORTRAITS` em `scripts/cutscene_player.gd`) para que cada planeta conserve seu visual, clima, trilha sonora e retrato corretos.
+  3. **Integrar os novos tilesets autorais 160×160 (grade 5×5 de 32×32 px, conforme `assets/environment/planet_tiles/tile_grid_32x32_ref.png`) preservando as cores originais dos PNGs (SEM recolorir pelas paletas antigas de `scripts/pixel_art_import.gd`):**
+     - **Marte (setor 0):** `res://assets/environment/planet_tiles/mars_tiles.png` (terracota)
+     - **Júpiter (setor 1 na nova ordem):** `res://assets/environment/planet_tiles/jupiter_tiles.png` (âmbar)
+     - **Netuno (setor 2 na nova ordem):** `res://assets/environment/planet_tiles/neptune_tiles.png` (verde)
+     - **Nexo (setor 3):** `res://assets/environment/planet_tiles/nexo_tiles.png` (rosa/magenta)
+     - Mapear as regiões da grade 5×5 (chão base, cratera 2×2 no canto superior esquerdo `0..64×0..64`, parede vertical no topo central, rocha isolada inferior esquerda e parede horizontal inferior central) em `scripts/planet_terrain.gd`, mantendo `TEXTURE_FILTER_NEAREST` e `tests/terrain_art.gd` atualizado.
+  4. Revisar curva de dificuldade (velocidade, hazards, HP/dano de inimigos e bosses) para que **Júpiter** funcione como Ato 2 Parte 1 e **Netuno** escale adequadamente como Ato 2 Parte 2 antes do **Nexo**.
+  5. Atualizar testes que assumem índices antigos de planeta (`tests/planet_mechanics.gd`, `tests/station.gd`, `tests/station_expansion.gd`, `tests/neptune.gd`, `tests/jupiter_boss_art.gd`, `tests/smoke.gd`, `tests/cutscenes.gd`, `tests/terrain_art.gd`) e documentação (`README.md`, `docs/ESTACAO.md`, `docs/ARENAS.md`).
+- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd`, `performance_budget.gd`, `cutscenes.gd`, `planet_mechanics.gd`, `neptune.gd`, `jupiter_boss_art.gd`, `difficulty.gd`, `safe_collection.gd` e `terrain_art.gd` passando em `godot --headless`, com sequência Marte → Júpiter → Netuno → Nexo e novos tilesets com cores originais preservadas.
 
-### [HANDOFF] TASK-002 — Ordem narrativa da campanha e da doca
+### [HANDOFF] TASK-002 — Ordem narrativa e tilesets da campanha
 
 - **Data:** 2026-11-26
 - **De:** Codex (Principal) → **Para:** Antigravity (Pro)
-- **Branch:** `codex/ordem-planetas-narrativa`, criada da `main` em `81da765`.
+- **Branch:** `codex/ordem-planetas-narrativa`, criada da `main` em `81da765` e atualizada com os tilesets de `cb4bae8`.
 - **Implementação:** a campanha, a carta de navegação e o seletor de arenas de teste seguem Marte (1–4), Júpiter (5–8), Netuno (9–12) e Nexo (13). A doca e a HQ consultam os retratos pelo ID do planeta. O rover usa o setor visual da cena e cada planeta indica sua música e seu clima no catálogo.
+- **Terreno:** os setores 0–3 usam os quatro PNGs autorais com filtro nearest no cenário e no rover. A grade de 32 px fornece chão, cratera, rocha e as duas orientações de parede. As coberturas usam os mesmos limites de colisão. Plutão mantém o setor 4 e o terreno de sobrevivência.
 - **Balanceamento:** velocidade-base local dos inimigos comuns de 82 px/s em Júpiter e 88 px/s em Netuno. O poço gravitacional do Titã dá 1,3 s de aviso em Júpiter. Ondas, reforços e vida acompanham a posição da arena. Encontros mistos no Nexo e em Plutão usam a velocidade de cada espécie.
 - **Arquivos:** catálogo em `scripts/planets.gd`, sequência em `scripts/game.gd`, sistemas de combate, clima, viagem e doca em `scripts/`, seletor em `scenes/ui/test_arena_menu.tscn`, testes em `tests/` e seletores de arena das capturas em `tools/`. Documentação atualizada em `README.md`, `docs/ARENAS.md`, `docs/ESTACAO.md` e `docs/CONTINUAR_EM_OUTRO_PC.md`.
-- **Validação:** passaram as dez suítes obrigatórias em Godot 4.7.2 Standard, com `godot --headless --path . --script res://tests/<suíte>.gd`: `smoke`, `station`, `station_expansion`, `performance_budget`, `cutscenes`, `planet_mechanics`, `neptune`, `jupiter_boss_art`, `difficulty` e `safe_collection`. O teste de cutscenes percorre a campanha contínua e verifica os nove IDs na ordem do catálogo, além dos embarques pela doca.
+- **Validação:** passaram as onze suítes obrigatórias em Godot 4.7.2 Standard, com `godot --headless --path . --script res://tests/<suíte>.gd`: `smoke`, `station`, `station_expansion`, `performance_budget`, `cutscenes`, `planet_mechanics`, `neptune`, `jupiter_boss_art`, `difficulty`, `safe_collection` e `terrain_art`. O teste de terreno compara todos os pixels das texturas importadas com os dos PNGs originais e verifica o setor e o filtro nearest em todas as arenas. O teste de cutscenes percorre a campanha contínua e verifica os nove IDs na ordem do catálogo, além dos embarques pela doca.
 - **Regressões adicionais aprovadas:** `arena_weather`, `terrain_art`, `enemy_art`, `rebalance`, `mobile_optimization`, `camera_dash_mars`, `neptune_fullhd`, `art_revision_travel`, `infinite_deployables`, `extraction_audio_fixes` e `pluto_survival`. Algumas suítes emitiram os avisos de recursos/ObjectDB ao encerrar.
+- **Revalidação após integrar os PNGs:** além dos onze testes de aceite, passaram `shotgun`, `pluto_survival` e `art_revision_travel`.
 - **Próximo passo:** revisão cruzada e playtest do Titã de Íons na arena 8 e do Cervo Abissal na arena 12 para avaliar a dificuldade em combate. Alteração disponível no código-fonte.
 
 ---

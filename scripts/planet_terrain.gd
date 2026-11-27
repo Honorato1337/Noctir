@@ -4,10 +4,22 @@ extends RefCounted
 const Pluto = preload("res://scripts/pluto_terrain.gd")
 const PixelArt = preload("res://scripts/pixel_art_import.gd")
 const ATLAS_PATH := "res://assets/environment/planet_terrain_atlas-v2.png"
-const FLOOR_SIZE := 64.0
 const WALL_LENGTH := 64.0
 const WALL_DEPTH := 48.0
 const FLOOR_PATH := "res://assets/environment/floor_tiles-v3.png"
+# Authored 32 px grid. Keep campaign textures separate from Pluto's palette.
+const TILESETS := [
+	preload("res://assets/environment/planet_tiles/mars_tiles.png"),
+	preload("res://assets/environment/planet_tiles/jupiter_tiles.png"),
+	preload("res://assets/environment/planet_tiles/neptune_tiles.png"),
+	preload("res://assets/environment/planet_tiles/nexo_tiles.png"),
+]
+const BASE_TILE := Rect2(128, 128, 32, 32)
+const CRATER := Rect2(0, 0, 64, 64)
+const ROCK := Rect2(0, 64, 64, 64)
+const VERTICAL_WALL := Rect2(64, 0, 64, 32)
+const HORIZONTAL_WALL := Rect2(64, 64, 32, 64)
+
 static var floor_atlas: Texture2D
 static var atlas: Texture2D
 
@@ -30,19 +42,8 @@ static func draw_floor(canvas: CanvasItem, bounds: Rect2, sector: int) -> void:
 	if sector == 4:
 		Pluto.draw_floor(canvas,bounds,floor_texture())
 		return
-	canvas.draw_rect(bounds,PixelArt.FLOOR_PALETTES[sector][0])
-	var source := floor_texture()
-	if source == null: return
-	var cell_size := source.get_size()/2
-	var region := Rect2(Vector2(sector%2,sector/2)*cell_size,cell_size)
-	for y in range(ceili(bounds.size.y/FLOOR_SIZE)):
-		for x in range(ceili(bounds.size.x/FLOOR_SIZE)):
-			var at := bounds.position+Vector2(x,y)*FLOOR_SIZE
-			var size := Vector2(minf(FLOOR_SIZE,bounds.end.x-at.x),minf(FLOOR_SIZE,bounds.end.y-at.y))
-			var angle := posmod(x*7+y*11+sector,4)*PI/2 if size == Vector2.ONE*FLOOR_SIZE else 0.0
-			canvas.draw_set_transform(at+size*0.5,angle)
-			canvas.draw_texture_rect_region(source,Rect2(-size*0.5,size),Rect2(region.position,region.size*size/FLOOR_SIZE),Color(0.8,0.8,0.8,1))
-	canvas.draw_set_transform(Vector2.ZERO)
+	# The base tile is a single color in each source sheet.
+	canvas.draw_texture_rect_region(TILESETS[sector], bounds, BASE_TILE)
 
 static var crops: Dictionary = {}
 static func art_region(sector: int, column: int) -> Rect2:
@@ -55,7 +56,7 @@ static func art_region(sector: int, column: int) -> Rect2:
 	return crops[key]
 
 static func sector_texture(sector: int) -> Texture2D:
-	return Pluto.rock_texture(texture()) if sector == 4 else texture()
+	return Pluto.rock_texture(texture()) if sector == 4 else TILESETS[sector]
 
 static func draw_rock(canvas: CanvasItem, bounds: Rect2, sector: int, variant: int = 0) -> void:
 	var source := sector_texture(sector)
@@ -68,19 +69,34 @@ static func draw_rock(canvas: CanvasItem, bounds: Rect2, sector: int, variant: i
 	for y in rows:
 		for x in columns:
 			var piece := Rect2(bounds.position + Vector2(x, y) * piece_size, piece_size)
-			canvas.draw_texture_rect_region(source, piece, art_region(sector, 1 + posmod(variant + x + y, 2)))
+			var slot := posmod(variant + x + y, 2)
+			var region := ROCK if slot == 0 else CRATER
+			if sector == 4:
+				region = art_region(sector, 1 + slot)
+			canvas.draw_texture_rect_region(source, piece, region)
 
 static func draw_walls(canvas: CanvasItem, bounds: Rect2, sector: int) -> void:
 	var source := sector_texture(sector)
 	if source == null: return
-	var region := art_region(sector, 3)
-	# The atlas wall occupies the central 3/4 of its cell; all walls sit outside
-	# the playable rectangle, so the visible inside edge matches arena collision.
+	var region := art_region(sector, 3) if sector == 4 else HORIZONTAL_WALL
+	# Walls stay outside the playable rectangle.
 	for x in range(ceili(bounds.size.x / WALL_LENGTH)):
 		var length := minf(WALL_LENGTH, bounds.size.x - x * WALL_LENGTH)
 		var piece := Rect2(region.position, Vector2(region.size.x * length / WALL_LENGTH, region.size.y))
 		for y: float in [bounds.position.y - WALL_DEPTH, bounds.end.y]:
 			canvas.draw_texture_rect_region(source, Rect2(bounds.position.x + x * WALL_LENGTH, y, length, WALL_DEPTH), piece)
+	if sector != 4:
+		for y in range(ceili(bounds.size.y / WALL_LENGTH)):
+			var length := minf(WALL_LENGTH, bounds.size.y - y * WALL_LENGTH)
+			var region_piece := Rect2(VERTICAL_WALL.position, Vector2(VERTICAL_WALL.size.x, VERTICAL_WALL.size.y * length / WALL_LENGTH))
+			for x: float in [bounds.position.x - WALL_DEPTH, bounds.end.x]:
+				canvas.draw_texture_rect_region(source, Rect2(x, bounds.position.y + y * WALL_LENGTH, WALL_DEPTH, length), region_piece)
+	else:
+		draw_pluto_side_walls(canvas, bounds, source, region)
+	for corner: Vector2 in [bounds.position - Vector2.ONE * WALL_DEPTH, Vector2(bounds.end.x, bounds.position.y - WALL_DEPTH), Vector2(bounds.position.x - WALL_DEPTH, bounds.end.y), bounds.end]:
+		draw_rock(canvas, Rect2(corner, Vector2.ONE * WALL_DEPTH), sector)
+
+static func draw_pluto_side_walls(canvas: CanvasItem, bounds: Rect2, source: Texture2D, region: Rect2) -> void:
 	for y in range(ceili(bounds.size.y / WALL_LENGTH)):
 		var length := minf(WALL_LENGTH, bounds.size.y - y * WALL_LENGTH)
 		var piece := Rect2(region.position, Vector2(region.size.x * length / WALL_LENGTH, region.size.y))
@@ -88,5 +104,3 @@ static func draw_walls(canvas: CanvasItem, bounds: Rect2, sector: int) -> void:
 			canvas.draw_set_transform(Vector2(x, bounds.position.y + y * WALL_LENGTH), PI / 2)
 			canvas.draw_texture_rect_region(source, Rect2(0, 0, length, WALL_DEPTH), piece)
 	canvas.draw_set_transform(Vector2.ZERO)
-	for corner: Vector2 in [bounds.position - Vector2.ONE * WALL_DEPTH, Vector2(bounds.end.x, bounds.position.y - WALL_DEPTH), Vector2(bounds.position.x - WALL_DEPTH, bounds.end.y), bounds.end]:
-		draw_rock(canvas, Rect2(corner, Vector2.ONE * WALL_DEPTH), sector)

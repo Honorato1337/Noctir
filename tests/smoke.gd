@@ -174,7 +174,7 @@ func run() -> void:
 		game.room = room_index
 		game.start_room()
 		var expected_planet: String = ["MARTE", "JÚPITER", "NETUNO", "NEXO"][room_index / 4]
-		var expected_sector: int = [0, 2, 1, 4][room_index / 4]
+		var expected_sector: int = room_index / game.ARENAS_PER_PLANET
 		check(game.planet().name == expected_planet and game.get_node("Arena").sector_index == expected_sector, "planet mapping arena %d" % (room_index + 1))
 		var layout = game.get_node("Arena")
 		layouts.append(layout.scene_file_path)

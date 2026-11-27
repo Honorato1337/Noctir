@@ -30,7 +30,7 @@ Edite o arquivo de cena da fase que deseja alterar. Modificar `arena.tscn` alter
 
 A interface herda `ui_theme.tres`, que utiliza `fonts/w95fa/W95F.otf`. Apenas o título principal mantém After Burner Neue. A suavização das fontes foi desativada nas configurações de importação para manter os pixels definidos. Os arquivos originais da fonte, o README e a imagem que a acompanha foram preservados.
 
-Menus usam bordas de 3 px, cantos retos, sombras deslocadas e um fundo quadriculado. As arenas usam detalhes em grade, bordas de 4 px e coberturas com rebites. Isso estiliza a interface e os cenários; os atores ainda têm arte provisória desenhada por código.
+Menus usam bordas de 3 px, cantos retos, sombras deslocadas e um fundo quadriculado. A campanha usa os tilesets autorais de 160 × 160 px em `assets/environment/planet_tiles/`. Chão, crateras, rochas e paredes vêm da grade de 32 × 32 px, com as cores dos PNGs e filtro nearest. Plutão usa o terreno de sobrevivência.
 
 A HUD está em `scenes/ui/hud.tscn`: faixa superior de **72 px**, textos em **22 px**, corações, dados essenciais e dois slots de consumíveis. Um terceiro slot preto, acima do dash, mostra o equipamento de chão. A recarga do dash aparece no canto inferior direito. O tutorial fica no rodapé apenas durante a primeira arena.
 

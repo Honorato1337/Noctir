@@ -3,6 +3,9 @@ const Vehicles = preload("res://scripts/expedition_vehicles.gd")
 const Vfx = preload("res://scripts/pixel_effects.gd")
 const Terrain = preload("res://scripts/planet_terrain.gd")
 var game: Node2D
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
 func _process(_delta: float) -> void:
 	queue_redraw()
 func centered(text: String, y: float, font_size: int, color: Color) -> void:

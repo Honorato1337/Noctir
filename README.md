@@ -24,7 +24,7 @@ No código-fonte, **Iniciar expedição** leva à estação Última Órbita: át
 
 - **Eco temporal:** volte até cinco segundos e deixe uma cópia repetindo seus movimentos e disparos.
 - **Armas:** comece com a arma original de tiro simples. Desbloqueie a espingarda por 3 SpaceCoins em Loja → Equipamentos: três projéteis, cadência menor e animação própria. Escolha a arma das próximas runs na aba Equipamentos; compra e seleção ficam salvas.
-- **Campanha:** quatro arenas em Marte, quatro em Júpiter, quatro em Netuno e o confronto final no Nexo.
+- **Campanha:** quatro arenas em Marte, quatro em Júpiter, quatro em Netuno e o confronto final no Nexo. Os quatro destinos da campanha usam tilesets autorais com cores próprias.
 - **Sobrevivência:** hordas crescentes em Plutão, inimigos dos três planetas e loja de dez segundos entre ondas.
 - **Bosses:** ataques próprios, escudos, investidas e eventos de arena. Cada boss planetário da campanha devolve uma chance.
 - **Bomba com alcance limitado:** no máximo 12 alvos próximos, com dano de 100%/50%/25% nas faixas de 120/240/360 px.
