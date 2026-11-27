@@ -11,52 +11,24 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## EM ANDAMENTO
 
-*(Nenhuma tarefa em execução no momento.)*
+*(Nenhuma tarefa em execução no momento — próxima pronta para o Codex: `TASK-003`.)*
 
 ---
 
 ## EM REVISÃO
 
-### `TASK-002` — Alinhar ordem da campanha e integrar os tilesets autorais
-- **Responsável:** Codex · Branch `codex/ordem-planetas-narrativa`
-- **Dependência:** `TASK-001` concluída na `main`.
-- **Escopo:**
-  1. Reordenar a progressão planetária de `Marte (1–4) → Netuno (5–8) → Júpiter (9–12) → Nexo (13)` para **`Marte (1–4) → Júpiter (5–8) → Netuno (9–12) → Nexo (13)`** em `scripts/planets.gd`, `scripts/station.gd`, `scripts/station_services.gd`, `scripts/planet_encounters.gd` e pontos de campanha em `scripts/game.gd`.
-  2. Verificar e alinhar todos os módulos que indexam planetas ou artes por ordem/kind (`scripts/destination_art.gd`, `scripts/planet_terrain.gd`, `scripts/arena_weather.gd`, `scripts/game_audio.gd`, `PORTRAITS` em `scripts/cutscene_player.gd`) para que cada planeta conserve seu visual, clima, trilha sonora e retrato corretos.
-  3. **Integrar os novos tilesets autorais 160×160 (grade 5×5 de 32×32 px, conforme `assets/environment/planet_tiles/tile_grid_32x32_ref.png`) preservando as cores originais dos PNGs (SEM recolorir pelas paletas antigas de `scripts/pixel_art_import.gd`):**
-     - **Marte (setor 0):** `res://assets/environment/planet_tiles/mars_tiles.png` (terracota)
-     - **Júpiter (setor 1 na nova ordem):** `res://assets/environment/planet_tiles/jupiter_tiles.png` (âmbar)
-     - **Netuno (setor 2 na nova ordem):** `res://assets/environment/planet_tiles/neptune_tiles.png` (verde)
-     - **Nexo (setor 3):** `res://assets/environment/planet_tiles/nexo_tiles.png` (rosa/magenta)
-     - Mapear as regiões da grade 5×5 (chão base, cratera 2×2 no canto superior esquerdo `0..64×0..64`, parede vertical no topo central, rocha isolada inferior esquerda e parede horizontal inferior central) em `scripts/planet_terrain.gd`, mantendo `TEXTURE_FILTER_NEAREST` e `tests/terrain_art.gd` atualizado.
-  4. Revisar curva de dificuldade (velocidade, hazards, HP/dano de inimigos e bosses) para que **Júpiter** funcione como Ato 2 Parte 1 e **Netuno** escale adequadamente como Ato 2 Parte 2 antes do **Nexo**.
-  5. Atualizar testes que assumem índices antigos de planeta (`tests/planet_mechanics.gd`, `tests/station.gd`, `tests/station_expansion.gd`, `tests/neptune.gd`, `tests/jupiter_boss_art.gd`, `tests/smoke.gd`, `tests/cutscenes.gd`, `tests/terrain_art.gd`) e documentação (`README.md`, `docs/ESTACAO.md`, `docs/ARENAS.md`).
-- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd`, `performance_budget.gd`, `cutscenes.gd`, `planet_mechanics.gd`, `neptune.gd`, `jupiter_boss_art.gd`, `difficulty.gd`, `safe_collection.gd` e `terrain_art.gd` passando em `godot --headless`, com sequência Marte → Júpiter → Netuno → Nexo e novos tilesets com cores originais preservadas.
-
-### [HANDOFF] TASK-002 — Ordem narrativa e tilesets da campanha
-
-- **Data:** 2026-11-26
-- **De:** Codex (Principal) → **Para:** Antigravity (Pro)
-- **Branch:** `codex/ordem-planetas-narrativa`, criada da `main` em `81da765` e atualizada com os tilesets de `cb4bae8`.
-- **Implementação:** a campanha, a carta de navegação e o seletor de arenas de teste seguem Marte (1–4), Júpiter (5–8), Netuno (9–12) e Nexo (13). A doca e a HQ consultam os retratos pelo ID do planeta. O rover usa o setor visual da cena e cada planeta indica sua música e seu clima no catálogo.
-- **Terreno:** os setores 0–3 usam os quatro PNGs autorais com filtro nearest no cenário e no rover. A grade de 32 px fornece chão, cratera, rocha e as duas orientações de parede. As coberturas usam os mesmos limites de colisão. Plutão mantém o setor 4 e o terreno de sobrevivência.
-- **Balanceamento:** velocidade-base local dos inimigos comuns de 82 px/s em Júpiter e 88 px/s em Netuno. O poço gravitacional do Titã dá 1,3 s de aviso em Júpiter. Ondas, reforços e vida acompanham a posição da arena. Encontros mistos no Nexo e em Plutão usam a velocidade de cada espécie.
-- **Arquivos:** catálogo em `scripts/planets.gd`, sequência em `scripts/game.gd`, sistemas de combate, clima, viagem e doca em `scripts/`, seletor em `scenes/ui/test_arena_menu.tscn`, testes em `tests/` e seletores de arena das capturas em `tools/`. Documentação atualizada em `README.md`, `docs/ARENAS.md`, `docs/ESTACAO.md` e `docs/CONTINUAR_EM_OUTRO_PC.md`.
-- **Validação:** passaram as onze suítes obrigatórias em Godot 4.7.2 Standard, com `godot --headless --path . --script res://tests/<suíte>.gd`: `smoke`, `station`, `station_expansion`, `performance_budget`, `cutscenes`, `planet_mechanics`, `neptune`, `jupiter_boss_art`, `difficulty`, `safe_collection` e `terrain_art`. O teste de terreno compara todos os pixels das texturas importadas com os dos PNGs originais e verifica o setor e o filtro nearest em todas as arenas. O teste de cutscenes percorre a campanha contínua e verifica os nove IDs na ordem do catálogo, além dos embarques pela doca.
-- **Regressões adicionais aprovadas:** `arena_weather`, `terrain_art`, `enemy_art`, `rebalance`, `mobile_optimization`, `camera_dash_mars`, `neptune_fullhd`, `art_revision_travel`, `infinite_deployables`, `extraction_audio_fixes` e `pluto_survival`. Algumas suítes emitiram os avisos de recursos/ObjectDB ao encerrar.
-- **Revalidação após integrar os PNGs:** além dos onze testes de aceite, passaram `shotgun`, `pluto_survival` e `art_revision_travel`.
-- **Próximo passo:** revisão cruzada e playtest do Titã de Íons na arena 8 e do Cervo Abissal na arena 12 para avaliar a dificuldade em combate. Alteração disponível no código-fonte.
+*(Nenhuma tarefa aguardando revisão cruzada no momento.)*
 
 ---
 
 ## BACKLOG PRIORIZADO
 
 ### `TASK-003` — Alinhar diálogos da Estação Última Órbita (`ANDR-É`, `M-8`, `ZÉ-K`) com `docs/LORE.md`
-- **Responsável sugerido:** Antigravity (`Pro`) para redação + Codex (`Mini / medium`) para integração · Branch: `codex/dialogos-estacao-lore`
+- **Responsável sugerido:** Codex (`Principal / medium`) · Branch sugerida: `codex/dialogos-estacao-lore`
 - **Escopo:**
-  1. Enriquecer falas de `ANDR-É`, `M-8` e `ZÉ-K` em `scripts/station_services.gd` (e `station.gd` se aplicável) com referências sutis à lore oficial (Urano, Missão Horizonte, +60 anos, Marte biológico, Júpiter biomecânico, Netuno híbrido/governo de Urano, sinal do Nexo/Terra).
-  2. Preservar a personalidade de cada robô definida em `docs/ESTACAO.md` e o sorteio sem repetição consecutiva do ZÉ-K.
-- **Critérios de aceite:** testes `station.gd` e `station_expansion.gd` passando; texto revisado contra `docs/LORE.md`.
+  1. Enriquecer falas de `ANDR-É`, `M-8` e `ZÉ-K` em `scripts/station_services.gd` (e `scripts/station.gd` se aplicável) com referências sutis à lore oficial (`docs/LORE.md`: origem sob o gelo de Urano, Missão Horizonte, +60 anos em suspensão, Marte biológico, Júpiter biomecânico, Netuno híbrido/governo de Urano, sinal do Nexo e ruído distante da resistência na Terra), seguindo a nova sequência **Marte → Júpiter → Netuno → Nexo**.
+  2. Preservar a personalidade de cada robô definida em `docs/ESTACAO.md` e `docs/LORE.md` (Seção 6), sem letras de músicas existentes e mantendo o sorteio sem repetição consecutiva do ZÉ-K.
+- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd` e `performance_budget.gd` passando em `godot --headless`; textos revisados contra `docs/LORE.md`.
 
 ### `TASK-004` — Integrar páginas finais de HQ (`assets/cutscenes/cs01..cs09/p1.png` e `p2.png`) + `docs/ROTEIRO_CUTSCENES.md`
 - **Responsável sugerido:** Codex (`Mini / low`) + validação visual · Branch: `codex/cutscenes-artes`
@@ -82,6 +54,13 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 ---
 
 ## CONCLUÍDO
+
+### `TASK-002` — Alinhar ordem da campanha (`Marte → Júpiter → Netuno → Nexo`) e integrar novos tilesets autorais dos planetas
+- **Agente:** Codex (`Principal / high`) + Revisão Antigravity (`Pro`) · **Data:** 26/11/2026 · **Commits:** `ed5d389`, `f6f6f4b`, `354ac22`
+- **Arquivos criados/alterados:**
+  - `scripts/planets.gd`, `scripts/planet_terrain.gd`, `scripts/game.gd`, `scripts/destination_art.gd`, `scripts/arena_layout.gd`, `scripts/arena_weather.gd`, `scripts/cutscene_player.gd`, `scripts/enemy.gd`, `scripts/planet_encounters.gd`, `scripts/player.gd`, `scripts/station.gd`, `scripts/station_services.gd`, `scripts/travel_screen.gd`
+  - `assets/environment/planet_tiles/*.png` (+ `.import`), cenas de arena (`scenes/world/*.tscn`, `scenes/ui/test_arena_menu.tscn`), testes (`tests/*.gd`) e docs (`README.md`, `docs/ARENAS.md`, `docs/ESTACAO.md`, `docs/CONTINUAR_EM_OUTRO_PC.md`).
+- **Validação:** 12 suítes headless aprovadas com 0 falhas (`smoke`, `station`, `station_expansion`, `performance_budget`, `cutscenes`, `planet_mechanics`, `neptune`, `jupiter_boss_art`, `difficulty`, `safe_collection`, `terrain_art`, `shotgun`).
 
 ### `TASK-001` — Implementar `CutscenePlayer`, triggers das 9 cutscenes e persistência `seen_cutscenes`
 - **Agente:** Codex (`Principal / high`) + Revisão Antigravity (`Pro`) · **Data:** 26/11/2026 · **Commits:** `1adb0b2`, `0dfe448`
