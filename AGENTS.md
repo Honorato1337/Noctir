@@ -6,6 +6,22 @@ Vencemos em 1º lugar na **Game Jam+** e estamos na fase de **incubação**, com
 
 ---
 
+## 0. Gatilho Automático para Codex Cloud ("próxima task")
+
+Sempre que o usuário iniciar uma sessão no **Codex Cloud** (ou Codex CLI/IDE) com um comando curto como:
+- `"próxima task"` / `"proxima task"` / `"execute a próxima task"` / `"continue"`
+- ou apenas o código de uma tarefa (ex.: `"TASK-002"`)
+
+**Execute automaticamente este fluxo completo sem pedir instruções adicionais:**
+1. Abra `docs/HANDOFF_AGENTES.md` e localize a **primeira tarefa** da seção **`## BACKLOG PRIORIZADO`** (ou a `TASK-XXX` informada pelo usuário).
+2. Leia os arquivos obrigatórios da Seção 1 (`README.md`, `project.godot`, `docs/LORE.md`, `docs/ESTACAO.md`, `docs/PERFORMANCE.md`) e os arquivos listados no **Escopo** da tarefa.
+3. Implemente integralmente todos os itens do **Escopo** e **Critérios de aceite** da tarefa, respeitando as **Regras imutáveis** da Seção 2 (usar a branch sugerida na tarefa, ex.: `codex/<tema>`, quando aplicável).
+4. Caso `godot` esteja disponível no ambiente, execute a suíte mínima obrigatória da Seção 3 e os testes de regressão listados nos critérios de aceite da tarefa, corrigindo qualquer falha antes de finalizar.
+5. Atualize `docs/HANDOFF_AGENTES.md`: mova a tarefa de `BACKLOG PRIORIZADO` para **`## EM REVISÃO`** e preencha o bloco `[HANDOFF]` com o resumo, arquivos alterados e validações executadas.
+6. Faça commit das alterações em português para que o **Antigravity** possa puxar a branch/PR do GitHub e realizar a revisão cruzada.
+
+---
+
 ## 1. Leitura obrigatória antes de alterar qualquer arquivo
 
 Antes de propor ou aplicar mudanças, leia:
