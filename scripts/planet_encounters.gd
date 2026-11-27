@@ -70,6 +70,7 @@ func super_attack(boss: Node2D, pattern: int) -> void:
 	if boss.super_attack_index == 0:
 		game.message = ["BOMBARDEIO • saia das marcas e prepare-se para os enxames!", "PRISÃO DE GELO • abertura verde ou dash para escapar!", "GRAVIDADE • use o dash para sair do olho; evite as marcas!"][boss.kind]
 		game.message_time = 2.5
+	# Attack families follow enemy kind, including mixed spawns outside the campaign.
 	match boss.kind:
 		0:
 			# Rust bombardment and a finite reinforcement budget.
@@ -89,7 +90,8 @@ func super_attack(boss: Node2D, pattern: int) -> void:
 				add_field("frost", point, 58, 1.2 + i * .1, 2.0, boss)
 		2:
 			# Storm gravity pulls toward a fixed eye, with delayed explosions nearby.
-			add_field("gravity", boss.position, 340, 1.1, 2.8, boss, 125 + boss.super_phase * 15)
+			var warning := 1.3 if game.planet().kind == game.Planets.JUPITER.kind else 1.1
+			add_field("gravity", boss.position, 340, warning, 2.8, boss, 125 + boss.super_phase * 15)
 			for i in 4 + boss.super_phase:
 				var point: Vector2 = target + Vector2.RIGHT.rotated(i * TAU / (4 + boss.super_phase)) * (0 if i == 0 else 120 + i * 10)
 				add_field("storm", point, 48, 1.35 + i * .12, .25, boss)

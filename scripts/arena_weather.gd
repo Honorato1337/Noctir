@@ -46,7 +46,7 @@ func start_event(forced_event: String = "") -> void:
 		event = forced_event if forced_event in PLUTO_EVENTS else choices[rng.randi_range(0,choices.size()-1)]
 		previous_event = event
 	else:
-		event = ["sand", "ice", "jupiter", "chaos"][game.planet_index]
+		event = game.planet().weather
 	active = true
 	warning = 2.0
 	duration = 22.0 if event == "chaos" else rng.randf_range(14, 18)

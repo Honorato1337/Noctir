@@ -15,7 +15,7 @@ func apply_to(game: Node2D) -> void:
 		cover.color = Color.TRANSPARENT
 		cover.queue_redraw()
 	game.hazards.clear()
-	if game.planet_index == 1:
+	if game.planet().kind == game.Planets.NEPTUNE.kind:
 		for marker in $Hazards.get_children():
 			game.hazards.append(marker.global_position)
 	game.portal = $Portal.global_position.clamp(game.arena.position + Vector2.ONE*112, game.arena.end - Vector2.ONE*112)

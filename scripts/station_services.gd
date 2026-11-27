@@ -115,13 +115,13 @@ static func destinations(game: Node2D) -> void:
 		box.get_parent().custom_minimum_size.x = 246
 		label(box,"0%d / %s" % [i+1,planet.name],24,planet.accent)
 		var image := TextureRect.new()
-		image.texture = Art.portrait(i)
+		image.texture = Art.portrait(planet.id)
 		image.custom_minimum_size = Vector2(0,158)
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		box.add_child(image)
 		label(box,planet.subtitle,20)
-		var info := label(box,["Ruínas e crateras.\nUse a cobertura.","Geada e ventos.\nLeia os sinais no chão.","Plataformas e tormentas.\nControle seu espaço.","Convergência alienígena.\nConfronto final."][i],20,Color("9daebe"))
+		var info := label(box,planet.dock_hint,20,Color("9daebe"))
 		info.custom_minimum_size.y = 78
 		info.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		button(box,"DEFINIR ROTA",game.choose_destination.bind(i),"Destination%d" % i)

@@ -3,7 +3,6 @@ extends CanvasLayer
 const Catalog = preload("res://scripts/cutscene_catalog.gd")
 const Profile = preload("res://scripts/progression.gd")
 const DestinationArt = preload("res://scripts/destination_art.gd")
-const PORTRAITS := {"mars": 0, "neptune": 1, "jupiter": 2, "nexo": 3}
 const MIDPOINT := {
 	"MARTE": Catalog.TRIGGER_MARS_MID,
 	"JÚPITER": Catalog.TRIGGER_JUPITER_MID,
@@ -98,8 +97,8 @@ func show_page_content(page: Dictionary, planet: String) -> void:
 	if %Storyboard.visible:
 		%Heading.text = page.heading
 		%Body.text = page.placeholder_text
-		if PORTRAITS.has(planet):
-			%Portrait.texture = DestinationArt.portrait(PORTRAITS[planet])
+		if DestinationArt.COLORS.has(planet):
+			%Portrait.texture = DestinationArt.portrait(planet)
 		else:
 			%Portrait.texture = preload("res://assets/optimized/rocket.png")
 

@@ -177,9 +177,9 @@ func _physics_process(delta: float) -> void:
 		if trail_cd <= 0:
 			game.fx.sparks(position - dash_dir * 12, Color("78d6ff"), 4, 65)
 			trail_cd = 0.035
-	elif combat_active and game.planet_index == 1:
+	elif combat_active and game.planet().kind == game.Planets.NEPTUNE.kind:
 		motion += game.neptune_wind()
-	elif combat_active and game.planet_index == 2:
+	elif combat_active and game.planet().kind == game.Planets.JUPITER.kind:
 		motion += Vector2(sin(clock * 0.7), cos(clock * 0.5)) * 36
 	if combat_active and dash_time <= 0:
 		motion += (game.encounters.player_force(position) + game.weather.player_force(position)).limit_length(170)

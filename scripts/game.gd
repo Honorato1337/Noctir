@@ -50,14 +50,14 @@ const ARENAS_PER_PLANET := 4
 	preload("res://scenes/world/mars_quarry.tscn"),
 	preload("res://scenes/world/mars_hangars.tscn"),
 	preload("res://scenes/world/mars_reactor.tscn"),
-	preload("res://scenes/world/neptune_outpost.tscn"),
-	preload("res://scenes/world/neptune_frostfields.tscn"),
-	preload("res://scenes/world/neptune_windways.tscn"),
-	preload("res://scenes/world/neptune_storm_core.tscn"),
 	preload("res://scenes/world/jupiter_docks.tscn"),
 	preload("res://scenes/world/jupiter_relays.tscn"),
 	preload("res://scenes/world/jupiter_eye.tscn"),
 	preload("res://scenes/world/jupiter_heart.tscn"),
+	preload("res://scenes/world/neptune_outpost.tscn"),
+	preload("res://scenes/world/neptune_frostfields.tscn"),
+	preload("res://scenes/world/neptune_windways.tscn"),
+	preload("res://scenes/world/neptune_storm_core.tscn"),
 	preload("res://scenes/world/alien_throne.tscn")
 ]
 
@@ -242,7 +242,7 @@ func setup_inputs() -> void:
 	controls.configure()
 
 
-const SURVIVAL_PLANET := {"name":"PLUTÃO","subtitle":"Planície do Exílio","floor":Color("1c2936"),"accent":Color("b3e6ed"),"enemy":Color("bad4e5"),"kind":0,"speed":76.0,"hazard":"ANOMALIAS / sobreviva ao frio e às fendas"}
+const SURVIVAL_PLANET := {"music":"mars","name":"PLUTÃO","subtitle":"Planície do Exílio","floor":Color("1c2936"),"accent":Color("b3e6ed"),"enemy":Color("bad4e5"),"kind":0,"speed":76.0,"hazard":"ANOMALIAS / sobreviva ao frio e às fendas"}
 
 func planet() -> Dictionary:
 	return SURVIVAL_PLANET if run_mode == "endless" else Planets.DATA[planet_index]
@@ -391,7 +391,7 @@ func _physics_process(delta: float) -> void:
 			if echo_cd <= 0: player.rewind_ready = true
 		elapsed += delta
 		environment_clock += delta
-		if planet_index == 1 and fmod(environment_clock, 7.0) >= 3.5 and fmod(environment_clock - delta, 7.0) < 3.5:
+		if planet().kind == Planets.NEPTUNE.kind and fmod(environment_clock, 7.0) >= 3.5 and fmod(environment_clock - delta, 7.0) < 3.5:
 			play_sfx("frost_warning")
 			message = "GEADA CHEGANDO • saia das áreas marcadas ou use o dash!"
 			message_time = 1.5
@@ -419,7 +419,7 @@ func _physics_process(delta: float) -> void:
 					boss_summon_budget -= reinforcement
 					boss_summon_cd = 5.5 if boss_ref.superboss else 7.0
 					fx.floating(boss_ref.position, "REFORÇOS!", Color("ff7e8d"))
-			if planet_index == 1 and frost_active():
+			if frost_active():
 				for hazard in hazards:
 					if player.position.distance_to(hazard) < 54:
 						player.hurt(1)
@@ -462,7 +462,8 @@ func spawn_enemy(is_boss: bool = false) -> void:
 		enemy.superboss = is_boss and survival.boss_number % 3 == 0
 		enemy.god = enemy.superboss and survival.boss_number % 6 == 0
 		if enemy.god: enemy.kind = 3
-	enemy.speed = float(Planets.DATA[enemy.kind].speed) + 12 + (room % ARENAS_PER_PLANET) * 6
+	var base_speed: float = planet().get("campaign_speed", Planets.BY_KIND[enemy.kind].speed)
+	enemy.speed = base_speed + 12 + (room % ARENAS_PER_PLANET) * 6
 	enemy.health = 2.0 + planet_index * 0.65 + floorf(room / 6.0) * 0.5
 	if is_boss:
 		enemy.health = 40.0 + room * 12.0
@@ -529,7 +530,7 @@ func shoot(origin: Vector2, direction: Vector2, amount: float, hostile: bool, is
 	bullet.hostile = hostile
 	if hostile and run_mode == "endless":
 		bullet.velocity *= minf(1.6, 1.0 + survival.tier * 0.025)
-	bullet.frost = hostile and planet_index == 1
+	bullet.frost = hostile and planet().kind == Planets.NEPTUNE.kind
 	bullet.echo = is_echo
 	bullet.radius = 6 if hostile else clampf(3.5 + amount, 4, 8)
 	bullets.add_child(bullet)
@@ -586,7 +587,7 @@ func begin_boss() -> void:
 	time_left += 20
 	message = "MINIBOSS • " + boss_ref.display_name() + " • elimine o miniboss e os reforços!"
 	message_time = 4
-	if planet_index == 1:
+	if planet().kind == Planets.NEPTUNE.kind:
 		environment_clock = 3.5
 		message = "MINIBOSS • " + boss_ref.display_name() + " • cuidado com a geada e os reforços!"
 	if boss_ref.superboss:
@@ -1371,18 +1372,18 @@ func text_at(at: Vector2, text: String, size: int, color: Color = Color("e0e8f3"
 	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
 func frost_active() -> bool:
-	return planet_index == 1 and (state == "playing" or (state == "paused" and paused_from == "playing")) and fmod(environment_clock, 7.0) >= 5.0
+	return planet().kind == Planets.NEPTUNE.kind and (state == "playing" or (state == "paused" and paused_from == "playing")) and fmod(environment_clock, 7.0) >= 5.0
 
 func frost_slowdown(at: Vector2) -> float:
 	if run_mode == "endless": return weather.player_slowdown(at)
-	if planet_index == 1 and frost_active():
+	if frost_active():
 		for hazard in hazards:
 			if at.distance_to(hazard) < 54:
 				return 0.6
 	return 1.0
 
 func neptune_wind() -> Vector2:
-	return Vector2(70, -16) if planet_index == 1 and frost_active() else Vector2.ZERO
+	return Vector2(70, -16) if frost_active() else Vector2.ZERO
 
 func _draw() -> void:
 	for i in 90:
@@ -1400,7 +1401,7 @@ func _draw() -> void:
 			draw_line(hazard + direction * 12, hazard + direction * 36, Color("78cef5"), 2)
 		if warning:
 			text_at(hazard + Vector2(-32, 6), "GEADA" if active else "AVISO", 18, Color("d4f6ff"))
-	if planet_index == 1 and state == "playing":
+	if planet().kind == Planets.NEPTUNE.kind and state == "playing":
 		for i in 28:
 			var at := arena.position + Vector2(fmod(i * 97 + environment_clock * (130 if frost_active() else 32), arena.size.x), fposmod(i * 71 - environment_clock * 18, arena.size.y))
 			Vfx.draw_particle(self, at, Vector2.ONE * 12, 2, (i+int(environment_clock*5))%4, Color(1,1,1,0.3 if frost_active() else 0.14))
@@ -1434,7 +1435,7 @@ func play_planet_music() -> void:
 	$PlanetMusic.pitch_scale = planet_music_rate()
 	if planet_music_index != planet_index or not $PlanetMusic.playing:
 		planet_music_index = planet_index
-		planet_music_stream = load("res://assets/audio/music/%s.wav" % ["mars", "neptune", "jupiter"][mini(planet_index, 2)]).duplicate()
+		planet_music_stream = load("res://assets/audio/music/%s.wav" % planet().music).duplicate()
 		planet_music_stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		planet_music_stream.loop_begin = 0
 		planet_music_stream.loop_end = int(round(planet_music_stream.get_length() * planet_music_stream.mix_rate))

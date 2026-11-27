@@ -10,11 +10,12 @@ func centered(text: String, y: float, font_size: int, color: Color) -> void:
 	draw_string(game.font, Vector2((size.x-width)*0.5,y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 func draw_rover_trip(progress: float) -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),game.planet().floor)
-	Terrain.draw_floor(self,Rect2(Vector2.ZERO,size),game.planet_index)
+	var terrain_sector: int = game.get_node("Arena").sector_index
+	Terrain.draw_floor(self,Rect2(Vector2.ZERO,size),terrain_sector)
 	for i in 12:
 		var point := Vector2(fposmod(i*193.0-progress*190,size.x+160)-80, 230+fposmod(i*117.0,330))
 		if absf(point.y-size.y*0.5) < 95: continue
-		Terrain.draw_rock(self,Rect2(point,Vector2.ONE*64),game.planet_index,i)
+		Terrain.draw_rock(self,Rect2(point,Vector2.ONE*64),terrain_sector,i)
 	var vehicle := Vector2(lerpf(-120,size.x+120,smoothstep(0,1,progress)),size.y*0.52)
 	for x in range(0,int(clampf(vehicle.x,0,size.x)),18):
 		for y: float in [vehicle.y+52,vehicle.y+64]:

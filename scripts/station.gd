@@ -12,7 +12,7 @@ const SERVICES := [
 	{"id":"upgrades","title":"01 / OFICINA","name":"ANDR-É / FERREIRO","at":Vector2(344,384),"robot":Vector2(344,246),"color":Color("8dc7ad"),"hint":"Personagem e equipamentos"},
 	{"id":"shop","title":"02 / ARSENAL","name":"M-8 / INTENDENTE","at":Vector2(936,384),"robot":Vector2(936,246),"color":Color("b7a5dc"),"hint":"Classes, armas e passivas"},
 	{"id":"bar","title":"03 / ÚLTIMO TURNO","name":"ZÉ-K / BARTENDER","at":Vector2(320,832),"robot":Vector2(320,704),"color":Color("e6b577"),"hint":"Histórias, rumores e um brinde"},
-	{"id":"launch","title":"04 / DOCA","name":"FOGUETE","at":Vector2(968,848),"robot":Vector2(968,724),"color":Color("85c9db"),"hint":"Destino, depois dificuldade"}
+	{"id":"launch","title":"04 / DOCA","name":"FOGUETE","at":Vector2(968,848),"robot":Vector2(968,724),"color":Color("85c9db"),"hint":"Marte → Júpiter → Netuno → Nexo"}
 ]
 var game: Node2D
 var ui: Control

@@ -453,7 +453,7 @@ func super_shard(direction: Vector2, velocity: float, offset: Vector2 = Vector2.
 func _draw() -> void:
 	if not use_placeholder_graphics or not is_instance_valid(game):
 		return
-	var color: Color = Color.WHITE if hit_flash > 0 else (game.planet().enemy if god else game.Planets.DATA[mini(kind, 2)].enemy)
+	var color: Color = Color.WHITE if hit_flash > 0 else (game.planet().enemy if god else game.Planets.BY_KIND[mini(kind, 2)].enemy)
 	draw_circle(Vector2(0, 8), radius + 2, Color(0, 0, 0, 0.25))
 	var sprite_body := kind == 0 or (kind == 1 and not god) or kind == 2 or god
 	if sprite_body:
