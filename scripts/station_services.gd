@@ -4,10 +4,32 @@ const Weapons = preload("res://scripts/weapon_catalog.gd")
 const Art = preload("res://scripts/destination_art.gd")
 const THEME = preload("res://ui_theme.tres")
 const Portrait = preload("res://scripts/station_robot_portrait.gd")
+const WORKSHOP_LINES := [
+	"Tem uma peça da Missão Horizonte presa nessa junta. Reconheço a furação. Faz mais de sessenta anos que não vejo uma dessas.",
+	"As cúpulas de Urano ficavam sob o gelo. O metal de lá aguentava pressão por décadas. Vou usar a mesma liga nessa emenda.",
+	"Já contei três remendos nesse traje. O estranho é você ainda caber nele. Apoie o braço aqui, vou acertar a junta.",
+	"O primeiro traje que reparei voltou vazio. Desde então, aperto cada parafuso duas vezes. Volte inteiro.",
+]
+const ARSENAL_BRIEFING := "M-8 / Relatórios parciais. Marte registra contaminação biológica. Júpiter registra falhas em unidades de carne e metal. Os arquivos de hibridização em Netuno exigem autorização do governo de Urano."
 const TALES := {
-	"talk":["Meu chassi é de carga, mas minha vocação é receber visita. Senta aí: ninguém precisa ser útil o tempo todo.","Eu era o robô do refeitório. Depois da evacuação, virei dono. O aluguel é ótimo; a clientela é que preocupa.","ANDR-É diz que meu pandeiro está desafinado. Eu digo que o martelo dele também. Trabalhamos juntos há quarenta anos.","Guardei a mesa da tripulação antiga. Não por tristeza. Vai que alguém chega atrasado?","Meu manual só tinha três receitas. Aprendi a quarta esperando alguém voltar. Chamei de Mais Uma Órbita."],
-	"rumor":["Marte: os pilares ainda seguram mais que o teto. Usa como cobertura. A ferrugem não pede licença.","Netuno: se o chão acender de frio, sai dançando com o dash. Parado ninguém ganha essa.","Júpiter tem vento até onde não devia ter ar. Não luta contra tudo: usa as paredes para se orientar.","O sinal do Nexo repete sempre a mesma nota. Meu rádio responde sozinho. Desliguei a antena... continuou.","M-8 conta cada bala. ANDR-É conta cada arranhão. Eu conto quem volta. Cada um tem seu inventário."],
-	"toast":["Um brinde a quem volta. Sem pressa de terminar o copo; lá fora já tem relógio demais.","Espuma sintética, copo limpo e companhia. Pela engenharia, isso já é um milagre.","Bati três vezes no balcão. Superstição? Não, sensor de pressão defeituoso. Mas dá sorte também."]
+	"talk": [
+		"Meu chassi é de carga, mas minha vocação é receber visita. Senta aí. Ninguém precisa ser útil o tempo todo.",
+		"Eu servia café pro pessoal da Horizonte. Guardei a mesa deles. Ainda passo um pano nela quando o turno tá quieto.",
+		"Mais de sessenta anos de cápsula? Olha, eu deixei o café no fogo por uma tarde e já deu problema. Senta que eu passo outro.",
+		"ANDR-É diz que meu pandeiro está desafinado. Eu digo que o martelo dele também. A gente continua tocando.",
+	],
+	"rumor": [
+		"Em Marte, um mineiro jurou que viu a ferrugem andar. Depois chegou o relatório da colônia falando em parasitas. Usa os pilares de cobertura.",
+		"Em Júpiter, tem máquina com mais carne do que eu tenho parafuso. Quando o vento apertar, usa as paredes pra se orientar.",
+		"Lá em Netuno tem papel com selo de Urano e bicho que ninguém quer pôr no inventário. Se o chão acender, sai com o dash.",
+		"O Nexo repete a mesma nota no rádio. De vez em quando, por baixo, parece ter alguém do lado da Terra tentando falar. Deixo o volume baixinho pra escutar.",
+		"M-8 conta cada bala. ANDR-É conta cada arranhão. Eu conto quem volta. Cada um tem seu inventário.",
+	],
+	"toast": [
+		"Um brinde a quem volta. Sem pressa de terminar o copo. Lá fora já tem relógio demais.",
+		"Espuma sintética, copo limpo e companhia. Pela engenharia, isso já é um milagre.",
+		"Bati três vezes no balcão. Superstição? É o sensor de pressão com defeito. Mas dá sorte também.",
+	],
 }
 
 static func label(box: Node, text: String, size: int = 22, color: Color = Color("d5dce5")) -> Label:
@@ -134,6 +156,8 @@ static func arsenal(game: Node2D, maintenance: bool = false) -> void:
 	var subtitle := "ANDR-É: Um bom equipamento traz você de volta. O resto é decoração." if maintenance else "M-8: Duas armas. Um plano. Escolha o que vai fazer quando o plano falhar."
 	var content := screen(game,"station_workshop" if maintenance else "station_arsenal","OFICINA / EQUIPAMENTOS" if maintenance else "ARSENAL / SEU ESTILO DE COMBATE",subtitle,game.show_station)
 	label(content,"RESERVA: %s   /   PRINCIPAL: %s   /   TROCAR: [%s] ou botão no combate" % [Weapons.DATA[p.sidearm].name,Weapons.DATA[p.primary].name if not p.primary.is_empty() else "VAZIO",game.controls.hint("switch_weapon")],19,Color("ddbd86"))
+	if not maintenance:
+		label(content, ARSENAL_BRIEFING, 20, Color("a9b8c9"))
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation",12)
@@ -173,8 +197,7 @@ static func arsenal(game: Node2D, maintenance: bool = false) -> void:
 static func workshop(game: Node2D) -> void:
 	var content := screen(game,"station_workshop","ANDR-É / A ÚLTIMA FORJA","FERREIRO AUTÔNOMO  •  UNIDADE DE MANUTENÇÃO 04",game.show_station)
 	var box := character_card(content,0,Color("8dc7ad"))
-	var tales := ["Não confunda ferrugem com fraqueza. Essa estação já sobreviveu a três donos. Eu, a quatro.","Minha barba? Cabos de cobre. Sobrou da primeira antena que consertei. Ferro também guarda lembrança.","ZÉ-K diz que eu trabalho demais. Digo que ele conversa demais. Mas se o rádio dele para, eu venho ver.","O primeiro traje que reparei voltou vazio. Desde então, aperto cada parafuso duas vezes. Volte inteiro."]
-	label(box,tales[game.rng.randi_range(0,tales.size()-1)],26)
+	label(box, WORKSHOP_LINES[game.rng.randi_range(0, WORKSHOP_LINES.size() - 1)], 26)
 	label(box,"Ele apoia o martelo na bigorna. O ruído da forja diminui para ouvir você.",20,Color("9daebe"))
 	button(content,"PERSONAGEM / ATRIBUTOS, HABILIDADES E PRESTÍGIO",game.open_character_workshop,"CharacterWorkshop")
 	button(content,"EQUIPAMENTOS / CALIBRAR ARMAS",game.open_equipment_workshop,"EquipmentWorkshop")

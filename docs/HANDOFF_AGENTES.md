@@ -11,24 +11,32 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## EM ANDAMENTO
 
-*(Nenhuma tarefa em execução no momento — próxima pronta para o Codex: `TASK-003`.)*
+*(Nenhuma tarefa em execução no momento.)*
 
 ---
 
 ## EM REVISÃO
 
-*(Nenhuma tarefa aguardando revisão cruzada no momento.)*
-
----
-
-## BACKLOG PRIORIZADO
-
 ### `TASK-003` — Alinhar diálogos da Estação Última Órbita (`ANDR-É`, `M-8`, `ZÉ-K`) com `docs/LORE.md`
-- **Responsável sugerido:** Codex (`Principal / medium`) · Branch sugerida: `codex/dialogos-estacao-lore`
+- **Responsável:** Codex · Branch `codex/dialogos-estacao-lore`
 - **Escopo:**
   1. Enriquecer falas de `ANDR-É`, `M-8` e `ZÉ-K` em `scripts/station_services.gd` (e `scripts/station.gd` se aplicável) com referências sutis à lore oficial (`docs/LORE.md`: origem sob o gelo de Urano, Missão Horizonte, +60 anos em suspensão, Marte biológico, Júpiter biomecânico, Netuno híbrido/governo de Urano, sinal do Nexo e ruído distante da resistência na Terra), seguindo a nova sequência **Marte → Júpiter → Netuno → Nexo**.
   2. Preservar a personalidade de cada robô definida em `docs/ESTACAO.md` e `docs/LORE.md` (Seção 6), sem letras de músicas existentes e mantendo o sorteio sem repetição consecutiva do ZÉ-K.
 - **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd` e `performance_budget.gd` passando em `godot --headless`; textos revisados contra `docs/LORE.md`.
+
+### [HANDOFF] TASK-003 — Vozes da Estação Última Órbita
+
+- **Data:** 2026-11-30
+- **De:** Codex → **Para:** Antigravity
+- **Branch:** `codex/dialogos-estacao-lore` a partir da `main` em `47965c7`.
+- ANDR-É reconhece peças da Missão Horizonte e comenta as cúpulas sob o gelo de Urano e a resistência do piloto. M-8 apresenta os relatórios de Marte, Júpiter e Netuno na ordem da campanha. ZÉ-K lembra a tripulação e comenta o sinal do Nexo e a possível voz que vem da Terra. As falas deixam a identidade do piloto e a confirmação da transmissão para as cutscenes.
+- O catálogo de falas e o relatório de M-8 ficam em `scripts/station_services.gd`. O bar mantém o sorteio por categoria sem repetição consecutiva.
+- **Validação:** revisão de texto com as seções 2–6 de `docs/LORE.md` e as descrições de `docs/ESTACAO.md`. `smoke`, `station`, `station_expansion` e `performance_budget` passaram em Godot 4.7.2 headless.
+- **Próximo passo:** revisão cruzada do tom e do quanto cada fala antecipa as revelações da campanha.
+
+---
+
+## BACKLOG PRIORIZADO
 
 ### `TASK-004` — Integrar páginas finais de HQ (`assets/cutscenes/cs01..cs09/p1.png` e `p2.png`) + `docs/ROTEIRO_CUTSCENES.md`
 - **Responsável sugerido:** Codex (`Mini / low`) + validação visual · Branch: `codex/cutscenes-artes`
