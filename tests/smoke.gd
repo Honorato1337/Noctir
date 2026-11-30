@@ -22,14 +22,14 @@ func run() -> void:
 	check(game.panel.name == "Controls", "how-to-play button opens controls scene")
 	game.panel.find_child("BackButton", true, false).pressed.emit()
 	check(game.panel.name == "MainMenu", "controls returns to main menu")
-	check(game.panel.find_child("Title", true, false).get_theme_font("font").resource_path.ends_with("After Burner Neue.ttf"), "only main title retains After Burner")
+	check(game.panel.find_child("Title", true, false).get_theme_font("font") is FontVariation, "main title uses readable display font")
 	game.start_run()
 	# Manual deterministic simulation; tree frames still drain queue_free.
 	game.set_physics_process(false)
 	game.player.set_physics_process(false)
 	check(game.state == "playing" and game.pending == 36, "run starts with first wave")
 	check(game.total_rooms() == 13, "campaign includes thirteen authored arenas")
-	check(game.get_node("UI/HUD").theme.default_font.resource_path.ends_with("W95F.otf"), "HUD inherits requested font")
+	check(game.get_node("UI/HUD").theme.default_font is FontVariation, "HUD inherits readable interface font")
 	check(game.get_node("UI/HUD/TopBar").size.y == 72, "HUD uses compact 72px header")
 	var pillar: ColorRect = game.get_node("Arena/Obstacles/PillarA")
 	var cover_bounds := pillar.get_global_rect()
@@ -145,7 +145,7 @@ func run() -> void:
 	for drop in game.loot.drops:
 		if drop.type == "coin":
 			coin_drops += 1
-		else:
+		elif game.loot.ITEMS.has(drop.type):
 			item_drops += 1
 	check(coin_drops >= 1000 and coin_drops <= 1200 and item_drops >= 20 and item_drops <= 90, "seeded sample gives improved coin drops and rare consumables")
 	game.loot.collect_remaining()

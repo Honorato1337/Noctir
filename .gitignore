@@ -1,5 +1,6 @@
 # Godot generated cache
 .godot/
+/.codex-attachments/
 
 # Incomplete downloads and temporary files
 *.crdownload

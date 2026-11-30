@@ -30,9 +30,13 @@ func run() -> void:
  check(game.panel.find_child("Skills", true, false).visible, "skills tab opens")
  game.progression.space_coins = 20
  game.refresh_permanent_shop()
- game.panel.find_child("AbilityBuy1", true, false).pressed.emit()
- game.panel.find_child("AbilityBuy2", true, false).pressed.emit()
- check(game.progression.abilities.pickup == 1 and game.progression.abilities.berserk == 1, "authored ability buttons buy skills")
+ var skills = game.panel.find_child("Skills",true,false)
+ skills.options.get_node("Ability_pickup").pressed.emit()
+ check(game.progression.space_coins == 20, "inspecting a skill does not spend SpaceCoin")
+ skills.action.pressed.emit()
+ skills.options.get_node("Ability_berserk").pressed.emit()
+ skills.action.pressed.emit()
+ check(game.progression.abilities.pickup == 1 and game.progression.abilities.berserk == 1, "the skill inspector buys the selected skill")
  if "--preview" in OS.get_cmdline_user_args():
   for frame in 4: await process_frame
   await RenderingServer.frame_post_draw

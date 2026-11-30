@@ -51,6 +51,10 @@ func run() -> void:
  game.panel.find_child("ResumeButton",true,false).pressed.emit()
  check(game.state == "cleared", "pause returns to collection without skipping shop")
  check(not game.board_after_clear(), "boarding is rejected far from extraction")
+ var shot = game.shoot(game.player.position,Vector2.RIGHT,1.0,false)
+ var shot_start: Vector2 = shot.position
+ shot._physics_process(0.01)
+ check(shot.position != shot_start,"friendly projectiles travel during collection")
  game.loot.drops.clear()
  game.loot.drops.append({"pos":game.player.position+Vector2(120,0),"type":"coin","value":7,"age":13.9})
  game.loot._physics_process(30)
@@ -74,6 +78,7 @@ func run() -> void:
  game.get_node("UI/HUD").update_game(game)
  game.get_node("UI/HUD/Cleanup/Box/CleanupShopButton").pressed.emit()
  check(game.state == "shop", "player chooses when to enter shop")
+ check(game.bullets.get_child_count() == 0,"boarding clears shots fired while collecting")
  game.leave_shop()
  check(game.state == "travel", "leaving the onboard shop starts travel directly")
  game.close_panel()
@@ -87,6 +92,11 @@ func run() -> void:
  game.player.position = game.portal-Vector2(90,0)
  game.configure_camera()
  await capture("larger-rocket")
+ game.player.cooldown = 0
+ Input.action_press("fire")
+ game.player._physics_process(0.01)
+ Input.action_release("fire")
+ check(game.bullets.get_child_count() > 0,"player can fire on the way to the rocket")
  game.start_room()
  game.pending = 0
  game.boss_spawned = true

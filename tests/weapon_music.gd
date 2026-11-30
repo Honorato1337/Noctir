@@ -34,7 +34,7 @@ func run() -> void:
 	game.player.set_physics_process(false)
 	check(not music.playing, "menu music stops when combat starts")
 	var player = game.player
-	check(player.weapon_sprite.texture.atlas.resource_path.ends_with("assets/gun/gun.png") and player.weapon_sprite.texture.region == Rect2(7, 12, 10, 9), "weapon uses the supplied art without editing its source")
+	check(player.weapon_sprite.texture.atlas.resource_path.ends_with("assets/drafts/weapons_icons_v1.png") and player.weapon_sprite.texture.region.size == Vector2(32,32), "weapon uses a separate draft atlas while authored effects remain intact")
 	for direction in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
 		player.aim = direction
 		player.update_animation()

@@ -21,7 +21,7 @@ var previously_paused := false
 var hold_source := ""
 
 func is_campaign(game: Node) -> bool:
-	return game.run_mode == "campaign" and not game.practice_mode and not game.smoke_mode
+	return game.run_mode == "campaign" and not game.practice_mode and not game.smoke_mode and not game.experimental_mode and not is_instance_valid(game.training)
 
 func embarked(game: Node) -> void:
 	if not is_campaign(game):

@@ -14,7 +14,7 @@ var pierces := 0
 var hit_ids: Array[int] = []
 
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(game) or game.state != "playing":
+	if not is_instance_valid(game) or not game.firing_allowed() or (hostile and game.state != "playing"):
 		return
 	life -= delta
 	position += velocity * delta
@@ -32,9 +32,12 @@ func _physics_process(delta: float) -> void:
 			if enemy.get_instance_id() in hit_ids: continue
 			var reach: float = radius + enemy.radius + (13 if enemy.shield > 0 else 0)
 			if position.distance_squared_to(enemy.position) < reach * reach:
-				enemy.hurt(damage)
+				if enemy.is_in_group("expedition_static"):
+					enemy.hurt_from_projectile(damage)
+				else:
+					enemy.hurt(damage)
 				hit_ids.append(enemy.get_instance_id())
-				if knockback > 0 and not enemy.is_queued_for_deletion(): game.move_actor(enemy,velocity.normalized()*knockback*(0.2 if enemy.boss else 1.0),enemy.radius)
+				if knockback > 0 and not enemy.is_queued_for_deletion() and not enemy.is_in_group("expedition_static"): game.move_actor(enemy,velocity.normalized()*knockback*(0.2 if enemy.boss else 1.0),enemy.radius)
 				if pierces > 0: pierces -= 1
 				else: queue_free()
 				break

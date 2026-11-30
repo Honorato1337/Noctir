@@ -1,6 +1,7 @@
 extends Control
 
 var weapon_swap: Button
+var visual_hud: Control
 
 func _ready() -> void:
 	# This rectangle is sized explicitly below to cover expanded aspect ratios.
@@ -13,6 +14,12 @@ func _ready() -> void:
 		var game = get_parent().get_parent()
 		if game.state == "playing": game.player.switch_weapon())
 	add_child(weapon_swap)
+	visual_hud = preload("res://scripts/hud_visual.gd").new()
+	visual_hud.hud = self
+	add_child(visual_hud)
+
+func blocks_combat_action(action: String) -> bool:
+	return is_instance_valid(visual_hud) and visual_hud.blocks_action(action)
 
 func update_game(game: Node2D) -> void:
 	# Keep the authored HUD centered while the world expands to fill the window.
@@ -38,11 +45,12 @@ func update_game(game: Node2D) -> void:
 	%Score.size.x = 152
 	%Counters.position.x = 360
 	%Counters.size.x = 340
-	%Contract.position = Vector2(230, 595) if touch else Vector2(104, 626)
+	%Contract.position = Vector2(230, 595) if touch else Vector2(208, 626)
 	for pair: Array in [["SlotOne", "slot_one"], ["SlotTwo", "slot_two"], ["SlotThree", "slot_three"]]:
 		get_node(pair[0] + "/Key").text = game.controls.hint(pair[1])
-	%Contract.visible = game.contracts.enabled and game.state == "playing"
-	%Contract.text = game.contracts.status_text()
+	%Contract.visible = not game.smoke_mode and game.state == "playing"
+	%Contract.text = game.contracts.status_text(true)
+	%Contract.tooltip_text = game.contracts.details_text() if not game.contracts.kind.is_empty() else game.contracts.unavailable_text()
 	visible = game.state in ["playing", "cleared", "exit", "paused", "shop", "ended"] and not (game.state == "paused" and game.paused_from == "station")
 	%Planet.text = game.planet().name + " %d/%d · %s" % [game.room + 1, game.total_rooms(), {"easy": "FÁC", "medium": "MÉD", "hard": "DIF"}[game.run_difficulty]]
 	%Timer.text = "TESTE" if game.practice_mode else "%02d:%02d" % [int(game.time_left) / 60, int(game.time_left) % 60]
@@ -52,7 +60,7 @@ func update_game(game: Node2D) -> void:
 		%Timer.text = "%02d:%02d" % [int(game.elapsed)/60, int(game.elapsed)%60]
 		%Timer.modulate = Color.WHITE
 	%Score.text = "PONTOS %05d" % game.score
-	%Coins.text = "MOEDAS %d" % game.loot.coins
+	%Coins.text = "MOEDAS " + ("∞" if game.developer_unlocked else str(game.loot.coins))
 	%SlotOneIcon.texture = game.loot.ICONS.get(game.loot.slots[0], null)
 	%SlotTwoIcon.texture = game.loot.ICONS.get(game.loot.slots[1], null)
 	%SlotThreeIcon.texture = game.loot.ICONS.get(game.deployables.inventory, null)
@@ -119,3 +127,11 @@ func update_game(game: Node2D) -> void:
 		$EchoCard/Key.text = game.controls.hint("rewind")
 		$EchoCard/EchoIcon.modulate = Color.WHITE if echo_ready else Color(1,1,1,0.25)
 		%EchoCard.set_charge(1.0 if echo_ready else (1.0-game.echo_cd/game.ENDLESS_ECHO_COOLDOWN if game.run_mode == "endless" else 0.0))
+	if game.experimental_mode and is_instance_valid(game.expedition):
+		%Planet.text = "MARTE / EXPERIMENTAL"
+		%Timer.text = "%02d:%02d" % [int(game.elapsed)/60,int(game.elapsed)%60]
+		%Timer.modulate = Color.WHITE
+		%Contract.visible = game.state == "playing"
+		%Contract.text = game.expedition.objective()
+		%MiniTutorial.visible = false
+	visual_hud.update_game(game)

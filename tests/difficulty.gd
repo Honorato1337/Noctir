@@ -13,24 +13,27 @@ func run() -> void:
  game.panel.find_child("StartButton", true, false).pressed.emit()
  game.player.set_physics_process(false)
  game.open_station_service("launch")
- game.choose_destination(0)
- check(game.state == "difficulty" and game.panel.name == "DifficultyMenu" and not game.run_active, "station destination opens difficulty without launching run")
+ game.panel.find_child("ClassicMode",true,false).pressed.emit()
+ check(game.state == "difficulty" and game.panel.name == "DifficultyMenu" and not game.run_active and not game.panel.find_child("ModeSelector",true,false).visible, "classic goes directly to difficulty")
  if "--preview" in OS.get_cmdline_user_args():
   for frame in 4: await process_frame
   await RenderingServer.frame_post_draw
   root.get_texture().get_image().save_png("res://docs/preview-difficulty.png")
  game.panel.find_child("BackButton", true, false).pressed.emit()
- check(game.state == "destinations", "difficulty back returns to destination map")
+ check(game.state == "launch_modes", "classic difficulty back returns to mode selection")
  var waves: Array[int] = []
  var hp: Array[float] = []
  var speeds: Array[float] = []
  var times: Array[float] = []
  var bullets: Array[float] = []
  for mode: String in ["easy", "medium", "hard"]:
-  game.show_difficulty_menu()
+  game.show_station()
+  game.open_station_service("launch")
+  game.panel.find_child("ClassicMode",true,false).pressed.emit()
   game.panel.find_child(mode.capitalize()+"Button", true, false).pressed.emit()
   game.player.set_physics_process(false)
   check(game.state == "playing" and game.run_difficulty == mode and game.run_chances_left == 3, "mode starts with three arena lives: "+mode)
+  check(game.room == 0 and game.run_mode == "campaign" and not game.station_expedition and not game.experimental_mode,"classic starts the full campaign at Mars")
   waves.append(game.wave_total)
   times.append(game.time_left)
   game.spawn_enemy()
@@ -50,7 +53,7 @@ func run() -> void:
   game.score = 10000
   var before: int = game.progression.coins
   game.finish(false, "Difficulty test")
-  var expected: int = {"easy":25,"medium":100,"hard":150}[mode]
+  var expected: int = {"easy":12,"medium":50,"hard":75}[mode]
   check(game.run_reward == expected and game.progression.coins == before+expected, "permanent Coins multiplier: "+mode)
   game.settle_run()
   check(game.progression.coins == before+expected, "settlement cannot pay twice")
@@ -64,7 +67,7 @@ func run() -> void:
  game.score = 10000
  var previous: int = game.progression.coins
  game.start_run(false, 0, "easy")
- check(game.progression.coins == previous+150, "switching modes settles previous run with its original multiplier")
+ check(game.progression.coins == previous+75, "switching modes settles previous run with its original multiplier and abandonment penalty")
  game.developer_unlocked = true
  game.start_run(true, 0, "hard")
  check(game.run_difficulty == "medium" and not game.contracts.enabled, "practice uses baseline difficulty and no contracts")

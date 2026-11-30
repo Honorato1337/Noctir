@@ -35,8 +35,8 @@ func run() -> void:
 	root.add_child(game)
 	game.set_process(false)
 	game.set_physics_process(false)
-	check(game.panel.find_children("*","Button",true,false).size() == 3, "minimal menu contains exactly three actions")
-	check(game.panel.find_child("Version",true,false).text == "v0.3.3", "source version appears beneath the actions")
+	check(game.panel.find_children("*","Button",true,false).size() == 4, "main menu offers station, training, settings and exit")
+	check(game.panel.find_child("Version",true,false).text == "v"+str(ProjectSettings.get_setting("application/config/version")), "source version appears beneath the actions")
 	game.panel.find_child("SettingsButton", true, false).pressed.emit()
 	check(game.state == "settings", "main menu opens settings")
 	game.panel.find_child("VolumeSlider", true, false).value = 37

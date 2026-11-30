@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <!-- M-8: short, broad salvage chassis with a cracked visor and copper cable beard. -->
+  <defs>
+    <g id="body">
+      <path fill="#12173d" d="M10 5h3V3h2v2h6v2h2v5h3v2h2v10h-4v6h-7v-3h-2v3H8v-5H4v-9h2v-3h3V8h1z"/>
+      <path fill="#6b74b2" d="M10 7h11v2h2v7h-2v3H11v-2H9v-7h1z"/>
+      <path fill="#909edd" d="M12 6h8v2h2v2H10V8h2z"/>
+      <path fill="#23324d" d="M11 10h11v6H11z"/>
+      <path fill="#3d4a70" d="M6 15h5v7H5v-5h1zm16-1h4v2h1v7h-6v-6h1z"/>
+      <path fill="#909edd" d="M7 14h3v2h-3zm17 1h2v3h-2z"/>
+      <path fill="#b23c40" d="M6 17h3v1H6zm18 2h2v1h-2z"/>
+      <path fill="#4b2535" d="M10 20h12v6H10z"/>
+      <path fill="#c59760" d="M11 17h2v4h-2zm3 0h2v5h-2zm3 0h2v5h-2zm3 0h2v4h-2z"/>
+      <path fill="#ffaa6e" d="M11 17h1v3h-1zm4 0h1v4h-1zm3 0h1v4h-1zm2 0h1v3h-1z"/>
+      <path fill="#909edd" d="M9 27h5v2H9zm9 0h5v2h-5z"/>
+      <path fill="#53a1ad" d="M12 11h9v4h-9z"/>
+      <path fill="#12173d" d="M18 11h2v1h-2zm-1 1h1v2h-1zm1 2h2v1h-2z"/>
+    </g>
+    <g id="tool">
+      <path fill="#12173d" d="M23 19h8v5h-3v4h-3v-4h-2z"/>
+      <path fill="#909edd" d="M24 20h6v3h-6z"/>
+      <path fill="#c1d9f2" d="M24 20h3v1h-3z"/>
+      <path fill="#c59760" d="M26 23h1v4h-1z"/>
+    </g>
+  </defs>
+  <g><use xlink:href="#body"/><path fill="#78fae6" d="M12 11h4v1h-4z"/><use xlink:href="#tool"/></g>
+  <g transform="translate(32 0)"><use xlink:href="#body"/><path fill="#78fae6" d="M12 11h4v1h-4z"/><use xlink:href="#tool" y="-2"/></g>
+  <g transform="translate(0 32)"><use xlink:href="#body"/><path fill="#78fae6" d="M12 11h4v1h-4z"/><use xlink:href="#tool" y="-3"/></g>
+  <g transform="translate(32 32)"><use xlink:href="#body"/><path fill="#214253" d="M12 11h9v4h-9z"/><path fill="#78fae6" d="M12 13h8v1h-8z"/><use xlink:href="#tool" y="-1"/></g>
+</svg>

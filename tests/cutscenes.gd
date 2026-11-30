@@ -87,8 +87,8 @@ func settle_input() -> void:
 func check_prologue() -> void:
 	game.show_station()
 	game.open_station_service("launch")
-	game.choose_destination(0)
-	game.launch_station_expedition("medium")
+	game.choose_launch_mode("classic")
+	game.panel.find_child("MediumButton", true, false).pressed.emit()
 	check(paused and reader.current_id == "cs01", "first departure opens cs01")
 	var clock: float = game.time_left
 	var pending: int = game.pending
@@ -98,7 +98,8 @@ func check_prologue() -> void:
 	front.path = "res://missing-cutscene-test.png"
 	reader.show_page_content(front, "uranus")
 	check(reader.get_node("%Storyboard").is_visible_in_tree() and reader.get_node("%Body").text == front.placeholder_text and reader.get_node("%Badge").text == "PÁGINA 1/2 — FRENTE", "absent page displays catalog storyboard and badge")
-	check(reader.get_node("%Title").get_theme_font("font").resource_path.ends_with("After Burner Neue.ttf") and reader.get_node("%Body").get_theme_font("font").resource_path.ends_with("W95F.otf"), "title and body inherit the prescribed fonts")
+	var body_font_path: String = reader.get_node("%Body").get_theme_font("font").resource_path
+	check(reader.get_node("%Title").get_theme_font("font").resource_path.ends_with("After Burner Neue.ttf") and (body_font_path.ends_with("W95F.otf") or body_font_path.ends_with("interface_readable.tres")), "title and body inherit the prescribed fonts")
 	front.path = "res://assets/optimized/rocket.png"
 	reader.show_page_content(front, "uranus")
 	check(reader.get_node("%Art").texture.resource_path == front.path and not reader.get_node("%Storyboard").visible and reader.get_node("Backdrop").texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "available PNG replaces just its own page with nearest filtering")
@@ -123,10 +124,7 @@ func check_routes() -> void:
 	for index in game.Planets.DATA.size():
 		var planet: String = game.Planets.DATA[index].name
 		var first_room: int = index * game.ARENAS_PER_PLANET
-		game.show_station()
-		game.open_station_service("launch")
-		game.choose_destination(index)
-		game.launch_station_expedition("medium")
+		game.start_run(false, first_room, "medium", "campaign", index)
 		if planet == "NEXO":
 			check(reader.current_id == "cs09", "embarking for Nexo opens cs09")
 			tap_key(KEY_ESCAPE)
@@ -170,6 +168,9 @@ func read_pending_cutscenes(order: Array[String]) -> void:
 		await settle_input()
 
 func check_full_campaign() -> void:
+	game.settle_run()
+	game.progression.save_profile()
+	var saved_campaign: Profile = game.progression
 	game.progression = Profile.new()
 	game.progression.save_path = directory + "/full-campaign.cfg"
 	var order: Array[String] = []
@@ -185,6 +186,8 @@ func check_full_campaign() -> void:
 		game._physics_process(game.TRAVEL_DURATION)
 		check(game.room == room + 1 and game.state == "playing", "campaign arrives at arena %d" % (room + 2))
 	check(game.planet().name == "NEXO" and order == Catalog.ORDER, "continuous campaign plays cs01 through cs09 in order")
+	game.settle_run()
+	game.progression = saved_campaign
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(directory)
@@ -194,6 +197,7 @@ func run() -> void:
 	game.smoke_mode = true
 	root.add_child(game)
 	game.smoke_mode = false
+	game.preferences.tutorial_offer_seen = true
 	game.progression.save_path = directory + "/campaign.cfg"
 	game.preferences.save_path = directory + "/preferences.cfg"
 	reader = game.get_node("CutscenePlayer")
@@ -220,6 +224,7 @@ func run() -> void:
 	game.developer_unlocked = true
 	game.start_run(true, 0)
 	check(not reader.visible, "practice does not consume campaign cutscenes")
+	game.lock_developer()
 	game.start_run()
 	check(reader.current_id == "cs02", "an interrupted prologue resumes with its unseen link")
 	game.free()

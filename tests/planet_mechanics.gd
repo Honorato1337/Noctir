@@ -164,7 +164,7 @@ func run() -> void:
 	contracts.record("boss")
 	contracts.record("boss")
 	contracts.start_room()
-	check(contracts.completed and game.loot.coins == coins and game.progression.space_coins == space_coins + 1, "contract pays once per run and stays completed in next arena")
+	check(contracts.completed and game.loot.coins == coins and game.progression.space_coins == space_coins and game.run_space_reward == 1, "contract stages one payment at run end and stays completed in the next arena")
 	game.run_space_reward = 0
 	contracts.reset_run()
 	contracts.kind = "survivor"

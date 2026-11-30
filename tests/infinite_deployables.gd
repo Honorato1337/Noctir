@@ -116,6 +116,8 @@ func run() -> void:
 	game.restart_current_run()
 	game.player.set_physics_process(false)
 	check(game.practice_mode and game.room == 12 and game.deployables.inventory == "turret", "restarting practice retains its arena and chosen device")
+	game.developer_unlocked = false
+	game.developer_session.sync()
 	game.start_run()
 	game.player.set_physics_process(false)
 	game.room = 2

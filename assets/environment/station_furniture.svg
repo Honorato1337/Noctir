@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="96" viewBox="0 0 128 96" shape-rendering="crispEdges">
+<!-- Each object has an integer-pixel cell. Dark outlines and cool metal follow the original astronaut palette. -->
+<g>
+<!-- Bench with vise and tools (0, 0, 48, 24). -->
+<path fill="#12173d" d="M2 5h44v2h2v10h-3v6h-7v-5H11v5H4v-6H0V7h2z"/>
+<path fill="#6b74b2" d="M2 8h44v7H2z"/>
+<path fill="#909edd" d="M4 6h40v3H4z"/>
+<path fill="#3d4a70" d="M6 16h35v2H6zm0 3h3v2H6zm34 0h3v2h-3z"/>
+<path fill="#b23c40" d="M6 3h10v8H6z"/>
+<path fill="#ff695a" d="M7 2h3v3H7zm6 0h2v3h-2z"/>
+<path fill="#c1d9f2" d="M8 7h5v1H8zm14 3h12v1H22zm10-1h3v3h-3z"/>
+<path fill="#ffaa6e" d="M37 7h5v2h-5zm-12 5h4v1h-4z"/>
+</g>
+<g transform="translate(48 0)">
+<!-- Zé-K's counter. -->
+<path fill="#12173d" d="M3 2h46v2h3v7h-2v7H2v-7H0V4h3z"/>
+<path fill="#b23c40" d="M3 9h46v6H3z"/>
+<path fill="#721c2f" d="M3 13h46v4H3zm4-4h3v5H7zm34 0h3v5h-3z"/>
+<path fill="#c59760" d="M2 5h48v4H2zm3-2h42v2H5z"/>
+<path fill="#ffaa6e" d="M5 4h42v1H5zm3 11h36v1H8z"/>
+<path fill="#12173d" d="M39 1h5v5h-5z"/>
+<path fill="#c1d9f2" d="M40 1h3v3h-3z"/>
+<path fill="#e4bd93" d="M8 7h5v4H8z"/>
+</g>
+<g transform="translate(0 24)">
+<!-- Armory wall rack. -->
+<path fill="#12173d" d="M3 1h42v2h3v18H0V3h3z"/>
+<path fill="#6b74b2" d="M3 3h42v16H3z"/>
+<path fill="#23324d" d="M5 5h38v12H5z"/>
+<path fill="#c1d9f2" d="M8 7h18v2H8zm13 2h3v3h-3zm10 4h8v2h-8zm1 2h2v1h-2z"/>
+<path fill="#53a1ad" d="M7 7h4v2H7zm8 7h8v2h-8z"/>
+<path fill="#ffaa6e" d="M3 7h2v4H3zm40 5h2v5h-2z"/>
+</g>
+<g transform="translate(48 24)">
+<!-- Backbar shelf with silhouettes of four bottle types. -->
+<path fill="#12173d" d="M2 1h48v15H2z"/>
+<path fill="#4b2535" d="M3 2h46v12H3z"/>
+<path fill="#c59760" d="M2 1h48v2H2zm0 12h48v2H2z"/>
+<path fill="#53a1ad" d="M8 6h2v2h1v5H7V8h1zm22 1h2v2h1v4h-4V9h1z"/>
+<path fill="#ffaa6e" d="M15 4h2v4h1v5h-4V8h1zm23 3h4v6h-4z"/>
+<path fill="#b23c40" d="M22 6h2v2h1v5h-4V8h1z"/>
+<path fill="#c1d9f2" d="M15 10h2v1h-2zm8 0h2v1h-2zm16-1h2v2h-2z"/>
+</g>
+<g transform="translate(100 0)">
+<!-- Archive terminal with cassette slot. -->
+<path fill="#12173d" d="M3 0h22v2h3v29H0V3h3z"/>
+<path fill="#6b74b2" d="M3 3h22v25H3z"/>
+<path fill="#909edd" d="M3 3h22v3H3z"/>
+<path fill="#18263b" d="M6 6h16v11H6zm0 15h16v4H6z"/>
+<path fill="#53a1ad" d="M7 7h14v9H7z"/>
+<path fill="#c1d9f2" d="M9 9h8v1H9zm0 3h5v1H9z"/>
+<path fill="#ffaa6e" d="M8 22h4v2H8z"/>
+</g>
+<g transform="translate(48 44)">
+<!-- Two-seat bench with metal feet. -->
+<path fill="#12173d" d="M4 0h36v2h4v16h-3v2h-4v-2H7v2H3v-2H0V2h4z"/>
+<path fill="#721c2f" d="M4 3h36v12H4z"/>
+<path fill="#b23c40" d="M5 2h16v8H5zm18 0h16v8H23zM5 12h34v4H5z"/>
+<path fill="#6b74b2" d="M2 7h3v10H2zm37 0h3v10h-3z"/>
+<path fill="#ff695a" d="M6 3h13v1H6zm18 0h13v1H24z"/>
+</g>
+<g transform="translate(100 34)">
+<!-- Archive cabinet. -->
+<path fill="#12173d" d="M1 0h22v2h1v26H0V2h1z"/>
+<path fill="#3d4a70" d="M2 3h20v22H2z"/>
+<path fill="#6b74b2" d="M3 4h8v19H3zm10 0h8v19h-8z"/>
+<path fill="#c1d9f2" d="M8 11h2v4H8zm6 0h2v4h-2z"/>
+</g>
+<g transform="translate(0 48)">
+<!-- Lamp and potted plant. -->
+<path fill="#12173d" d="M2 13h20v4h-2v6h-3v-6H7v6H4v-6H2zM5 3h5v2h2v8H3V5h2zm10 0h4v2h4v4h-2v4h-7V8h-2V5h3z"/>
+<path fill="#ffaa6e" d="M5 5h5v6H5z"/>
+<path fill="#ffdf9d" d="M6 6h3v3H6z"/>
+<path fill="#53a1ad" d="M14 6h8v2h-8zm3-2h2v4h-2z"/>
+<path fill="#c59760" d="M15 9h5v4h-5zM3 14h18v2H3z"/>
+</g>
+<g transform="translate(24 70)">
+<!-- Observation window, mounted above the bar sofa. -->
+<path fill="#12173d" d="M4 0h32v2h3v3h3v15h-3v3h-3v2H4v-2H2v-3H0V5h2V2h2z"/>
+<path fill="#6b74b2" d="M5 2h31v3h3v15h-3v3H5v-3H3V5h2z"/>
+<path fill="#18263b" d="M7 5h27v2h3v11h-3v2H7v-2H5V7h2z"/>
+<path fill="#909edd" d="M25 7h5v2h2v5h-2v2h-5v-2h-2V9h2z"/>
+<path fill="#6b74b2" d="M26 12h6v2h-2v2h-4z"/>
+<path fill="#c1d9f2" d="M10 8h1v1h-1zm7 6h1v1h-1zm15 4h1v1h-1z"/>
+</g>
+</svg>

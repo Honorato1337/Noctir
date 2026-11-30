@@ -24,12 +24,16 @@ func run() -> void:
 	game.start_run()
 	game.set_physics_process(false)
 	var player = game.player
+	# This test covers the front cycle. The directional suite covers upward
+	# aiming/back view; do not let a headless pointer at (0,0) choose that view.
+	game.controls.last_device = "joypad"
+	player.aim = Vector2.RIGHT
 	await frames(2)
-	check(player.visual.animation == &"idle" and player.visual.frame == 0, "stationary player uses original first frame")
+	check(player.visual.animation == &"idle" and player.visual.frame == 0, "stationary right-facing player uses first idle frame")
 	check(player.visual.scale == Vector2(2, 2) and not player.use_placeholder_graphics, "user animation replaces astronaut at integer 2x scale")
 	Input.action_press("right")
 	await frames(18)
-	check(player.visual.animation == &"walk" and player.visual.frame > 0, "movement plays and advances the five-frame animation")
+	check(player.visual.animation == &"walk" and player.visual.frame > 0, "movement plays and advances the front walking cycle")
 	Input.action_release("right")
 	await frames(2)
 	check(player.visual.animation == &"idle" and player.visual.frame == 0, "releasing movement returns to first frame")
@@ -46,7 +50,7 @@ func run() -> void:
 	player.rewind()
 	await frames(2)
 	check(player.echo_visual.visible and not player.rewind_ready, "rewind uses user's sprite for the echo")
-	check(player.echo_visual.texture == player.visual.sprite_frames.get_frame_texture(&"walk", player.echo_frame), "echo reproduces recorded animation frames")
+	check(player.echo_visual.texture == player.visual.sprite_frames.get_frame_texture(player.echo_animation, player.echo_frame), "echo reproduces the recorded animation and frame")
 	game.state = "shop"
 	await frames(2)
 	check(not player.visual.is_playing(), "shop freezes the character animation")

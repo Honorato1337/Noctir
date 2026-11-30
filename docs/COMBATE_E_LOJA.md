@@ -130,15 +130,21 @@ O teste de Júpiter (`tests/density.gd -- --jupiter`, com `--fixed-fps 60`) atin
 
 ## Replay: contratos por run
 
-Um único objetivo é sorteado no início de cada run:
+Um único objetivo é sorteado no início de cada run. Campanha completa e sobrevivência mantêm estas metas:
 
 - Derrote seis minibosses (bosses também contam).
 - Derrote dois bosses.
 - Derrote quatro minibosses/bosses sem morrer entre eles. Sofrer dano é permitido; morrer reinicia a sequência.
 
-O progresso continua entre arenas. Completar o contrato paga uma única SpaceCoin, salva imediatamente no perfil; o limite é uma por run. Arenas seguintes não renovam objetivos nem pagamentos. Moedas, dash e inimigos comuns não avançam contratos. Reiniciar descarta o progresso incompleto e sorteia outro objetivo. A moeda já paga permanece. Modo Teste não avança contratos nem concede SpaceCoin.
+Nas expedições da estação, Marte, Netuno e Júpiter oferecem quatro minibosses/bosses, um boss final ou quatro minibosses/bosses sem morrer. Nexo oferece somente derrotar seu boss final. O contexto da rota é definido antes do sorteio, inclusive ao repetir a expedição. Havendo alternativas, o contrato anterior não é repetido na mesma sessão; essa memória não é gravada no perfil.
 
-SpaceCoin compra habilidades na Loja; a aba de equipamentos continua como teste.
+O progresso continua entre arenas. Completar o contrato paga uma única SpaceCoin; o limite é uma por run. Arenas seguintes não renovam objetivos nem pagamentos. Moedas, dash e inimigos comuns não avançam contratos. Reiniciar descarta o progresso incompleto. Morrer preserva contratos comuns e reinicia apenas a sequência sem morrer. A moeda já paga permanece mesmo após derrota. Fácil e modo Teste não concedem contratos.
+
+O crédito só é confirmado após salvar. Se a gravação falhar, o saldo é revertido, o objetivo fica com pagamento pendente e há nova tentativa a cada dois segundos. Não é possível iniciar outra run enquanto o pagamento estiver pendente. A pendência existe somente na sessão: fechar o jogo antes de conseguir gravar não garante a recompensa. Isso não substitui um sistema geral de backup e recuperação do perfil.
+
+A preparação informa as condições; a HUD mostra uma linha compacta, a pausa apresenta detalhes e o relatório final mostra progresso e pagamento. A conclusão também exibe um aviso breve. SpaceCoins compram habilidades e armas nos serviços existentes.
+
+Teste de regressão específico: `tests/route_contracts.gd` (usar perfil isolado). Cobre rotas, reinício, ausência de repetição quando há alternativas, falha de gravação, pagamento posterior sem duplicação e relatório atualizado. O balanceamento por tempo real de cada rota ainda depende de playtests.
 
 
 ### Bomba: alcance e limite de alvos (0.2.9)

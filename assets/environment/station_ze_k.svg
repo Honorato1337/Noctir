@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <!-- Zé-K: a small service chassis, six optics and an old red apron. -->
+  <defs>
+    <g id="body">
+      <path fill="#12173d" d="M11 3h10v1h3v3h2v10h-3v3h2v6h-3v4h-5v-3h-2v3h-5v-4H7v-6h2v-3H6V8h2V5h3z"/>
+      <path fill="#6b74b2" d="M11 5h10v1h3v3h1v6h-2v3H9v-3H7V9h2V6h2z"/>
+      <path fill="#c1d9f2" d="M11 5h10v1h2v2H9V6h2z"/>
+      <path fill="#909edd" d="M8 10h2v5H8zm14 5h2v2h-2zm-11 2h10v2H11z"/>
+      <path fill="#23324d" d="M10 8h12v8H10z"/>
+      <path fill="#6b74b2" d="M9 20h3v5H9zm11 0h3v5h-3z"/>
+      <path fill="#721c2f" d="M12 19h8v2h2v5H10v-5h2z"/>
+      <path fill="#b23c40" d="M13 19h6v3h2v3H11v-3h2z"/>
+      <path fill="#ff695a" d="M13 20h1v3h-1zm5 0h1v3h-1z"/>
+      <path fill="#ffaa6e" d="M15 24h3v1h-3z"/>
+      <path fill="#909edd" d="M11 27h3v2h-3zm7 0h3v2h-3z"/>
+    </g>
+    <g id="eyes" fill="#78fae6">
+      <path d="M11 9h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zM11 13h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+    </g>
+    <g id="blink" fill="#53a1ad">
+      <path d="M11 10h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2zM11 14h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2z"/>
+    </g>
+    <g id="mug">
+      <path fill="#12173d" d="M20 21h7v5h-6v-1h-2v-3h1z"/>
+      <path fill="#c1d9f2" d="M22 21h4v3h-4z"/>
+      <path fill="#ffaa6e" d="M22 21h4v1h-4z"/>
+      <path fill="#909edd" d="M20 22h2v2h-2zm3 2h3v1h-3z"/>
+    </g>
+  </defs>
+  <g><use xlink:href="#body"/><use xlink:href="#eyes"/><use xlink:href="#mug"/></g>
+  <g transform="translate(32 0)"><use xlink:href="#body"/><use xlink:href="#eyes"/><use xlink:href="#mug" y="-1"/></g>
+  <g transform="translate(0 32)"><use xlink:href="#body"/><use xlink:href="#eyes"/><use xlink:href="#mug" y="-2"/></g>
+  <g transform="translate(32 32)"><use xlink:href="#body"/><use xlink:href="#blink"/><use xlink:href="#mug" y="-1"/></g>
+</svg>

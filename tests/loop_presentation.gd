@@ -1,0 +1,45 @@
+extends SceneTree
+var failures := 0
+func _initialize() -> void: call_deferred("run")
+func check(ok: bool,text: String) -> void:
+	print(("PASS: " if ok else "FAIL: ")+text)
+	if not ok: failures += 1
+func run() -> void:
+	create_timer(120).timeout.connect(func(): quit(1))
+	if "--verify-pack" in OS.get_cmdline_user_args():
+		check(ProjectSettings.get_setting("application/config/version") == "0.4.0-dev8" and not FileAccess.file_exists("res://tests/loop_presentation.gd") and not FileAccess.file_exists("res://assets/cenarios.zip"),"exported pack has the right version and excludes tests and source archives")
+	var game = load("res://scenes/main.tscn").instantiate(); game.smoke_mode = true; root.add_child(game); game.set_physics_process(false)
+	game.progression.owned_weapons.assign(["original","shotgun"]); game.progression.primary = "shotgun"
+	game.start_run(); game.player.set_physics_process(false); game.player.equip_weapon("shotgun")
+	for direction in [Vector2.RIGHT,Vector2.UP,Vector2.LEFT,Vector2.DOWN]:
+		game.player.aim = direction; game.player.weapon_animation = .5; game.player.update_animation()
+		check(not game.player.weapon_body.visible and game.player.weapon_sprite.visible and game.player.weapon.z_index > game.player.visual.z_index,"a firing shotgun uses exactly one body and is never cut by the astronaut: "+str(direction))
+	check(absf(game.player.orbit_offset(Vector2.RIGHT).x) > absf(game.player.orbit_offset(Vector2.UP).y-4),"weapon orbit is a horizontal ellipse")
+	game.player.echo_frames.assign([{"t":1000.0}]); game.player.echo_weapon_id = "shotgun"; game.player.echo_weapon_frame = 1; game.player.update_animation()
+	check(game.player.echo_weapon.visible and not game.player.echo_weapon_body.visible and game.player.echo_weapon_sprite.visible and game.player.echo_muzzle.lit,"Echo uses the same single shotgun body and separate flash")
+	game.show_station(); game.player.set_physics_process(false)
+	check(game.station.SERVICES.size() == 5 and not game.station.blocked(game.station.SPAWN,13),"station adds the archive around a clear central circulation area")
+	for kind in [1,2]:
+		var sheet: Image = game.station.NPC.texture(kind).get_image()
+		if sheet.is_compressed(): sheet.decompress()
+		var complete := sheet.get_size() == Vector2i(64,64)
+		var poses: Dictionary = {}
+		for frame in 4:
+			var pose := sheet.get_region(Rect2i(game.station.NPC.frame_rect(frame)))
+			var area := pose.get_used_rect()
+			complete = complete and area.has_area() and area.position.x > 0 and area.end.x < 32 and area.end.y < 32
+			poses[pose.get_data()] = true
+		check(complete and poses.size() == 4,"NPC uses four distinct pixel poses on the 32-pixel character grid: %d" % kind)
+	for service in game.station.SERVICES:
+		game.player.position = service.at; game.station._process(.1)
+		check(not game.station.blocked(service.at,13) and not game.blocked(service.at,13) and game.station.nearest_service() >= 0,"service approach is on clear walkable floor: "+service.id)
+	game.open_station_service("upgrades")
+	check(game.panel.find_child("FabricationButton",true,false) != null and game.panel.find_children("*","Control",true,false).all(func(node): return node.get_script() != load("res://scripts/station_robot_portrait.gd")),"workshop is a workbench without a robot portrait")
+	game.show_station(); game.open_station_service("bar")
+	var story: String = game.panel.find_child("BarStory",true,false).text
+	game.panel.find_child("TalkButton",true,false).pressed.emit()
+	check(game.panel.find_child("BarStory",true,false).text != story,"new illustrated conversation retains the working dialogue choices")
+	game.show_station(); game.open_station_service("archive")
+	check(game.state == "station_archive" and game.panel.find_child("ArchiveDocument",true,false) != null,"archive opens a real materials and document screen")
+	game.queue_free(); await process_frame; await process_frame
+	print("LOOP PRESENTATION RESULT: %d failures" % failures); quit(1 if failures else 0)
