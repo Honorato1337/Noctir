@@ -1,15 +1,6 @@
-ONE MORE ORBIT — Versão Web Local Unificada (main @ d0dfb2c / 0.4.0-dev11)
-==========================================================================
+One More Orbit v0.4.0 — Web (HTML5 / WebAssembly)
 
-Inclui TUDO unificado:
-- Novo Lobby (Estação v2/v3: Bancada de Fabricação, Armeiro M-8, Bar ZÉ-K, Doca, Acervo)
-- Marte Experimental (Canyon aberto, ninhos, mineração, rádio de campo, dungeons opcionais)
-- Treino Interativo e Fabricação
-- CutscenePlayer (9 cutscenes em HQ com storyboard placeholder + seen_cutscenes)
-- Nova ordem narrativa: Marte (1-4) -> Júpiter (5-8) -> Netuno (9-12) -> Nexo (13)
-- Novos tilesets autorais 160x160 com cores originais preservadas
-
-COMO JOGAR LOCALMENTE:
-1. Extraia TODO o conteúdo deste ZIP para uma pasta.
-2. No Windows: dê dois cliques em "JOGAR_WINDOWS.bat" (Linux/Mac: ./jogar_linux_mac.sh).
-3. O navegador abrirá automaticamente em http://localhost:8080/
+Como rodar localmente:
+  python3 -m http.server 8000
+Depois abra http://localhost:8000/ no navegador.
+Versao online oficial: https://honorato1337.github.io/Noctir/
