@@ -51,6 +51,8 @@ func hurt(amount: float) -> void:
 			if required: expedition.required_destroyed += 1
 			game.loot.coins += 12
 			game.fx.floating(position,"NINHO DESTRUÍDO / +12 MOEDAS",Color("ffaa6e"))
+			game.fx.explosion(position, Color("ffaa6e"), 36)
+			game.fx.trigger_hitstop(0.035)
 		else:
 			var planet: int = 4 if game.run_mode == "endless" else game.planet_index
 			var quantity := preload("res://scripts/expedition/resource_catalog.gd").yield_for(planet,game.run_difficulty,dungeon_ore)

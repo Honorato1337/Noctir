@@ -363,6 +363,8 @@ func hurt(amount: float) -> void:
 		game.burst(position, game.planet().enemy)
 		game.loot.enemy_died(position, boss, superboss)
 		game.fx.explosion(position, game.planet().enemy, 100 if boss else 22)
+		if boss or superboss:
+			game.fx.trigger_hitstop(0.045)
 		queue_free()
 
 func tick_jupiter_mob(delta: float, direction: Vector2) -> void:

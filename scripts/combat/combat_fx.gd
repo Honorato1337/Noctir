@@ -5,6 +5,9 @@ const MAX_PARTICLES := 600
 var particles: Array[Dictionary] = []
 var labels: Array[Dictionary] = []
 var shake := 0.0
+var hurt_flash := 0.0
+var hitstop_left := 0.0
+var _hitstop_active := false
 var game: Node2D
 var quality := 1.0
 var frame_time := 1.0 / 60.0
@@ -17,10 +20,40 @@ func clear_all() -> void:
 	particles.clear()
 	labels.clear()
 	shake = 0.0
+	hurt_flash = 0.0
 	emission_remainder = 0.0
+	_end_hitstop()
 	if is_instance_valid(game) and game.has_node("Camera2D"):
 		game.get_node("Camera2D").offset = Vector2.ZERO
 	queue_redraw()
+
+func _exit_tree() -> void:
+	_end_hitstop()
+
+func _radio_slowmo_active() -> bool:
+	return is_instance_valid(game) and game.experimental_mode and is_instance_valid(game.expedition) and is_instance_valid(game.expedition.radio) and game.expedition.radio.slowmo_left > 0.0
+
+func kick(amount: float) -> void:
+	if is_instance_valid(game) and game.state == "playing":
+		shake = maxf(shake, amount)
+
+func trigger_hurt_flash(amount: float = 0.65) -> void:
+	hurt_flash = maxf(hurt_flash, amount)
+	kick(5.5)
+
+func trigger_hitstop(duration: float = 0.035) -> void:
+	if not is_instance_valid(game) or game.smoke_mode or game.state != "playing" or _radio_slowmo_active():
+		return
+	hitstop_left = maxf(hitstop_left, clampf(duration, 0.015, 0.06))
+	Engine.time_scale = 0.08
+	_hitstop_active = true
+
+func _end_hitstop() -> void:
+	hitstop_left = 0.0
+	if _hitstop_active:
+		_hitstop_active = false
+		if not _radio_slowmo_active():
+			Engine.time_scale = 1.0
 
 func visible_bounds() -> Rect2:
 	return get_global_transform_with_canvas().affine_inverse() * get_viewport_rect().grow(96)
@@ -55,10 +88,22 @@ func floating(at: Vector2, text: String, color: Color) -> void:
 		labels.append({"pos": at, "text": text, "color": color, "life": 0.65})
 
 func _process(delta: float) -> void:
+	if _hitstop_active:
+		if not is_instance_valid(game) or game.state != "playing" or _radio_slowmo_active():
+			_end_hitstop()
+		else:
+			hitstop_left -= delta / maxf(Engine.time_scale, 0.05)
+			if hitstop_left <= 0.0:
+				_end_hitstop()
 	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit", "station"]:
+		hurt_flash = 0.0
 		if is_instance_valid(game):
 			game.get_node("Camera2D").offset = Vector2.ZERO
 		return
+	if game.state not in ["playing", "cleared", "exit"]:
+		hurt_flash = 0.0
+	else:
+		hurt_flash = maxf(0.0, hurt_flash - delta * 2.6)
 	# Adjust decorative density slowly; attacks and their warnings are independent.
 	frame_time = lerpf(frame_time, minf(delta, 0.1), 0.05)
 	quality_clock += delta

@@ -1,6 +1,6 @@
 # station_services.gd (scripts/station)
 
-> God node · 22 connections · `scripts/station/station_services.gd`
+> God node · 23 connections · `scripts/station/station_services.gd`
 
 **Community:** [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md)
 
@@ -35,6 +35,7 @@
 ### tests_target
 - test:arsenal_visual `EXTRACTED`
 - test:arsenal_visual_stub `EXTRACTED`
+- test:verify_p0_ux `EXTRACTED`
 
 ### tracks_target
 - TASK-003 (04–07/12): Alinhar Diálogos da Estação (ANDR-É, M-8, ZÉ-K) e Documentos à Lore `INFERRED`

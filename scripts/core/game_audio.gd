@@ -1,11 +1,22 @@
 extends Node
 
 const NAMES := ["shot", "hit", "player_hurt", "enemy_down", "dash", "dash_ready", "echo", "coin", "coin_bonus", "item_pickup", "heal", "bomb", "shield", "overdrive", "ui_click", "purchase", "error", "boss_alert", "stage_clear", "defeat", "victory", "frost_warning"]
+const WEAPON_AUDIO := {
+	"original": {"pitch": 1.00, "vol": 0.0, "spacing": 65},
+	"melee": {"pitch": 0.62, "vol": 2.5, "spacing": 90},
+	"shotgun": {"pitch": 0.68, "vol": 3.0, "spacing": 80},
+	"rifle": {"pitch": 0.84, "vol": 1.5, "spacing": 75},
+	"smg": {"pitch": 1.32, "vol": -1.5, "spacing": 45},
+	"machinegun": {"pitch": 0.92, "vol": 0.5, "spacing": 50},
+	"berserk": {"pitch": 1.18, "vol": 1.0, "spacing": 55},
+}
 var streams: Dictionary = {}
 var voices: Array[AudioStreamPlayer] = []
 var last_played: Dictionary = {}
 var enabled := true
 var game: Node2D
+var _audio_rng := RandomNumberGenerator.new()
+var last_voice_pitch := 1.0
 const DEATH_STREAM = preload("res://assets/audio/menu/morte1.mp3")
 var death_voice: AudioStreamPlayer
 const ALARM_STREAM = preload("res://assets/audio/menu/processed/alarme.wav")
@@ -14,6 +25,7 @@ var alarm_voice: AudioStreamPlayer
 var travel_voice: AudioStreamPlayer
 
 func _ready() -> void:
+	_audio_rng.randomize()
 	alarm_voice = AudioStreamPlayer.new()
 	var alarm: AudioStreamWAV = ALARM_STREAM.duplicate()
 	alarm.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -40,7 +52,13 @@ func _ready() -> void:
 		add_child(voice)
 		voices.append(voice)
 
-func play_event(event: String, at: Vector2 = Vector2.INF) -> bool:
+func play_weapon_shot(weapon_id: String, at: Vector2 = Vector2.INF, spin_ratio: float = 0.0) -> bool:
+	var spec: Dictionary = WEAPON_AUDIO.get(weapon_id, WEAPON_AUDIO["original"])
+	var base_pitch: float = float(spec.pitch) + (clampf(spin_ratio, 0.0, 1.0) * 0.16 if weapon_id == "machinegun" else 0.0)
+	var jittered_pitch: float = base_pitch * _audio_rng.randf_range(0.96, 1.04)
+	return play_event("shot", at, jittered_pitch, float(spec.vol), int(spec.spacing))
+
+func play_event(event: String, at: Vector2 = Vector2.INF, pitch_scale: float = 1.0, volume_offset: float = 0.0, custom_spacing: int = -1) -> bool:
 	if not enabled or not streams.has(event):
 		return false
 	if at.is_finite() and is_instance_valid(game):
@@ -48,7 +66,7 @@ func play_event(event: String, at: Vector2 = Vector2.INF) -> bool:
 		if not Rect2(center - Vector2(768, 552), Vector2(1536, 1104)).has_point(at):
 			return false
 	var now := Time.get_ticks_msec()
-	var spacing := 70 if event in ["shot", "hit", "enemy_down", "coin", "coin_bonus"] else 120
+	var spacing := custom_spacing if custom_spacing >= 0 else (70 if event in ["shot", "hit", "enemy_down", "coin", "coin_bonus"] else 120)
 	if now - int(last_played.get(event, -10000)) < spacing:
 		return false
 	var important := event in ["player_hurt", "boss_alert", "frost_warning", "defeat", "victory"]
@@ -61,10 +79,16 @@ func play_event(event: String, at: Vector2 = Vector2.INF) -> bool:
 		if not important:
 			return false
 		selected = voices[0]
-	selected.volume_db = -7 if important else (-16 if event in ["shot", "coin", "coin_bonus", "hit", "enemy_down"] else -10)
+	var base_vol := -7.0 if important else (-16.0 if event in ["shot", "coin", "coin_bonus", "hit", "enemy_down"] else -10.0)
+	var final_pitch := pitch_scale
+	if is_equal_approx(pitch_scale, 1.0) and event in ["shot", "hit", "enemy_down", "coin", "coin_bonus"]:
+		final_pitch = _audio_rng.randf_range(0.93, 1.07)
+	selected.volume_db = base_vol + volume_offset
+	selected.pitch_scale = final_pitch
 	selected.bus = &"UI" if event in ["ui_click", "purchase", "error"] else &"SFX"
 	selected.stream = streams[event]
 	selected.play()
+	last_voice_pitch = final_pitch
 	last_played[event] = now
 	return true
 

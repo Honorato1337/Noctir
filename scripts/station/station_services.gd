@@ -140,11 +140,11 @@ static func launch_modes(game: Node2D) -> void:
 	content.add_child(grid)
 	var classic := card(grid,Color("85c9db"))
 	label(classic,"CLÁSSICO",26,Color("85c9db"))
-	label(classic,"Campanha de arenas. Começa em Marte.",18)
+	label(classic,"Campanha completa (Marte → Júpiter → Netuno → Nexo) com arenas, bosses e história.",18)
 	button(classic,"ESCOLHER DIFICULDADE",game.choose_launch_mode.bind("classic"),"ClassicMode").grab_focus()
 	var experimental := card(grid,Color("ffaa8e"))
 	label(experimental,"EXPERIMENTAL",26,Color("ffaa8e"))
-	label(experimental,"Canyon aberto, ninhos e dungeons.",18)
+	label(experimental,"Sobrevivência aberta estilo horda em Marte, com XP, rádio e 3 dungeons de esgoto.",18)
 	button(experimental,"VER PLANETAS",game.choose_launch_mode.bind("experimental"),"ExperimentalMode")
 
 static func destinations(game: Node2D) -> void:
@@ -168,7 +168,9 @@ static func destinations(game: Node2D) -> void:
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		if i != 0: image.modulate = Color(.62,.65,.72)
 		box.add_child(image)
-		var action := button(box,"ESCOLHER" if i == 0 else "BLOQUEADO",game.choose_destination.bind(i),"Destination%d" % i)
+		if i != 0:
+			label(box, "Disponível na Campanha Clássica", 14, Color("9daebe"))
+		var action := button(box,"ESCOLHER" if i == 0 else "EM BREVE",game.choose_destination.bind(i),"Destination%d" % i)
 		action.disabled = i != 0
 	game.panel.find_child("Destination0",true,false).grab_focus()
 

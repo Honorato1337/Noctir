@@ -92,10 +92,20 @@ func update_game(game: Node2D) -> void:
 		%ExtractHeader.text = game.extraction_name() + " PRONTO / EMBARQUE" if near_rover else "EXTRAÇÃO DISPONÍVEL"
 		var touch_hint := "TOQUE EM IR" if game.extraction_vehicle() == "rocket" else "TOQUE EM ROVER"
 		%ExtractHint.text = ((touch_hint if touch else "[%s] EMBARCAR" % game.controls.hint("interact")) + " / PRÓXIMO DESTINO") if near_rover else "SIGA A SETA ATÉ O " + game.extraction_name()
-	%MiniTutorial.visible = game.room == 0 and game.state in ["playing", "exit"] and not touch and (game.run_mode != "endless" or game.elapsed < 10)
-	$MiniTutorial/Instructions.text = game.controls.tutorial()
-	%ScreenFlash.visible = (game.state == "playing" and game.flash > 0) or game.state == "cleared"
-	%ScreenFlash.color = Color(1,0.08,0.12,game.extraction_pulse()) if game.state == "cleared" else Color(0.3, 0.9, 0.9, minf(game.flash * 0.4, 0.25))
+	if game.experimental_mode and is_instance_valid(game.expedition):
+		%MiniTutorial.visible = not touch and game.state == "playing" and game.elapsed < 12.0
+		$MiniTutorial/Instructions.text = "WASD Mover · Mouse Atirar · Espaço Dash · R Eco · Tab Rádio · E Entrar Dungeon"
+	else:
+		%MiniTutorial.visible = game.room == 0 and game.state in ["playing", "exit"] and not touch and (game.run_mode != "endless" or game.elapsed < 10)
+		$MiniTutorial/Instructions.text = game.controls.tutorial()
+	var hurt_fx: float = game.fx.hurt_flash if is_instance_valid(game.fx) else 0.0
+	%ScreenFlash.visible = (game.state == "playing" and (game.flash > 0 or hurt_fx > 0)) or game.state == "cleared"
+	if game.state == "cleared":
+		%ScreenFlash.color = Color(1,0.08,0.12,game.extraction_pulse())
+	elif hurt_fx > 0.0:
+		%ScreenFlash.color = Color(0.95, 0.14, 0.18, minf(hurt_fx * 0.48, 0.34))
+	else:
+		%ScreenFlash.color = Color(0.3, 0.9, 0.9, minf(game.flash * 0.4, 0.25))
 	%Chances.visible = game.state in ["playing", "cleared", "exit", "paused"]
 	%Chances.text = "RUN / %d CHANCES" % game.run_chances_left
 	%BerserkCard.position = Vector2(24,view_size.y-(124 if %MiniTutorial.visible else 88))-margin
@@ -133,5 +143,4 @@ func update_game(game: Node2D) -> void:
 		%Timer.modulate = Color.WHITE
 		%Contract.visible = game.state == "playing"
 		%Contract.text = game.expedition.objective()
-		%MiniTutorial.visible = false
 	visual_hud.update_game(game)

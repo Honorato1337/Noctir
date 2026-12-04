@@ -17,6 +17,7 @@ var swing_time := 0.0
 var last_shot_damage := 1.0
 var spread_damage_factor := 1.0
 var passive_notice_cd := 0.0
+var _echo_hint_shown := false
 
 func passive_notice(text: String) -> void:
 	if passive_notice_cd > 0: return
@@ -357,7 +358,7 @@ func fire(origin: Vector2, direction: Vector2, is_echo: bool) -> Array[Vector2]:
 		elif weapon_id == "smg" and shot_number % 8 == 0: passive_notice("SOBRESSALTO")
 		elif weapon_id == "machinegun" and spin == 15: passive_notice("VOLANTE MÁXIMO")
 	if not is_echo:
-		game.play_sfx("shot", origin)
+		game.get_node("GameAudio").play_weapon_shot(weapon_id, origin, float(spin) / 15.0)
 		weapon_animation = 0.5
 	if weapon_id == "melee":
 		melee_attack(origin,direction,is_echo,shot_damage())
@@ -372,7 +373,12 @@ func fire(origin: Vector2, direction: Vector2, is_echo: bool) -> Array[Vector2]:
 	for vector in directions:
 		if spawn_weapon_shot(origin, vector, shot_damage(), is_echo, weapon_id, shot_number) != null:
 			fired.append(vector)
-	if weapon_id == "shotgun" and not is_echo and not fired.is_empty(): passive_notice("ABRE-ALAS")
+	if not is_echo and not fired.is_empty():
+		if weapon_id == "shotgun":
+			passive_notice("ABRE-ALAS")
+			game.fx.kick(2.4)
+		elif weapon_id == "rifle" and shot_number % 4 == 0:
+			game.fx.kick(2.2)
 	precision_ready = false
 	return fired
 
@@ -398,6 +404,8 @@ func melee_attack(origin: Vector2, direction: Vector2, is_echo: bool, amount: fl
 		if hit:
 			dash_cd = maxf(0,dash_cd-0.25)
 			passive_notice("CONTRAPESO")
+			game.fx.kick(2.8)
+			game.fx.trigger_hitstop(0.025)
 	game.fx.sparks(origin+direction*65,Color("ebbd83"),6,80)
 
 func shot_damage() -> float:
@@ -420,7 +428,7 @@ func fire_berserk() -> Array[Vector2]:
 		var direction := Vector2.RIGHT.rotated(index * TAU / 18 + clock * .8)
 		if game.shoot(position, direction, last_shot_damage, false) != null:
 			directions.append(direction)
-	game.play_sfx("shot", position)
+	game.get_node("GameAudio").play_weapon_shot("berserk", position)
 	game.fx.sparks(position, Color("ffad70"), 5, 100)
 	return directions
 
@@ -456,8 +464,16 @@ func hurt(amount: int) -> void:
 	health -= amount
 	game.play_sfx("player_hurt")
 	immunity = 0.65
-	game.flash = 0.18
+	visual_squash = Vector2(1.22, 0.80)
+	game.fx.trigger_hurt_flash(0.65)
 	game.fx.explosion(position, Color("ff707d"), 28)
+	if health > 0 and not _echo_hint_shown and health <= 2 and rewind_ready and history.size() >= 60 and (game.run_mode != "endless" or game.echo_cd <= 0) and not game.smoke_mode:
+		_echo_hint_shown = true
+		var hint_msg: String = "VIDA CRÍTICA • TOQUE EM ECO PARA VOLTAR 5s" if game.controls.touch_enabled() else "VIDA CRÍTICA • PRESSIONE [%s] PARA ATIVAR O ECO (-5s)" % game.controls.hint("rewind")
+		if game.message_time <= 0.5:
+			game.message = hint_msg
+			game.message_time = 3.5
+		game.fx.floating(position + Vector2(-46, -34), "USE O ECO!", Color("78fae6"))
 	if health <= 0:
 		game.handle_player_death()
 

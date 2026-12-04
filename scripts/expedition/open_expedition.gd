@@ -46,6 +46,7 @@ var boss_started := false
 var final_boss: Node2D
 var gate_visual: Node2D
 var dungeons: Node2D
+var radar: CanvasLayer
 var director: RefCounted
 var xp := 0
 var level := 1
@@ -69,6 +70,7 @@ func _ready() -> void:
 		fork.direction = [Vector2(-1,0),Vector2(1,0),Vector2(-1,0)][index].normalized()
 	marker("exit",EXIT)
 	dungeons = preload("res://scripts/expedition/optional_dungeons.gd").new(); dungeons.game = game; dungeons.expedition = self; add_child(dungeons)
+	radar = preload("res://scripts/expedition/expedition_radar.gd").new(); radar.game = game; radar.expedition = self; add_child(radar)
 	director = preload("res://scripts/expedition/canyon_director.gd").new(); director.expedition = self
 
 func _exit_tree() -> void:

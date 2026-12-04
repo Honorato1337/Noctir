@@ -1,10 +1,9 @@
 # Cenas de Interface
 
-> 39 nodes · cohesion 0.13
+> 34 nodes · cohesion 0.13
 
 ## Key Concepts
 
-- **game.gd (scripts/core)** (67 connections) — `scripts/core/game.gd`
 - **ui_theme.tres** (27 connections) — `ui_theme.tres`
 - **docs/EDITAR_NO_GODOT.md** (18 connections) — `docs/EDITAR_NO_GODOT.md`
 - **Domínio: scripts/ui (HUD, Menus & Painéis)** (16 connections) — `scripts/ui/hud.gd`
@@ -16,9 +15,7 @@
 - **skin_catalog.gd (scripts/core)** (8 connections) — `scripts/core/skin_catalog.gd`
 - **cutscene_player.tscn (scenes/ui)** (7 connections) — `scenes/ui/cutscene_player.tscn`
 - **shop_screen.tscn (scenes/ui)** (7 connections) — `scenes/ui/shop_screen.tscn`
-- **hud.gd (scripts/ui)** (7 connections) — `scripts/ui/hud.gd`
 - **Achado de Auditoria: Divergência de Fonte (ui_theme.tres usa PixelifySans vs. regra w95fa no AGENTS.md)** (6 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
-- **player.tscn (scenes/actors)** (6 connections) — `scenes/actors/player.tscn`
 - **touch_controls.gd (scripts/ui)** (6 connections) — `scripts/ui/touch_controls.gd`
 - **controls.tscn (scenes/ui)** (5 connections) — `scenes/ui/controls.tscn`
 - **pause_menu.tscn (scenes/ui)** (5 connections) — `scenes/ui/pause_menu.tscn`
@@ -29,22 +26,25 @@
 - **fonts/interface_readable.tres** (4 connections) — `fonts/interface_readable.tres`
 - **death_menu.tscn (scenes/ui)** (4 connections) — `scenes/ui/death_menu.tscn`
 - **difficulty_menu.tscn (scenes/ui)** (4 connections) — `scenes/ui/difficulty_menu.tscn`
-- *... and 14 more nodes in this community*
+- **upgrade_screen.tscn (scenes/ui)** (4 connections) — `scenes/ui/upgrade_screen.tscn`
+- **heart_meter.gd (scripts/ui)** (4 connections) — `scripts/ui/heart_meter.gd`
+- **pixel_slot.gd (scripts/ui)** (4 connections) — `scripts/ui/pixel_slot.gd`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (18 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (15 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (15 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (13 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (11 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (11 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (8 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (8 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (6 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (5 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (4 shared connections)
-- [Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)](Core,_Orquestração_e_Persistência_docs-COMBATE_E_LOJA.md.md) (3 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (14 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (10 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (8 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (8 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (7 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (5 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (5 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (4 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (4 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (4 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (3 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (3 shared connections)
 
 ## Source Files
 
@@ -54,7 +54,6 @@
 - `docs/EDITAR_NO_GODOT.md`
 - `fonts/interface_readable.tres`
 - `fonts/interface_title.tres`
-- `scenes/actors/player.tscn`
 - `scenes/ui/controls.tscn`
 - `scenes/ui/cutscene_player.tscn`
 - `scenes/ui/death_menu.tscn`
@@ -68,11 +67,12 @@
 - `scenes/ui/shop_screen.tscn`
 - `scenes/ui/test_arena_menu.tscn`
 - `scenes/ui/upgrade_screen.tscn`
+- `scripts/core/skin_catalog.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 202 (94%)
-- INFERRED: 14 (6%)
+- EXTRACTED: 141 (93%)
+- INFERRED: 10 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

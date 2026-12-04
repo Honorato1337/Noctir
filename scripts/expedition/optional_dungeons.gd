@@ -117,6 +117,8 @@ func enter(entry_index: int) -> bool:
 		return false
 	expedition.radio.close_menu()
 	used.append(entry_index)
+	if entry_index < entry_markers.size():
+		entry_markers[entry_index].explored = true
 	index = entry_index
 	saved = {
 		"arena": game.arena,

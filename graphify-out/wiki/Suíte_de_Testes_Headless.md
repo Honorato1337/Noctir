@@ -4,15 +4,15 @@
 
 ## Key Concepts
 
-- **main.tscn (scenes)** (107 connections) — `scenes/main.tscn`
-- **Domínio: tests/ (Suíte Godot Headless)** (81 connections) — `tests/smoke.gd`
-- **test:safe_collection** (4 connections) — `tests/safe_collection.gd`
+- **main.tscn (scenes)** (108 connections) — `scenes/main.tscn`
+- **Domínio: tests/ (Suíte Godot Headless)** (82 connections) — `tests/smoke.gd`
+- **test:abilities_chances** (4 connections) — `tests/abilities_chances.gd`
 - **test:superboss_audio** (4 connections) — `tests/superboss_audio.gd`
-- **test:astronaut_animation** (3 connections) — `tests/astronaut_animation.gd`
 - **test:difficulty** (3 connections) — `tests/difficulty.gd`
 - **test:loop_dungeons** (3 connections) — `tests/loop_dungeons.gd`
 - **test:loop_rewards** (3 connections) — `tests/loop_rewards.gd`
 - **test:planet_mechanics** (3 connections) — `tests/planet_mechanics.gd`
+- **test:rebalance** (3 connections) — `tests/rebalance.gd`
 - **test:runtime_benchmark** (3 connections) — `tests/runtime_benchmark.gd`
 - **test:ability_cooldowns** (2 connections) — `tests/ability_cooldowns.gd`
 - **test:arena_weather** (2 connections) — `tests/arena_weather.gd`
@@ -34,24 +34,24 @@
 ## Relationships
 
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (21 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (21 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (20 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (18 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (17 shared connections)
 - [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (16 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (14 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (14 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (12 shared connections)
-- [Cenas de Interface](Cenas_de_Interface.md) (11 shared connections)
-- [Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)](Core,_Orquestração_e_Persistência_docs-COMBATE_E_LOJA.md.md) (9 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (8 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (13 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (9 shared connections)
+- [Cenas de Interface](Cenas_de_Interface.md) (8 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (7 shared connections)
 - [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (7 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (3 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/ANIMACAO_ASTRONAUTA.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-ANIMACAO_ASTRONAUTA.md.md) (3 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (2 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_TASK-006.md) (2 shared connections)
 
 ## Source Files
 
 - `scenes/main.tscn`
+- `tests/abilities_chances.gd`
 - `tests/ability_cooldowns.gd`
 - `tests/arena_weather.gd`
-- `tests/astronaut_animation.gd`
 - `tests/bomb_falloff.gd`
 - `tests/camera_dash_mars.gd`
 - `tests/difficulty.gd`
@@ -67,11 +67,11 @@
 - `tests/planet_encounters_preview.gd`
 - `tests/planet_mechanics.gd`
 - `tests/preview.gd`
-- `tests/run_chances.gd`
+- `tests/rebalance.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 198 (100%)
+- EXTRACTED: 200 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
