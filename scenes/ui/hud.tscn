@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dfkyrr4ux6sk1"]
 
 [ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" uid="uid://cvkl0sl8p8ic6" path="res://scripts/hud.gd" id="2"]
+[ext_resource type="Script" uid="uid://cvkl0sl8p8ic6" path="res://scripts/ui/hud.gd" id="2"]
 
-[ext_resource type="Script" path="res://scripts/heart_meter.gd" id="3_hearts"]
+[ext_resource type="Script" path="res://scripts/ui/heart_meter.gd" id="3_hearts"]
 
 [ext_resource type="Texture2D" path="res://assets/icons/berserk.svg" id="4_berserk"]
 [ext_resource type="Texture2D" path="res://assets/icons/echo.svg" id="5_echo"]
-[ext_resource type="Script" path="res://scripts/pixel_slot.gd" id="slot_frame"]
+[ext_resource type="Script" path="res://scripts/ui/pixel_slot.gd" id="slot_frame"]
 
 [sub_resource type="StyleBoxFlat" id="DashFill"]
 bg_color = Color(0.44, 0.9, 0.82, 1)

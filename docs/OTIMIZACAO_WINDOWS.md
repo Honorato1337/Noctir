@@ -4,9 +4,9 @@ Foram reduzidos custos de CPU da interface e das consultas do canyon. As artes, 
 
 ## Alterações
 
-- `scripts/hud_visual.gd`: estilos imutáveis são reutilizados por cor; as substituições de tema só ocorrem quando o estilo muda. O painel de detalhes monta textos apenas quando aberto, com atualização imediata ao abrir. A interface visual deixa de atualizar seu layout quando está oculta. O HUD já tinha atualização limitada a 30 Hz: a redução retira até 180 criações de estilos por segundo nesse fluxo, além das invalidações de tema correspondentes.
-- `scripts/canyon_routes.gd`: índice espacial de células de 512 unidades seleciona as áreas próximas antes do teste exato nos polígonos originais. Não há aproximação dos limites nem mudança da navegação.
-- `scripts/enemy.gd`: percepção de obstáculos no Windows passa a ter intervalo de 100 ms para inimigos comuns e 50 ms para bosses. O modo móvel já possuía intervalo de 200 ms. Movimento, colisões e danos continuam sendo processados a cada passo físico; a decisão de procurar um caminho pode reagir com esse pequeno intervalo.
+- `scripts/ui/hud_visual.gd`: estilos imutáveis são reutilizados por cor; as substituições de tema só ocorrem quando o estilo muda. O painel de detalhes monta textos apenas quando aberto, com atualização imediata ao abrir. A interface visual deixa de atualizar seu layout quando está oculta. O HUD já tinha atualização limitada a 30 Hz: a redução retira até 180 criações de estilos por segundo nesse fluxo, além das invalidações de tema correspondentes.
+- `scripts/expedition/canyon_routes.gd`: índice espacial de células de 512 unidades seleciona as áreas próximas antes do teste exato nos polígonos originais. Não há aproximação dos limites nem mudança da navegação.
+- `scripts/combat/enemy.gd`: percepção de obstáculos no Windows passa a ter intervalo de 100 ms para inimigos comuns e 50 ms para bosses. O modo móvel já possuía intervalo de 200 ms. Movimento, colisões e danos continuam sendo processados a cada passo físico; a decisão de procurar um caminho pode reagir com esse pequeno intervalo.
 
 ## Medições
 

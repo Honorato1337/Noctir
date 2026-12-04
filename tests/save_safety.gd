@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Profile = preload("res://scripts/progression.gd")
+const Profile = preload("res://scripts/core/progression.gd")
 var failures := 0
 var base := ""
 

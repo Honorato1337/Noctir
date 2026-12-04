@@ -18,7 +18,7 @@ func run() -> void:
  if "--preview" in OS.get_cmdline_user_args():
   for frame in 4: await process_frame
   await RenderingServer.frame_post_draw
-  root.get_texture().get_image().save_png("res://docs/preview-difficulty.png")
+  root.get_texture().get_image().save_png("res://docs/media/previews/preview-difficulty.png")
  game.panel.find_child("BackButton", true, false).pressed.emit()
  check(game.state == "launch_modes", "classic difficulty back returns to mode selection")
  var waves: Array[int] = []

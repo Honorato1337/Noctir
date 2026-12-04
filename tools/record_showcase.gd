@@ -31,7 +31,7 @@ func run() -> void:
 	game.smoke_mode = true
 	root.add_child(game)
 	game.preferences.touch_mode = 2
-	game.progression = load("res://scripts/progression.gd").new()
+	game.progression = load("res://scripts/core/progression.gd").new()
 	for upgrade in game.Progression.UPGRADES:
 		game.progression.levels[upgrade.key] = game.progression.max_level(upgrade.key)
 	game.progression.abilities.pickup = 5
@@ -69,11 +69,11 @@ func run() -> void:
 	cursor.size = Vector2(32,32)
 	cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var invert := ShaderMaterial.new()
-	invert.shader = load("res://scripts/cursor_invert.gdshader")
+	invert.shader = load("res://scripts/ui/cursor_invert.gdshader")
 	cursor.material = invert
 	layer.add_child(cursor)
 	for child in game.get_children():
-		if child.get_script() == load("res://scripts/game_cursor.gd"):
+		if child.get_script() == load("res://scripts/core/game_cursor.gd"):
 			child.set_process(false)
 			if is_instance_valid(child.pointer): child.pointer.hide()
 	# Movie capture includes the normal game mix, without affecting saved volumes.

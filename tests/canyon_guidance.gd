@@ -12,7 +12,7 @@ func run() -> void:
 	game.set_physics_process(false)
 	game.start_run(false,0,"easy","campaign",-1,true)
 	game.player.set_physics_process(false)
-	var guide = load("res://scripts/canyon_guidance.gd").new()
+	var guide = load("res://scripts/expedition/canyon_guidance.gd").new()
 	guide.game = game
 	game.expedition.add_child(guide)
 	game.canyon_guidance = guide

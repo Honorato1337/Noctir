@@ -8,7 +8,7 @@ func capture(name: String) -> void:
 	if "--preview" not in OS.get_cmdline_user_args():return
 	for i in 4:await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-"+name+".png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-"+name+".png")
 func clear_arena(game: Node2D) -> void:
 	game.pending = 0
 	game.boss_spawned = true

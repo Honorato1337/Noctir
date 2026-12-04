@@ -1,22 +1,22 @@
 [gd_scene format=3 uid="uid://c0fc43samcb7p"]
 
-[ext_resource type="Script" uid="uid://chvtnceveuvx2" path="res://scripts/game.gd" id="1"]
+[ext_resource type="Script" uid="uid://chvtnceveuvx2" path="res://scripts/core/game.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/world/arena.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dfkyrr4ux6sk1" path="res://scenes/ui/hud.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/main_menu.tscn" id="4"]
-[ext_resource type="Script" uid="uid://cfmrig6txn0c1" path="res://scripts/loot_system.gd" id="5_loot"]
-[ext_resource type="Script" uid="uid://baj2hdo5spm33" path="res://scripts/combat_fx.gd" id="6_fx"]
-[ext_resource type="AudioStream" path="res://musica/processed/soundmenu1.wav" id="7_music"]
-[ext_resource type="Script" path="res://scripts/game_audio.gd" id="8_audio"]
+[ext_resource type="Script" uid="uid://cfmrig6txn0c1" path="res://scripts/combat/loot_system.gd" id="5_loot"]
+[ext_resource type="Script" uid="uid://baj2hdo5spm33" path="res://scripts/combat/combat_fx.gd" id="6_fx"]
+[ext_resource type="AudioStream" path="res://assets/audio/menu/processed/soundmenu1.wav" id="7_music"]
+[ext_resource type="Script" path="res://scripts/core/game_audio.gd" id="8_audio"]
 
-[ext_resource type="Script" path="res://scripts/planet_encounters.gd" id="encounters"]
-[ext_resource type="Script" path="res://scripts/run_contracts.gd" id="contracts"]
+[ext_resource type="Script" path="res://scripts/world/planet_encounters.gd" id="encounters"]
+[ext_resource type="Script" path="res://scripts/core/run_contracts.gd" id="contracts"]
 
-[ext_resource type="Script" path="res://scripts/deployables.gd" id="deployables"]
+[ext_resource type="Script" path="res://scripts/combat/deployables.gd" id="deployables"]
 
-[ext_resource type="Script" path="res://scripts/arena_weather.gd" id="weather"]
+[ext_resource type="Script" path="res://scripts/world/arena_weather.gd" id="weather"]
 
-[ext_resource type="Script" path="res://scripts/extraction_rover.gd" id="rover"]
+[ext_resource type="Script" path="res://scripts/expedition/extraction_rover.gd" id="rover"]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/cutscene_player.tscn" id="cutscenes"]
 

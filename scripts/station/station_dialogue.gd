@@ -1,0 +1,54 @@
+extends Control
+
+const Portrait = preload("res://scripts/station/station_robot_portrait.gd")
+var game: Node2D
+var is_armorer := false
+
+func _ready() -> void:
+	theme = preload("res://ui_theme.tres")
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	resized.connect(queue_redraw)
+	var accent := Color("9fced0") if is_armorer else Color("e6b577")
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(margin)
+	for edge in ["left","right"]: margin.add_theme_constant_override("margin_"+edge,24)
+	for edge in ["top","bottom"]: margin.add_theme_constant_override("margin_"+edge,18)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation",12)
+	margin.add_child(box)
+	game.StationServices.label(box,"M-8 / ARMEIRO" if is_armorer else "ZÉ-K / ÚLTIMO TURNO",26,accent)
+	var scene := HBoxContainer.new()
+	scene.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scene.add_theme_constant_override("separation",28)
+	box.add_child(scene)
+	var portrait := Portrait.new()
+	portrait.kind = 1 if is_armorer else 2
+	portrait.counter_scene = true
+	portrait.custom_minimum_size = Vector2(280,230)
+	portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	portrait.size_flags_stretch_ratio = 1.45
+	scene.add_child(portrait)
+	var actions := VBoxContainer.new()
+	actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation",8)
+	scene.add_child(actions)
+	if is_armorer:
+		game.StationServices.button(actions,"ABRIR EQUIPAMENTOS",func(): game.StationServices.arsenal(game),"OpenEquipmentButton").grab_focus()
+		game.StationServices.button(actions,"IR À BANCADA",func(): game.StationServices.workshop(game),"OpenWorkbenchButton")
+	else:
+		for spec in [["PUXAR CONVERSA","talk"],["OUVIR UM RUMOR","rumor"],["FAZER UM BRINDE","toast"]]:
+			game.StationServices.button(actions,spec[0],game.bartender_story.bind(spec[1]),spec[1].capitalize()+"Button")
+	var card: VBoxContainer = game.StationServices.card(box,accent)
+	game.StationServices.label(card,"M-8" if is_armorer else "ZÉ-K",18,accent)
+	var line := "Põe a arma no balcão. O que voltou inteiro ainda dá serviço." if is_armorer else "Você voltou. Eu guardei seu copo. Não pergunte de qual órbita."
+	var story: Label = game.StationServices.label(card,line,22)
+	story.name = "ArmorerLine" if is_armorer else "BarStory"
+	story.custom_minimum_size.y = 90
+	story.autowrap_mode = TextServer.AUTOWRAP_WORD
+	game.StationServices.button(box,"VOLTAR À ESTAÇÃO",game.show_station,"BackButton")
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO,size),Color("111a22") if is_armorer else Color("21171b"))

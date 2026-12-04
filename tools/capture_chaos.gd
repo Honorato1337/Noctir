@@ -1,11 +1,11 @@
 extends SceneTree
-const Terrain = preload("res://scripts/planet_terrain.gd")
+const Terrain = preload("res://scripts/world/planet_terrain.gd")
 const DEST := "res://docs/media/"
 class RockPreview:
 	extends Node2D
 	func _draw() -> void:
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		var terrain = preload("res://scripts/planet_terrain.gd")
+		var terrain = preload("res://scripts/world/planet_terrain.gd")
 		for index in 2:
 			var region: Rect2 = terrain.art_region(2,index+1)
 			draw_texture_rect_region(terrain.texture(),Rect2(Vector2(24+index*192,16),region.size*4),region)
@@ -37,7 +37,7 @@ func capture() -> void:
 	root.size = Vector2i(1920,1080)
 	game.preferences.touch_mode = 2
 	game.rng.seed = 20261019
-	game.progression = load("res://scripts/progression.gd").new()
+	game.progression = load("res://scripts/core/progression.gd").new()
 	game.progression.abilities.berserk = 1
 	game.start_run(false,12,"hard")
 	game.set_physics_process(false)

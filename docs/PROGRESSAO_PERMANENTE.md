@@ -27,9 +27,9 @@ As compras entram em vigor na **próxima expedição**, em uma nova instância d
 
 ## Salvamento e edição
 
-- `scripts/progression.gd`: conversão, catálogo, preços, níveis, aplicação dos bônus e salvamento.
+- `scripts/core/progression.gd`: conversão, catálogo, preços, níveis, aplicação dos bônus e salvamento.
 - `scenes/ui/permanent_shop.tscn`: layout editável dos seis cartões, saldo e retorno ao menu.
-- `scripts/game.gd`: navegação, contabilização única de cada run e ligação dos botões.
+- `scripts/core/game.gd`: navegação, contabilização única de cada run e ligação dos botões.
 - `user://progression.cfg`: saldo de coins, sobra de pontos e níveis comprados. O arquivo é gravado após a contabilização e após cada compra. O recorde anterior continua em `user://record.cfg`.
 
 No Godot, **Project > Open User Data Folder** abre a pasta do save. As gravações escrevem um arquivo temporário e depois substituem o arquivo completo. Uma compra cuja gravação falhe é desfeita sem cobrar; se a gravação da recompensa falhar, o saldo fica disponível na sessão e o resultado mostra o problema.

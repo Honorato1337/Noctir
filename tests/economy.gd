@@ -1,7 +1,7 @@
 extends SceneTree
 
-const Economy = preload("res://scripts/economy.gd")
-const Planets = preload("res://scripts/planets.gd")
+const Economy = preload("res://scripts/core/economy.gd")
+const Planets = preload("res://scripts/world/planets.gd")
 var failures := 0
 
 func _initialize() -> void:

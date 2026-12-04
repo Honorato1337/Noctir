@@ -14,7 +14,7 @@ func run() -> void:
 	if "--preview" in OS.get_cmdline_user_args():
 		for frame in 3: await process_frame
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://docs/preview-survival-menu.png")
+		root.get_texture().get_image().save_png("res://docs/media/previews/preview-survival-menu.png")
 	game.panel.find_child("HardButton",true,false).pressed.emit()
 	game.player.set_physics_process(false)
 	check(game.run_mode == "endless" and game.survival.wave == 1 and game.pending == 34, "hard mode starts finite first wave")

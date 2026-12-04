@@ -1,0 +1,65 @@
+# progression.gd (scripts/core)
+
+> God node · 42 connections · `scripts/core/progression.gd`
+
+**Community:** [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md)
+
+## Connections by Relation
+
+### belongs_to_domain
+- Domínio: scripts/core (Orquestração & Saves) `EXTRACTED`
+
+### declares_signal
+- signal progression.profile_saved `EXTRACTED`
+
+### documents
+- docs/HANDOFF_AGENTES.md `EXTRACTED`
+- AGENTS.md `EXTRACTED`
+- docs/INCUBACAO_ROADMAP.md `EXTRACTED`
+- docs/EDITAR_NO_GODOT.md `EXTRACTED`
+- docs/HISTORICO_IMPLEMENTACAO.md `EXTRACTED`
+- docs/MARTE_EXPERIMENTAL.md `EXTRACTED`
+- docs/PROGRESSAO_PERMANENTE.md `EXTRACTED`
+- docs/SALVAMENTO_SEGURO.md `EXTRACTED`
+
+### implemented_by
+- Cutscenes em HQ (cs01–cs09 Frente/Verso) `INFERRED`
+- Persistência Atômica & Rollback (profile_store / progression) `INFERRED`
+
+### preloads
+- [game.gd (scripts/core)](game.gd_scripts-core.md) `EXTRACTED`
+- resource_catalog.gd (scripts/expedition) `EXTRACTED`
+- fabrication.gd (scripts/station) `EXTRACTED`
+- weapon_catalog.gd (scripts/combat) `EXTRACTED`
+- cutscene_catalog.gd (scripts/narrative) `EXTRACTED`
+- cutscene_player.gd (scripts/narrative) `EXTRACTED`
+- tool:capture_gallery.gd `EXTRACTED`
+- tool:record_showcase.gd `EXTRACTED`
+- permanent_catalogs.gd (scripts/core) `EXTRACTED`
+- profile_store.gd (scripts/core) `EXTRACTED`
+- skin_catalog.gd (scripts/core) `EXTRACTED`
+- tool:capture_chaos.gd `EXTRACTED`
+- tool:capture_repository.gd `EXTRACTED`
+- attribute_panel.gd (scripts/ui) `EXTRACTED`
+- tool:capture_mechanics.gd `EXTRACTED`
+
+### tests_target
+- test:station_expansion `EXTRACTED`
+- test:cutscenes `EXTRACTED`
+- test:progression `EXTRACTED`
+- test:shotgun `EXTRACTED`
+- test:spacecoin_prestige `EXTRACTED`
+- test:infinite_deployables `EXTRACTED`
+- test:save_safety `EXTRACTED`
+- test:abilities_chances `EXTRACTED`
+- test:arsenal_visual_stub `EXTRACTED`
+- test:loop_crafting `EXTRACTED`
+- test:menu_preview `EXTRACTED`
+- test:route_contracts `EXTRACTED`
+- test:skins `EXTRACTED`
+- test:loop_rewards `EXTRACTED`
+- test:runtime_benchmark `EXTRACTED`
+
+---
+
+*Part of the graphify knowledge wiki. See [index](index.md) to navigate.*

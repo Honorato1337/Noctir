@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Progression = preload("res://scripts/progression.gd")
+const Progression = preload("res://scripts/core/progression.gd")
 var failures := 0
 const PATH := "res://tmp/infinite-progression-test.cfg"
 
@@ -18,7 +18,7 @@ func shot(name: String) -> void:
 	for frame in 4:
 		await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-" + name + ".png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-" + name + ".png")
 
 func click(control: Control) -> void:
 	var point := control.get_global_rect().get_center()

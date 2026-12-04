@@ -1,5 +1,5 @@
 extends SceneTree
-const PixelPreview = preload("res://scripts/ui_pixel_preview.gd")
+const PixelPreview = preload("res://scripts/ui/ui_pixel_preview.gd")
 var game: Node2D
 var failures := 0
 func _initialize() -> void: call_deferred("run")

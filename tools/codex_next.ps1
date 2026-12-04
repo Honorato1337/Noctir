@@ -98,7 +98,7 @@ $AutoPrompt = @"
 Leia AGENTS.md, docs/HANDOFF_AGENTES.md e docs/LORE.md.
 Você já está na branch '$Branch' atualizada a partir da main.
 Execute integralmente a $TaskId ($TaskTitle) especificada em docs/HANDOFF_AGENTES.md:
-1. Implemente todo o escopo e critérios de aceite da $TaskId respeitando as regras imutáveis do AGENTS.md (sem inflar scripts/game.gd, preservando sprites e fontes).
+1. Implemente todo o escopo e critérios de aceite da $TaskId respeitando as regras imutáveis do AGENTS.md (sem inflar scripts/core/game.gd, preservando sprites e fontes).
 2. Execute e aprove a suíte obrigatória no Godot 4.7.2 Standard headless (smoke.gd, station.gd, station_expansion.gd, performance_budget.gd) e todas as regressões da área alterada.
 3. Mova a $TaskId para EM REVISÃO em docs/HANDOFF_AGENTES.md preenchendo o bloco [HANDOFF].
 4. Faça git add, git commit descritivo em português e git push -u origin $Branch.

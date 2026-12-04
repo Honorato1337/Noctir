@@ -40,7 +40,7 @@ func run() -> void:
 	visual.mark_ui_input(event)
 	check(hud.blocks_combat_action("fire"),"UI click blocks accidental fire")
 	Input.action_release("fire")
-	var VisualCategory = load("res://scripts/item_visual_category.gd")
+	var VisualCategory = load("res://scripts/ui/item_visual_category.gd")
 	check(VisualCategory.category("medkit") == "consumable" and VisualCategory.category("bomb") == "consumable","consumables share the blue circular category")
 	check(VisualCategory.category("mine") == "equipment" and VisualCategory.category("turret") == "equipment" and VisualCategory.category("beacon") == "equipment","all three ground equipment types share the orange square category")
 	check(VisualCategory.tint("medkit") != VisualCategory.tint("mine"),"category colors remain distinct")

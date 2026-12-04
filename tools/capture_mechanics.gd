@@ -26,7 +26,7 @@ func run() -> void:
 	game.set_physics_process(false)
 	game.get_node("UI/HUD").hide()
 	game.preferences.touch_mode = 2
-	game.progression = load("res://scripts/progression.gd").new()
+	game.progression = load("res://scripts/core/progression.gd").new()
 	game.progression.abilities.berserk = 1
 	var overlay := CanvasLayer.new()
 	overlay.layer = 20

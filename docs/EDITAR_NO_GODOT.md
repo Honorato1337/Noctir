@@ -40,7 +40,7 @@ Na loja, `Modules` contém os botões `Choice1`, `Choice2` e `Choice3`. Dentro d
 
 O resultado mostra `ScoreValue`, `BestValue`, `KillsValue`, `ArenaValue` e `TimeValue` separadamente. O controlador preenche esses campos e escolhe automaticamente o primeiro botão de cada tela para navegação por teclado. A variação `PrimaryButton` do tema define os botões verdes de ação principal.
 
-`RewardValue` mostra os coins recebidos e a sobra de pontos. `PermanentShopButton`, no menu e no resultado, abre a loja de bônus para as próximas runs. O catálogo e o salvamento ficam em `scripts/progression.gd`. Veja [Progressão permanente](PROGRESSAO_PERMANENTE.md) para ajustar a conversão, os preços e os limites.
+`RewardValue` mostra os coins recebidos e a sobra de pontos. `PermanentShopButton`, no menu e no resultado, abre a loja de bônus para as próximas runs. O catálogo e o salvamento ficam em `scripts/core/progression.gd`. Veja [Progressão permanente](PROGRESSAO_PERMANENTE.md) para ajustar a conversão, os preços e os limites.
 
 ## Cores, fontes e estilo compartilhado
 
@@ -50,15 +50,15 @@ Para uma fonte própria, importe um `.ttf`/`.otf` e atribua ao **Default Font** 
 
 ## Mudar o HUD
 
-Abra `scenes/ui/hud.tscn`. Selecione e arraste as Labels no editor 2D: `Timer`, `Echo`, `Score`, `Coins` e `Counters`. Todos os textos da HUD usam 22 px. O nó `Health` é um Control com `scripts/heart_meter.gd`, que desenha os corações em pixel art, os espaços vazios, o flash ao sofrer dano e o alerta de vida baixa. O medidor ajusta as fileiras para comportar as melhorias de vida, incluindo os 20 corações possíveis. Diferentemente do menu, esses nós têm posições livres para facilitar sua composição.
+Abra `scenes/ui/hud.tscn`. Selecione e arraste as Labels no editor 2D: `Timer`, `Echo`, `Score`, `Coins` e `Counters`. Todos os textos da HUD usam 22 px. O nó `Health` é um Control com `scripts/ui/heart_meter.gd`, que desenha os corações em pixel art, os espaços vazios, o flash ao sofrer dano e o alerta de vida baixa. O medidor ajusta as fileiras para comportar as melhorias de vida, incluindo os 20 corações possíveis. Diferentemente do menu, esses nós têm posições livres para facilitar sua composição.
 
-Mantenha os nomes e a opção **Access as Unique Name** dos nós dinâmicos (ícone `%`), pois `scripts/hud.gd` usa essas referências. Não coloque painéis opacos por cima da área de combate sem conferir a visibilidade. Labels e decoração usam Mouse Filter Ignore para permitir mirar e atirar.
+Mantenha os nomes e a opção **Access as Unique Name** dos nós dinâmicos (ícone `%`), pois `scripts/ui/hud.gd` usa essas referências. Não coloque painéis opacos por cima da área de combate sem conferir a visibilidade. Labels e decoração usam Mouse Filter Ignore para permitir mirar e atirar.
 
 ## Relógio, tempo total e volume
 
 A data e a hora vêm do relógio local do sistema e são atualizadas a cada segundo no menu. `JOGADO` acumula tempo em combate e durante a caminhada para extração; menus, loja e pausa não contam. O contador é salvo a cada 30 segundos de jogo e ao encerrar a run ou fechar normalmente a janela. A contagem começa com esta versão, sem estimar durações de partidas antigas.
 
-`scripts/user_settings.gd` guarda volume geral, mudo e tempo acumulado em `user://settings.cfg`, separado do save de progressão permanente. O volume controla o barramento **Master** do Godot; músicas e efeitos que passarem por ele respeitam o ajuste. O botão **Testar Som** gera um tom curto para conferir o volume, mesmo antes de adicionar músicas ao projeto.
+`scripts/core/user_settings.gd` guarda volume geral, mudo e tempo acumulado em `user://settings.cfg`, separado do save de progressão permanente. O volume controla o barramento **Master** do Godot; músicas e efeitos que passarem por ele respeitam o ajuste. O botão **Testar Som** gera um tom curto para conferir o volume, mesmo antes de adicionar músicas ao projeto.
 
 Em `scenes/ui/settings_menu.tscn`, preserve `VolumeSlider`, `VolumeValue`, `MuteButton`, `TestSoundButton`, `SettingsNotice`, `PreviewSound` e `BackButton`. O tema do slider fica em `ui_theme.tres`, e o puxador pixelado em `assets/icons/slider_handle.svg`. Ajustes são aplicados imediatamente e gravados após uma pausa curta na alteração do volume; voltar ao menu também força a gravação.
 
@@ -74,11 +74,11 @@ Abra uma das doze cenas em `scenes/world/`. Cada fase tem seu layout próprio; `
 - **SpawnGates:** mova os Marker2D para os locais de entrada dos inimigos. Mantenha ao menos um marcador, dentro da arena e fora dos obstáculos.
 - **Hazards:** posição dos centros das zonas de geada de Netuno; o raio ainda é 54 no código. Esses marcadores não desenham uma nuvem fora do jogo.
 
-A paleta dos planetas substitui as cores de Floor e dos pilares ao começar a arena. Para mudar a cor definitiva de cada planeta, edite `scripts/planets.gd`. Mantenha os nomes dos grupos e dos marcadores principais. Evite rotacionar ou escalar a arena e os ColorRects: a colisão usa retângulos alinhados aos eixos.
+A paleta dos planetas substitui as cores de Floor e dos pilares ao começar a arena. Para mudar a cor definitiva de cada planeta, edite `scripts/world/planets.gd`. Mantenha os nomes dos grupos e dos marcadores principais. Evite rotacionar ou escalar a arena e os ColorRects: a colisão usa retângulos alinhados aos eixos.
 
 ## Adicionar sprites ao personagem
 
-O astronauta já usa os cinco frames criados pelo time. Abra `scenes/actors/player.tscn`, selecione **Visual** (AnimatedSprite2D) e abra o recurso **Sprite Frames** para editar idle, walk e o FPS. O recurso está em `asssets/astronauta/astronaut_frames.tres`. A escala é 2x, com filtro nearest; os PNGs originais foram preservados.
+O astronauta já usa os cinco frames criados pelo time. Abra `scenes/actors/player.tscn`, selecione **Visual** (AnimatedSprite2D) e abra o recurso **Sprite Frames** para editar idle, walk e o FPS. O recurso está em `assets/actors/astronauta/astronaut_frames.tres`. A escala é 2x, com filtro nearest; os PNGs originais foram preservados.
 
 O nó **EchoVisual** exibe os frames gravados pelo rebobinador. Para voltar ao astronauta geométrico, habilite **Use Placeholder Graphics** na raiz. As cenas de inimigos continuam com o desenho por código e podem receber seus próprios Sprite2D/AnimatedSprite2D. Veja [Animação do astronauta](ANIMACAO_ASTRONAUTA.md).
 
@@ -98,4 +98,4 @@ Use F5 após salvar. Verifique pausa, Como Jogar, escolha de módulo e retorno a
 O sistema de compra e a escolha gratuita foram separados: a tela usada entre fases agora é `shop_screen.tscn`. O arquivo antigo `upgrade_screen.tscn` foi preservado como referência, mas não é exibido no fluxo atual. Veja [Combate e loja](COMBATE_E_LOJA.md) para ajustar preços, drops, slots e chefes.
 
 
-Os slots ficam em `SlotOne` e `SlotTwo`: são ColorRects pretos de 64 × 64 px. Seus filhos `SlotOneIcon` e `SlotTwoIcon` são TextureRects atualizados conforme o inventário. As teclas 1 e 2 aparecem nos filhos `Key`. Os ícones estão em `assets/icons`; o catálogo `ICONS` de `scripts/loot_system.gd` é usado tanto para os drops quanto para a HUD. Não renomeie os nós marcados com `%` sem atualizar o script da HUD.
+Os slots ficam em `SlotOne` e `SlotTwo`: são ColorRects pretos de 64 × 64 px. Seus filhos `SlotOneIcon` e `SlotTwoIcon` são TextureRects atualizados conforme o inventário. As teclas 1 e 2 aparecem nos filhos `Key`. Os ícones estão em `assets/icons`; o catálogo `ICONS` de `scripts/combat/loot_system.gd` é usado tanto para os drops quanto para a HUD. Não renomeie os nós marcados com `%` sem atualizar o script da HUD.

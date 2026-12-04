@@ -129,7 +129,7 @@ Testes de referência: `tests/smoke.gd`, `tests/enemy_art.gd`, `tests/shotgun.gd
 
 ## Arte e áudio
 
-Os sprites do astronauta, Guanapo, espingarda e inimigos foram criados pelo autor do projeto. As artes originais ficam preservadas em `assets/` e `asssets/astronauta/`. O miniboss e o boss de Júpiter usam os sprites autorais `mob_jupiter2` e `mob_jupiter3`, com animações e transformações durante ataques. Há cenários e efeitos gerados durante o desenvolvimento. O menu usa o áudio fornecido pelo autor, e as trilhas planetárias originais combinam eletrônica espacial com identidades próprias: Marte a 128 BPM, Netuno com post-punk a 160 BPM e Júpiter a 216 BPM.
+Os sprites do astronauta, Guanapo, espingarda e inimigos foram criados pelo autor do projeto. As artes originais ficam preservadas em `assets/` e `assets/actors/astronauta/`. O miniboss e o boss de Júpiter usam os sprites autorais `mob_jupiter2` e `mob_jupiter3`, com animações e transformações durante ataques. Há cenários e efeitos gerados durante o desenvolvimento. O menu usa o áudio fornecido pelo autor, e as trilhas planetárias originais combinam eletrônica espacial com identidades próprias: Marte a 128 BPM, Netuno com post-punk a 160 BPM e Júpiter a 216 BPM.
 
 Projeto em desenvolvimento. As capturas mostram o estado atual da branch principal; os instaladores seguem a versão indicada na release.
 
@@ -139,7 +139,7 @@ Os três slots de inventário compartilham uma moldura de metal e energia na pal
 
 ## Histórico: atualização 0.3.2
 
-As otimizações da 0.3.1 estão incorporadas: limites por quadro para partículas, densidade adaptativa, busca espacial para colisões, HUD a 30 Hz e texturas preparadas. O modo Teste causa 1000× de dano; as partidas normais conservam seu dano. A documentação, os links de download e o guia para continuar em outro computador foram atualizados. Veja [desempenho](docs/PERFORMANCE.md) e [tela de conclusão](docs/preview-victory.png).
+As otimizações da 0.3.1 estão incorporadas: limites por quadro para partículas, densidade adaptativa, busca espacial para colisões, HUD a 30 Hz e texturas preparadas. O modo Teste causa 1000× de dano; as partidas normais conservam seu dano. A documentação, os links de download e o guia para continuar em outro computador foram atualizados. Veja [desempenho](docs/PERFORMANCE.md) e [tela de conclusão](docs/media/previews/preview-victory.png).
 
 ## Histórico: atualização 0.3.0
 

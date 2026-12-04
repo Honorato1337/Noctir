@@ -1,6 +1,6 @@
 extends SceneTree
 func _initialize() -> void:
-	var canyon = load("res://scripts/canyon_routes.gd").new()
+	var canyon = load("res://scripts/expedition/canyon_routes.gd").new()
 	var failures := 0
 	var checks := 0
 	var points: Array[Vector2] = []

@@ -37,7 +37,7 @@ func capture(name: String) -> void:
  if "--preview" not in OS.get_cmdline_user_args(): return
  for frame in 4: await process_frame
  await RenderingServer.frame_post_draw
- root.get_texture().get_image().save_png("res://docs/preview-"+name+".png")
+ root.get_texture().get_image().save_png("res://docs/media/previews/preview-"+name+".png")
 func run() -> void:
  # Always finish with a failure instead of hanging after an unexpected script error.
  create_timer(60.0).timeout.connect(func():
@@ -90,7 +90,7 @@ func run() -> void:
  settings.resolution_index = 3
  settings.touch_mode = 1
  settings.save_settings()
- var saved = load("res://scripts/user_settings.gd").new()
+ var saved = load("res://scripts/core/user_settings.gd").new()
  saved.save_path = settings.save_path
  check(saved.load_settings() == OK and saved.music_volume == 24 and saved.sfx_volume == 61 and saved.ui_volume == 43 and saved.keyboard_preset == 1 and saved.keybinds.dash == KEY_J and saved.resolution_index == 3 and saved.touch_mode == 1, "volumes, video, preset, custom keys and touch mode persist")
  game.set_keyboard_preset(0)

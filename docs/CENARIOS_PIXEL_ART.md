@@ -15,7 +15,7 @@ As antigas caixas são formações rochosas, alternando duas variantes. Barreira
 
 O piso é escurecido na renderização para destacar o astronauta, os inimigos, itens e avisos de ataques. Filtro nearest preserva os contornos pixelados. A grade de linhas, moldura tecnológica e marcadores decorativos antigos foram retirados.
 
-Integração: scripts/planet_terrain.gd, scripts/arena_decor.gd, scripts/pixel_cover.gd e scripts/arena_layout.gd. Para trocar as imagens, mantenha o atlas quadrado dividido em quatro linhas e quatro colunas. O código adapta os recortes ao tamanho da imagem.
+Integração: scripts/world/planet_terrain.gd, scripts/world/arena_decor.gd, scripts/world/pixel_cover.gd e scripts/world/arena_layout.gd. Para trocar as imagens, mantenha o atlas quadrado dividido em quatro linhas e quatro colunas. O código adapta os recortes ao tamanho da imagem.
 
 Validação: tests/terrain_art.gd verifica os treze mapas, obstáculos e rotas. As prévias estão em docs/preview-terrain-0.png até preview-terrain-3.png. O prompt de geração está em assets/environment/GENERATION_PROMPT.md. Foi usado o gerador integrado, sem API/CLI externo.
 

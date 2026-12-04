@@ -8,7 +8,7 @@ Os quatro serviços, seus atalhos F1–F4, pontos de interação, balcões e lim
 - Doca com piso de pouso, balizas, bordas e marcações de segurança. O foguete continua usando sua arte existente.
 - Pistas de uso humano: traje de manutenção, fotografia, mudas e bagagens. Não adicionam colisões ou interações fictícias.
 - Os três robôs mantêm suas identidades e recebem idle discreto: visor pisca em intervalos desencontrados; ferreiro move a ferramenta, intendente inclina a ponta da antena e bartender move a mão com o copo. São variações de até um pixel nativo, sem deslocar pés, corpo ou ponto de interação. Não há flashes de tela.
-- Cores e formas seguem o contorno navy, metal lilás, superfícies claras e vidro teal da referência enviada. Os desenhos novos são temporários e ficam em `scripts/station_visuals.gd`; os arquivos de arte existentes permanecem intactos.
+- Cores e formas seguem o contorno navy, metal lilás, superfícies claras e vidro teal da referência enviada. Os desenhos novos são temporários e ficam em `scripts/station/station_visuals.gd`; os arquivos de arte existentes permanecem intactos.
 
 `station.gd` utiliza `game.font` para a sinalização do mundo, acompanhando a escolha global de tipografia. Ícones reutilizam o catálogo de armas e a textura real do foguete; a caneca é um pequeno desenho pixelado separado.
 

@@ -83,7 +83,7 @@ func run() -> void:
 	check(game.retry_profile_save() and contracts.completed, "pending payment retries after storage recovers")
 	check(contracts.completed and not contracts.save_pending and game.run_space_reward == 1 and game.progression.space_coins == balance + 1, "successful retry grants exactly one currency unit")
 	check(contracts.claim_reward() and game.progression.space_coins == balance + 1, "repeated claim cannot duplicate payment")
-	var restored = load("res://scripts/progression.gd").new()
+	var restored = load("res://scripts/core/progression.gd").new()
 	restored.save_path = TEST_PATH
 	restored.load_profile()
 	check(restored.space_coins == balance + 1, "confirmed reward exists on disk")

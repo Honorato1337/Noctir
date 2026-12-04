@@ -1,6 +1,6 @@
 extends SceneTree
 func _initialize() -> void:
-	var source: AudioStreamMP3 = load("res://musica/alarme.mp3").duplicate()
+	var source: AudioStreamMP3 = load("res://assets/audio/menu/alarme.mp3").duplicate()
 	source.loop = false
 	var rate := int(AudioServer.get_mix_rate())
 	var playback := source.instantiate_playback()
@@ -35,7 +35,7 @@ func _initialize() -> void:
 	output.stereo = true
 	output.mix_rate = rate
 	output.data = data
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://musica/processed"))
-	output.save_to_wav("res://musica/processed/alarme.wav")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://assets/audio/menu/processed"))
+	output.save_to_wav("res://assets/audio/menu/processed/alarme.wav")
 	print("ALARM PREPARED: original %.3fs, seamless %.3fs" % [source.get_length(),float(frames)/rate])
 	quit()

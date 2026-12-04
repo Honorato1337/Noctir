@@ -1,5 +1,5 @@
 [gd_scene format=3]
-[ext_resource type="Script" path="res://scripts/enemy.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/enemy.gd" id="1"]
 [ext_resource type="SpriteFrames" path="res://assets/mobs_marte/mob_marte1/mars_frames.tres" id="2_mars"]
 
 [ext_resource type="SpriteFrames" path="res://assets/mobs_marte/mob_marte2/boss_frames.tres" id="boss_mars"]

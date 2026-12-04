@@ -13,4 +13,4 @@ Pausa e tela de morte congelam o evento. Continuar após morrer limpa o clima at
 
 Limites: 48 impactos ativos, até dois vórtices e 180 partículas ambientais desenhadas sem criar nós. Impactos usam o orçamento de partículas de combate já existente.
 
-Implementação: scripts/arena_weather.gd e nó ArenaWeather em scenes/main.tscn. Testes: tests/arena_weather.gd.
+Implementação: scripts/world/arena_weather.gd e nó ArenaWeather em scenes/main.tscn. Testes: tests/arena_weather.gd.

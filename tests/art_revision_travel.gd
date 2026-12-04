@@ -1,7 +1,7 @@
 extends SceneTree
-const Vehicles = preload("res://scripts/expedition_vehicles.gd")
-const Terrain = preload("res://scripts/planet_terrain.gd")
-const Vfx = preload("res://scripts/pixel_effects.gd")
+const Vehicles = preload("res://scripts/world/expedition_vehicles.gd")
+const Terrain = preload("res://scripts/world/planet_terrain.gd")
+const Vfx = preload("res://scripts/combat/pixel_effects.gd")
 var failures := 0
 func _initialize() -> void:
  call_deferred("run")
@@ -12,7 +12,7 @@ func capture(name: String) -> void:
  if "--preview" not in OS.get_cmdline_user_args(): return
  for frame in 4: await process_frame
  await RenderingServer.frame_post_draw
- root.get_texture().get_image().save_png("res://docs/preview-"+name+".png")
+ root.get_texture().get_image().save_png("res://docs/media/previews/preview-"+name+".png")
 func run() -> void:
  var game = load("res://scenes/main.tscn").instantiate()
  game.smoke_mode = true

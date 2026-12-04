@@ -5,9 +5,9 @@ func check(ok: bool,text: String) -> void:
 	print(("PASS: " if ok else "FAIL: ")+text)
 	if not ok: failures += 1
 func run() -> void:
-	var profile = load("res://scripts/progression.gd").new()
-	var Recipes = load("res://scripts/fabrication.gd")
-	var Resources = load("res://scripts/resource_catalog.gd")
+	var profile = load("res://scripts/core/progression.gd").new()
+	var Recipes = load("res://scripts/station/fabrication.gd")
+	var Resources = load("res://scripts/expedition/resource_catalog.gd")
 	profile.save_path = "user://loop-crafting-%d.cfg" % Time.get_ticks_usec()
 	check(Resources.GENERAL.size() == 2 and Resources.PLANET.size() == 5 and Resources.PLANET.all(func(pair): return pair.size() == 2),"two general minerals and two unique minerals per destination are defined")
 	check(Resources.yield_for(3,"hard") > Resources.yield_for(0,"easy") and Resources.yield_for(0,"medium",true) == 2*Resources.yield_for(0,"medium"),"planet difficulty increases yield and dungeons double mineral yield")
@@ -21,7 +21,7 @@ func run() -> void:
 	check(Recipes.build(profile,"armor_laminate") and profile.armor_id == "armor_laminate","crafting an armor equips it in the persistent loadout")
 	profile.blueprints.append("tune_shotgun")
 	check(Recipes.build(profile,"tune_shotgun") and profile.weapon_levels.shotgun == 1 and Recipes.cost(profile,"tune_shotgun").has("cryolite"),"calibration affects the existing weapon level and advances to another planet's minerals")
-	var reloaded = load("res://scripts/progression.gd").new(); reloaded.save_path = profile.save_path
+	var reloaded = load("res://scripts/core/progression.gd").new(); reloaded.save_path = profile.save_path
 	check(reloaded.load_profile() == OK and reloaded.armor_id == "armor_laminate" and reloaded.materials == profile.materials and reloaded.blueprints == profile.blueprints,"crafting, armor, materials and recipes survive a profile reload")
 	profile.blueprints.append("map_scanner")
 	var previous: Dictionary = profile.materials.duplicate(true)

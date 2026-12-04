@@ -1,8 +1,8 @@
 extends SceneTree
 
 var failures := 0
-const Profile = preload("res://scripts/progression.gd")
-const Weapons = preload("res://scripts/weapon_catalog.gd")
+const Profile = preload("res://scripts/core/progression.gd")
+const Weapons = preload("res://scripts/combat/weapon_catalog.gd")
 
 func _initialize() -> void: call_deferred("run")
 func check(ok: bool, detail: String) -> void:
@@ -19,9 +19,9 @@ func run() -> void:
 	var profile = game.progression
 	profile.space_coins = 40
 	profile.coins = 1000
-	var Recipes = load("res://scripts/fabrication.gd")
+	var Recipes = load("res://scripts/station/fabrication.gd")
 	profile.blueprints.assign(Recipes.recipes().keys())
-	for material in load("res://scripts/resource_catalog.gd").NAMES: profile.materials[material] = 1000
+	for material in load("res://scripts/expedition/resource_catalog.gd").NAMES: profile.materials[material] = 1000
 	for key: String in Weapons.DATA:
 		check((key == "original" or Recipes.build(profile,"weapon_"+key,false)) and profile.equip_weapon(key,false),"fabricate and equip class "+key)
 	check(profile.sidearm == "melee" and profile.primary == "machinegun", "loadout separates sidearms and primary weapons")
@@ -38,7 +38,7 @@ func run() -> void:
 	rollback.save_path = "res://nonexistent-station-test/profile.cfg"
 	rollback.owned_weapons.append("rifle")
 	rollback.blueprints.append("tune_original")
-	for material in load("res://scripts/resource_catalog.gd").NAMES: rollback.materials[material] = 1000
+	for material in load("res://scripts/expedition/resource_catalog.gd").NAMES: rollback.materials[material] = 1000
 	check(not rollback.equip_weapon("rifle") and rollback.primary.is_empty() and rollback.space_coins == 10,"failed weapon save refunds currency and loadout")
 	check(not rollback.upgrade_weapon("original") and rollback.coins == 100 and rollback.weapon_levels.get("original",0) == 0,"failed calibration save rolls back level and cost")
 	game.start_run()

@@ -1,0 +1,25 @@
+# Godot internal cache & import metadata
+.godot/
+*.import
+*.uid
+
+# Binary media, sprites, audio & fonts (keep docs & code clean in knowledge graph)
+assets/**/*.png
+assets/**/*.wav
+assets/**/*.mp3
+assets/**/*.svg
+assets/**/*.ico
+assets/**/*.zip
+assets/drafts/*.txt
+docs/media/
+docs/historico/
+fonts/**/*.ttf
+fonts/**/*.otf
+fonts/**/*.txt
+
+# Build artifacts, temp files & agent hook caches
+builds/
+tmp/
+.codex/
+.agents/
+graphify-out/

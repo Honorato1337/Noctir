@@ -14,6 +14,6 @@ Fontes SVG editáveis, grade 32×32, coordenadas inteiras e `shape-rendering="cr
 
 Paleta principal: `#12173d`, `#6b74b2`, `#909edd`, `#c1d9f2`, `#53a1ad`, branco; acentos existentes `#ffaa6e` e `#ff695a`. As auras de categoria são desenhadas separadamente para não confundir o item com um efeito de luz gravado na imagem.
 
-Integração: referências em `scripts/loot_system.gd`, desenho compartilhado em `scripts/item_visual_category.gd` e `scripts/deployables.gd`. A roda do comunicador reserva uma linha para a imagem, outra para o nome e outra para o preço. IDs, probabilidades de drop, efeitos e preços não mudaram nesta etapa.
+Integração: referências em `scripts/combat/loot_system.gd`, desenho compartilhado em `scripts/ui/item_visual_category.gd` e `scripts/combat/deployables.gd`. A roda do comunicador reserva uma linha para a imagem, outra para o nome e outra para o preço. IDs, probabilidades de drop, efeitos e preços não mudaram nesta etapa.
 
 Quando a equipe entregar a versão final, substituir as referências visuais mantendo as mesmas chaves de item. O reconhecimento sem ler nomes deve ser confirmado em teste humano.

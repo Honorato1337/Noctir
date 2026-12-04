@@ -1,6 +1,6 @@
 extends Node2D
-const Progression = preload("res://scripts/progression.gd")
-const Services = preload("res://scripts/station_services.gd")
+const Progression = preload("res://scripts/core/progression.gd")
+const Services = preload("res://scripts/station/station_services.gd")
 const StationServices = Services
 var progression := Progression.new()
 var player: Node2D

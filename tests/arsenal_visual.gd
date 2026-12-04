@@ -1,8 +1,8 @@
 extends SceneTree
 const Stub = preload("res://tests/arsenal_visual_stub.gd")
-const Services = preload("res://scripts/station_services.gd")
-const Fit = preload("res://scripts/ui_fit_label.gd")
-const Preview = preload("res://scripts/ui_pixel_preview.gd")
+const Services = preload("res://scripts/station/station_services.gd")
+const Fit = preload("res://scripts/ui/ui_fit_label.gd")
+const Preview = preload("res://scripts/ui/ui_pixel_preview.gd")
 var failures := 0
 func _initialize() -> void: call_deferred("run")
 func check(ok: bool, message: String) -> void:

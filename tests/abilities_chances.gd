@@ -6,7 +6,7 @@ func check(ok: bool, detail: String) -> void:
  print(("PASS: " if ok else "FAIL: ") + detail)
  if not ok: failures += 1
 func run() -> void:
- var P = load("res://scripts/progression.gd")
+ var P = load("res://scripts/core/progression.gd")
  var profile = P.new()
  profile.save_path = "res://tmp/abilities-test.cfg"
  profile.space_coins = 30
@@ -40,7 +40,7 @@ func run() -> void:
  if "--preview" in OS.get_cmdline_user_args():
   for frame in 4: await process_frame
   await RenderingServer.frame_post_draw
-  root.get_texture().get_image().save_png("res://docs/preview-skills.png")
+  root.get_texture().get_image().save_png("res://docs/media/previews/preview-skills.png")
  game.start_run()
  game.player.set_physics_process(false)
  check(game.player.pickup_bonus == 40 and game.run_chances_left == 3, "skills apply and arena has three lives")

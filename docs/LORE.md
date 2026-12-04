@@ -51,7 +51,7 @@ No lugar de uma era dourada, o Sistema Solar tornou-se um cemitério de experime
 
 ## 5. Mapa Oficial das 9 Cutscenes em HQ (18 páginas)
 
-Cada cutscene possui **2 páginas (Frente e Verso)** produzidas pelo time de design, armazenadas em caminho fixo `res://assets/cutscenes/csXX/p1.png` e `res://assets/cutscenes/csXX/p2.png` (definidas em código em `scripts/cutscene_catalog.gd`). Enquanto qualquer PNG não estiver presente, o `CutscenePlayer` exibe o *storyboard placeholder* correspondente.
+Cada cutscene possui **2 páginas (Frente e Verso)** produzidas pelo time de design, armazenadas em caminho fixo `res://assets/cutscenes/csXX/p1.png` e `res://assets/cutscenes/csXX/p2.png` (definidas em código em `scripts/narrative/cutscene_catalog.gd`). Enquanto qualquer PNG não estiver presente, o `CutscenePlayer` exibe o *storyboard placeholder* correspondente.
 
 | ID | Título | Ato | Gatilho no jogo | Núcleo narrativo | Arquivos esperados |
 | :--- | :--- | :--- | :--- | :--- | :--- |

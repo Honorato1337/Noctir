@@ -34,7 +34,7 @@ func run() -> void:
 		game.player.position = service.at; game.station._process(.1)
 		check(not game.station.blocked(service.at,13) and not game.blocked(service.at,13) and game.station.nearest_service() >= 0,"service approach is on clear walkable floor: "+service.id)
 	game.open_station_service("upgrades")
-	check(game.panel.find_child("FabricationButton",true,false) != null and game.panel.find_children("*","Control",true,false).all(func(node): return node.get_script() != load("res://scripts/station_robot_portrait.gd")),"workshop is a workbench without a robot portrait")
+	check(game.panel.find_child("FabricationButton",true,false) != null and game.panel.find_children("*","Control",true,false).all(func(node): return node.get_script() != load("res://scripts/station/station_robot_portrait.gd")),"workshop is a workbench without a robot portrait")
 	game.show_station(); game.open_station_service("bar")
 	var story: String = game.panel.find_child("BarStory",true,false).text
 	game.panel.find_child("TalkButton",true,false).pressed.emit()

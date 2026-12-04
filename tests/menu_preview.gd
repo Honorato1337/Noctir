@@ -8,7 +8,7 @@ func shot(name: String) -> void:
 	for frame in 4:
 		await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-" + name + ".png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-" + name + ".png")
 
 func capture() -> void:
 	var game = load("res://scenes/main.tscn").instantiate()
@@ -26,7 +26,7 @@ func capture() -> void:
 	game.buy_permanent(0)
 	await shot("permanent-shop-purchased")
 	# Keep gameplay previews at baseline stats.
-	game.progression = load("res://scripts/progression.gd").new()
+	game.progression = load("res://scripts/core/progression.gd").new()
 	game.show_controls()
 	await shot("controls")
 	game.start_run()

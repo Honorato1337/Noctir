@@ -71,4 +71,4 @@ O miniboss e o boss usam suas próprias animações de 21 frames, com flutuaçã
 
 ## Nomes dentro do projeto
 
-O catálogo está em [`scripts/enemy_names.gd`](../scripts/enemy_names.gd). A HUD, os avisos de chegada e as fases dos bosses usam os mesmos nomes. A sobrevivência usa os mesmos nomes quando essas espécies aparecem em Plutão.
+O catálogo está em [`scripts/combat/enemy_names.gd`](../scripts/combat/enemy_names.gd). A HUD, os avisos de chegada e as fases dos bosses usam os mesmos nomes. A sobrevivência usa os mesmos nomes quando essas espécies aparecem em Plutão.

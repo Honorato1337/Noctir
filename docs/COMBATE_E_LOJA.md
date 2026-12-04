@@ -72,13 +72,13 @@ O botão **Trocar** sorteia novamente apenas módulos não comprados. A primeira
 
 O reparo imediato de **2 pontos de vida** custa `16 + arena_index * 2`. Bomba, escudo e sobrecarga custam `20 + arena_index * 2` cada e ocupam um slot. Há **uma unidade de cada suprimento por parada**, incluindo o reparo. Se faltarem moedas, houver vida cheia para reparo, slots cheios para consumíveis ou estoque esgotado, a compra é recusada sem cobrar. Não é obrigatório gastar para continuar. Moedas poupadas podem financiar várias compras em uma visita futura.
 
-A tela editável é `scenes/ui/shop_screen.tscn`. **Probabilidades, preços e prazos** ficam em `scripts/economy.gd`. Estoque e transações estão em `scripts/game.gd`; os itens e a coleta estão em `scripts/loot_system.gd`.
+A tela editável é `scenes/ui/shop_screen.tscn`. **Probabilidades, preços e prazos** ficam em `scripts/core/economy.gd`. Estoque e transações estão em `scripts/core/game.gd`; os itens e a coleta estão em `scripts/combat/loot_system.gd`.
 
 O teste de economia simula 200 sementes por arena (2.400 cenários), incluindo todos os reforços opcionais e os extras dos bosses, coleta rápida de 60% das moedas e resgate do restante. Essa hipótese é generosa: ignora perdas por expiração e inflação por módulos já instalados. Com os novos drops, 232 cenários (cerca de 10%) permitiram comprar os três módulos. Os contratos pagam SpaceCoin e não aumentam a renda da loja orbital. O teste detecta renda excessiva e não substitui partidas humanas para ajustar o risco da coleta.
 
 ## Efeitos e densidade
 
-`scripts/combat_fx.gd` desenha faíscas, explosões, dano flutuante e partículas de coleta, além de movimentar levemente a câmera nos impactos. Dash deixa partículas e os consumíveis têm efeitos visuais próprios. A HUD usa outro CanvasLayer, por isso fica estável durante a tremida.
+`scripts/combat/combat_fx.gd` desenha faíscas, explosões, dano flutuante e partículas de coleta, além de movimentar levemente a câmera nos impactos. Dash deixa partículas e os consumíveis têm efeitos visuais próprios. A HUD usa outro CanvasLayer, por isso fica estável durante a tremida.
 
 Há um orçamento de **1.800 partículas** e 100 textos flutuantes simultâneos. O teste `tests/density.gd` simula uma arena de Netuno com um boss, inimigos, disparos e efeitos. Na validação local desta versão, atingiu 80 inimigos, 325 projéteis e 913 partículas simultâneos sem erros. Esse teste de lógica não mede FPS em outros computadores.
 
@@ -120,7 +120,7 @@ As salvas sobrepostas continuam, combinadas com mecânicas ambientais próprias:
 - **Netuno:** prisão circular de gelo, quatro a seis regiões de geada ao redor e os perigos normais da arena. A prisão procura uma abertura de passagem sem pilares e dentro da arena; se não houver uma passagem reta disponível, a prisão não é criada naquele ataque. A abertura verde não causa dano nem empurra. As outras partes do anel causam 1 de dano por contato e empurram para dentro, sem criar paredes permanentes. Dash atravessa as regiões perigosas durante sua imunidade.
 - **Júpiter:** olho gravitacional de raio 340 px que atrai o jogador, combinado com cinco a sete explosões de tempestade. O centro causa dano. A atração é limitada a 170 px/s mesmo com vários campos, e o dash ignora a força. Os olhos ficam nas posições anunciadas, em vez de seguir o jogador.
 
-Explosões avisam por pelo menos 1,05 s; a prisão avisa por 1,25 s, e a gravidade por 1,1 s. As fases seguintes intensificam o número de regiões e as salvas. Cada mudança de fase limpa os perigos do miniboss; matá-lo também remove suas áreas imediatamente. Pausar congela contagens e dano. Existem no máximo 96 áreas, com limite de 24 criadas por mobs comuns. Os parâmetros ficam em `scripts/planet_encounters.gd`.
+Explosões avisam por pelo menos 1,05 s; a prisão avisa por 1,25 s, e a gravidade por 1,1 s. As fases seguintes intensificam o número de regiões e as salvas. Cada mudança de fase limpa os perigos do miniboss; matá-lo também remove suas áreas imediatamente. Pausar congela contagens e dano. Existem no máximo 96 áreas, com limite de 24 criadas por mobs comuns. Os parâmetros ficam em `scripts/world/planet_encounters.gd`.
 
 ## Mobs de Júpiter
 

@@ -1,0 +1,10 @@
+# Graphify project configuration for One More Orbit (Godot 4.7.2 / GDScript)
+language.gd=python
+language.gdshader=.c
+language.tscn=.txt
+language.tres=.txt
+language.godot=.txt
+language.cfg=.txt
+query_budget=2500
+query_depth=3
+viz_node_limit=800

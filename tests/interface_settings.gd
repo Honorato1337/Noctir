@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Settings = preload("res://scripts/user_settings.gd")
+const Settings = preload("res://scripts/core/user_settings.gd")
 const TEST_PATH := "res://tmp/settings-test.cfg"
 var failures := 0
 

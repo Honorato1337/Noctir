@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Progression = preload("res://scripts/progression.gd")
+const Progression = preload("res://scripts/core/progression.gd")
 const TEST_PATH := "user://spacecoin-prestige-test.cfg"
 var failures := 0
 
@@ -22,7 +22,7 @@ func shot(name: String) -> void:
 	for frame in 4:
 		await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-" + name + ".png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-" + name + ".png")
 
 func run() -> void:
 	var legacy := ConfigFile.new()

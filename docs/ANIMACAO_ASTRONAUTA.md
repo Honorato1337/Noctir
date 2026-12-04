@@ -1,6 +1,6 @@
 # Animação do astronauta
 
-Os cinco PNGs criados pelo time foram integrados sem alteração em `asssets/astronauta` (o diretório existente tem três letras “s”). Cada frame tem 32 × 32 pixels e transparência.
+Os cinco PNGs criados pelo time foram integrados sem alteração em `assets/actors/astronauta` (o diretório existente tem três letras “s”). Cada frame tem 32 × 32 pixels e transparência.
 
 ## Onde editar no Godot
 
@@ -11,7 +11,7 @@ Abra `scenes/actors/player.tscn` e selecione **Visual**, um AnimatedSprite2D. Cl
 - **Scale:** 2 × 2, mantendo escala inteira e filtro nearest.
 - **Position:** (0, -8), para alinhar os pés à posição lógica do personagem.
 
-O recurso compartilhado está em `asssets/astronauta/astronaut_frames.tres`. Para ajustar a cadência, altere o FPS de walk nesse recurso. O dash acelera a reprodução em 1,8×. A animação acompanha o movimento também no caminho até o portal; pausa, loja, menu e tela de resultado interrompem a reprodução.
+O recurso compartilhado está em `assets/actors/astronauta/astronaut_frames.tres`. Para ajustar a cadência, altere o FPS de walk nesse recurso. O dash acelera a reprodução em 1,8×. A animação acompanha o movimento também no caminho até o portal; pausa, loja, menu e tela de resultado interrompem a reprodução.
 
 ## Eco e combate
 

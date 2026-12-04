@@ -73,7 +73,7 @@ func run() -> void:
 	root.size = Vector2i(1920,1080)
 	game.rng.seed = 20261018
 	game.preferences.touch_mode = 2
-	game.progression = load("res://scripts/progression.gd").new()
+	game.progression = load("res://scripts/core/progression.gd").new()
 	game.progression.abilities.berserk = 1
 	await shot("01-menu","Menu principal e astronauta")
 	for sector in 3:

@@ -12,6 +12,6 @@ O aviso da HUD tem moldura pixelada verde, título de 28 px e indicação de emb
 
 A arena final também exige embarcar no rover e assistir ao retorno orbital antes do resultado de vitória. O botão da loja indica SEGUIR PARA O ROVER.
 
-Integração: scripts/pixel_effects.gd, combat_fx.gd, arena_weather.gd, extraction_rover.gd, expedition_vehicles.gd e travel_screen.gd. A nave usa scenes/ui/travel_screen.tscn; o rover é um nó do main.tscn. O marcador Portal continua sendo usado internamente para posicionar o rover e preservar os caminhos existentes das arenas.
+Integração: scripts/combat/pixel_effects.gd, combat_fx.gd, arena_weather.gd, extraction_rover.gd, expedition_vehicles.gd e travel_screen.gd. A nave usa scenes/ui/travel_screen.tscn; o rover é um nó do main.tscn. O marcador Portal continua sendo usado internamente para posicionar o rover e preservar os caminhos existentes das arenas.
 
 Prompts completos: assets/vehicles/GENERATION_PROMPTS.md. Testes: tests/extraction_vfx.gd e campanha tests/smoke.gd.

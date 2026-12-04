@@ -12,9 +12,9 @@ func run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
 	game = load("res://scenes/main.tscn").instantiate(); game.smoke_mode = true; root.add_child(game); game.set_physics_process(false); game.set_process(false)
 	game.progression.owned_weapons.assign(["original","shotgun"]); game.progression.primary = "shotgun"; game.progression.selected_weapon = "shotgun"
-	var Recipes = load("res://scripts/fabrication.gd")
+	var Recipes = load("res://scripts/station/fabrication.gd")
 	game.progression.blueprints.assign(Recipes.recipes().keys())
-	for key in load("res://scripts/resource_catalog.gd").NAMES: game.progression.materials[key] = 100
+	for key in load("res://scripts/expedition/resource_catalog.gd").NAMES: game.progression.materials[key] = 100
 	game.progression.lore_documents.assign(game.loot.DOCUMENTS.keys())
 	game.show_station(); game.player.set_physics_process(false)
 	var camera: Camera2D = game.get_node("Camera2D"); camera.limit_enabled = false; camera.position_smoothing_enabled = false; camera.zoom = Vector2.ONE*.54; camera.position = Vector2(800,560)
@@ -28,7 +28,7 @@ func run() -> void:
 		for index in 6: await process_frame
 		game.show_station(); game.open_station_service("bar")
 		await shot("%d-bar" % window_size.x)
-		game.show_station(); Recipes = load("res://scripts/fabrication_panel.gd"); Recipes.open(game,"weapon_rifle")
+		game.show_station(); Recipes = load("res://scripts/station/fabrication_panel.gd"); Recipes.open(game,"weapon_rifle")
 		await shot("%d-bancada" % window_size.x)
 		game.show_station(); game.open_station_service("archive")
 		await shot("%d-acervo" % window_size.x)

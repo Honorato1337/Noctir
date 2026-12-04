@@ -13,7 +13,7 @@ func run() -> void:
 	check(load("res://ui_theme.tres").default_font is FontVariation,"bundled pixel font variation used for functional text")
 	check(game.panel.has_node("Center/Box/StartButton") and game.panel.has_node("Center/Box/SettingsButton") and game.panel.has_node("Center/Box/QuitButton"),"illustrated menu preserves all actions")
 	check(game.panel.get_node("Center/Box/StartButton").text == "ENTRAR NA ESTAÇÃO","menu action accurately describes its station destination")
-	var original = load("res://asssets/astronauta/astronaut_frames.tres")
+	var original = load("res://assets/actors/astronauta/astronaut_frames.tres")
 	var draft = game.Progression.Skins.DATA.astronaut.frames
 	check(original.get_frame_count(&"walk") == 5,"authored animation preserved intact")
 	check(draft.get_frame_count(&"walk") == 8 and draft.has_animation(&"idle"),"draft has eight walk frames and idle state")
@@ -26,7 +26,7 @@ func run() -> void:
 		var encoded := Marshalls.raw_to_base64(image.save_png_to_buffer())
 		if encoded not in unique: unique.append(encoded)
 	check(aligned and unique.size() >= 4,"walk frames share integer grid and baseline with distinct stepping poses")
-	var tile: Image = load("res://scripts/planet_terrain.gd").floor_texture().get_image()
+	var tile: Image = load("res://scripts/world/planet_terrain.gd").floor_texture().get_image()
 	var tones := {}
 	for y in 32:
 		for x in 32: tones[tile.get_pixel(x,y).to_html()] = true

@@ -31,13 +31,13 @@ Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Conf
 
 | Área | Arquivos |
 | --- | --- |
-| Fluxo da partida, menu, loja e exportação de resultados | `scripts/game.gd` |
-| Jogador, arma e dano | `scripts/player.gd` |
-| Inimigos e comportamento dos minibosses | `scripts/enemy.gd`, `scenes/actors/enemy.tscn` |
-| Tiros e busca espacial | `scripts/projectile.gd`, `scripts/game.gd` |
-| Partículas e clima | `scripts/combat_fx.gd`, `scripts/arena_weather.gd` |
+| Fluxo da partida, menu, loja e exportação de resultados | `scripts/core/game.gd` |
+| Jogador, arma e dano | `scripts/combat/player.gd` |
+| Inimigos e comportamento dos minibosses | `scripts/combat/enemy.gd`, `scenes/actors/enemy.tscn` |
+| Tiros e busca espacial | `scripts/combat/projectile.gd`, `scripts/core/game.gd` |
+| Partículas e clima | `scripts/combat/combat_fx.gd`, `scripts/world/arena_weather.gd` |
 | Cenas editáveis | `scenes/ui/`, `scenes/world/` |
-| Artes autorais | `assets/`, `asssets/astronauta/` |
+| Artes autorais | `assets/`, `assets/actors/astronauta/` |
 | Texturas pequenas preparadas | `assets/optimized/`, `tools/bake_runtime_art.gd` |
 | Limites e verificações de desempenho | `docs/PERFORMANCE.md` |
 | Exportação e assinatura | `docs/EXPORTACAO.md`, `export_presets.cfg` |

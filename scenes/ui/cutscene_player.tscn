@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/cutscene_player.gd" id="player"]
+[ext_resource type="Script" path="res://scripts/narrative/cutscene_player.gd" id="player"]
 [ext_resource type="Theme" path="res://ui_theme.tres" id="theme"]
 [ext_resource type="FontFile" path="res://fonts/after_burner_neue/After Burner Neue.ttf" id="title"]
 

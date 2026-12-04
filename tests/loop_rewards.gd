@@ -41,7 +41,7 @@ func run() -> void:
 	var saved_coins: int = profile.coins
 	game.settle_run(); game.retry_profile_save()
 	check(profile.coins == saved_coins,"leaving or retrying an already settled result cannot duplicate Coins")
-	var reloaded = load("res://scripts/progression.gd").new(); reloaded.save_path = profile.save_path
+	var reloaded = load("res://scripts/core/progression.gd").new(); reloaded.save_path = profile.save_path
 	check(reloaded.load_profile() == OK and reloaded.materials.hematite == 7 and reloaded.coins == 150 and reloaded.mission_progress.completed,"one final profile contains the whole run receipt after reopening")
 	game.show_station(); game.start_run(); game.player.set_physics_process(false)
 	game.apply_upgrade("damage"); game.apply_upgrade("health")

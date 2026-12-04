@@ -18,7 +18,7 @@ func run() -> void:
  if "--preview" in OS.get_cmdline_user_args():
   for frame in 4: await process_frame
   await RenderingServer.frame_post_draw
-  root.get_texture().get_image().save_png("res://docs/preview-death.png")
+  root.get_texture().get_image().save_png("res://docs/media/previews/preview-death.png")
  var timer: float = game.time_left
  var pending: int = game.pending
  var position: Vector2 = game.player.position

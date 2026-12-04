@@ -32,4 +32,4 @@ Esta entrega protege o perfil de progressão. Configurações, recordes e retoma
 
 `tests/save_safety.gd` usa diretórios exclusivos em `tmp/`. Cobre backups rotativos, checksum, truncamento, recuperação pelo segundo backup, sessão temporária, versão futura, migração, falha de gravação e de rotação, rollback, pagamento posterior e cancelamento de saída sem duplicação. Execute em uma cópia com perfil de usuário isolado, como os demais testes de integração.
 
-Os arquivos novos são `scripts/profile_store.gd` (armazenamento e validação) e `scripts/save_status.gd` (avisos e confirmação). `scripts/progression.gd` mantém as regras de progressão e `scripts/game.gd` coordena a entrega das recompensas e a saída.
+Os arquivos novos são `scripts/core/profile_store.gd` (armazenamento e validação) e `scripts/core/save_status.gd` (avisos e confirmação). `scripts/core/progression.gd` mantém as regras de progressão e `scripts/core/game.gd` coordena a entrega das recompensas e a saída.

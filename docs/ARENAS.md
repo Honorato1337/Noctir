@@ -22,7 +22,7 @@ A velocidade-base dos inimigos comuns sobe de 76 px/s em Marte para 82 em Júpit
 
 ## Editar a sequência
 
-Abra `scenes/main.tscn` e selecione a raiz `Noctir`. O campo **Arena Scenes** no Inspector contém a ordem das cenas. O controlador carrega a cena correspondente ao iniciar cada arena. Quatro fases formam cada setor (`ARENAS_PER_PLANET` em `scripts/game.gd`); cada fase tem um miniboss e reforços.
+Abra `scenes/main.tscn` e selecione a raiz `Noctir`. O campo **Arena Scenes** no Inspector contém a ordem das cenas. O controlador carrega a cena correspondente ao iniciar cada arena. Quatro fases formam cada setor (`ARENAS_PER_PLANET` em `scripts/core/game.gd`); cada fase tem um miniboss e reforços.
 
 Edite o arquivo de cena da fase que deseja alterar. Modificar `arena.tscn` altera apenas a primeira arena. Não renomeie os grupos `Floor`, `Obstacles`, `SpawnGates`, `Hazards` nem os marcadores principais. Os inimigos usam uma grade AStar reconstruída a partir dos pilares ao carregar a arena; não é necessário desenhar uma NavigationRegion2D. Se ampliar a campanha além das 13 fases, ajuste também o agrupamento por planeta e os dados de setores.
 
@@ -36,7 +36,7 @@ A HUD está em `scenes/ui/hud.tscn`: faixa superior de **72 px**, textos em **22
 
 As primeiras doze arenas têm **1536 × 896 px**, mantendo os sprites em sua escala original. As posições e dimensões das coberturas e dos marcadores foram distribuídas pelo espaço maior. A Camera2D acompanha o jogador com suavização e limites que deixam espaço para a HUD. O CanvasLayer mantém os menus, os corações, o dash e os avisos na tela enquanto o cenário se move.
 
-`scripts/game.gd`, em `configure_camera()`, configura os limites a partir do piso de cada cena e reposiciona a câmera ao entrar em uma fase. O tremor de combate continua sendo aplicado por `scripts/combat_fx.gd`. Edite as dimensões de Floor e os marcadores no editor; evite ampliar o mapa escalando o nó raiz e os sprites juntos.
+`scripts/core/game.gd`, em `configure_camera()`, configura os limites a partir do piso de cada cena e reposiciona a câmera ao entrar em uma fase. O tremor de combate continua sendo aplicado por `scripts/combat/combat_fx.gd`. Edite as dimensões de Floor e os marcadores no editor; evite ampliar o mapa escalando o nó raiz e os sprites juntos.
 
 As prévias ficam em `docs/preview-menu.png`, `docs/preview-arena.png`, `docs/preview-neptune.png`, `docs/preview-boss.png` e no mosaico `docs/preview-arenas.png`.
 

@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3]
-[ext_resource type="Script" path="res://scripts/arena_layout.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/arena_layout.gd" id="1"]
 
-[ext_resource type="Script" path="res://scripts/arena_decor.gd" id="2_decor"]
-[ext_resource type="Script" path="res://scripts/pixel_cover.gd" id="3_cover"]
+[ext_resource type="Script" path="res://scripts/world/arena_decor.gd" id="2_decor"]
+[ext_resource type="Script" path="res://scripts/world/pixel_cover.gd" id="3_cover"]
 
 
 

@@ -1,10 +1,10 @@
 extends SceneTree
-const Terrain = preload("res://scripts/planet_terrain.gd")
+const Terrain = preload("res://scripts/world/planet_terrain.gd")
 const DEST := "res://docs/media/"
 class JupiterFloor:
 	extends Node2D
 	func _draw() -> void:
-		preload("res://scripts/planet_terrain.gd").draw_floor(self,Rect2(0,0,1536,896),2)
+		preload("res://scripts/world/planet_terrain.gd").draw_floor(self,Rect2(0,0,1536,896),2)
 
 func _initialize() -> void: call_deferred("capture_all")
 func shot(name: String) -> void:
@@ -32,7 +32,7 @@ func capture_all() -> void:
 	root.size = Vector2i(1920,1080)
 	game.rng.seed = 20261018
 	game.preferences.touch_mode = 2 # desktop gallery; no simulated touchscreen
-	game.progression = load("res://scripts/progression.gd").new()
+	game.progression = load("res://scripts/core/progression.gd").new()
 	game.progression.abilities.berserk = 1
 	await shot("01-menu")
 	if "--menu-only" in OS.get_cmdline_user_args():

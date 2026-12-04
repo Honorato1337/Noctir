@@ -25,7 +25,7 @@ func run() -> void:
 		game.panel.find_child("DeveloperNotice",true,false).text = "Área restrita ao desenvolvedor. Digite a senha para acessar os testes."
 		for i in 4: await process_frame
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://docs/preview-developer-settings.png")
+		root.get_texture().get_image().save_png("res://docs/media/previews/preview-developer-settings.png")
 	var supplied := OS.get_environment("OMO_DEV_TEST_PASSWORD")
 	if supplied.is_empty():
 		check(false,"valid-password test requires OMO_DEV_TEST_PASSWORD")

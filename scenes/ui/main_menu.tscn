@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3]
 [ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" path="res://scripts/pixel_backdrop.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2"]
 [ext_resource type="FontVariation" path="res://fonts/interface_title.tres" id="3"]
-[ext_resource type="Script" path="res://scripts/main_menu_visual.gd" id="visual"]
+[ext_resource type="Script" path="res://scripts/ui/main_menu_visual.gd" id="visual"]
 
 [node name="MainMenu" type="Control"]
 script = ExtResource("visual")

@@ -9,7 +9,7 @@ func run() -> void:
 	game.smoke_mode = true
 	root.add_child(game)
 	game.set_physics_process(false)
-	game.progression = load("res://scripts/progression.gd").new()
+	game.progression = load("res://scripts/core/progression.gd").new()
 	game.start_run()
 	game.player.set_physics_process(false)
 	game.clear_container(game.bullets)
@@ -22,7 +22,7 @@ func run() -> void:
 	game.progression.coins = 777
 	game.loot.coins = 100
 	check(not game.equip_player_weapon("shotgun") and game.state == "station_workshop", "undiscovered weapon opens the fabrication screen")
-	var Recipes = load("res://scripts/fabrication.gd")
+	var Recipes = load("res://scripts/station/fabrication.gd")
 	game.progression.blueprints.append("weapon_shotgun")
 	for material in Recipes.cost(game.progression,"weapon_shotgun"): game.progression.materials[material] = 100
 	check(Recipes.build(game.progression,"weapon_shotgun",false),"shotgun is built with its diagram and materials")
@@ -86,7 +86,7 @@ func run() -> void:
 		for i in 4: await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://tmp/shotgun-final-arena.png")
-	var Profile = load("res://scripts/progression.gd")
+	var Profile = load("res://scripts/core/progression.gd")
 	var saved = Profile.new()
 	saved.save_path = "res://tmp/weapon-test.cfg"
 	saved.space_coins = 5

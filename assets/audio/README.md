@@ -51,13 +51,13 @@ Ouça `sfx_preview.wav`: disparo, dash, recarga, Eco, moeda, bônus de moeda, cu
 | `victory.wav` | Vitória da campanha |
 | `frost_warning.wav` | Aviso de geada em Netuno |
 
-`scripts/game_audio.gd` limita o total a dez vozes. Duas ficam reservadas para dano e alertas; sons comuns têm espaçamento mínimo e não são reproduzidos quando a fonte está muito longe da câmera. Isso evita multiplicar o volume por dezenas de inimigos ou por cada projétil do leque.
+`scripts/core/game_audio.gd` limita o total a dez vozes. Duas ficam reservadas para dano e alertas; sons comuns têm espaçamento mínimo e não são reproduzidos quando a fonte está muito longe da câmera. Isso evita multiplicar o volume por dezenas de inimigos ou por cada projétil do leque.
 
 O gerador reproduzível está em `tools/generate_sfx.py` e usa Python com NumPy. Frequências, envelopes, durações e formas de onda podem ser alteradas ali. Ele gera também a prévia e verifica se os sons têm conteúdo e não clipam individualmente.
 
 ## Música do menu
 
-Os MP3 originais em `musica/` tinham aproximadamente **51,226 segundos**, com cerca de **25 segundos de silêncio no final**. As cópias em `musica/processed/` duram cerca de **26,445 segundos**. Os originais foram preservados.
+Os MP3 originais em `assets/audio/menu/` tinham aproximadamente **51,226 segundos**, com cerca de **25 segundos de silêncio no final**. As cópias em `musica/processed/` duram cerca de **26,445 segundos**. Os originais foram preservados.
 
 O jogo toca a cópia de soundmenu1 uma vez e depois a cópia de SoundMenu com loop direto configurado em tempo de execução. Há também recuperação caso a reprodução pare inesperadamente no menu. Abrir Loja, Configurações ou Como Jogar não reinicia a faixa. Iniciar a run continua interrompendo a música de menu.
 

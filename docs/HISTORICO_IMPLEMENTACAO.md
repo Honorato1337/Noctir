@@ -49,7 +49,7 @@ O script prepara os templates e as ferramentas Android em `.godot/export-tools`.
 - Loja após cada arena: três cartões de módulos, reparos e consumíveis com ícones, prévia dos dois slots e indicação de módulos instalados; seta de extração e passagem pelo portal.
 - Moedas em 55% dos abates, atração de 80 px, prazo de 14 segundos, valores raros e bônus por coleta rápida. Chefes e superchefes garantem recompensas maiores. Loja com promoções, preços crescentes para módulos repetidos, estoque limitado e troca paga de ofertas. Chance de 2,5% de consumível; dois slots usados nas teclas 1 e 2. Veja [Combate e loja](COMBATE_E_LOJA.md).
 - Faíscas, explosões, números de dano, partículas de coleta e tremida de câmera.
-- Astronauta animado com os cinco frames do time em `asssets/astronauta`, a 10 FPS e escala 2x. Veja [Animação do astronauta](ANIMACAO_ASTRONAUTA.md).
+- Astronauta animado com os cinco frames do time em `assets/actors/astronauta`, a 10 FPS e escala 2x. Veja [Animação do astronauta](ANIMACAO_ASTRONAUTA.md).
 - Arma do time em `assets/gun/gun.png`, com rotação pela mira, inversão ao mirar para a esquerda e reprodução da direção no Eco.
 - Abertura com soundmenu1 uma vez, seguida de SoundMenu em loop infinito. O jogo usa cópias WAV sem a longa cauda silenciosa em `musica/processed`; os MP3 originais foram preservados. Volume e mudo continuam funcionando.
 - 22 efeitos sonoros originais 8-bit já integrados em `assets/audio/sfx`, com limite de vozes simultâneas e prioridade para dano e alertas. [Biblioteca e prévia](../assets/audio/README.md).
@@ -80,21 +80,21 @@ O rebobinador restaura a posição, recupera vida perdida e devolve até cinco s
 
 | Arquivo | Responsabilidade |
 | --- | --- |
-| `scripts/game.gd` | Estados da partida, spawn, cronômetro, navegação das telas e colisão simples |
+| `scripts/core/game.gd` | Estados da partida, spawn, cronômetro, navegação das telas e colisão simples |
 | `scenes/ui/*.tscn` | Telas editáveis e HUD; estilos em `ui_theme.tres` |
 | `scenes/world/*.tscn` | Treze layouts com piso, coberturas e marcadores editáveis |
-| `scripts/arena_layout.gd` | Lê o layout da cena para posicionamento e colisão |
-| `scripts/hud.gd` | Atualiza os textos dinâmicos sem modificar o layout |
-| `scripts/loot_system.gd` | Moedas, drops, dois slots e ativação de consumíveis |
-| `scripts/economy.gd` | Preços, promoções, chances de moedas e prazos de coleta |
-| `scripts/progression.gd` | Coins por pontuação, melhorias permanentes e save local |
-| `scripts/heart_meter.gd` | Corações, espaços de vida vazios e alerta de vida baixa |
-| `scripts/user_settings.gd` | Volume, mudo, relógio local e tempo de jogo acumulado |
-| `scripts/combat_fx.gd` | Partículas, impactos, texto de dano e câmera |
-| `scripts/player.gd` | Movimento, tiro, dash, dano, histórico e eco |
-| `scripts/enemy.gd` | Três comportamentos e chefe |
-| `scripts/projectile.gd` | Projéteis aliados/hostis, acerto e cobertura |
-| `scripts/planets.gd` | Cores, identidade dos planetas, velocidade e catálogo de módulos |
+| `scripts/world/arena_layout.gd` | Lê o layout da cena para posicionamento e colisão |
+| `scripts/ui/hud.gd` | Atualiza os textos dinâmicos sem modificar o layout |
+| `scripts/combat/loot_system.gd` | Moedas, drops, dois slots e ativação de consumíveis |
+| `scripts/core/economy.gd` | Preços, promoções, chances de moedas e prazos de coleta |
+| `scripts/core/progression.gd` | Coins por pontuação, melhorias permanentes e save local |
+| `scripts/ui/heart_meter.gd` | Corações, espaços de vida vazios e alerta de vida baixa |
+| `scripts/core/user_settings.gd` | Volume, mudo, relógio local e tempo de jogo acumulado |
+| `scripts/combat/combat_fx.gd` | Partículas, impactos, texto de dano e câmera |
+| `scripts/combat/player.gd` | Movimento, tiro, dash, dano, histórico e eco |
+| `scripts/combat/enemy.gd` | Três comportamentos e chefe |
+| `scripts/combat/projectile.gd` | Projéteis aliados/hostis, acerto e cobertura |
+| `scripts/world/planets.gd` | Cores, identidade dos planetas, velocidade e catálogo de módulos |
 | `docs/GUIA_DA_JAM.md` | Configuração, plugins, direção criativa, escopo e roteiro de 48h |
 | `tests/smoke.gd` | Verificação automatizada dos principais fluxos |
 

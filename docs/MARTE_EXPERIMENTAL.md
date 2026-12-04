@@ -24,7 +24,7 @@ Bagagens, capacete, cadeira caída, mural de turnos, armários e fotografia suge
 
 Os ninhos ficam próximos das instalações, com jazidas agrupadas e depósitos menores junto aos paredões. Entulho se concentra nas bordas para liberar o centro das clareiras. A caixa de suprimentos está no braço oeste; a mina secundária fica a leste e a antena a nordeste. A plataforma final é chão transitável para o boss, sem estrutura sólida cobrindo o ponto de aparecimento.
 
-Arquivos: `scripts/mars_colony.gd` contém os nove marcos e seus corpos sólidos; `scripts/canyon_routes.gd` compartilha as curvas com colisão, navegação e desenho. Detalhes e planta aprovada em `docs/PROPOSTA_LAYOUT_MARTE.md`. O teste adicional `tests/mars_colony.gd` verifica acesso, colisão, recursos e isolamento do boss.
+Arquivos: `scripts/expedition/mars_colony.gd` contém os nove marcos e seus corpos sólidos; `scripts/expedition/canyon_routes.gd` compartilha as curvas com colisão, navegação e desenho. Detalhes e planta aprovada em `docs/historico/PROPOSTA_LAYOUT_MARTE.md`. O teste adicional `tests/mars_colony.gd` verifica acesso, colisão, recursos e isolamento do boss.
 
 ## Comunicador
 
@@ -57,6 +57,6 @@ Os recursos existentes continuam preservados. Novos elementos são rascunhos nat
 
 ## Arquivos e verificação
 
-Cena: `scenes/world/mars_experimental.tscn`. Geometria: `scripts/canyon_routes.gd`. Controlador: `scripts/open_expedition.gd`. Alvos estáticos: `scripts/expedition_prop.gd`. Comunicador: `scripts/field_radio.gd`. Perfil de desenvolvedor: `scripts/developer_session.gd` e `scripts/progression.gd`.
+Cena: `scenes/world/mars_experimental.tscn`. Geometria: `scripts/expedition/canyon_routes.gd`. Controlador: `scripts/expedition/open_expedition.gd`. Alvos estáticos: `scripts/expedition/expedition_prop.gd`. Comunicador: `scripts/expedition/field_radio.gd`. Perfil de desenvolvedor: `scripts/core/developer_session.gd` e `scripts/core/progression.gd`.
 
 Testes executados na cópia isolada: `tests/canyon_layout.gd`, `tests/mars_experimental.gd`, `tests/open_expedition.gd`, contratos, salvamento seguro, balanceamento de armas e smoke. Verificam conexões, dano real de projéteis, imóveis, mineração, hordas, boss, compras, bloqueio de comandos, morte, retorno ao fluxo normal e integridade do arquivo do perfil. `tests/open_expedition_preview.gd` captura visão de jogo e visão geral com o renderizador Windows. O teste de salvamento injeta arquivos inválidos e gera mensagens de parsing esperadas.

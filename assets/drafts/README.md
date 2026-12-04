@@ -1,6 +1,6 @@
 # Temporary game art
 
-Built-in `image_gen` was used with the design team's supplied astronaut/rover reference as a style reference. These assets are drafts for review; the authored sprites in `asssets/astronauta/` remain untouched. No cosmetic IDs or save data were renamed.
+Built-in `image_gen` was used with the design team's supplied astronaut/rover reference as a style reference. These assets are drafts for review; the authored sprites in `assets/actors/astronauta/` remain untouched. No cosmetic IDs or save data were renamed.
 
 - `astronaut_walk_v1_source.png`: generated transparent source atlas, preserved as received.
 - `astronaut_walk_v1.png`: game import at 128×64 logical pixels, eight 32×32 frames, nearest-neighbour sampling and the existing vehicle palette. Stable used bounds: x8/y3, 17×26.

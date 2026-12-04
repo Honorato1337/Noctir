@@ -7,4 +7,4 @@ PNG com transparência, extraído do atlas processado pelo próprio jogo.
 - parede.png: segmento usado no contorno das arenas.
 - preview.png: prévia das duas variantes ampliadas 4×, com filtro nearest.
 
-Origem: assets/environment/planet_terrain_atlas-v2.png; recortes e paleta: scripts/planet_terrain.gd e scripts/pixel_art_import.gd.
+Origem: assets/environment/planet_terrain_atlas-v2.png; recortes e paleta: scripts/world/planet_terrain.gd e scripts/world/pixel_art_import.gd.

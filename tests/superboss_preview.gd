@@ -45,7 +45,7 @@ func capture() -> void:
 	for i in 5:
 		await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-superboss.png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-superboss.png")
 	game.queue_free()
 	await process_frame
 	quit()

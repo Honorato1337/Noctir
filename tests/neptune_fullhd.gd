@@ -9,7 +9,7 @@ func settle() -> void:
 func capture(name: String) -> void:
 	if "--preview" not in OS.get_cmdline_user_args():return
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-"+name+".png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-"+name+".png")
 func run() -> void:
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true

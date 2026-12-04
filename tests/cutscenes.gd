@@ -1,7 +1,7 @@
 extends SceneTree
 
-const Catalog = preload("res://scripts/cutscene_catalog.gd")
-const Profile = preload("res://scripts/progression.gd")
+const Catalog = preload("res://scripts/narrative/cutscene_catalog.gd")
+const Profile = preload("res://scripts/core/progression.gd")
 
 var failures := 0
 var game

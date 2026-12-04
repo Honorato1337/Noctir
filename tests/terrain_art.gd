@@ -1,5 +1,5 @@
 extends SceneTree
-const Terrain = preload("res://scripts/planet_terrain.gd")
+const Terrain = preload("res://scripts/world/planet_terrain.gd")
 var failures := 0
 func _initialize() -> void:
  call_deferred("run")
@@ -54,7 +54,7 @@ func run() -> void:
    game.message_time = 0
    for frame in 4: await process_frame
    await RenderingServer.frame_post_draw
-   root.get_texture().get_image().save_png("res://docs/preview-terrain-%d.png" % sector)
+   root.get_texture().get_image().save_png("res://docs/media/previews/preview-terrain-%d.png" % sector)
  game.queue_free()
  await process_frame
  print("TERRAIN ART RESULT: %d failures" % failures)

@@ -110,7 +110,7 @@ func run() -> void:
    weather.queue_redraw()
    for frame in 4: await process_frame
    await RenderingServer.frame_post_draw
-   root.get_texture().get_image().save_png("res://docs/preview-weather-%d.png" % sector)
+   root.get_texture().get_image().save_png("res://docs/media/previews/preview-weather-%d.png" % sector)
  game.queue_free()
  await process_frame
  print("ARENA WEATHER RESULT: %d failures" % failures)

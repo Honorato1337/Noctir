@@ -10,7 +10,7 @@ func shot(name: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://docs/media/"+name+".png")
 func run() -> void:
-	var Profile = load("res://scripts/progression.gd")
+	var Profile = load("res://scripts/core/progression.gd")
 	var profile = Profile.new()
 	profile.save_path = "res://tmp/skin-profile.cfg"
 	check(not profile.equip_skin("guanapo",false), "skin requires Prestige")

@@ -1,7 +1,7 @@
 extends SceneTree
 
-const PixelArt = preload("res://scripts/pixel_art_import.gd")
-const Vehicles = preload("res://scripts/expedition_vehicles.gd")
+const PixelArt = preload("res://scripts/world/pixel_art_import.gd")
+const Vehicles = preload("res://scripts/world/expedition_vehicles.gd")
 
 func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute("res://assets/optimized")

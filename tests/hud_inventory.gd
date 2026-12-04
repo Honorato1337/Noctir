@@ -47,7 +47,7 @@ func run() -> void:
 	hud.update_game(game)
 	check(first.texture == null and second.texture == null, "new run resets both inventory icons")
 	for slot in ["SlotOne","SlotTwo","SlotThree","EchoCard"]:
-		check(hud.get_node(slot).get_script() == load("res://scripts/pixel_slot.gd"), "shared pixel frame on " + slot)
+		check(hud.get_node(slot).get_script() == load("res://scripts/ui/pixel_slot.gd"), "shared pixel frame on " + slot)
 	game.player.rewind_ready = false
 	hud.update_game(game)
 	check(hud.get_node("EchoCard/EchoStatus").text == "USADO" and hud.get_node("EchoCard").charge == 0.0, "campaign Eco slot marks the consumed charge")

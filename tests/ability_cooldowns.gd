@@ -41,7 +41,7 @@ func run() -> void:
 	if "--preview" in OS.get_cmdline_user_args():
 		for frame in 3: await process_frame
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("res://docs/preview-ability-cooldowns.png")
+		root.get_texture().get_image().save_png("res://docs/media/previews/preview-ability-cooldowns.png")
 	game._physics_process(35)
 	check(game.player.rewind_ready and game.echo_cd == 0 and game.berserk_cd == 45, "Echo recharges before Berserk")
 	game._physics_process(45)

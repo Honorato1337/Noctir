@@ -1,5 +1,5 @@
 extends SceneTree
-const Vehicles = preload("res://scripts/expedition_vehicles.gd")
+const Vehicles = preload("res://scripts/world/expedition_vehicles.gd")
 var failures := 0
 func _initialize() -> void: call_deferred("run")
 func check(ok: bool, detail: String) -> void:

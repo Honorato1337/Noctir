@@ -5,7 +5,7 @@ func check(ok: bool, detail: String) -> void:
 	print(("PASS: " if ok else "FAIL: ")+detail)
 	if not ok: failures += 1
 func run() -> void:
-	var recorder = load("res://scripts/performance_recorder.gd").new()
+	var recorder = load("res://scripts/core/performance_recorder.gd").new()
 	recorder.output_dir = "user://performance-test"
 	recorder.begin_session({"mode":"test"})
 	for index in 95: recorder.sample_ms(16.2)
@@ -24,13 +24,13 @@ func run() -> void:
 	recorder.sample_ms(1500)
 	check(recorder.percentile(.95) >= 1500,"stalls beyond one second retain an honest percentile upper bound")
 	recorder.free()
-	var settings = load("res://scripts/user_settings.gd").new()
+	var settings = load("res://scripts/core/user_settings.gd").new()
 	settings.save_path = "user://training-preferences-test.cfg"
 	settings.tutorial_offer_seen = true
 	settings.tutorial_completed = true
 	settings.canyon_tips_completed = 5
 	check(settings.save_settings() == OK,"training preferences save atomically")
-	var reloaded = load("res://scripts/user_settings.gd").new()
+	var reloaded = load("res://scripts/core/user_settings.gd").new()
 	reloaded.save_path = settings.save_path
 	check(reloaded.load_settings() == OK and reloaded.tutorial_completed and reloaded.tutorial_offer_seen and reloaded.canyon_tips_completed == 5,"training completion and contextual discoveries survive reload")
 	print("PERFORMANCE RECORDER RESULT: %d failures" % failures)

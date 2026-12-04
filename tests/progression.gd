@@ -1,6 +1,6 @@
 extends SceneTree
 
-const Progression = preload("res://scripts/progression.gd")
+const Progression = preload("res://scripts/core/progression.gd")
 var failures := 0
 const TEST_PATH := "user://progression-test.cfg"
 

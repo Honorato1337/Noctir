@@ -32,7 +32,7 @@ func run() -> void:
 	quit()
 func measure(experimental: bool, count: int) -> void:
 	next_stress_us = 0
-	game.progression = load("res://scripts/progression.gd").new()
+	game.progression = load("res://scripts/core/progression.gd").new()
 	game.rng.seed = 314159
 	game.start_run(false,0,"medium","campaign",-1,experimental)
 	game.player.set_physics_process(false)

@@ -12,7 +12,7 @@ func capture() -> void:
 	for i in 3:
 		await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-menu.png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-menu.png")
 	game.start_run()
 	game.player.set_physics_process(false)
 	game.room = 9
@@ -52,31 +52,31 @@ func capture() -> void:
 	game.queue_redraw()
 	await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-arena.png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-arena.png")
 	game.environment_clock = 5.5
 	game.queue_redraw()
 	await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-neptune-storm.png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-neptune-storm.png")
 	game.player.health = 2
 	game.get_node("UI/HUD").update_game(game)
 	game.get_node("UI/HUD/Health").damage_flash = 0
 	await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-low-health.png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-low-health.png")
 	game.player.max_health = 20
 	game.player.health = 13
 	game.get_node("UI/HUD").update_game(game)
 	await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-hearts-upgraded.png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-hearts-upgraded.png")
 	game.player.max_health = 5
 	game.player.health = 5
 	game.choose_upgrade()
 	await process_frame
 	await RenderingServer.frame_post_draw
-	root.get_texture().get_image().save_png("res://docs/preview-upgrade.png")
-	root.get_texture().get_image().save_png("res://docs/preview-shop.png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-upgrade.png")
+	root.get_texture().get_image().save_png("res://docs/media/previews/preview-shop.png")
 	game.close_panel()
 	var atlas := Image.create(1728, 1440, false, Image.FORMAT_RGBA8)
 	for index in game.total_rooms():
@@ -93,12 +93,12 @@ func capture() -> void:
 		await RenderingServer.frame_post_draw
 		var shot := root.get_texture().get_image()
 		if index == 11:
-			shot.save_png("res://docs/preview-neptune.png")
+			shot.save_png("res://docs/media/previews/preview-neptune.png")
 		if index == game.total_rooms() - 1:
-			shot.save_png("res://docs/preview-boss.png")
+			shot.save_png("res://docs/media/previews/preview-boss.png")
 		shot.resize(576, 360, Image.INTERPOLATE_NEAREST)
 		atlas.blit_rect(shot, Rect2i(0, 0, 576, 360), Vector2i((index % 3) * 576, (index / 3) * 360))
-	atlas.save_png("res://docs/preview-arenas.png")
+	atlas.save_png("res://docs/media/previews/preview-arenas.png")
 	game.queue_free()
 	await process_frame
 	quit()
