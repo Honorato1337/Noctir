@@ -84,110 +84,28 @@ func settle_input() -> void:
 	await physics_frame
 	await process_frame
 
-func check_prologue() -> void:
+func check_cutscenes_disabled() -> void:
 	game.show_station()
 	game.open_station_service("launch")
 	game.choose_launch_mode("classic")
 	game.panel.find_child("MediumButton", true, false).pressed.emit()
-	check(paused and reader.current_id == "cs01", "first departure opens cs01")
-	var clock: float = game.time_left
-	var pending: int = game.pending
 	await settle_input()
-	check(game.time_left == clock and game.pending == pending and not game.player.can_process(), "combat, player and arena clock are frozen")
-	var front: Dictionary = Catalog.get_cutscene("cs01").pages[0].duplicate()
-	front.path = "res://missing-cutscene-test.png"
-	reader.show_page_content(front, "uranus")
-	check(reader.get_node("%Storyboard").is_visible_in_tree() and reader.get_node("%Body").text == front.placeholder_text and reader.get_node("%Badge").text == "PÁGINA 1/2 — FRENTE", "absent page displays catalog storyboard and badge")
-	var body_font_path: String = reader.get_node("%Body").get_theme_font("font").resource_path
-	check(reader.get_node("%Title").get_theme_font("font").resource_path.ends_with("After Burner Neue.ttf") and (body_font_path.ends_with("W95F.otf") or body_font_path.ends_with("interface_readable.tres")), "title and body inherit the prescribed fonts")
-	front.path = "res://assets/optimized/rocket.png"
-	reader.show_page_content(front, "uranus")
-	check(reader.get_node("%Art").texture.resource_path == front.path and not reader.get_node("%Storyboard").visible and reader.get_node("Backdrop").texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "available PNG replaces just its own page with nearest filtering")
-	tap_key(KEY_E)
-	check(reader.page_index == 1 and reader.get_node("%Badge").text == "PÁGINA 2/2 — VERSO", "E turns to verso")
-	joy(JOY_BUTTON_DPAD_LEFT)
-	check(reader.page_index == 0, "D-pad returns to front")
-	click(reader.get_node("%Next"), false)
-	check(reader.page_index == 1, "mouse button advances")
-	click(reader.get_node("%Back"), true)
-	check(reader.page_index == 0, "touch button returns to front")
-	tap_key(KEY_SPACE)
-	tap_key(KEY_ENTER)
-	check(paused and reader.current_id == "cs02" and game.progression.seen_cutscenes == ["cs01"], "cs02 starts without unpausing and cs01 is saved")
-	key(KEY_SPACE, true)
-	await create_timer(0.8).timeout
-	key(KEY_SPACE, false)
-	await settle_input()
-	check(not paused and not reader.visible and game.state == "playing" and game.time_left < clock, "holding skips cs02 and combat resumes")
-
-func check_routes() -> void:
-	for index in game.Planets.DATA.size():
-		var planet: String = game.Planets.DATA[index].name
-		var first_room: int = index * game.ARENAS_PER_PLANET
-		game.start_run(false, first_room, "medium", "campaign", index)
-		if planet == "NEXO":
-			check(reader.current_id == "cs09", "embarking for Nexo opens cs09")
-			tap_key(KEY_ESCAPE)
-			await settle_input()
-			check(game.state == "playing", "Esc skips without opening the pause menu")
-			continue
-		check(not reader.visible, "seen prologue stays closed on departure for " + planet)
-		game.finish_arena()
-		check(not reader.visible, "first arena has no midpoint")
-		game.room = first_room + 1
-		game.start_room()
-		game.finish_arena()
-		var mid: String = {"MARTE": "cs03", "JÚPITER": "cs05", "NETUNO": "cs07"}[planet]
-		check(reader.current_id == mid and paused, "second arena cleared opens " + mid)
-		await settle_input()
-		check(game.collection_left == game.COLLECTION_DURATION, "collection deadline is frozen")
-		joy(JOY_BUTTON_B)
-		await settle_input()
-		game.room = first_room + game.ARENAS_PER_PLANET - 1
-		game.start_room()
-		game.finish_arena()
-		if planet == "NETUNO":
-			check(reader.current_id == "cs08", "Neptune victory opens cs08 before extraction")
-			click(reader.get_node("%Skip"), false)
-			await settle_input()
-		game.player.position = game.portal
-		game.board_after_clear()
-		game.leave_shop()
-		if planet != "NETUNO":
-			check(reader.current_id == ("cs04" if planet == "MARTE" else "cs06"), planet + " extraction opens transition")
-			await settle_input()
-			check(game.travel_clock == 0, "transfer waits for the comic")
-			reader.finish_cutscene()
-			await settle_input()
-
-func read_pending_cutscenes(order: Array[String]) -> void:
-	while not reader.current_id.is_empty():
-		order.append(reader.current_id)
-		reader.finish_cutscene()
-	if reader.visible:
-		await settle_input()
-
-func check_full_campaign() -> void:
-	game.settle_run()
-	game.progression.save_profile()
-	var saved_campaign: Profile = game.progression
-	game.progression = Profile.new()
-	game.progression.save_path = directory + "/full-campaign.cfg"
-	var order: Array[String] = []
-	game.start_run()
-	await read_pending_cutscenes(order)
+	check(not paused and not reader.visible and game.state == "playing", "departing into campaign never opens cutscenes or pauses")
 	for room in 12:
 		game.finish_arena()
-		await read_pending_cutscenes(order)
+		check(not reader.visible and not paused, "arena %d clear never opens cutscenes" % (room + 1))
 		game.player.position = game.portal
 		game.board_after_clear()
 		game.leave_shop()
-		await read_pending_cutscenes(order)
+		check(not reader.visible and not paused, "transfer after arena %d never opens cutscenes" % (room + 1))
 		game._physics_process(game.TRAVEL_DURATION)
-		check(game.room == room + 1 and game.state == "playing", "campaign arrives at arena %d" % (room + 2))
-	check(game.planet().name == "NEXO" and order == Catalog.ORDER, "continuous campaign plays cs01 through cs09 in order")
-	game.settle_run()
-	game.progression = saved_campaign
+	game.start_run(false, 0, "medium", "endless")
+	check(not reader.visible and not paused, "endless mode never opens cutscenes")
+	game.developer_unlocked = true
+	game.start_run(true, 0)
+	check(not reader.visible and not paused, "practice mode never opens cutscenes")
+	game.lock_developer()
+	check(not reader.replay(game, "cs01") and not reader.visible, "manual replay is disabled")
 
 func run() -> void:
 	DirAccess.make_dir_recursive_absolute(directory)
@@ -201,38 +119,12 @@ func run() -> void:
 	game.progression.save_path = directory + "/campaign.cfg"
 	game.preferences.save_path = directory + "/preferences.cfg"
 	reader = game.get_node("CutscenePlayer")
-	await check_prologue()
-	await check_routes()
-	await check_full_campaign()
-	game.progression = Profile.new()
-	game.progression.save_path = directory + "/campaign.cfg"
-	check(game.progression.load_profile() == OK and game.progression.seen_cutscenes == Catalog.ORDER, "all nine cutscenes are saved in narrative order")
-	game.start_run(false, 12)
-	check(not reader.visible and not paused, "reload suppresses both prologue and Nexo replay")
-	game.progression.seen_cutscenes.erase("cs09")
-	game.start_run(false, 11)
-	game.finish_arena()
-	game.player.position = game.portal
-	game.board_after_clear()
-	game.leave_shop()
-	check(game.state == "travel" and reader.current_id == "cs09", "full campaign opens cs09 on boarding for Nexo")
-	joy(JOY_BUTTON_B)
-	await settle_input()
-	game.progression.seen_cutscenes.assign(["cs01"])
-	game.start_run(false, 0, "medium", "endless")
-	check(not reader.visible, "endless mode does not consume campaign cutscenes")
-	game.developer_unlocked = true
-	game.start_run(true, 0)
-	check(not reader.visible, "practice does not consume campaign cutscenes")
-	game.lock_developer()
-	game.start_run()
-	check(reader.current_id == "cs02", "an interrupted prologue resumes with its unseen link")
+	await check_cutscenes_disabled()
 	game.free()
-	check(not paused, "removing an open reader restores the tree")
+	check(not paused, "tree remains unpaused on exit")
 	for filename in DirAccess.get_files_at(directory):
 		DirAccess.remove_absolute(directory + "/" + filename)
 	DirAccess.remove_absolute(directory)
-	# Let the audio server release the last station / planet playbacks.
 	await create_timer(0.3).timeout
 	print("CUTSCENES RESULT: %d failures" % failures)
 	quit(failures)

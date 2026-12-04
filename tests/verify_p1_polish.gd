@@ -39,34 +39,30 @@ func run() -> void:
 	audio.fade_in_music(pm, -16.0, 0.25)
 	check(is_equal_approx(pm.volume_db, -80.0), "fade_in_music silences track in smoke_mode")
 
-	# 2. Aba MEMORIAS no Acervo + Replay sem sobrescrever seen_cutscenes ou encadear
+	# 2. Aba DIÁRIOS DO VIAJANTE no Acervo (sem MemoriasTab / cutscenes desativadas)
 	game.show_station()
-	game.progression.seen_cutscenes.assign(["cs01"])
+	game.progression.lore_documents.assign(["diary_01"])
 	var Services = preload("res://scripts/station/station_services.gd")
 	Services.archive(game)
-	var mem_tab: Button = game.panel.find_child("MemoriasTab", true, false)
-	check(mem_tab != null, "Archive exposes MemoriasTab")
-	mem_tab.pressed.emit()
-	var doc_label: Label = game.panel.find_child("ArchiveDocument", true, false)
+	check(game.panel.find_child("MemoriasTab", true, false) == null, "Archive no longer exposes MemoriasTab")
+	var diaries_tab: Button = game.panel.find_child("DiariosTab", true, false)
+	check(diaries_tab != null, "Archive exposes DiariosTab")
+	diaries_tab.pressed.emit()
 	var catalog: Control = game.panel.find_child("ArchiveCatalog", true, false)
 	var has_unlocked := false
 	var has_locked := false
 	for ch in catalog.options.get_children():
 		if ch is Button:
-			if "DESBLOQUEADA" in ch.text:
+			if "COLETADA" in ch.text:
 				has_unlocked = true
 			elif "BLOQUEADA" in ch.text:
 				has_locked = true
-	check(has_unlocked and has_locked, "Memorias tab separates unlocked vs locked cutscenes")
+	check(has_unlocked and has_locked, "Diarios tab separates collected vs uncollected diary pages")
 	var cutscenes = game.get_node("CutscenePlayer")
-	check(cutscenes.replay(game, "cs01") and cutscenes.visible and cutscenes._replaying, "cutscenes.replay opens single cutscene in replay mode")
-	check(cutscenes.pending.is_empty(), "replay does not chain cs02")
-	cutscenes.advance()
-	cutscenes.advance()
-	await process_frame
-	await process_frame
-	check(not cutscenes.visible and not cutscenes._replaying, "replay closes cleanly after 2nd page")
-	check(game.progression.seen_cutscenes == ["cs01"], "replay preserves seen_cutscenes untouched")
+	cutscenes.embarked(game)
+	cutscenes.arena_cleared(game)
+	cutscenes.transferring(game)
+	check(not cutscenes.replay(game, "cs01") and not cutscenes.visible, "CutscenePlayer stays disabled in all triggers and replay")
 
 	# 3. Indicadores de passiva em todas as 6 armas + cards de level-up em Marte Experimental
 	game.start_run(false, 0, "medium", "campaign", -1, true)

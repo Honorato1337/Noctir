@@ -1,15 +1,15 @@
 # Estação Última Órbita, Robôs e Fabricação
 
-> 39 nodes · cohesion 0.12
+> 42 nodes · cohesion 0.11
 
 ## Key Concepts
 
-- **station_services.gd (scripts/station)** (25 connections) — `scripts/station/station_services.gd`
+- **station_services.gd (scripts/station)** (26 connections) — `scripts/station/station_services.gd`
 - **station.gd (scripts/station)** (16 connections) — `scripts/station/station.gd`
 - **resource_catalog.gd (scripts/expedition)** (15 connections) — `scripts/expedition/resource_catalog.gd`
-- **docs/ESTACAO.md** (13 connections) — `docs/ESTACAO.md`
 - **fabrication.gd (scripts/station)** (13 connections) — `scripts/station/fabrication.gd`
 - **Domínio: scripts/station (Estação & Fabricação)** (12 connections) — `scripts/station/station.gd`
+- **weapon_catalog.gd (scripts/combat)** (12 connections) — `scripts/combat/weapon_catalog.gd`
 - **TASK-003 (04–07/12): Alinhar Diálogos da Estação (ANDR-É, M-8, ZÉ-K) e Documentos à Lore** (11 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **arsenal_panel.gd (scripts/station)** (9 connections) — `scripts/station/arsenal_panel.gd`
 - **station_dialogue.gd (scripts/station)** (9 connections) — `scripts/station/station_dialogue.gd`
@@ -23,25 +23,26 @@
 - **station_robot_portrait.gd (scripts/station)** (8 connections) — `scripts/station/station_robot_portrait.gd`
 - **Robô ANDR-É (Oficina / Bancada — pendente reativar voz na Estação v3)** (7 connections) — `docs/LORE.md`
 - **test:shotgun** (6 connections) — `tests/shotgun.gd`
+- **test:verify_traveler_diary** (6 connections) — `tests/verify_traveler_diary.gd`
+- **training_session.gd (scripts/combat)** (5 connections) — `scripts/combat/training_session.gd`
+- **traveler_diary.gd (scripts/narrative)** (5 connections) — `scripts/narrative/traveler_diary.gd`
 - **station_npc.gd (scripts/station)** (5 connections) — `scripts/station/station_npc.gd`
 - **station_v2_decor.gd (scripts/station)** (5 connections) — `scripts/station/station_v2_decor.gd`
 - **station_visuals.gd (scripts/station)** (5 connections) — `scripts/station/station_visuals.gd`
-- **test:arsenal_visual** (5 connections) — `tests/arsenal_visual.gd`
-- **tool:capture_loop.gd** (5 connections) — `tools/capture_loop.gd`
-- **docs/BALANCEAMENTO_ARMAS.md** (4 connections) — `docs/BALANCEAMENTO_ARMAS.md`
-- *... and 14 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (22 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (15 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (12 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (10 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (9 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (9 shared connections)
-- [Ferramentas de Automação e Build (docs/HANDOFF_AGENTES.md)](Ferramentas_de_Automação_e_Build_docs-HANDOFF_AGENTES.md.md) (8 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (6 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (23 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (18 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (16 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (15 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (9 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (5 shared connections)
 - [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (5 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (4 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (2 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (2 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (1 shared connections)
 - [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (1 shared connections)
 
@@ -49,12 +50,13 @@
 
 - `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - `docs/BALANCEAMENTO_ARMAS.md`
-- `docs/ESTACAO.md`
 - `docs/ESTACAO_VISUAL.md`
 - `docs/LORE.md`
 - `scenes/world/station.tscn`
+- `scripts/combat/training_session.gd`
 - `scripts/combat/weapon_catalog.gd`
 - `scripts/expedition/resource_catalog.gd`
+- `scripts/narrative/traveler_diary.gd`
 - `scripts/station/arsenal_panel.gd`
 - `scripts/station/fabrication.gd`
 - `scripts/station/fabrication_panel.gd`
@@ -66,12 +68,11 @@
 - `scripts/station/station_robot_portrait.gd`
 - `scripts/station/station_services.gd`
 - `scripts/station/station_v2_decor.gd`
-- `scripts/station/station_visuals.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 169 (90%)
-- INFERRED: 18 (10%)
+- EXTRACTED: 178 (90%)
+- INFERRED: 19 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

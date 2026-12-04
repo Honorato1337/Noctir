@@ -12,7 +12,7 @@
 
 > **Versões distribuídas vs. Código-fonte atual:**
 > - **Versão atual publicada (`v0.4.1`):** disponível na [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.1) para **Windows**, **Linux**, **macOS**, **Android APK assinado** (`versionCode 24`) e **Web** ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
-> - **Novidades recentes (`P0 + P1 + P2 + Ogg`):** áudio dinâmico por classe de arma, micro-hitstop + tremor escalável (`0%–100%`), música dedicada no Nexo (`nexo.ogg`) + fade musical, trilhas comprimidas em Ogg Vorbis (`-29%` a `-34%` no Web), radar tático em Marte Experimental, galeria `MEMÓRIAS` no Acervo, números de dano opcionais e mira assistida para toque/controle. Confira [EXPORTACAO.md](docs/EXPORTACAO.md).
+> - **Novidades recentes (`P0 + P1 + P2 + Ogg + Diários do Viajante`):** áudio dinâmico por classe de arma, micro-hitstop + tremor escalável (`0%–100%`), música dedicada no Nexo (`nexo.ogg`) + fade musical, trilhas comprimidas em Ogg Vorbis (`-29%` a `-34%` no Web), radar tático em Marte Experimental, **páginas dos Diários do Viajante dropadas por inimigos** no `ACERVO` (sem cutscenes interrompendo a ação), números de dano opcionais e mira assistida para toque/controle. Confira [EXPORTACAO.md](docs/EXPORTACAO.md).
 
 ![Confronto no Nexo contra Argos](docs/media/gallery/06-nexo-argos.png)
 
@@ -27,7 +27,7 @@ Ao despertar na **Estação Última Órbita**, o silêncio da humanidade é queb
 - **M-8** *(Armeiro)* — arsenal tático de 6 classes com passivas únicas e relatórios de ameaça planetária.
 - **ZÉ-K** *(Bar Último Turno)* — guardião das memórias da órbita, rumores antigos e sinais distantes da Terra.
 
-A campanha segue uma ordem narrativa oficial em **3 Atos e 9 Cutscenes em HQ** ([docs/LORE.md](docs/LORE.md)):
+A campanha segue a sequência planetária oficial (**sem cutscenes automáticas** — a história é desbloqueada em campo por meio de **páginas dos Diários do Viajante** dropadas por inimigos e lidas em `Estação → Acervo → Diários do Viajante`):
 1. **Ato 1 — Marte (Arenas 1–4):** colônia ferrugem tomada por enxames orgânicos (*Gosma Rubra*, *Devorador de Sucata*, *Mandíbula Ferrugem*).
 2. **Ato 2, Parte 1 — Júpiter (Arenas 5–8):** plataformas de tempestade e autômatos biomecânicos (*Cubos da Tormenta*, *Núcleo da Tormenta*, *Titã de Íons*).
 3. **Ato 2, Parte 2 — Netuno (Arenas 9–12):** selamento glacial antigo e predadores abissais (*Espinho Boreal*, *Lanceiro Boreal*, *Cervo Abissal*).

@@ -4,7 +4,8 @@ const Economy = preload("res://scripts/core/economy.gd")
 const VisualCategory = preload("res://scripts/ui/item_visual_category.gd")
 const Resources = preload("res://scripts/expedition/resource_catalog.gd")
 const Fabrication = preload("res://scripts/station/fabrication.gd")
-const DOCUMENTS := {"mars_log":"HAB-03 / Contenção Biológica: Os enxames não vieram de fora — os parasitas e decompositores escaparam dos nossos próprios laboratórios de teste em Marte.","evacuation_log":"MISSÃO HORIZONTE / Urano: O Código Vermelho selou as cúpulas sob o gelo. Sobrevivemos apenas porque algumas cápsulas de suspensão foram lançadas antes da emboscada.","signal_log":"TELEMETRIA / Frequência 1420: Entre a estática do Nexo, o receptor captou uma portadora fraca vinda da Terra. Alguém ainda resiste do outro lado."}
+const Diary = preload("res://scripts/narrative/traveler_diary.gd")
+var DOCUMENTS: Dictionary = Diary.documents_map()
 
 const ITEMS = {
 	"medkit": {"name": "Kit médico", "short": "+", "color": Color("81edac")},
@@ -64,7 +65,7 @@ func enemy_died(at: Vector2, boss: bool, superboss: bool = false) -> void:
 			var material := "scrap" if resource_rng.randf() < .6 else "biomass"
 			drops.append({"pos":at+Vector2(0,14),"type":"material","key":material,"value":(4 if boss else 1)*(2 if in_dungeon else 1),"age":0.0})
 		if boss: roll_diagram(at,.01 if superboss else .005)
-		roll_document(at,.01 if boss else .0005)
+		roll_document(at, 0.20 if boss else 0.015)
 	if boss or game.rng.randf() < Economy.COIN_CHANCE:
 		var value: int = 12 + game.room if boss else Economy.coin_value(game.rng)
 		if boss and (game.room + 1) % game.ARENAS_PER_PLANET == 0:
@@ -150,7 +151,11 @@ func collect(index: int, allow_bonus: bool = true) -> bool:
 		game.fx.floating(drop.pos,"DIAGRAMA / "+str(Fabrication.recipes()[drop.key].name),Color("ffaa6e"))
 	elif drop.type == "document":
 		if drop.key not in game.run_rewards.documents: game.run_rewards.documents.append(drop.key)
-		game.fx.floating(drop.pos,"DOCUMENTO RECUPERADO",Color("78fae6"))
+		var page := Diary.get_page(str(drop.key))
+		var label_text := "DIÁRIO DO VIAJANTE · PÁG. %02d" % int(page.get("number", 1)) if not page.is_empty() else "PÁGINA DO DIÁRIO"
+		game.play_sfx("item_pickup", drop.pos)
+		game.fx.sparks(drop.pos, Color("ffe58a"), 12, 120)
+		game.fx.floating(drop.pos, label_text, Color("ffe58a"))
 	elif drop.type == "coin":
 		var quick: bool = allow_bonus and float(drop.get("age", 0.0)) <= Economy.QUICK_WINDOW and game.state == "playing"
 		var value: int = int(drop.value) + (1 if quick else 0)
@@ -223,11 +228,17 @@ func _draw() -> void:
 		if absf(at.x-camera.position.x) > extent.x or absf(at.y-camera.position.y) > extent.y: continue
 		if drop.type == "material":
 			draw_texture_rect(Resources.icon(drop.key),Rect2(at-Vector2(16,16),Vector2(32,32)),false)
-		elif drop.type in ["diagram","document"]:
-			var color := Color("ffaa6e") if drop.type == "diagram" else Color("78fae6")
-			draw_rect(Rect2(at-Vector2(12,15),Vector2(24,30)),Color("12173d"))
-			draw_rect(Rect2(at-Vector2(8,11),Vector2(16,22)),color)
-			for row in 3: draw_rect(Rect2(at+Vector2(-5,-6+row*5),Vector2(10,2)),Color("12173d"))
+		elif drop.type == "document":
+			var pulse := 0.25 + 0.15 * sin(clock * 6.0 + drop.pos.x)
+			draw_circle(at, 18.0, Color(1.0, 0.90, 0.54, pulse))
+			draw_rect(Rect2(at - Vector2(12, 15), Vector2(24, 30)), Color("12173d"))
+			draw_rect(Rect2(at - Vector2(8, 11), Vector2(16, 22)), Color("f6e3b4"))
+			draw_rect(Rect2(at - Vector2(8, 11), Vector2(16, 4)), Color("ffe58a"))
+			for row in 3: draw_rect(Rect2(at + Vector2(-5, -3 + row * 5), Vector2(10, 2)), Color("4a3824"))
+		elif drop.type == "diagram":
+			draw_rect(Rect2(at - Vector2(12, 15), Vector2(24, 30)), Color("12173d"))
+			draw_rect(Rect2(at - Vector2(8, 11), Vector2(16, 22)), Color("ffaa6e"))
+			for row in 3: draw_rect(Rect2(at + Vector2(-5, -6 + row * 5), Vector2(10, 2)), Color("12173d"))
 		elif drop.type == "coin":
 			var age: float = drop.get("age", 0.0)
 			if game.state == "playing" and not drop.get("boss", false) and age > Economy.COIN_LIFETIME - 2 and int(clock * 10) % 2 == 0:
@@ -303,7 +314,7 @@ func roll_diagram(at: Vector2,chance: float) -> bool:
 
 func roll_document(at: Vector2,chance: float) -> bool:
 	if not game.run_rewards.active or resource_rng.randf() >= chance: return false
-	var pool: Array = DOCUMENTS.keys().filter(func(key): return key not in game.progression.lore_documents and key not in game.run_rewards.documents)
+	var pool: Array = Diary.all_ids().filter(func(key): return key not in game.progression.lore_documents and key not in game.run_rewards.documents)
 	if pool.is_empty(): return false
 	drops.append({"pos":at-Vector2(24,0),"type":"document","key":pool[resource_rng.randi_range(0,pool.size()-1)],"value":1})
 	return true

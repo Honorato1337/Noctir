@@ -1,6 +1,6 @@
 # main.tscn (scenes)
 
-> God node · 110 connections · `scenes/main.tscn`
+> God node · 111 connections · `scenes/main.tscn`
 
 **Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
@@ -62,14 +62,14 @@
 - test:shotgun `EXTRACTED`
 - test:spacecoin_prestige `EXTRACTED`
 - test:station `EXTRACTED`
+- test:verify_traveler_diary `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
 - test:density `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:loop_director `EXTRACTED`
 - test:save_safety `EXTRACTED`
 - test:visual_refresh `EXTRACTED`
-- test:weapon_music `EXTRACTED`
-- *…and 58 more `tests_target` connection(s) not listed (lowest-degree first to go)*
+- *…and 59 more `tests_target` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

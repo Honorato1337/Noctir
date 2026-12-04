@@ -231,8 +231,8 @@ static func archive(game: Node2D) -> void:
 	content.add_child(catalog)
 	catalog.detail.name = "ArchiveDocument"
 	var group := ButtonGroup.new()
-	for section: String in ["RECURSOS","DIAGRAMAS","DOCUMENTOS","MEMÓRIAS"]:
-		var tab_name := "MemoriasTab" if section == "MEMÓRIAS" else section.capitalize()+"Tab"
+	for section: String in ["RECURSOS", "DIAGRAMAS", "DIÁRIOS DO VIAJANTE"]:
+		var tab_name := "DiariosTab" if section == "DIÁRIOS DO VIAJANTE" else section.capitalize()+"Tab"
 		var tab := button(tabs,section,func(): load_archive_section(game,catalog,section),tab_name)
 		tab.toggle_mode = true
 		tab.button_group = group
@@ -261,36 +261,28 @@ static func load_archive_section(game: Node2D, catalog: Control, section: String
 				entries.append({"key":key,"title":data.name,"icon":recipes.icon(key),"detail":data.effect,
 					"state":"CONCLUÍDO" if recipes.complete(game.progression,key) else "RECUPERADO",
 					"action":"ABRIR NA BANCADA","callback":func(): load("res://scripts/station/fabrication_panel.gd").open(game,key)})
-		"DOCUMENTOS":
-			for key: String in game.progression.lore_documents:
-				if not game.loot.DOCUMENTS.has(key): continue
-				var record: String = game.loot.DOCUMENTS[key]
-				var parts := record.split(": ",true,1)
-				entries.append({"key":key,"title":parts[0],"icon":Icons.icon("file"),"detail":parts[1] if parts.size() > 1 else record})
-		"MEMÓRIAS":
-			var catalog_script = preload("res://scripts/narrative/cutscene_catalog.gd")
-			for id: String in catalog_script.ORDER:
-				var entry: Dictionary = catalog_script.get_cutscene(id)
-				var unlocked: bool = id in game.progression.seen_cutscenes or game.developer_unlocked
-				var icon_tex: Texture2D = Art.portrait(entry.planet) if Art.COLORS.has(entry.planet) else preload("res://assets/optimized/rocket.png")
+		"DIÁRIOS DO VIAJANTE":
+			var diary_script = preload("res://scripts/narrative/traveler_diary.gd")
+			for id: String in diary_script.all_ids():
+				var page: Dictionary = diary_script.get_page(id)
+				var page_num := int(page.get("number", 1))
+				var unlocked: bool = id in game.progression.lore_documents or game.developer_unlocked
 				if unlocked:
 					entries.append({
 						"key": id,
-						"title": "%02d · %s" % [int(entry.order), entry.title],
-						"icon": icon_tex,
-						"state": "DESBLOQUEADA",
-						"summary": entry.act,
-						"detail": "%s — %s\n\n%s" % [entry.act, entry.trigger_label, entry.pages[0].placeholder_text],
-						"action": "REVER CUTSCENE",
-						"callback": func(): game.get_node("CutscenePlayer").replay(game, id),
+						"title": diary_script.page_title(id),
+						"icon": Icons.icon("file"),
+						"state": "COLETADA",
+						"summary": "PÁGINA %02d/%02d" % [page_num, diary_script.PAGES.size()],
+						"detail": diary_script.page_body(id),
 					})
 				else:
 					entries.append({
 						"key": id,
-						"title": "%02d · MEMÓRIA BLOQUEADA" % int(entry.order),
-						"icon": icon_tex,
+						"title": "PÁGINA %02d — NÃO ENCONTRADA" % page_num,
+						"icon": Icons.icon("file"),
 						"state": "BLOQUEADA",
-						"summary": entry.act,
-						"detail": "Avance na Campanha Clássica (%s) para desbloquear esta memória." % entry.trigger_label,
+						"summary": "DROP DE INIMIGOS",
+						"detail": "Derrote inimigos durante as expedições para encontrar esta página dos Diários do Viajante.",
 					})
-	catalog.set_items(entries,"Explore as expedições para preencher esta seção.")
+	catalog.set_items(entries, "Derrote inimigos nas expedições para coletar páginas dos Diários do Viajante.")

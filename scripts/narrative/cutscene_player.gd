@@ -3,6 +3,7 @@ extends CanvasLayer
 const Catalog = preload("res://scripts/narrative/cutscene_catalog.gd")
 const Profile = preload("res://scripts/core/progression.gd")
 const DestinationArt = preload("res://scripts/world/destination_art.gd")
+const CUTSCENES_ENABLED := false
 const MIDPOINT := {
 	"MARTE": Catalog.TRIGGER_MARS_MID,
 	"JÚPITER": Catalog.TRIGGER_JUPITER_MID,
@@ -25,14 +26,14 @@ func is_campaign(game: Node) -> bool:
 	return game.run_mode == "campaign" and not game.practice_mode and not game.smoke_mode and not game.experimental_mode and not is_instance_valid(game.training)
 
 func embarked(game: Node) -> void:
-	if not is_campaign(game):
+	if not CUTSCENES_ENABLED or not is_campaign(game):
 		return
 	play_trigger(game, Catalog.TRIGGER_NEW_SAVE)
 	if game.planet().name == "NEXO":
 		play_trigger(game, Catalog.TRIGGER_NEXO_EMBARK)
 
 func arena_cleared(game: Node) -> void:
-	if not is_campaign(game):
+	if not CUTSCENES_ENABLED or not is_campaign(game):
 		return
 	var local_room: int = game.room % game.ARENAS_PER_PLANET + 1
 	var planet: String = game.planet().name
@@ -42,6 +43,8 @@ func arena_cleared(game: Node) -> void:
 		play_trigger(game, Catalog.TRIGGER_NEPTUNE_VICTORY)
 
 func transferring(game: Node) -> void:
+	if not CUTSCENES_ENABLED:
+		return
 	var next_room: int = game.room + 1
 	if not is_campaign(game) or next_room % game.ARENAS_PER_PLANET != 0:
 		return
@@ -54,6 +57,8 @@ func transferring(game: Node) -> void:
 			play_trigger(game, Catalog.TRIGGER_NEXO_EMBARK)
 
 func play_trigger(game: Node, trigger: String) -> void:
+	if not CUTSCENES_ENABLED:
+		return
 	profile = game.progression
 	for entry in Catalog.get_by_trigger(trigger):
 		var id: String = entry.id
@@ -118,7 +123,7 @@ func advance() -> void:
 		render_page()
 
 func replay(game: Node, id: String) -> bool:
-	if id.is_empty() or not Catalog.DATA.has(id) or visible:
+	if not CUTSCENES_ENABLED or id.is_empty() or not Catalog.DATA.has(id) or visible:
 		return false
 	profile = game.progression
 	_replaying = true

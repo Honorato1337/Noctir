@@ -11,7 +11,7 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## EM ANDAMENTO
 
-*(Nenhuma tarefa em execução no momento — próxima pronta: `TASK-004` quando chegarem os PNGs das HQs dos artistas.)*
+*(Nenhuma tarefa em execução no momento — próxima pronta: `TASK-004` quando os textos oficiais dos Diários do Viajante estiverem prontos.)*
 
 ---
 
@@ -23,12 +23,11 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## BACKLOG PRIORIZADO
 
-### `TASK-004` — Integrar páginas finais de HQ (`assets/cutscenes/cs01..cs09/p1.png` e `p2.png`) + `docs/ROTEIRO_CUTSCENES.md`
-- **Responsável sugerido:** Codex (`Mini / low`) + validação visual · Branch: `codex/cutscenes-artes`
+### `TASK-004` — Preencher textos oficiais dos **Diários do Viajante** (`assets/diary/p01.txt..p09.txt`)
+- **Responsável sugerido:** Autor / Codex (`Mini / low`) · Branch: `codex/diarios-viajante`
 - **Escopo:**
-  1. Copiar `Roteiro_das_Cutscenes.md` integral para `docs/ROTEIRO_CUTSCENES.md` assim que entregue.
-  2. Adicionar os PNGs finais enviados pelo time de design em `assets/cutscenes/cs01/` .. `cs09/` (`p1.png`, `p2.png`), rodar `python3 tools/verify_art_dropin.py` e verificar enquadramento em `1152×720` e `1920×1080`.
-  3. Validar fallback intacto para quaisquer páginas ainda pendentes.
+  1. Adicionar os arquivos de texto UTF-8 oficiais em `res://assets/diary/p01.txt` até `p09.txt` (ou editar `scripts/narrative/traveler_diary.gd`).
+  2. Rodar `godot --headless --path . --script res://tests/verify_traveler_diary.gd` e validar leitura no `Estação → Acervo → Diários do Viajante`.
 
 ### `TASK-005` — Playtest humano final pré-Feature Freeze (11/12/2026)
 - **Responsável sugerido:** Humano / Antigravity (`Pro`) + Codex (`Principal / medium`) · Branch: `codex/polimento-incubacao`
@@ -47,6 +46,14 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 ---
 
 ## CONCLUÍDO
+
+### `DIÁRIOS` — Remoção de Cutscenes no Gameplay & Páginas dos **Diários do Viajante**
+- **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`
+- **Resumo do que foi feito:**
+  - **Remoção total de cutscenes durante o jogo (`scripts/core/game.gd`, `scripts/narrative/cutscene_player.gd`):** removidas as chamadas em `start_run()`, `start_travel()` e `finish_arena()` e desativado `CutscenePlayer` (`CUTSCENES_ENABLED = false`), sem pausas nem quadros de história automáticos.
+  - **Sistema modular de páginas (`scripts/narrative/traveler_diary.gd`):** 9 slots ordenados (`diary_01`..`diary_09`) sem história inventada no código, com suporte automático a drop-in de arquivos `res://assets/diary/p01.txt..p09.txt`.
+  - **Drops de inimigos & Acervo (`scripts/combat/loot_system.gd`, `scripts/station/station_services.gd`):** inimigos comuns (`1,5%`) e bosses (`20%`) dropam páginas visuais de pergaminho dourado (`"DIÁRIO DO VIAJANTE · PÁG. XX"`), persistidas em `progression.lore_documents` e exibidas na aba `DIÁRIOS DO VIAJANTE` do `ACERVO` (substituindo `DOCUMENTOS` e `MEMÓRIAS`).
+- **Validação:** `25/25` suítes `godot --headless` aprovadas com `0` falhas (incluindo `tests/verify_traveler_diary.gd` e `tests/cutscenes.gd`).
 
 ### `RELEASE-0.4.1` — Compressão Musical `.ogg` (Ogg Vorbis) & Exportação Multi-Plataforma `v0.4.1`
 - **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`

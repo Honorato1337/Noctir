@@ -1,8 +1,8 @@
 # progression.gd (scripts/core)
 
-> God node · 43 connections · `scripts/core/progression.gd`
+> God node · 44 connections · `scripts/core/progression.gd`
 
-**Community:** [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md)
+**Community:** [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md)
 
 ## Connections by Relation
 
@@ -50,6 +50,7 @@
 - test:progression `EXTRACTED`
 - test:shotgun `EXTRACTED`
 - test:spacecoin_prestige `EXTRACTED`
+- test:verify_traveler_diary `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:save_safety `EXTRACTED`
 - test:abilities_chances `EXTRACTED`

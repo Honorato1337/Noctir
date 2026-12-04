@@ -350,7 +350,6 @@ func start_run(as_practice: bool = false, initial_room: int = 0, mode: String = 
 	run_active = not as_training
 	if not as_training: run_rewards.begin()
 	start_room()
-	if not as_training: $CutscenePlayer.embarked(self)
 	if developer_unlocked: loot.coins = developer_session.BALANCE
 
 func start_training(args: Array = []) -> void:
@@ -2000,7 +1999,6 @@ func start_transfer() -> bool:
 	show_screen("travel")
 	panel.game = self
 	$GameAudio.play_transport(travel_kind)
-	$CutscenePlayer.transferring(self)
 	return true
 
 func extraction_vehicle() -> String:
@@ -2037,7 +2035,6 @@ func finish_arena() -> void:
 	message_time = 0
 	play_sfx("stage_clear")
 	$GameAudio.sync_state()
-	$CutscenePlayer.arena_cleared(self)
 
 func board_after_clear(automatic: bool = false) -> bool:
 	if state != "cleared": return false
