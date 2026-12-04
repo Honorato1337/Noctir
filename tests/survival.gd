@@ -59,7 +59,7 @@ func run() -> void:
 	game.restart_current_run()
 	check(game.survival.wave == 1 and game.run_chances_left == 3, "restart resets waves and chances")
 	game.start_run()
-	check(game.run_mode == "campaign" and game.arena.size == Vector2(1536,896), "campaign unchanged")
+	check(game.run_mode == "campaign" and game.arena.size.x >= 1920 and game.arena.size.y >= 1152, "expanded campaign arena loads cleanly")
 	game.queue_free()
 	await process_frame
 	quit(failures)

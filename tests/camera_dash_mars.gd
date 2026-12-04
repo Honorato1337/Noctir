@@ -19,7 +19,7 @@ func run() -> void:
 	game.start_run()
 	game.set_physics_process(false)
 	game.player.set_physics_process(false)
-	check(game.arena.size == Vector2(1536, 896), "arena is larger than the 1152x720 viewport")
+	check(game.arena.size.x >= 1920 and game.arena.size.y >= 1152, "arena is substantially larger than the 1152x720 viewport")
 	var camera: Camera2D = game.get_node("Camera2D")
 	var hud = game.get_node("UI/HUD")
 	await process_frame

@@ -47,6 +47,15 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## CONCLUÍDO
 
+### `DESTRUCTIBLES-MAPS-TRAVEL` — Cenário Quebrável, Mapas Clássicos Maiores/Únicos, HUD sem Hover & Nova Transição
+- **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`
+- **Resumo do que foi feito:**
+  - **Cenário quebrável (`scripts/world/arena_destructibles.gd`, `arena_lighting.gd`, `arena_layout.gd`, `projectile.gd`, `player.gd`, `loot_system.gd`):** props sólidos de `TilesDecoracao` (caixas, cristais, obeliscos, pilares, braseiros, cogumelos, terminais e postes) agora sofrem dano de tiros, golpes corpo a corpo e bomba orbital, exibem rachaduras/flash, quebram em estilhaços e entulho permanente no piso, apagam halos de luz, liberam `decor_obstacles` e malha A*, e têm 20% de chance tática de soltar 1 moeda em combate (`0` linhas adicionadas em `scripts/core/game.gd`).
+  - **12 arenas clássicas ampliadas & 13 layouts únicos (`scripts/world/organic_arena.gd`, `arena_decor.gd`, `tools/wire_arena_tilemaps.gd`):** arenas planetárias ampliadas de `1536×896` para `1920×1152`–`2176×1280` (10 dimensões distintas + `alien_throne` `2048×1344`), silhuetas próprias por mapa, abismo temático por planeta (silos em Marte, nuvens/condutores em Júpiter, plataformas glaciais em Netuno, anéis/monolitos no Nexo), padrões de ruína próprios e validação de rota livre até o `Portal` e `SpawnGates`.
+  - **HUD limpa sem hover/tooltips (`scripts/ui/hud_visual.gd`, `hud.gd`):** desativada a abertura automática de `WeaponInspection` ao passar mouse/foco nas armas e limpos os `tooltip_text` dos botões e slots de combate.
+  - **Nova tela de transição (`tools/generate_travel_art.py`, `scripts/ui/travel_screen.gd`):** novos sprites pixel art `travel_rover.png` (`128×48`) e `travel_rocket.png` (`128×64`), cenários de parallax planetários com construções e props transparentes (sem recortes quadrados), farol do rover e globos planetários sombreados na viagem orbital.
+- **Validação:** `28/28` suítes ativas `godot --headless` aprovadas com `0` falhas (`verify_destructibles_maps_travel`, `smoke`, `shotgun`, `survival`, `pluto_survival`, `hud_visual`, `extraction_audio_fixes`, `planet_mechanics`, `neptune`, `difficulty`, etc.) e `gh-pages` atualizado ao vivo.
+
 ### `RELEASE-0.4.2` — Publicação Multi-Plataforma `v0.4.2` (Zero Cutscenes, Diários do Viajante & Som Web Corrigido)
 - **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`
 - **Resumo:** Versão elevada para `0.4.2` (`versionCode=25` no Android), geração dos 5 pacotes nativos (Windows, Linux, macOS, Android APK assinado v2/v3 e Web), atualização do `gh-pages`, publicação da Release `v0.4.2` no GitHub, e correção de áudio silencioso na Web (`default_bus_layout.tres` + índice explícito em `AudioServer.add_bus(AudioServer.bus_count)` evitando o ciclo fechado de barramentos do driver JS do Godot 4.7).

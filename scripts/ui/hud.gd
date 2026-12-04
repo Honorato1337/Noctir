@@ -33,7 +33,7 @@ func update_game(game: Node2D) -> void:
 	weapon_swap.visible = game.state == "playing" and is_instance_valid(game.player)
 	if is_instance_valid(game.player):
 		weapon_swap.text = "[%s] %s" % [game.controls.hint("switch_weapon"),game.player.Weapons.DATA[game.player.weapon_id].class]
-		weapon_swap.tooltip_text = "Trocar reserva / principal. " + game.player.Weapons.DATA[game.player.weapon_id].passive
+		weapon_swap.tooltip_text = ""
 	$SlotOne.position = Vector2(872,20)
 	$SlotTwo.position = Vector2(944,20)
 	$SlotThree.position = Vector2(944,100) if touch else Vector2(1016,20)
@@ -50,7 +50,7 @@ func update_game(game: Node2D) -> void:
 		get_node(pair[0] + "/Key").text = game.controls.hint(pair[1])
 	%Contract.visible = not game.smoke_mode and game.state == "playing"
 	%Contract.text = game.contracts.status_text(true)
-	%Contract.tooltip_text = game.contracts.details_text() if not game.contracts.kind.is_empty() else game.contracts.unavailable_text()
+	%Contract.tooltip_text = ""
 	visible = game.state in ["playing", "cleared", "exit", "paused", "shop", "ended"] and not (game.state == "paused" and game.paused_from == "station")
 	%Planet.text = game.planet().name + " %d/%d · %s" % [game.room + 1, game.total_rooms(), {"easy": "FÁC", "medium": "MÉD", "hard": "DIF"}[game.run_difficulty]]
 	%Timer.text = "TESTE" if game.practice_mode else "%02d:%02d" % [int(game.time_left) / 60, int(game.time_left) % 60]
@@ -125,7 +125,7 @@ func update_game(game: Node2D) -> void:
 		%BerserkStatus.text = "%ds" % ceili(game.player.berserk_time) if berserk_active else ("%ds" % ceili(game.berserk_cd) if game.run_mode == "endless" and berserk_wait else ("—" if berserk_wait else ""))
 		$BerserkCard/Key.text = game.controls.hint("berserk")
 		$BerserkCard/BerserkIcon.modulate = Color(1,1,1,0.35) if berserk_wait and not berserk_active else Color.WHITE
-		%BerserkCard.tooltip_text = "BERSERK / " + ("ATIVO" if berserk_active else ("Recarregando" if berserk_wait else "PRONTO"))
+		%BerserkCard.tooltip_text = ""
 		var remaining: float = maxf(0, game.player.dash_cd)
 		%DashStatus.text = "[%s] DASH PRONTO" % game.controls.hint("dash") if remaining <= 0 else "[%s] DASH %.1fs" % [game.controls.hint("dash"), remaining]
 		%DashStatus.modulate = Color("71e4c5") if remaining <= 0 else Color("b6c4d6")

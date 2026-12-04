@@ -22,29 +22,29 @@
 - **fabrication_panel.gd (scripts/station)** (8 connections) — `scripts/station/fabrication_panel.gd`
 - **station_robot_portrait.gd (scripts/station)** (8 connections) — `scripts/station/station_robot_portrait.gd`
 - **Robô ANDR-É (Oficina / Bancada — pendente reativar voz na Estação v3)** (7 connections) — `docs/LORE.md`
+- **hud_visual.gd (scripts/ui)** (6 connections) — `scripts/ui/hud_visual.gd`
 - **test:shotgun** (6 connections) — `tests/shotgun.gd`
 - **test:verify_traveler_diary** (6 connections) — `tests/verify_traveler_diary.gd`
 - **training_session.gd (scripts/combat)** (5 connections) — `scripts/combat/training_session.gd`
 - **traveler_diary.gd (scripts/narrative)** (5 connections) — `scripts/narrative/traveler_diary.gd`
 - **station_npc.gd (scripts/station)** (5 connections) — `scripts/station/station_npc.gd`
 - **station_v2_decor.gd (scripts/station)** (5 connections) — `scripts/station/station_v2_decor.gd`
-- **station_visuals.gd (scripts/station)** (5 connections) — `scripts/station/station_visuals.gd`
 - *... and 17 more nodes in this community*
 
 ## Relationships
 
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (23 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (18 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (16 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (15 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (17 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (14 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (10 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (9 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (7 shared connections)
 - [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (5 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (5 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (5 shared connections)
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (4 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (2 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (4 shared connections)
 - [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (2 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (1 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (1 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_TASK-006.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 178 (90%)
+- EXTRACTED: 179 (90%)
 - INFERRED: 19 (10%)
 - AMBIGUOUS: 0 (0%)
 

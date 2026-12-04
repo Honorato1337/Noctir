@@ -18,7 +18,12 @@ func _physics_process(delta: float) -> void:
 		return
 	life -= delta
 	position += velocity * delta
-	if life <= 0 or not game.arena.has_point(position) or game.blocked(position, radius):
+	var hit_wall: bool = game.blocked(position, radius)
+	if life <= 0 or not game.arena.has_point(position) or hit_wall:
+		if hit_wall:
+			var arena_node := game.get_node_or_null("Arena")
+			if is_instance_valid(arena_node) and arena_node.has_method("damage_prop_at"):
+				arena_node.damage_prop_at(position, radius + 4.0, damage, hostile)
 		game.fx.sparks(position, Color("78dfff") if frost else (Color("ff707d") if hostile else Color("ffe5a0")), 3, 65)
 		queue_free()
 		return

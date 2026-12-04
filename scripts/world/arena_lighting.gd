@@ -170,6 +170,17 @@ func setup_station(target_game: Node2D, _station_node: Node2D) -> void:
 	_sync_visibility()
 
 
+func extinguish_at(world_pos: Vector2, radius: float = 30.0) -> void:
+	var r_sq := radius * radius
+	for child in get_children():
+		if not (child is Sprite2D):
+			continue
+		if child == player_halo or child == portal_halo or child == boss_halo:
+			continue
+		if (child.position - world_pos).length_squared() <= r_sq:
+			child.queue_free()
+
+
 func _sync_visibility() -> bool:
 	if not is_instance_valid(game):
 		return false

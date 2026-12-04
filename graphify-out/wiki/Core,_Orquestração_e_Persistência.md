@@ -28,12 +28,13 @@
 
 ## Relationships
 
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (15 shared connections)
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (12 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (10 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (9 shared connections)
 - [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (8 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (4 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (2 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (5 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (3 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (3 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (2 shared connections)
 - [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (1 shared connections)
 

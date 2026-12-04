@@ -27,16 +27,15 @@
 ## Relationships
 
 - [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (12 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (6 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (7 shared connections)
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (5 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (5 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (5 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (5 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (4 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (3 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (3 shared connections)
-- [Planetas, Arenas e Terrenos (docs/COMBATE_E_LOJA.md)](Planetas,_Arenas_e_Terrenos_docs-COMBATE_E_LOJA.md.md) (3 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (2 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (2 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (4 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (3 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (3 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (1 shared connections)
 
 ## Source Files
 

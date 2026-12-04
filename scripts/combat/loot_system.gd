@@ -133,6 +133,9 @@ func detonate_bomb() -> void:
 	for index in mini(BOMB_TARGET_CAP,targets.size()):
 		var target: Dictionary = targets[index]
 		target.enemy.hurt(BOMB_BASE_DAMAGE * game.player.shot_damage() * bomb_factor(target.distance))
+	var arena_node := game.get_node_or_null("Arena")
+	if is_instance_valid(arena_node) and arena_node.has_method("damage_props_in_radius"):
+		arena_node.damage_props_in_radius(origin, BOMB_RADIUS, BOMB_BASE_DAMAGE * 2.0)
 	for bullet in game.bullets.get_children():
 		if bullet.hostile and not bullet.is_queued_for_deletion() and origin.distance_to(bullet.position) <= BOMB_RADIUS:
 			bullet.queue_free()

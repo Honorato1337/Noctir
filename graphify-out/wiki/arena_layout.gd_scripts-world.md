@@ -1,6 +1,6 @@
 # arena_layout.gd (scripts/world)
 
-> God node · 24 connections · `scripts/world/arena_layout.gd`
+> God node · 25 connections · `scripts/world/arena_layout.gd`
 
 **Community:** [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md)
 
@@ -39,6 +39,7 @@
 ### preloads
 - arena_lighting.gd (scripts/world) `EXTRACTED`
 - organic_arena.gd (scripts/world) `EXTRACTED`
+- arena_destructibles.gd (scripts/world) `EXTRACTED`
 
 ---
 

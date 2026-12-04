@@ -399,6 +399,9 @@ func melee_attack(origin: Vector2, direction: Vector2, is_echo: bool, amount: fl
 		if offset.length() <= 100+enemy.radius and (offset.length() < 20 or direction.dot(offset.normalized()) > 0.3):
 			enemy.hurt(amount)
 			hit = true
+	var arena_node := game.get_node_or_null("Arena")
+	if is_instance_valid(arena_node) and arena_node.has_method("damage_props_in_arc"):
+		arena_node.damage_props_in_arc(origin, direction, 108.0, amount)
 	if not is_echo:
 		swing_time = 0.18
 		if hit:

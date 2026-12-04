@@ -56,7 +56,7 @@ func _ready() -> void:
 	info_button = Button.new()
 	info_button.name = "RunDetailsButton"
 	info_button.text = "i"
-	info_button.tooltip_text = "Informações da tentativa e comandos"
+	info_button.tooltip_text = ""
 	info_button.add_theme_font_size_override("font_size",24)
 	info_button.add_theme_stylebox_override("normal",panel_style())
 	info_button.gui_input.connect(mark_ui_input)
@@ -78,13 +78,9 @@ func _ready() -> void:
 	for index in 2:
 		var button := Button.new()
 		button.name = "WeaponReserve" if index == 0 else "WeaponPrimary"
-		button.tooltip_text = "Reserva" if index == 0 else "Principal"
+		button.tooltip_text = ""
 		button.add_theme_stylebox_override("normal",panel_style())
 		button.gui_input.connect(mark_ui_input)
-		button.mouse_entered.connect(show_weapon.bind(index))
-		button.focus_entered.connect(show_weapon.bind(index))
-		button.mouse_exited.connect(hide_weapon_if_unused)
-		button.focus_exited.connect(hide_weapon_if_unused)
 		button.pressed.connect(select_weapon.bind(index))
 		add_child(button)
 		var image := PixelPreview.new()
@@ -162,7 +158,7 @@ func blocks_action(action: String) -> bool:
 func select_weapon(index: int) -> void:
 	if not is_instance_valid(game) or game.state != "playing" or weapon_keys[index].is_empty(): return
 	if game.player.weapon_id != weapon_keys[index]: game.player.switch_weapon()
-	show_weapon(index)
+	weapon_panel.hide()
 	release_pointer_focus()
 
 func release_pointer_focus() -> void:
@@ -218,9 +214,7 @@ func update_game(current_game: Node2D) -> void:
 	for pair: Array in [["SlotOne",0],["SlotTwo",1],["SlotThree",2]]:
 		var slot: Control = hud.get_node(pair[0])
 		slot.position = Vector2(view.x-232+int(pair[1])*72,view.y-88)-margin
-		var kind: String = game.deployables.inventory if int(pair[1]) == 2 else game.loot.slots[int(pair[1])]
-		slot.tooltip_text = "Equipamento de chão" if int(pair[1]) == 2 else "Consumível"
-		if not kind.is_empty(): slot.tooltip_text += " / "+game.loot.ITEMS[kind].name
+		slot.tooltip_text = ""
 		var tint := ORANGE if int(pair[1]) == 2 else BLUE
 		if slot.accent != tint:
 			slot.accent = tint
@@ -240,7 +234,7 @@ func update_game(current_game: Node2D) -> void:
 	hud.get_node("DashCard/DashCooldown").position = Vector2(10,36)
 	hud.get_node("DashCard/DashCooldown").size = Vector2(156,4)
 	info_button.position = Vector2(view.x-68,22)
-	info_button.tooltip_text = "[%s] Informações e inspeção / Enter confirma" % game.controls.hint("inspect")
+	info_button.tooltip_text = ""
 	info_button.size = Vector2(44,44)
 	info_panel.position = Vector2(view.x-352,80)
 	info_panel.size = Vector2(328,0)
@@ -281,7 +275,7 @@ func update_game(current_game: Node2D) -> void:
 		if button.get_theme_stylebox("hover") != hover: button.add_theme_stylebox_override("hover",hover)
 		var focus := panel_style(Color("78fae6"))
 		if button.get_theme_stylebox("focus") != focus: button.add_theme_stylebox_override("focus",focus)
-		button.tooltip_text = ("Reserva" if index == 0 else "Principal")+" / "+(Weapons.DATA[weapon_keys[index]].class if not weapon_keys[index].is_empty() else "Vazia")
+		button.tooltip_text = ""
 		weapon_images[index].position = Vector2(8,7)
 		weapon_images[index].size = Vector2(92,48)
 		if not weapon_keys[index].is_empty():

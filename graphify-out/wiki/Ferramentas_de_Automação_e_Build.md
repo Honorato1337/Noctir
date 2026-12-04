@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **Domínio: tools/ (Automação, Captura & Exportação)** (40 connections) — `tools/export_game.py`
+- **Domínio: tools/ (Automação, Captura & Exportação)** (41 connections) — `tools/export_game.py`
 - **tool:capture_item_shop.gd** (2 connections) — `tools/capture_item_shop.gd`
 - **tool:capture_neptune_super.gd** (2 connections) — `tools/capture_neptune_super.gd`
 - **tool:capture_station_v3.gd** (2 connections) — `tools/capture_station_v3.gd`
@@ -31,9 +31,10 @@
 
 ## Relationships
 
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (10 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (9 shared connections)
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (4 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (2 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (2 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_TASK-006.md) (2 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (2 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (1 shared connections)
 - [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (1 shared connections)
@@ -64,7 +65,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
+- EXTRACTED: 45 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

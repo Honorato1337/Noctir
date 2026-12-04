@@ -21,30 +21,27 @@ const SCENE_TILESETS := {
 	"res://scenes/world/alien_throne.tscn": "nexo",
 }
 
+const ARENA_SPECS := {
+	"res://scenes/world/arena.tscn": {"size": Vector2(1920, 1152), "pattern": "plaza", "props": [Vector2i(0, 2), Vector2i(0, 3), Vector2i(4, 3), Vector2i(3, 1), Vector2i(2, 3), Vector2i(0, 1)], "target_props": 42},
+	"res://scenes/world/mars_hangars.tscn": {"size": Vector2(2048, 1152), "pattern": "hangar_lanes", "props": [Vector2i(0, 2), Vector2i(1, 1), Vector2i(4, 1), Vector2i(0, 1), Vector2i(4, 2)], "target_props": 44},
+	"res://scenes/world/mars_quarry.tscn": {"size": Vector2(1984, 1216), "pattern": "quarry_steps", "props": [Vector2i(3, 1), Vector2i(0, 3), Vector2i(3, 2), Vector2i(0, 0), Vector2i(2, 0)], "target_props": 44},
+	"res://scenes/world/mars_reactor.tscn": {"size": Vector2(2112, 1216), "pattern": "reactor_ring", "props": [Vector2i(1, 1), Vector2i(3, 3), Vector2i(1, 3), Vector2i(3, 2), Vector2i(0, 3)], "target_props": 46},
+	"res://scenes/world/jupiter_docks.tscn": {"size": Vector2(2048, 1152), "pattern": "dock_cross", "props": [Vector2i(0, 2), Vector2i(1, 3), Vector2i(4, 1), Vector2i(0, 1), Vector2i(2, 1)], "target_props": 44},
+	"res://scenes/world/jupiter_eye.tscn": {"size": Vector2(1984, 1280), "pattern": "vortex_ring", "props": [Vector2i(3, 2), Vector2i(4, 1), Vector2i(1, 3), Vector2i(0, 3), Vector2i(1, 2)], "target_props": 46},
+	"res://scenes/world/jupiter_heart.tscn": {"size": Vector2(2048, 1216), "pattern": "diamond_core", "props": [Vector2i(2, 1), Vector2i(0, 3), Vector2i(3, 3), Vector2i(3, 2), Vector2i(0, 2)], "target_props": 46},
+	"res://scenes/world/jupiter_relays.tscn": {"size": Vector2(2176, 1152), "pattern": "relay_twin", "props": [Vector2i(1, 3), Vector2i(1, 1), Vector2i(4, 1), Vector2i(0, 2), Vector2i(3, 3)], "target_props": 46},
+	"res://scenes/world/neptune_frostfields.tscn": {"size": Vector2(1984, 1216), "pattern": "frost_islands", "props": [Vector2i(0, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(3, 2), Vector2i(4, 2)], "target_props": 44},
+	"res://scenes/world/neptune_outpost.tscn": {"size": Vector2(2048, 1152), "pattern": "outpost_courtyard", "props": [Vector2i(0, 2), Vector2i(1, 3), Vector2i(4, 3), Vector2i(4, 1), Vector2i(2, 2)], "target_props": 44},
+	"res://scenes/world/neptune_windways.tscn": {"size": Vector2(2176, 1216), "pattern": "wind_s_curve", "props": [Vector2i(3, 0), Vector2i(2, 1), Vector2i(3, 2), Vector2i(4, 1), Vector2i(2, 0)], "target_props": 46},
+	"res://scenes/world/neptune_storm_core.tscn": {"size": Vector2(2112, 1280), "pattern": "star_sanctuary", "props": [Vector2i(3, 2), Vector2i(2, 1), Vector2i(4, 1), Vector2i(3, 0), Vector2i(1, 3)], "target_props": 48},
+	"res://scenes/world/alien_throne.tscn": {"size": Vector2(2048, 1344), "pattern": "throne_nave", "props": [Vector2i(2, 1), Vector2i(3, 1), Vector2i(3, 2), Vector2i(0, 3), Vector2i(3, 3), Vector2i(4, 0)], "target_props": 48},
+}
+
 const PLANET_PROPS := {
-	"mars": [
-		Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), # cogumelos azuis/cobre
-		Vector2i(0, 1), Vector2i(1, 1), Vector2i(3, 1), # engrenagem, tubo vapor, pilar quebrado
-		Vector2i(0, 2), Vector2i(4, 2),                 # caixa suprimentos, laje rúnica
-		Vector2i(0, 3), Vector2i(2, 3), Vector2i(4, 3), # braseiro, capacete antigo, lanterna
-	],
-	"jupiter": [
-		Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(4, 1), # engrenagem, vapor, obelisco, poste
-		Vector2i(0, 2), Vector2i(1, 2), Vector2i(3, 2),                 # caixa, grade, cristal
-		Vector2i(0, 3), Vector2i(1, 3), Vector2i(3, 3),                 # braseiro, baliza, terminal
-	],
-	"neptune": [
-		Vector2i(0, 0), Vector2i(2, 0), Vector2i(3, 0), # cogumelos bioluminescentes e gigante
-		Vector2i(4, 1), Vector2i(2, 1),                 # poste lanterna, obelisco
-		Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), # musgo, cristais, laje
-		Vector2i(1, 3), Vector2i(4, 3),                 # baliza, lanterna de solo
-	],
-	"nexo": [
-		Vector2i(4, 0), Vector2i(3, 0),                 # cogumelo cristalino e gigante
-		Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), # obelisco, pilar quebrado, poste
-		Vector2i(3, 2), Vector2i(4, 2), Vector2i(1, 2), # cristal, laje rúnica, grade
-		Vector2i(0, 3), Vector2i(2, 3), Vector2i(3, 3), # braseiro, relíquia, terminal
-	],
+	"mars": [Vector2i(0, 2), Vector2i(0, 3), Vector2i(4, 3), Vector2i(3, 1), Vector2i(0, 1), Vector2i(1, 1)],
+	"jupiter": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(4, 1), Vector2i(0, 2), Vector2i(3, 2), Vector2i(1, 3), Vector2i(3, 3)],
+	"neptune": [Vector2i(0, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 1), Vector2i(2, 1), Vector2i(3, 2), Vector2i(1, 3), Vector2i(4, 3)],
+	"nexo": [Vector2i(4, 0), Vector2i(3, 0), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(3, 2), Vector2i(0, 3), Vector2i(3, 3)],
 }
 
 
@@ -65,10 +62,57 @@ func _ensure_node(root: Node, after_node: Node, node_name: String, ctor: Callabl
 	return created
 
 
+func _resize_arena_geometry(root: Node2D, target_size: Vector2) -> void:
+	var floor_node := root.get_node_or_null("Floor") as ColorRect
+	if not is_instance_valid(floor_node):
+		return
+	var cur := floor_node.get_rect()
+	if is_equal_approx(cur.size.x, target_size.x) and is_equal_approx(cur.size.y, target_size.y):
+		return
+	var origin := cur.position
+	var sx := target_size.x / maxf(1.0, cur.size.x)
+	var sy := target_size.y / maxf(1.0, cur.size.y)
+	floor_node.offset_right = origin.x + target_size.x
+	floor_node.offset_bottom = origin.y + target_size.y
+
+	var obs := root.get_node_or_null("Obstacles")
+	if is_instance_valid(obs):
+		for cover in obs.get_children():
+			if cover is Control:
+				var ctrl := cover as Control
+				var r: Rect2 = ctrl.get_rect()
+				ctrl.offset_left = roundf(origin.x + (r.position.x - origin.x) * sx)
+				ctrl.offset_top = roundf(origin.y + (r.position.y - origin.y) * sy)
+				ctrl.offset_right = roundf(origin.x + (r.end.x - origin.x) * sx)
+				ctrl.offset_bottom = roundf(origin.y + (r.end.y - origin.y) * sy)
+
+	for m_name: String in ["PlayerSpawn", "Portal", "BossSpawn"]:
+		var node := root.get_node_or_null(m_name) as Node2D
+		if is_instance_valid(node):
+			var pos := Vector2(origin.x + (node.position.x - origin.x) * sx, origin.y + (node.position.y - origin.y) * sy)
+			pos = pos.clamp(origin + Vector2(120, 120), origin + target_size - Vector2(120, 120))
+			node.position = pos.round()
+
+	for g_name: String in ["SpawnGates", "Hazards"]:
+		var grp := root.get_node_or_null(g_name)
+		if is_instance_valid(grp):
+			for child in grp.get_children():
+				if child is Node2D:
+					var pos := Vector2(origin.x + (child.position.x - origin.x) * sx, origin.y + (child.position.y - origin.y) * sy)
+					pos = pos.clamp(origin + Vector2(88, 88), origin + target_size - Vector2(88, 88))
+					child.position = pos.round()
+
+	var border := root.get_node_or_null("Border") as Line2D
+	if is_instance_valid(border):
+		var br: Rect2 = floor_node.get_rect()
+		border.points = PackedVector2Array([br.position, Vector2(br.end.x, br.position.y), br.end, Vector2(br.position.x, br.end.y), br.position])
+
+
 func _cell_safe_for_decor(arena_root: Node2D, world_pos: Vector2) -> bool:
 	for marker_name: String in ["PlayerSpawn", "Portal", "BossSpawn"]:
 		var node := arena_root.get_node_or_null(marker_name) as Node2D
-		if is_instance_valid(node) and node.position.distance_to(world_pos) < 88.0:
+		var min_dist := 196.0 if marker_name in ["PlayerSpawn", "Portal"] else 96.0
+		if is_instance_valid(node) and node.position.distance_to(world_pos) < min_dist:
 			return false
 	for group_name: String in ["SpawnGates", "Hazards"]:
 		var grp := arena_root.get_node_or_null(group_name)
@@ -79,9 +123,8 @@ func _cell_safe_for_decor(arena_root: Node2D, world_pos: Vector2) -> bool:
 	var obstacles := arena_root.get_node_or_null("Obstacles")
 	if is_instance_valid(obstacles):
 		for cover in obstacles.get_children():
-			if cover is Control:
-				if cover.get_rect().grow(36.0).has_point(world_pos):
-					return false
+			if cover is Control and cover.get_rect().grow(96.0).has_point(world_pos):
+				return false
 	return true
 
 
@@ -112,10 +155,65 @@ func _add_corridor_cells(cells_set: Dictionary, shape: Dictionary, from_pos: Vec
 					cells_set[cell] = true
 
 
-func _populate_organic_arena(root: Node2D, planet: String, logic: TileMapLayer, dual: TileMapLayer, terreno: TileMapLayer, decor: TileMapLayer) -> void:
+func _paint_pattern_ruins(ruin_set: Dictionary, shape: Dictionary, bounds: Rect2, pattern: String) -> void:
+	var center := bounds.get_center()
+	var qx := bounds.size.x * 0.24
+	var qy := bounds.size.y * 0.24
+	match pattern:
+		"hangar_lanes":
+			_add_corridor_cells(ruin_set, shape, Vector2(bounds.position.x + 140, center.y - qy), Vector2(bounds.end.x - 140, center.y - qy), 1)
+			_add_corridor_cells(ruin_set, shape, Vector2(bounds.position.x + 140, center.y + qy), Vector2(bounds.end.x - 140, center.y + qy), 1)
+			_add_plaza_cells(ruin_set, shape, center, 4, 3)
+		"quarry_steps":
+			for i in range(-2, 3):
+				_add_plaza_cells(ruin_set, shape, center + Vector2(float(i) * qx * 0.55, float((i % 2) * 2 - 1) * qy * 0.45), 3, 2)
+		"reactor_ring":
+			_add_plaza_cells(ruin_set, shape, center, 4, 4)
+			for i in 6:
+				var a := float(i) * TAU / 6.0
+				_add_plaza_cells(ruin_set, shape, center + Vector2(cos(a) * qx * 1.1, sin(a) * qy * 1.0), 2, 2)
+		"dock_cross":
+			_add_corridor_cells(ruin_set, shape, Vector2(center.x, bounds.position.y + 120), Vector2(center.x, bounds.end.y - 120), 2)
+			_add_corridor_cells(ruin_set, shape, Vector2(bounds.position.x + 140, center.y), Vector2(bounds.end.x - 140, center.y), 2)
+		"vortex_ring":
+			for i in 10:
+				var a := float(i) * TAU / 10.0
+				_add_plaza_cells(ruin_set, shape, center + Vector2(cos(a) * qx * 1.15, sin(a) * qy * 1.05), 2, 2)
+		"diamond_core":
+			_add_plaza_cells(ruin_set, shape, center, 4, 3)
+			_add_corridor_cells(ruin_set, shape, center + Vector2(-qx, 0), center + Vector2(0, -qy), 1)
+			_add_corridor_cells(ruin_set, shape, center + Vector2(0, -qy), center + Vector2(qx, 0), 1)
+			_add_corridor_cells(ruin_set, shape, center + Vector2(qx, 0), center + Vector2(0, qy), 1)
+			_add_corridor_cells(ruin_set, shape, center + Vector2(0, qy), center + Vector2(-qx, 0), 1)
+		"relay_twin":
+			_add_plaza_cells(ruin_set, shape, center + Vector2(-qx * 0.95, 0), 4, 3)
+			_add_plaza_cells(ruin_set, shape, center + Vector2(qx * 0.95, 0), 4, 3)
+			_add_corridor_cells(ruin_set, shape, center + Vector2(-qx * 0.95, 0), center + Vector2(qx * 0.95, 0), 2)
+		"frost_islands":
+			for off: Vector2 in [Vector2(-qx, -qy * 0.7), Vector2(qx, -qy * 0.7), Vector2(-qx, qy * 0.7), Vector2(qx, qy * 0.7), Vector2.ZERO]:
+				_add_plaza_cells(ruin_set, shape, center + off, 3, 2)
+		"outpost_courtyard":
+			_add_plaza_cells(ruin_set, shape, center, 5, 4)
+		"wind_s_curve":
+			_add_corridor_cells(ruin_set, shape, center + Vector2(-qx * 1.2, -qy * 0.6), center, 2)
+			_add_corridor_cells(ruin_set, shape, center, center + Vector2(qx * 1.2, qy * 0.6), 2)
+		"star_sanctuary":
+			_add_plaza_cells(ruin_set, shape, center, 4, 4)
+			for i in 6:
+				var a := float(i) * TAU / 6.0
+				_add_corridor_cells(ruin_set, shape, center, center + Vector2(cos(a) * qx * 1.2, sin(a) * qy * 1.1), 1)
+		"throne_nave":
+			_add_corridor_cells(ruin_set, shape, Vector2(bounds.position.x + 160, center.y), Vector2(bounds.end.x - 160, center.y), 2)
+			_add_plaza_cells(ruin_set, shape, center, 4, 4)
+		_:
+			_add_plaza_cells(ruin_set, shape, center, 4, 3)
+
+
+func _populate_organic_arena(root: Node2D, path: String, planet: String, logic: TileMapLayer, dual: TileMapLayer, terreno: TileMapLayer, decor: TileMapLayer) -> void:
 	var floor_node := root.get_node_or_null("Floor") as ColorRect
 	if not is_instance_valid(floor_node):
 		return
+	var spec: Dictionary = ARENA_SPECS.get(path, {})
 	var floor_rect: Rect2 = floor_node.get_rect()
 	root.set("organic_perimeter", true)
 	var shape := OrganicArena.build_shape(root, floor_rect)
@@ -129,7 +227,6 @@ func _populate_organic_arena(root: Node2D, planet: String, logic: TileMapLayer, 
 	var c1 := Vector2i((floor_rect.end / 32.0).ceil())
 	var center := floor_rect.get_center()
 
-	# 1. Preenche MapaLogico apenas dentro da circunferencia organica suave
 	var inside_cells: Array[Vector2i] = []
 	for cy in range(c0.y, c1.y + 1):
 		for cx in range(c0.x, c1.x + 1):
@@ -140,9 +237,8 @@ func _populate_organic_arena(root: Node2D, planet: String, logic: TileMapLayer, 
 				inside_cells.append(cell)
 	dual.rebuild_from_logic()
 
-	# 2. Pinta ruinas / calçamento antigo com Terrains nativo do Godot 4
 	var ruin_set := {}
-	_add_plaza_cells(ruin_set, shape, center, 3, 2)
+	_paint_pattern_ruins(ruin_set, shape, floor_rect, str(spec.get("pattern", "plaza")))
 	var pspawn := root.get_node_or_null("PlayerSpawn") as Node2D
 	var portal := root.get_node_or_null("Portal") as Node2D
 	if is_instance_valid(pspawn):
@@ -152,7 +248,6 @@ func _populate_organic_arena(root: Node2D, planet: String, logic: TileMapLayer, 
 		_add_plaza_cells(ruin_set, shape, portal.position, 2, 2)
 		_add_corridor_cells(ruin_set, shape, center, portal.position, 1)
 
-	# 2b. Pequenas ilhas de lajes antigas proximas aos cantos/obstaculos
 	var obs := root.get_node_or_null("Obstacles")
 	if is_instance_valid(obs):
 		for cover in obs.get_children():
@@ -165,9 +260,9 @@ func _populate_organic_arena(root: Node2D, planet: String, logic: TileMapLayer, 
 	if not ruin_cells.is_empty():
 		terreno.set_cells_terrain_connect(ruin_cells, 0, 0, false)
 
-	# 3. Decoracao organica Gungeon ao longo da borda interna e ruinas
-	var props: Array = PLANET_PROPS.get(planet, PLANET_PROPS["mars"])
-	var seed_val := hash(str(root.scene_file_path) + planet)
+	var props: Array = spec.get("props", PLANET_PROPS.get(planet, PLANET_PROPS["mars"]))
+	var target_props := int(spec.get("target_props", 42))
+	var seed_val := hash(str(root.scene_file_path) + planet + str(spec.get("pattern", "")))
 	var placed := 0
 	var last_decor_positions: Array[Vector2] = []
 	for cell: Vector2i in inside_cells:
@@ -176,17 +271,19 @@ func _populate_organic_arena(root: Node2D, planet: String, logic: TileMapLayer, 
 		var max_r := OrganicArena.radius_at(shape, rel.angle())
 		var dist := rel.length()
 		var rim_dist := max_r - dist
-		# Foca decoracoes perto da margem natural (40..135 px da borda)
-		if rim_dist < 42.0 or rim_dist > 142.0:
+		# Mistura props destrutíveis na borda interna e flancos superiores/inferiores (corredor central sempre livre)
+		var in_rim := rim_dist >= 44.0 and rim_dist <= 165.0
+		var in_mid := rim_dist > 165.0 and absf(wp.y - center.y) > 180.0 and ((cell.x + cell.y) % 3 == 0)
+		if not (in_rim or in_mid):
 			continue
 		var h: int = absi(hash(Vector2i(cell.x * 73856093 + seed_val, cell.y * 19349663))) % 100
-		if h > 16:
+		if h > (18 if in_rim else 9):
 			continue
 		if not _cell_safe_for_decor(root, wp):
 			continue
 		var too_close := false
 		for prev: Vector2 in last_decor_positions:
-			if prev.distance_to(wp) < 88.0:
+			if prev.distance_to(wp) < 92.0:
 				too_close = true
 				break
 		if too_close:
@@ -195,7 +292,7 @@ func _populate_organic_arena(root: Node2D, planet: String, logic: TileMapLayer, 
 		decor.set_cell(cell, 1, prop)
 		last_decor_positions.append(wp)
 		placed += 1
-		if placed >= 34:
+		if placed >= target_props:
 			break
 
 
@@ -225,15 +322,12 @@ func _populate_mars_experimental(terreno: TileMapLayer, decor: TileMapLayer) -> 
 		[Vector2i(54, 176), Vector2i(1, 1)],
 		[Vector2i(47, 181), Vector2i(0, 3)],
 		[Vector2i(52, 181), Vector2i(0, 3)],
-		# Bifurcacao 1
 		[Vector2i(36, 141), Vector2i(1, 3)],
 		[Vector2i(35, 145), Vector2i(3, 0)],
 		[Vector2i(33, 142), Vector2i(4, 2)],
-		# Bifurcacao 2
 		[Vector2i(63, 98), Vector2i(1, 3)],
 		[Vector2i(64, 102), Vector2i(0, 1)],
 		[Vector2i(65, 99), Vector2i(1, 0)],
-		# Bifurcacao 3
 		[Vector2i(36, 55), Vector2i(4, 1)],
 		[Vector2i(35, 59), Vector2i(3, 2)],
 		[Vector2i(34, 57), Vector2i(3, 1)],
@@ -251,6 +345,8 @@ func run() -> void:
 		var ts := load("res://assets/environment/planet_tiles/%s_tileset.tres" % planet) as TileSet
 		var packed := load(path) as PackedScene
 		var root := packed.instantiate() as Node2D
+		if ARENA_SPECS.has(path):
+			_resize_arena_geometry(root, ARENA_SPECS[path].size)
 		var anchor: Node = root.get_node_or_null("FloorDetails")
 		if anchor == null:
 			anchor = root.get_node_or_null("Floor")
@@ -277,7 +373,6 @@ func run() -> void:
 		var props := _ensure_node(root, decor, "PropsManuais", func(): return Node2D.new()) as Node2D
 		props.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
-		# Garante ordem consistente de renderizacao (de baixo para cima)
 		var base_idx: int = anchor.get_index()
 		root.move_child(logic, base_idx + 1)
 		root.move_child(dual, base_idx + 2)
@@ -289,7 +384,7 @@ func run() -> void:
 			root.set("organic_perimeter", false)
 			_populate_mars_experimental(terreno, decor)
 		else:
-			_populate_organic_arena(root, planet, logic, dual, terreno, decor)
+			_populate_organic_arena(root, path, planet, logic, dual, terreno, decor)
 
 		var out_packed := PackedScene.new()
 		out_packed.pack(root)
@@ -298,7 +393,9 @@ func run() -> void:
 			push_error("Failed saving %s: %d" % [path, err])
 			quit(1)
 			return
-		var msg := "WIRED + TERRENO + ORGANICO: %s (dual=%d terreno=%d decor=%d)" % [path, dual.get_used_cells().size(), terreno.get_used_cells().size(), decor.get_used_cells().size()]
+		var floor_node := root.get_node_or_null("Floor") as ColorRect
+		var fsize := floor_node.get_rect().size if is_instance_valid(floor_node) else Vector2.ZERO
+		var msg := "WIRED + ORGANICO: %s (%.0fx%.0f dual=%d terreno=%d decor=%d)" % [path, fsize.x, fsize.y, dual.get_used_cells().size(), terreno.get_used_cells().size(), decor.get_used_cells().size()]
 		root.queue_free()
 		print(msg)
 

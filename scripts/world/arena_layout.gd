@@ -35,7 +35,14 @@ func apply_to(game: Node2D) -> void:
 		cover.color = Color.TRANSPARENT
 		cover.queue_redraw()
 	var primary_obstacles: Array[Rect2] = game.obstacles.duplicate()
+	var destructible_specs: Array[Dictionary] = []
 	var decor := get_node_or_null("TilesDecoracao") as TileMapLayer
+	var prev_dest := get_node_or_null("Destructibles")
+	if is_instance_valid(prev_dest):
+		if prev_dest.has_method("restore_erased"):
+			prev_dest.restore_erased()
+		remove_child(prev_dest)
+		prev_dest.queue_free()
 	if is_instance_valid(decor):
 		var guard_points: Array[Vector2] = []
 		for m_name: String in ["PlayerSpawn", "Portal", "BossSpawn"]:
@@ -69,6 +76,7 @@ func apply_to(game: Node2D) -> void:
 						break
 			if safe:
 				decor_obstacles.append(rect)
+				destructible_specs.append({"cell": cell, "atlas": decor.get_cell_atlas_coords(cell), "pos": center, "rect": rect})
 	game.hazards.clear()
 	if game.planet().kind == game.Planets.NEPTUNE.kind:
 		for marker in $Hazards.get_children():
@@ -93,6 +101,23 @@ func apply_to(game: Node2D) -> void:
 	lighting.name = "ArenaLighting"
 	add_child(lighting)
 	lighting.setup(game, self, sector_index)
+	if not destructible_specs.is_empty():
+		var dest := preload("res://scripts/world/arena_destructibles.gd").new()
+		dest.name = "Destructibles"
+		add_child(dest)
+		dest.setup(game, self, decor, destructible_specs)
+
+func damage_prop_at(point: Vector2, radius: float, amount: float, hostile: bool = false) -> bool:
+	var dest := get_node_or_null("Destructibles")
+	return is_instance_valid(dest) and dest.damage_at(point, radius, amount, hostile)
+
+func damage_props_in_arc(origin: Vector2, direction: Vector2, max_range: float, amount: float) -> int:
+	var dest := get_node_or_null("Destructibles")
+	return dest.damage_in_arc(origin, direction, max_range, amount) if is_instance_valid(dest) else 0
+
+func damage_props_in_radius(origin: Vector2, radius: float, amount: float) -> int:
+	var dest := get_node_or_null("Destructibles")
+	return dest.damage_in_radius(origin, radius, amount) if is_instance_valid(dest) else 0
 
 func perimeter_blocked(point: Vector2, radius: float) -> bool:
 	if not organic_perimeter or organic_shape.is_empty():
@@ -109,13 +134,18 @@ func spawn_gates() -> Array[Vector2]:
 		if organic_perimeter and not organic_shape.is_empty():
 			pos = OrganicArena.clamp_inside(organic_shape, pos, margin)
 			if boss_navigation.region.size != Vector2i.ZERO:
-				for _step in 12:
-					var decor_hit := false
+				for _step in 14:
+					var obs_hit := false
 					for d_obs: Rect2 in decor_obstacles:
 						if d_obs.grow(18.0).has_point(pos):
-							decor_hit = true
+							obs_hit = true
 							break
-					if not decor_hit and not perimeter_blocked(pos, 16.0) and not route(origin, pos, 46.0).is_empty() and not route(origin, pos, 14.0).is_empty():
+					if not obs_hit:
+						for cover in $Obstacles.get_children():
+							if cover is Control and (cover as Control).get_global_rect().grow(20.0).has_point(pos):
+								obs_hit = true
+								break
+					if not obs_hit and not perimeter_blocked(pos, 16.0) and not route(origin, pos, 46.0).is_empty() and not route(origin, pos, 14.0).is_empty():
 						break
 					pos = pos.move_toward(origin, 48.0)
 		result.append(pos)
