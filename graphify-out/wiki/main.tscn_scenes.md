@@ -1,6 +1,6 @@
 # main.tscn (scenes)
 
-> God node · 104 connections · `scenes/main.tscn`
+> God node · 105 connections · `scenes/main.tscn`
 
 **Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
@@ -10,9 +10,9 @@
 - [game.gd (scripts/core)](game.gd_scripts-core.md) `EXTRACTED`
 - loot_system.gd (scripts/combat) `EXTRACTED`
 - combat_fx.gd (scripts/combat) `EXTRACTED`
-- arena_weather.gd (scripts/world) `EXTRACTED`
 - planet_encounters.gd (scripts/world) `EXTRACTED`
 - extraction_rover.gd (scripts/expedition) `EXTRACTED`
+- arena_weather.gd (scripts/world) `EXTRACTED`
 - deployables.gd (scripts/combat) `EXTRACTED`
 - game_audio.gd (scripts/core) `EXTRACTED`
 - run_contracts.gd (scripts/core) `EXTRACTED`
@@ -20,13 +20,14 @@
 ### documents
 - docs/HANDOFF_AGENTES.md `EXTRACTED`
 - AGENTS.md `EXTRACTED`
+- docs/ANALISE_COMPLETA_INCUBACAO.md `EXTRACTED`
 - docs/EDITAR_NO_GODOT.md `EXTRACTED`
 - docs/ARENAS.md `EXTRACTED`
 - docs/GUIA_DA_JAM.md `EXTRACTED`
 
 ### instantiates_scene
-- hud.tscn (scenes/ui) `EXTRACTED`
 - main_menu.tscn (scenes/ui) `EXTRACTED`
+- hud.tscn (scenes/ui) `EXTRACTED`
 - cutscene_player.tscn (scenes/ui) `EXTRACTED`
 - arena.tscn (scenes/world) `EXTRACTED`
 
@@ -47,13 +48,18 @@
 - project.godot `EXTRACTED`
 
 ### tests_target
+- test:cutscenes `EXTRACTED`
 - test:smoke `EXTRACTED`
 - test:station_expansion `EXTRACTED`
-- test:cutscenes `EXTRACTED`
+- test:open_expedition `EXTRACTED`
 - test:performance_budget `EXTRACTED`
-- test:economy `EXTRACTED`
-- test:progression `EXTRACTED`
+- test:platform_controls `EXTRACTED`
 - test:shotgun `EXTRACTED`
+- test:economy `EXTRACTED`
+- test:jupiter_boss_art `EXTRACTED`
+- test:loop_director `EXTRACTED`
+- test:neptune `EXTRACTED`
+- test:progression `EXTRACTED`
 - test:spacecoin_prestige `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
 - test:density `EXTRACTED`
@@ -62,11 +68,6 @@
 - test:station `EXTRACTED`
 - test:visual_refresh `EXTRACTED`
 - test:abilities_chances `EXTRACTED`
-- test:enemy_art `EXTRACTED`
-- test:extraction_vfx `EXTRACTED`
-- test:interface_settings `EXTRACTED`
-- test:jupiter_boss_art `EXTRACTED`
-- test:menu_preview `EXTRACTED`
 - *…and 54 more `tests_target` connection(s) not listed (lowest-degree first to go)*
 
 ---

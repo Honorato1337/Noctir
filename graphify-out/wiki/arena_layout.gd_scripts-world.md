@@ -16,12 +16,12 @@
 - mars_hangars.tscn (scenes/world) `EXTRACTED`
 - mars_quarry.tscn (scenes/world) `EXTRACTED`
 - mars_reactor.tscn (scenes/world) `EXTRACTED`
+- endless_arena.tscn (scenes/world) `EXTRACTED`
 - neptune_frostfields.tscn (scenes/world) `EXTRACTED`
 - neptune_outpost.tscn (scenes/world) `EXTRACTED`
 - neptune_storm_core.tscn (scenes/world) `EXTRACTED`
 - neptune_windways.tscn (scenes/world) `EXTRACTED`
 - pluto_survival.tscn (scenes/world) `EXTRACTED`
-- endless_arena.tscn (scenes/world) `EXTRACTED`
 
 ### belongs_to_domain
 - Domínio: scripts/world (Planetas, Arenas & Clima) `EXTRACTED`

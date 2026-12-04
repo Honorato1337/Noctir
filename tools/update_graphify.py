@@ -2,8 +2,9 @@
 """Construtor determinístico do grafo de conhecimento (Graphify) para One More Orbit.
 
 Mapeia scripts GDScript (.gd), cenas Godot (.tscn), recursos (.tres / project.godot),
-suítes de teste (tests/*.gd), ferramentas (tools/*), documentação ativa (docs/*.md)
-e conceitos canônicos da arquitetura/lore em `graphify-out/`:
+suítes de teste (tests/*.gd), ferramentas (tools/*), documentação ativa (docs/*.md),
+entidades de gameplay/lore (planetas, bosses, armas, cutscenes, robôs da estação)
+e o plano de entrega/riscos da incubação (TASK-003..TASK-006 até 17/12/2026) em `graphify-out/`:
   - graphify-out/graph.json       (consultável via `graphify query`, `explain`, `path`)
   - graphify-out/GRAPH_REPORT.md  (relatório arquitetural com god nodes e comunidades)
   - graphify-out/graph.html       (visualização interativa no navegador)
@@ -78,6 +79,10 @@ ATTR_RE = re.compile(r'(\w+)="([^"]*)"')
 MD_PATH_RE = re.compile(
     r'(?:res://|`|\()((?:scripts|scenes|tests|tools|docs)/[A-Za-z0-9_./-]+\.(?:gd|gdshader|tscn|tres|md|py|ps1))'
 )
+CS_ENTRY_RE = re.compile(
+    r'"(cs0[1-9])"\s*:\s*\{[^}]*?"title"\s*:\s*"([^"]+)"[^}]*?"act"\s*:\s*"([^"]+)"[^}]*?"planet"\s*:\s*"([^"]+)"',
+    re.DOTALL,
+)
 
 
 def node_id_for_path(rel_path: str) -> str:
@@ -147,9 +152,16 @@ def collect_project_graph() -> dict:
             edge["_origin"] = "semantic"
         edges.append(edge)
 
+    def link_paths(src_id: str, targets: list[str], relation: str, source_file: str, confidence: str = "INFERRED") -> None:
+        for t in targets:
+            tid = path_to_id.get(t, t)
+            if tid in nodes:
+                add_edge(src_id, tid, relation, source_file, confidence, None)
+
     # 1. Register project files
     code_globs = [
         "project.godot",
+        "export_presets.cfg",
         "ui_theme.tres",
         "scripts/**/*.gd",
         "scripts/**/*.gdshader",
@@ -181,7 +193,7 @@ def collect_project_graph() -> dict:
             path_to_id[rel] = nid
             add_node(nid, rel, "document", rel, None)
 
-    # 2. Structural Domain Hubs (prevents isolated files and mirrors folder taxonomy)
+    # 2. Structural Domain Hubs
     domain_hubs = {
         "scripts/core": ("domain_scripts_core", "Domínio: scripts/core (Orquestração & Saves)", "scripts/core/game.gd"),
         "scripts/combat": ("domain_scripts_combat", "Domínio: scripts/combat (Combate, Atores & Armas)", "scripts/combat/player.gd"),
@@ -263,71 +275,177 @@ def collect_project_graph() -> dict:
             if ref in path_to_id:
                 add_edge(doc_id, path_to_id[ref], "documents", rel, "EXTRACTED", None)
 
-    # 6. Canonical Architecture & Lore Concepts (semantic layer bridging Lore <-> Code)
+    # 6. Game World Entities: Planets, Bosses, Weapons, Station NPCs & Cutscenes (cs01..cs09)
+    planets_spec = [
+        (
+            "planet_mars",
+            "Planeta 1: Marte — Colônia Ferrugem (Arenas 1–4 / Experimental)",
+            "scripts/world/planets.gd",
+            [
+                "scripts/world/planets.gd", "scripts/world/planet_terrain.gd",
+                "scenes/world/arena.tscn", "scenes/world/mars_hangars.tscn",
+                "scenes/world/mars_quarry.tscn", "scenes/world/mars_reactor.tscn",
+                "scenes/world/mars_experimental.tscn", "docs/LORE.md", "docs/ARENAS.md",
+            ],
+        ),
+        (
+            "planet_jupiter",
+            "Planeta 2: Júpiter — Plataforma Olho da Tempestade (Arenas 5–8)",
+            "scripts/world/planets.gd",
+            [
+                "scripts/world/planets.gd", "scripts/world/planet_terrain.gd",
+                "scenes/world/jupiter_docks.tscn", "scenes/world/jupiter_eye.tscn",
+                "scenes/world/jupiter_heart.tscn", "scenes/world/jupiter_relays.tscn",
+                "tests/jupiter_boss_art.gd", "docs/LORE.md", "docs/ARENAS.md",
+            ],
+        ),
+        (
+            "planet_neptune",
+            "Planeta 3: Netuno — Plataforma Boreal (Arenas 9–12)",
+            "scripts/world/planets.gd",
+            [
+                "scripts/world/planets.gd", "scripts/world/planet_terrain.gd",
+                "scenes/world/neptune_bridge.tscn", "scenes/world/neptune_core.tscn",
+                "scenes/world/neptune_ice.tscn", "scenes/world/neptune_trench.tscn",
+                "tests/neptune.gd", "docs/LORE.md", "docs/ARENAS.md",
+            ],
+        ),
+        (
+            "planet_nexo",
+            "Planeta 4: Nexo — Trono da Convergência (Arena 13 Final)",
+            "scripts/world/planets.gd",
+            [
+                "scripts/world/planets.gd", "scripts/world/planet_terrain.gd",
+                "scenes/world/alien_throne.tscn", "docs/LORE.md", "docs/ARENAS.md",
+            ],
+        ),
+        (
+            "planet_pluto",
+            "Extra: Plutão — Fronteira Gelada (Sobrevivência Infinita)",
+            "scripts/combat/survival.gd",
+            [
+                "scripts/combat/survival.gd", "scripts/world/pluto_terrain.gd",
+                "scenes/world/endless_arena.tscn", "tests/pluto_survival.gd",
+                "tests/survival.gd", "docs/LORE.md", "docs/EXPANSAO_INFINITA.md",
+            ],
+        ),
+    ]
+    for pid, plabel, psrc, targets in planets_spec:
+        add_node(pid, plabel, "concept", psrc, None)
+        link_paths(pid, targets, "featured_in", psrc, "EXTRACTED")
+
+    # Bosses & Minibosses
+    bosses_spec = [
+        ("boss_mandibula_ferrugem", "Boss Marte: Mandíbula Ferrugem (+ Devorador de Sucata)", "planet_mars", ["scripts/combat/enemy.gd", "scripts/combat/enemy_names.gd", "docs/BESTIARIO.md"]),
+        ("boss_tita_ions", "Boss Júpiter: Titã de Íons (+ Núcleo da Tormenta)", "planet_jupiter", ["scripts/combat/enemy.gd", "scripts/combat/enemy_names.gd", "tests/jupiter_boss_art.gd", "docs/BESTIARIO.md"]),
+        ("boss_cervo_abissal", "Boss Netuno: Cervo Abissal (+ Lanceiro Boreal)", "planet_neptune", ["scripts/combat/enemy.gd", "scripts/combat/enemy_names.gd", "tests/neptune.gd", "docs/BESTIARIO.md"]),
+        ("boss_argos", "Vilão Final (Nexo): Argos, o Olho do Caos", "planet_nexo", ["scripts/combat/enemy.gd", "scripts/combat/enemy_names.gd", "scenes/world/alien_throne.tscn", "docs/LORE.md", "docs/BESTIARIO.md"]),
+    ]
+    for bid, blabel, planet_id, targets in bosses_spec:
+        add_node(bid, blabel, "concept", "docs/BESTIARIO.md", None)
+        add_edge(bid, planet_id, "guards_planet", "docs/BESTIARIO.md", "EXTRACTED")
+        link_paths(bid, targets, "implemented_by", "docs/BESTIARIO.md", "EXTRACTED")
+
+    # 6 Weapon Classes
+    add_node("arsenal_6_classes", "Arsenal: 6 Classes de Armas (Pistola, Chave, Escopeta, Rifle, SMG, Metralhadora)", "concept", "scripts/combat/weapon_catalog.gd", None)
+    link_paths(
+        "arsenal_6_classes",
+        [
+            "scripts/combat/weapon_catalog.gd", "scripts/combat/player.gd",
+            "scripts/station/arsenal_panel.gd", "scripts/station/fabrication.gd",
+            "docs/ESTACAO.md", "docs/BALANCEAMENTO_ARMAS.md", "tests/shotgun.gd",
+            "tests/weapon_balance.gd",
+        ],
+        "implemented_by",
+        "scripts/combat/weapon_catalog.gd",
+        "EXTRACTED",
+    )
+
+    # Station NPCs & Wings
+    station_npcs = [
+        (
+            "npc_andre",
+            "Robô ANDR-É (Oficina / Bancada — pendente reativar voz na Estação v3)",
+            "docs/LORE.md",
+            ["docs/LORE.md", "docs/ESTACAO.md", "scripts/station/station.gd", "scripts/station/station_services.gd", "scripts/station/station_robot_portrait.gd"],
+        ),
+        (
+            "npc_m8",
+            "Robô M-8 (Armeiro / Intendente do Arsenal)",
+            "scripts/station/station_dialogue.gd",
+            ["docs/LORE.md", "docs/ESTACAO.md", "scripts/station/station.gd", "scripts/station/station_dialogue.gd", "scripts/station/station_npc.gd", "scripts/station/arsenal_panel.gd"],
+        ),
+        (
+            "npc_zek",
+            "Robô ZÉ-K (Bar Último Turno / Rumores e Brinde)",
+            "scripts/station/station_services.gd",
+            ["docs/LORE.md", "docs/ESTACAO.md", "scripts/station/station.gd", "scripts/station/station_services.gd", "scripts/station/station_dialogue.gd", "scripts/station/station_npc.gd"],
+        ),
+    ]
+    for nid, nlabel, nsrc, targets in station_npcs:
+        add_node(nid, nlabel, "concept", nsrc, None)
+        link_paths(nid, targets, "appears_in", nsrc, "EXTRACTED")
+
+    # Parse all 9 Cutscenes directly from cutscene_catalog.gd
+    cs_file = ROOT / "scripts/narrative/cutscene_catalog.gd"
+    if cs_file.exists():
+        cs_txt = cs_file.read_text(encoding="utf-8", errors="ignore")
+        planet_map = {"mars": "planet_mars", "jupiter": "planet_jupiter", "neptune": "planet_neptune", "nexo": "planet_nexo"}
+        prev_cs_id = None
+        for m in CS_ENTRY_RE.finditer(cs_txt):
+            cs_code, cs_title, cs_act, cs_planet = m.groups()
+            cid = f"cutscene_{cs_code}"
+            add_node(cid, f"HQ {cs_code.upper()}: {cs_title} ({cs_act})", "concept", "scripts/narrative/cutscene_catalog.gd", None)
+            link_paths(
+                cid,
+                ["scripts/narrative/cutscene_catalog.gd", "scripts/narrative/cutscene_player.gd", "docs/LORE.md", "tests/cutscenes.gd"],
+                "defined_in",
+                "scripts/narrative/cutscene_catalog.gd",
+                "EXTRACTED",
+            )
+            if cs_planet in planet_map and planet_map[cs_planet] in nodes:
+                add_edge(cid, planet_map[cs_planet], "narrates_planet", "scripts/narrative/cutscene_catalog.gd", "EXTRACTED")
+            if prev_cs_id:
+                add_edge(prev_cs_id, cid, "precedes_cutscene", "scripts/narrative/cutscene_catalog.gd", "EXTRACTED")
+            prev_cs_id = cid
+
+    # 7. Canonical Systems
     concepts = [
         (
-            "concept_campanha_planetas",
-            "Campanha: Marte → Júpiter → Netuno → Nexo",
-            "docs/LORE.md",
-            [
-                "docs/LORE.md", "docs/ARENAS.md", "scripts/world/planets.gd",
-                "scripts/world/planet_terrain.gd", "scripts/world/planet_encounters.gd",
-                "scripts/world/arena_weather.gd", "scripts/ui/travel_screen.gd",
-            ],
-        ),
-        (
-            "concept_estacao_ultima_orbita",
-            "Estação Última Órbita (ANDR-É, M-8, ZÉ-K)",
-            "docs/ESTACAO.md",
-            [
-                "docs/ESTACAO.md", "docs/LORE.md", "scripts/station/station.gd",
-                "scripts/station/station_services.gd", "scripts/station/station_dialogue.gd",
-                "scripts/station/arsenal_panel.gd", "scripts/station/fabrication_panel.gd",
-            ],
-        ),
-        (
-            "concept_cutscenes_hq",
-            "Cutscenes em HQ (cs01–cs09 Frente/Verso)",
-            "docs/LORE.md",
-            [
-                "docs/LORE.md", "scripts/narrative/cutscene_catalog.gd",
-                "scripts/narrative/cutscene_player.gd", "scenes/ui/cutscene_player.tscn",
-                "scripts/core/progression.gd", "tests/cutscenes.gd",
-            ],
-        ),
-        (
             "concept_marte_experimental",
-            "Marte Experimental & Cânion das Bifurcações",
+            "Marte Experimental & Cânion das Bifurcações (20 Ninhos + 3 Dungeons)",
             "docs/MARTE_EXPERIMENTAL.md",
             [
-                "docs/MARTE_EXPERIMENTAL.md", "scripts/expedition/open_expedition.gd",
-                "scripts/expedition/mars_expedition.gd", "scripts/expedition/canyon_director.gd",
-                "scripts/expedition/canyon_layout.gd", "scripts/expedition/optional_dungeons.gd",
-                "scripts/expedition/field_radio.gd", "scripts/expedition/extraction_rover.gd",
+                "docs/MARTE_EXPERIMENTAL.md", "planet_mars",
+                "scripts/expedition/open_expedition.gd", "scripts/expedition/mars_expedition.gd",
+                "scripts/expedition/canyon_director.gd", "scripts/expedition/canyon_layout.gd",
+                "scripts/expedition/optional_dungeons.gd", "scripts/expedition/field_radio.gd",
+                "scripts/expedition/extraction_rover.gd", "tests/mars_experimental.gd",
             ],
         ),
         (
             "concept_eco_e_berserk",
-            "Habilidades: Eco Temporal & Berserk (Projeto Híbrido)",
+            "Habilidades: Eco Temporal (5s) & Berserk (Projeto Híbrido / CS07)",
             "docs/LORE.md",
             [
-                "docs/LORE.md", "docs/HABILIDADES_E_CHANCES.md",
+                "docs/LORE.md", "docs/HABILIDADES_E_CHANCES.md", "cutscene_cs07",
                 "scripts/core/game.gd", "scripts/combat/player.gd", "scripts/ui/hud.gd",
             ],
         ),
         (
             "concept_orcamento_desempenho",
-            "Orçamento de Desempenho (PC & Mobile 30Hz/Partículas)",
+            "Orçamento de Desempenho (600 PC / 96 Mobile Partículas & HUD 30Hz)",
             "docs/PERFORMANCE.md",
             [
                 "docs/PERFORMANCE.md", "scripts/combat/combat_fx.gd",
                 "scripts/combat/projectile.gd", "scripts/ui/hud.gd",
                 "scripts/core/performance_recorder.gd", "tests/performance_budget.gd",
+                "tests/mobile_optimization.gd",
             ],
         ),
         (
             "concept_salvamento_atomico",
-            "Persistência Atômica & Rollback (profile_store / progression)",
+            "Persistência Atômica & Rollback (.tmp, .bak, SHA-256)",
             "docs/SALVAMENTO_SEGURO.md",
             [
                 "docs/SALVAMENTO_SEGURO.md", "scripts/core/profile_store.gd",
@@ -336,13 +454,123 @@ def collect_project_graph() -> dict:
             ],
         ),
     ]
-
     for cid, clabel, csrc, targets in concepts:
         if (ROOT / csrc).exists():
             add_node(cid, clabel, "concept", csrc, None)
-            for t in targets:
-                if t in path_to_id:
-                    add_edge(cid, path_to_id[t], "implemented_by", csrc, "INFERRED", None)
+            link_paths(cid, targets, "implemented_by", csrc, "INFERRED")
+
+    # 8. Incubation Delivery Roadmap (TASK-003..TASK-006) & Technical Audit Risks (17/12/2026)
+    audit_src = "docs/ANALISE_COMPLETA_INCUBACAO.md" if (ROOT / "docs/ANALISE_COMPLETA_INCUBACAO.md").exists() else "docs/HANDOFF_AGENTES.md"
+    add_node(
+        "milestone_entrega_17_dez",
+        "Marco Final Incubação (Freeze 11/12 · Entrega 17/12/2026)",
+        "rationale",
+        audit_src,
+        None,
+    )
+    link_paths(
+        "milestone_entrega_17_dez",
+        [audit_src, "docs/INCUBACAO_ROADMAP.md", "docs/HANDOFF_AGENTES.md", "AGENTS.md"],
+        "governed_by",
+        audit_src,
+        "EXTRACTED",
+    )
+
+    tasks_and_risks = [
+        (
+            "task_003_dialogos_estacao",
+            "TASK-003 (04–07/12): Alinhar Diálogos da Estação (ANDR-É, M-8, ZÉ-K) e Documentos à Lore",
+            "rationale",
+            [
+                "milestone_entrega_17_dez", "npc_andre", "npc_m8", "npc_zek",
+                "scripts/station/station_services.gd", "scripts/station/station_dialogue.gd",
+                "scripts/station/station.gd", "scripts/combat/loot_system.gd",
+                "docs/LORE.md", "docs/HANDOFF_AGENTES.md",
+            ],
+        ),
+        (
+            "task_004_cutscenes_artes",
+            "TASK-004 (07–10/12): Integrar 18 PNGs Finais em assets/cutscenes/cs01..cs09 + ROTEIRO_CUTSCENES.md",
+            "rationale",
+            [
+                "milestone_entrega_17_dez", "cutscene_cs01", "cutscene_cs07", "cutscene_cs08", "cutscene_cs09",
+                "scripts/narrative/cutscene_catalog.gd", "scripts/narrative/cutscene_player.gd",
+                "scenes/ui/cutscene_player.tscn", "tests/cutscenes.gd", "docs/HANDOFF_AGENTES.md",
+            ],
+        ),
+        (
+            "task_005_polimento_freeze",
+            "TASK-005 (até 11/12 Freeze): Corrigir Testes Pendentes, Decidir Fonte e QA Ponta a Ponta",
+            "rationale",
+            [
+                "milestone_entrega_17_dez", "tests/open_expedition.gd", "tests/loop_director.gd",
+                "tests/platform_controls.gd", "ui_theme.tres", "scripts/expedition/field_radio.gd",
+                "scripts/expedition/canyon_director.gd", "scripts/ui/touch_controls.gd",
+                "docs/HANDOFF_AGENTES.md",
+            ],
+        ),
+        (
+            "task_006_builds_finais",
+            "TASK-006 (15–17/12): Builds Finais (EXE, Linux AppImage, APK 0.4.0) e Galeria Oficial",
+            "rationale",
+            [
+                "milestone_entrega_17_dez", "project.godot", "export_presets.cfg",
+                "tools/bake_runtime_art.gd", "tools/export_game.py", "tools/capture_gallery.gd",
+                "README.md", "docs/EXPORTACAO.md", "docs/HANDOFF_AGENTES.md",
+            ],
+        ),
+        (
+            "risk_font_divergence",
+            "Achado de Auditoria: Divergência de Fonte (ui_theme.tres usa PixelifySans vs. regra w95fa no AGENTS.md)",
+            "rationale",
+            [
+                "task_005_polimento_freeze", "ui_theme.tres",
+                "fonts/interface_readable.tres", "fonts/interface_title.tres",
+                "AGENTS.md", audit_src,
+            ],
+        ),
+        (
+            "risk_station_lore_gap",
+            "Achado de Auditoria: ANDR-É ausente na Estação v3, ZÉ-K na ordem antiga de planetas e DOCUMENTS de loop",
+            "rationale",
+            [
+                "task_003_dialogos_estacao", "npc_andre", "npc_m8", "npc_zek",
+                "scripts/station/station.gd", "scripts/station/station_services.gd",
+                "scripts/combat/loot_system.gd", audit_src,
+            ],
+        ),
+        (
+            "risk_test_failures_040",
+            "Achado de Auditoria: Slots cheios no Rádio Dev (open_expedition) e Alvo 20 vs 24 (loop_director)",
+            "rationale",
+            [
+                "task_005_polimento_freeze", "tests/open_expedition.gd",
+                "scripts/expedition/field_radio.gd", "scripts/combat/loot_system.gd",
+                "tests/loop_director.gd", "scripts/expedition/canyon_director.gd", audit_src,
+            ],
+        ),
+        (
+            "risk_draft_assets_and_apk_ver",
+            "Achado de Auditoria: 5 Conjuntos de Sprites Draft Ativos e APK Preset ainda em 0.3.3",
+            "rationale",
+            [
+                "task_006_builds_finais", "export_presets.cfg",
+                "scripts/core/skin_catalog.gd", "scripts/combat/weapon_catalog.gd",
+                "scripts/combat/loot_system.gd", "scripts/world/pluto_terrain.gd", audit_src,
+            ],
+        ),
+        (
+            "risk_game_gd_coupling",
+            "Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades)",
+            "rationale",
+            [
+                "milestone_entrega_17_dez", "scripts/core/game.gd", "AGENTS.md", audit_src,
+            ],
+        ),
+    ]
+    for tid, tlabel, ftype, targets in tasks_and_risks:
+        add_node(tid, tlabel, ftype, audit_src, None)
+        link_paths(tid, targets, "tracks_target", audit_src, "INFERRED")
 
     return {
         "nodes": list(nodes.values()),
@@ -358,16 +586,16 @@ def infer_community_labels(G, communities: dict[int, list[str]]) -> dict[int, st
         "scripts/core": "Core, Orquestração e Persistência",
         "scripts/combat": "Combate, Jogador, Inimigos e Armas",
         "scripts/world": "Planetas, Arenas e Terrenos",
-        "scripts/station": "Estação Última Órbita e Fabricação",
+        "scripts/station": "Estação Última Órbita, Robôs e Fabricação",
         "scripts/expedition": "Marte Experimental, Cânion e Dungeons",
-        "scripts/narrative": "Cutscenes HQ e Catálogo Narrativo",
+        "scripts/narrative": "Cutscenes HQ e Arco Narrativo",
         "scripts/ui": "HUD, Menus e Interfaces",
         "scenes/world": "Cenas de Arenas (Campanha)",
         "scenes/ui": "Cenas de Interface",
         "scenes/actors": "Cenas de Atores",
         "tests": "Suíte de Testes Headless",
         "tools": "Ferramentas de Automação e Build",
-        "docs": "Documentação e Bíblia de Lore",
+        "docs": "Governança, Lore e Auditoria de Entrega (17/12)",
     }
     used_names: Counter[str] = Counter()
     labels: dict[int, str] = {}
@@ -382,17 +610,17 @@ def infer_community_labels(G, communities: dict[int, list[str]]) -> dict[int, st
             lbl = attrs.get("label", nid)
             if deg > top_deg and not lbl.startswith("Domínio:"):
                 top_deg = deg
-                top_node_label = lbl.split(" (")[0]
+                top_node_label = lbl.split(" (")[0].split(":")[0]
             sf = attrs.get("source_file", "")
             parts = sf.split("/")
             if len(parts) >= 2 and parts[0] == "scripts":
                 bucket_counts[f"scripts/{parts[1]}"] += 4
             elif len(parts) >= 2 and parts[0] == "scenes":
                 bucket_counts[f"scenes/{parts[1]}"] += 3
+            elif sf in {"docs/ANALISE_COMPLETA_INCUBACAO.md", "docs/HANDOFF_AGENTES.md", "docs/INCUBACAO_ROADMAP.md", "docs/LORE.md", "AGENTS.md"}:
+                bucket_counts["docs"] += 3
             elif parts and parts[0] in {"docs", "tools", "tests"}:
                 bucket_counts[parts[0]] += 1
-            elif sf in {"AGENTS.md", "README.md"}:
-                bucket_counts["docs"] += 2
 
         if bucket_counts:
             best_bucket, _ = bucket_counts.most_common(1)[0]
@@ -402,7 +630,7 @@ def infer_community_labels(G, communities: dict[int, list[str]]) -> dict[int, st
 
         used_names[base] += 1
         if used_names[base] > 1:
-            short_top = top_node_label.replace("test:", "").replace("tool:", "").replace(".gd", "")
+            short_top = top_node_label.replace("test:", "").replace("tool:", "").replace(".gd", "").strip()
             labels[cid] = f"{base} ({short_top})"
         else:
             labels[cid] = base
@@ -473,11 +701,15 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    # Export agent-navigable wiki (graphify-out/wiki/index.md + community articles)
+    # Clear old wiki pages before regenerating so renamed communities don't leave stale .md files
+    wiki_dir = OUT_DIR / "wiki"
+    if wiki_dir.exists():
+        for old_md in wiki_dir.glob("*.md"):
+            old_md.unlink()
     wiki_count = to_wiki(
         G,
         communities,
-        OUT_DIR / "wiki",
+        wiki_dir,
         community_labels=labels,
         cohesion=cohesion,
         god_nodes_data=gods,

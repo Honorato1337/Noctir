@@ -25,10 +25,11 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ### `TASK-003` — Alinhar diálogos da Estação Última Órbita (`ANDR-É`, `M-8`, `ZÉ-K`) com `docs/LORE.md`
 - **Responsável sugerido:** Codex (`Principal / medium`) · Branch sugerida: `codex/dialogos-estacao-lore`
+- **Diagnóstico detalhado:** ver Seção 4.2 de `docs/ANALISE_COMPLETA_INCUBACAO.md` (`graphify explain "TASK-003"`).
 - **Escopo:**
-  1. Enriquecer falas de `ANDR-É`, `M-8` e `ZÉ-K` em `scripts/station/station_services.gd` (e `scripts/station/station.gd` se aplicável) com referências sutis à lore oficial (`docs/LORE.md`: origem sob o gelo de Urano, Missão Horizonte, +60 anos em suspensão, Marte biológico, Júpiter biomecânico, Netuno híbrido/governo de Urano, sinal do Nexo e ruído distante da resistência na Terra), seguindo a nova sequência **Marte → Júpiter → Netuno → Nexo**.
+  1. Enriquecer falas de `ANDR-É`, `M-8` e `ZÉ-K` em `scripts/station/station_services.gd`, `scripts/station/station_dialogue.gd` e `scripts/station/station.gd` (incluindo presença/voz de `ANDR-É` na Bancada/Oficina e atualização dos 3 `DOCUMENTS` de `scripts/combat/loot_system.gd` que ainda citam loop temporal) com referências sutis à lore oficial (`docs/LORE.md`: origem sob o gelo de Urano, Missão Horizonte, +60 anos em suspensão, Marte biológico, Júpiter biomecânico, Netuno híbrido/governo de Urano, sinal do Nexo e ruído distante da resistência na Terra), seguindo a sequência **Marte → Júpiter → Netuno → Nexo**.
   2. Preservar a personalidade de cada robô definida em `docs/ESTACAO.md` e `docs/LORE.md` (Seção 6), sem letras de músicas existentes e mantendo o sorteio sem repetição consecutiva do ZÉ-K.
-- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd` e `performance_budget.gd` passando em `godot --headless`; textos revisados contra `docs/LORE.md`.
+- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd` e `performance_budget.gd` passando em `godot --headless`; textos revisados contra `docs/LORE.md` e `python3 tools/update_graphify.py` executado ao final.
 
 ### `TASK-004` — Integrar páginas finais de HQ (`assets/cutscenes/cs01..cs09/p1.png` e `p2.png`) + `docs/ROTEIRO_CUTSCENES.md`
 - **Responsável sugerido:** Codex (`Mini / low`) + validação visual · Branch: `codex/cutscenes-artes`
@@ -39,10 +40,12 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ### `TASK-005` — Polimento pré-Feature Freeze (11/12/2026) & QA ponta a ponta
 - **Responsável sugerido:** Codex (`Principal / medium`) + Antigravity (`Pro`) revisão · Branch: `codex/polimento-incubacao`
+- **Diagnóstico detalhado:** ver Seções 3.2 e 5 de `docs/ANALISE_COMPLETA_INCUBACAO.md` (`graphify explain "TASK-005"`).
 - **Escopo:**
-  1. Playtest completo: Novo Save → CS1/CS2 → Estação → Marte → Júpiter → Netuno → Nexo → Vitória + Plutão.
-  2. Revisar legibilidade de UI (`w95fa` / `after_burner_neue`), áudio, transições de cena e orçamento de desempenho (`performance_budget.gd`).
-  3. Garantir que a Área Teste (1000×) permaneça isolada de desenvolvedor.
+  1. Corrigir os ajustes pendentes mapeados na auditoria: slots cheios no rádio em modo dev (`tests/open_expedition.gd`), alvo inicial 20 vs. 24 no cânion (`tests/loop_director.gd`) e sequência pausa/cutscene/touch em `tests/platform_controls.gd`.
+  2. Playtest completo: Novo Save → CS1/CS2 → Estação → Marte → Júpiter → Netuno → Nexo → Vitória + Plutão.
+  3. Definir e alinhar tipografia (`PixelifySans` atual em `ui_theme.tres` vs. `w95fa` / `after_burner_neue` do `AGENTS.md`), áudio, transições de cena e orçamento de desempenho (`performance_budget.gd`).
+  4. Garantir que a Área Teste (1000×) permaneça isolada de desenvolvedor e que `scripts/core/game.gd` não receba novas responsabilidades.
 
 ### `TASK-006` — Builds finais (EXE / AppImage / APK), mídia atualizada e entrega da incubação (17/12/2026)
 - **Responsável sugerido:** Codex (`Principal / medium`) + Humano · Branch: `codex/release-incubacao`

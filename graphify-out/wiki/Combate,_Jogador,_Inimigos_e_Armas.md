@@ -1,51 +1,38 @@
 # Combate, Jogador, Inimigos e Armas
 
-> 11 nodes · cohesion 0.25
+> 7 nodes · cohesion 0.67
 
 ## Key Concepts
 
-- **docs/HISTORICO_IMPLEMENTACAO.md** (18 connections) — `docs/HISTORICO_IMPLEMENTACAO.md`
-- **Domínio: scripts/combat (Combate, Atores & Armas)** (12 connections) — `scripts/combat/player.gd`
-- **player.gd (scripts/combat)** (9 connections) — `scripts/combat/player.gd`
-- **combat_fx.gd (scripts/combat)** (8 connections) — `scripts/combat/combat_fx.gd`
-- **enemy.gd (scripts/combat)** (8 connections) — `scripts/combat/enemy.gd`
-- **docs/BESTIARIO.md** (3 connections) — `docs/BESTIARIO.md`
-- **docs/GUIA_DA_JAM.md** (3 connections) — `docs/GUIA_DA_JAM.md`
-- **enemy_names.gd (scripts/combat)** (3 connections) — `scripts/combat/enemy_names.gd`
-- **test:rebalance** (3 connections) — `tests/rebalance.gd`
-- **survival.gd (scripts/combat)** (2 connections) — `scripts/combat/survival.gd`
-- **weapon_muzzle.gd (scripts/combat)** (2 connections) — `scripts/combat/weapon_muzzle.gd`
+- **enemy.gd (scripts/combat)** (12 connections) — `scripts/combat/enemy.gd`
+- **docs/BESTIARIO.md** (7 connections) — `docs/BESTIARIO.md`
+- **enemy_names.gd (scripts/combat)** (7 connections) — `scripts/combat/enemy_names.gd`
+- **Vilão Final (Nexo): Argos, o Olho do Caos** (6 connections) — `docs/BESTIARIO.md`
+- **Boss Netuno: Cervo Abissal (+ Lanceiro Boreal)** (5 connections) — `docs/BESTIARIO.md`
+- **Boss Júpiter: Titã de Íons (+ Núcleo da Tormenta)** (5 connections) — `docs/BESTIARIO.md`
+- **Boss Marte: Mandíbula Ferrugem (+ Devorador de Sucata)** (4 connections) — `docs/BESTIARIO.md`
 
 ## Relationships
 
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (10 shared connections)
-- [Documentação e Bíblia de Lore](Documentação_e_Bíblia_de_Lore.md) (8 shared connections)
-- [Combate, Jogador, Inimigos e Armas (docs/COMBATE_E_LOJA.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-COMBATE_E_LOJA.md.md) (6 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (4 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (4 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (3 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (3 shared connections)
-- [Cenas de Interface](Cenas_de_Interface.md) (3 shared connections)
-- [Estação Última Órbita e Fabricação](Estação_Última_Órbita_e_Fabricação.md) (3 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (2 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (2 shared connections)
-- [Cenas de Atores](Cenas_de_Atores.md) (2 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (3 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (AGENTS.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_AGENTS.md.md) (2 shared connections)
+- [Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)](Core,_Orquestração_e_Persistência_docs-COMBATE_E_LOJA.md.md) (1 shared connections)
+- [Cenas de Atores](Cenas_de_Atores.md) (1 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/BESTIARIO.md`
-- `docs/GUIA_DA_JAM.md`
-- `docs/HISTORICO_IMPLEMENTACAO.md`
-- `scripts/combat/combat_fx.gd`
 - `scripts/combat/enemy.gd`
 - `scripts/combat/enemy_names.gd`
-- `scripts/combat/player.gd`
-- `scripts/combat/survival.gd`
-- `scripts/combat/weapon_muzzle.gd`
-- `tests/rebalance.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (96%)
-- INFERRED: 2 (4%)
+- EXTRACTED: 32 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -8,10 +8,11 @@
 
 ### belongs_to_domain
 - resource_catalog.gd (scripts/expedition) `EXTRACTED`
+- field_radio.gd (scripts/expedition) `EXTRACTED`
 - canyon_routes.gd (scripts/expedition) `EXTRACTED`
 - open_expedition.gd (scripts/expedition) `EXTRACTED`
-- field_radio.gd (scripts/expedition) `EXTRACTED`
 - optional_dungeons.gd (scripts/expedition) `EXTRACTED`
+- canyon_director.gd (scripts/expedition) `EXTRACTED`
 - expedition_prop.gd (scripts/expedition) `EXTRACTED`
 - canyon_guidance.gd (scripts/expedition) `EXTRACTED`
 - extraction_rover.gd (scripts/expedition) `EXTRACTED`
@@ -19,7 +20,6 @@
 - mars_colony.gd (scripts/expedition) `EXTRACTED`
 - mars_expedition.gd (scripts/expedition) `EXTRACTED`
 - resource_field.gd (scripts/expedition) `EXTRACTED`
-- canyon_director.gd (scripts/expedition) `EXTRACTED`
 - canyon_draw_chunk.gd (scripts/expedition) `EXTRACTED`
 - dungeon_layout.gd (scripts/expedition) `EXTRACTED`
 - experimental_nest.gd (scripts/expedition) `EXTRACTED`

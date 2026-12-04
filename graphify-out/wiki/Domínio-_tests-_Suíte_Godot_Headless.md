@@ -7,13 +7,18 @@
 ## Connections by Relation
 
 ### belongs_to_domain
+- test:cutscenes `EXTRACTED`
 - test:smoke `EXTRACTED`
 - test:station_expansion `EXTRACTED`
-- test:cutscenes `EXTRACTED`
+- test:open_expedition `EXTRACTED`
 - test:performance_budget `EXTRACTED`
-- test:economy `EXTRACTED`
-- test:progression `EXTRACTED`
+- test:platform_controls `EXTRACTED`
 - test:shotgun `EXTRACTED`
+- test:economy `EXTRACTED`
+- test:jupiter_boss_art `EXTRACTED`
+- test:loop_director `EXTRACTED`
+- test:neptune `EXTRACTED`
+- test:progression `EXTRACTED`
 - test:spacecoin_prestige `EXTRACTED`
 - test:arsenal_visual `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
@@ -22,11 +27,6 @@
 - test:save_safety `EXTRACTED`
 - test:station `EXTRACTED`
 - test:visual_refresh `EXTRACTED`
-- test:abilities_chances `EXTRACTED`
-- test:arsenal_visual_stub `EXTRACTED`
-- test:enemy_art `EXTRACTED`
-- test:extraction_vfx `EXTRACTED`
-- test:interface_settings `EXTRACTED`
 - *…and 60 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 
 ---

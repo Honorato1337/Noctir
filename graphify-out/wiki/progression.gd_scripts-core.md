@@ -2,7 +2,7 @@
 
 > God node · 42 connections · `scripts/core/progression.gd`
 
-**Community:** [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md)
+**Community:** [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md)
 
 ## Connections by Relation
 
@@ -15,6 +15,7 @@
 ### documents
 - docs/HANDOFF_AGENTES.md `EXTRACTED`
 - AGENTS.md `EXTRACTED`
+- docs/ANALISE_COMPLETA_INCUBACAO.md `EXTRACTED`
 - docs/INCUBACAO_ROADMAP.md `EXTRACTED`
 - docs/EDITAR_NO_GODOT.md `EXTRACTED`
 - docs/HISTORICO_IMPLEMENTACAO.md `EXTRACTED`
@@ -23,31 +24,30 @@
 - docs/SALVAMENTO_SEGURO.md `EXTRACTED`
 
 ### implemented_by
-- Cutscenes em HQ (cs01–cs09 Frente/Verso) `INFERRED`
-- Persistência Atômica & Rollback (profile_store / progression) `INFERRED`
+- Persistência Atômica & Rollback (.tmp, .bak, SHA-256) `INFERRED`
 
 ### preloads
 - [game.gd (scripts/core)](game.gd_scripts-core.md) `EXTRACTED`
+- cutscene_catalog.gd (scripts/narrative) `EXTRACTED`
+- cutscene_player.gd (scripts/narrative) `EXTRACTED`
 - resource_catalog.gd (scripts/expedition) `EXTRACTED`
 - fabrication.gd (scripts/station) `EXTRACTED`
 - weapon_catalog.gd (scripts/combat) `EXTRACTED`
-- cutscene_catalog.gd (scripts/narrative) `EXTRACTED`
-- cutscene_player.gd (scripts/narrative) `EXTRACTED`
 - tool:capture_gallery.gd `EXTRACTED`
+- skin_catalog.gd (scripts/core) `EXTRACTED`
 - tool:record_showcase.gd `EXTRACTED`
 - permanent_catalogs.gd (scripts/core) `EXTRACTED`
 - profile_store.gd (scripts/core) `EXTRACTED`
-- skin_catalog.gd (scripts/core) `EXTRACTED`
 - tool:capture_chaos.gd `EXTRACTED`
 - tool:capture_repository.gd `EXTRACTED`
 - attribute_panel.gd (scripts/ui) `EXTRACTED`
 - tool:capture_mechanics.gd `EXTRACTED`
 
 ### tests_target
-- test:station_expansion `EXTRACTED`
 - test:cutscenes `EXTRACTED`
-- test:progression `EXTRACTED`
+- test:station_expansion `EXTRACTED`
 - test:shotgun `EXTRACTED`
+- test:progression `EXTRACTED`
 - test:spacecoin_prestige `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:save_safety `EXTRACTED`

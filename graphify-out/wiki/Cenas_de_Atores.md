@@ -1,46 +1,43 @@
 # Cenas de Atores
 
-> 10 nodes · cohesion 0.22
+> 8 nodes · cohesion 0.25
 
 ## Key Concepts
 
 - **enemy.tscn (scenes/actors)** (7 connections) — `scenes/actors/enemy.tscn`
 - **docs/ANIMACAO_ASTRONAUTA.md** (6 connections) — `docs/ANIMACAO_ASTRONAUTA.md`
-- **player.tscn (scenes/actors)** (6 connections) — `scenes/actors/player.tscn`
-- **test:visual_refresh** (5 connections) — `tests/visual_refresh.gd`
+- **projectile.gd (scripts/combat)** (5 connections) — `scripts/combat/projectile.gd`
 - **test:enemy_art** (4 connections) — `tests/enemy_art.gd`
 - **test:weapon_music** (4 connections) — `tests/weapon_music.gd`
 - **Domínio: scenes/actors (Cenas de Atores)** (3 connections) — `scenes/actors/player.tscn`
 - **projectile.tscn (scenes/actors)** (3 connections) — `scenes/actors/projectile.tscn`
 - **test:astronaut_animation** (3 connections) — `tests/astronaut_animation.gd`
-- **assets/actors/astronauta/astronaut_frames.tres** (2 connections) — `assets/actors/astronauta/astronaut_frames.tres`
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (8 shared connections)
-- [Documentação e Bíblia de Lore](Documentação_e_Bíblia_de_Lore.md) (3 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (3 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (6 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (4 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (AGENTS.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_AGENTS.md.md) (4 shared connections)
 - [Cenas de Interface](Cenas_de_Interface.md) (3 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (3 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (1 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (2 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (1 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (1 shared connections)
 
 ## Source Files
 
-- `assets/actors/astronauta/astronaut_frames.tres`
 - `docs/ANIMACAO_ASTRONAUTA.md`
 - `scenes/actors/enemy.tscn`
 - `scenes/actors/player.tscn`
 - `scenes/actors/projectile.tscn`
+- `scripts/combat/projectile.gd`
 - `tests/astronaut_animation.gd`
 - `tests/enemy_art.gd`
-- `tests/visual_refresh.gd`
 - `tests/weapon_music.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 33 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 27 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---
