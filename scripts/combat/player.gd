@@ -1,6 +1,8 @@
 extends Node2D
 
 const Skins = preload("res://scripts/core/skin_catalog.gd")
+const HIT_FLASH_SHADER := preload("res://scripts/combat/hit_flash.gdshader")
+var player_flash_mat: ShaderMaterial
 const Weapons = preload("res://scripts/combat/weapon_catalog.gd")
 var available_weapons: Array[String] = ["original"]
 var sidearm := "original"
@@ -156,6 +158,16 @@ func update_animation() -> void:
 	weapon_sprite.show()
 	weapon_sprite.position = Vector2.ZERO
 	if is_instance_valid(muzzle): muzzle.lit = weapon_animation > .4 and weapon_id != "melee" and (draft_guns or weapon_id != "shotgun")
+	if active and not game.smoke_mode and not game.mobile_optimized():
+		if player_flash_mat == null:
+			player_flash_mat = ShaderMaterial.new()
+			player_flash_mat.shader = HIT_FLASH_SHADER
+			visual.material = player_flash_mat
+		var fl := 0.85 if immunity > 1.05 else (0.28 if dash_time > 0 else 0.0)
+		player_flash_mat.set_shader_parameter("flash_amount", fl)
+		player_flash_mat.set_shader_parameter("flash_color", Color(0.49, 0.95, 1.0, 1.0) if dash_time > 0 else Color(1.0, 0.96, 0.9, 1.0))
+	elif is_instance_valid(player_flash_mat):
+		player_flash_mat.set_shader_parameter("flash_amount", 0.0)
 	if active:
 		var moving: bool = game.controls.movement().length_squared() > 0.01 or dash_time > 0
 		var animation: StringName = &"walk" if moving else &"idle"

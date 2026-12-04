@@ -48,6 +48,14 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## CONCLUÍDO
 
+### `TASK-005C` — Arenas Orgânicas Curvas, Godot Terrains Nativos, Overhaul Estilo *Enter the Gungeon* e Shaders/Iluminação Global
+- **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `agy/reorganizacao-graphify`
+- **Resumo do que foi feito:**
+  - **Overhaul visual estilo *Enter the Gungeon* (`tools/generate_gungeon_art.py`):** contornos `#0d0e1a`, iluminação top-left e profundidade 2.5D refeitos para Dual-Grid (`assets/environment/dual_grid/*_dualgrid_32x32.png`), sheets de Terrains (`assets/environment/planet_tiles/*_terrain_32x32.png`), pilares 2.5D (`gungeon_pillars_32x32.png`), 20 props (`decor_props_32x32.png`), 5 armas (`assets/weapons/*_32x32.png`), 7 consumíveis (`assets/items/*_32x32.png`), veículos/VFX (`assets/optimized/{rover,rocket,particles}.png`) e traje Steampunk `48×48`. Originais autorais (`*_tiles.png` 160×160, `astronauta`, `mobs_*`, `mob_final`) preservados intactos.
+  - **Godot 4 Terrains nativo + Arenas Orgânicas Curvas (`scripts/world/organic_arena.gd`, `arena_layout.gd`, `arena_decor.gd`, `pixel_cover.gd`, `tools/build_tilesets.gd`, `tools/wire_arena_tilemaps.gd`):** todas as 15 arenas clássicas/sobrevivência passaram a usar circunferência orgânica natural suave (sem quadradões nem círculos rígidos, respeitando `terrain_layout == null` e todas as rotas `AStarGrid2D`), com praças/caminhos conectados via `TilesTerreno` (`TERRAIN_MODE_MATCH_SIDES`) e decoração temática planetária em `TilesDecoracao` (+1 linha em `scripts/core/game.gd` `blocked()`).
+  - **Shaders & Iluminação Global (`arena_atmosphere.gdshader`, `glow_prop.gdshader`, `hit_flash.gdshader`, `arena_lighting.gd`, `station.gd`, `enemy.gd`, `player.gd`):** iluminação atmosférica leve compatível com `gl_compatibility` nas arenas e na **Estação Última Órbita**, halos pulsantes com shader em lanternas/braseiros/cogumelos/cristais/setores da estação, e flash de impacto em inimigos/jogador (desativados automaticamente em `mobile_optimized()` e `smoke_mode`).
+- **Validação:** `35/35` suítes válidas em `godot --headless` passando com 0 falhas (`smoke`, `station`, `station_expansion`, `performance_budget`, `station_visual`, `terrain_art`, `pluto_survival`, etc.), além da validação direta dos 3 shaders e visibilidade `StationLighting`/`ArenaLighting`. *(As 2 falhas históricas pré-existentes em `tests/weapon_music.gd` e `tests/superboss_audio.gd` não são regressões desta entrega.)*
+
 ### `TASK-005B` — Arte Alienígena/Steampunk Azul (48×48 & 32×32), Grade Dupla (Dual-Grid), Fluidez e Iluminação
 - **Agente:** Antigravity · **Data:** 03/12/2026 · **Branch:** `agy/reorganizacao-graphify`
 - **Resumo do que foi feito:**

@@ -2,7 +2,7 @@
 
 > God node · 42 connections · `scripts/core/progression.gd`
 
-**Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
+**Community:** [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md)
 
 ## Connections by Relation
 

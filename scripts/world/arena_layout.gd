@@ -1,14 +1,19 @@
 @tool
 extends Node2D
 
+const OrganicArena = preload("res://scripts/world/organic_arena.gd")
+
 @export var layout_name := "MARTE / COLONIA FERRUGEM"
 @export_range(0, 4) var sector_index := 0
+@export var organic_perimeter := true
 var navigation := AStarGrid2D.new()
 var boss_navigation := AStarGrid2D.new()
+var organic_shape: Dictionary = {}
 
 # Geometry is authored in arena.tscn and shared by visuals and collision.
 func apply_to(game: Node2D) -> void:
 	game.arena = $Floor.get_global_rect()
+	organic_shape = OrganicArena.build_shape(self, game.arena) if organic_perimeter else {}
 	game.obstacles.clear()
 	for cover in $Obstacles.get_children():
 		game.obstacles.append(cover.get_global_rect())
@@ -18,9 +23,12 @@ func apply_to(game: Node2D) -> void:
 	if game.planet().kind == game.Planets.NEPTUNE.kind:
 		for marker in $Hazards.get_children():
 			game.hazards.append(marker.global_position)
-	game.portal = $Portal.global_position.clamp(game.arena.position + Vector2.ONE*112, game.arena.end - Vector2.ONE*112)
+	var portal_pos: Vector2 = $Portal.global_position.clamp(game.arena.position + Vector2.ONE*112, game.arena.end - Vector2.ONE*112)
+	game.portal = OrganicArena.clamp_inside(organic_shape, portal_pos, 48.0) if organic_perimeter else portal_pos
 	game.player.position = $PlayerSpawn.global_position
-	$Floor.color = game.planet().floor
+	var dual := get_node_or_null("TilesDualGrid") as TileMapLayer
+	var has_dual := organic_perimeter and is_instance_valid(dual) and not dual.get_used_cells().is_empty()
+	$Floor.color = Color("0b0d17") if has_dual else game.planet().floor
 	$Border.visible = false
 	$FloorDetails.queue_redraw()
 	$Border.default_color = Color(game.planet().accent, 0.6)
@@ -36,10 +44,26 @@ func apply_to(game: Node2D) -> void:
 	add_child(lighting)
 	lighting.setup(game, self, sector_index)
 
+func perimeter_blocked(point: Vector2, radius: float) -> bool:
+	if not organic_perimeter or organic_shape.is_empty():
+		return false
+	return not OrganicArena.contains_circle(organic_shape, point, radius)
+
 func spawn_gates() -> Array[Vector2]:
 	var result: Array[Vector2] = []
+	var origin_node := get_node_or_null("PlayerSpawn") as Node2D
+	var origin: Vector2 = origin_node.global_position if is_instance_valid(origin_node) else ($Floor.get_global_rect().get_center())
+	var margin := 104.0 if sector_index >= 3 else 64.0
 	for marker in $SpawnGates.get_children():
-		result.append(marker.global_position)
+		var pos: Vector2 = marker.global_position
+		if organic_perimeter and not organic_shape.is_empty():
+			pos = OrganicArena.clamp_inside(organic_shape, pos, margin)
+			if boss_navigation.region.size != Vector2i.ZERO:
+				for _step in 12:
+					if not perimeter_blocked(pos, 16.0) and not route(origin, pos, 46.0).is_empty() and not route(origin, pos, 14.0).is_empty():
+						break
+					pos = pos.move_toward(origin, 48.0)
+		result.append(pos)
 	return result
 
 func build_navigation(game: Node2D, grid: AStarGrid2D, clearance: float) -> void:
@@ -52,7 +76,7 @@ func build_navigation(game: Node2D, grid: AStarGrid2D, clearance: float) -> void
 		for y in grid.region.size.y:
 			var cell := Vector2i(x, y)
 			var point := grid.get_point_position(cell)
-			var solid: bool = not game.arena.grow(-clearance).has_point(point)
+			var solid: bool = not game.arena.grow(-clearance).has_point(point) or perimeter_blocked(point, clearance)
 			for obstacle in game.obstacles:
 				if obstacle.grow(clearance + 8).has_point(point):
 					solid = true

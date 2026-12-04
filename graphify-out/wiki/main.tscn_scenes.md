@@ -67,7 +67,7 @@
 - test:save_safety `EXTRACTED`
 - test:station `EXTRACTED`
 - test:visual_refresh `EXTRACTED`
-- test:abilities_chances `EXTRACTED`
+- test:weapon_music `EXTRACTED`
 - *…and 54 more `tests_target` connection(s) not listed (lowest-degree first to go)*
 
 ---

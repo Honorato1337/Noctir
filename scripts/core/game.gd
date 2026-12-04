@@ -654,6 +654,7 @@ func shoot(origin: Vector2, direction: Vector2, amount: float, hostile: bool, is
 
 func blocked(point: Vector2, radius: float) -> bool:
 	if is_instance_valid(terrain_layout) and terrain_layout.terrain_blocked(point,radius): return true
+	if state != "station" and has_node("Arena") and $Arena.has_method("perimeter_blocked") and $Arena.perimeter_blocked(point, radius): return true
 	for obstacle in obstacles:
 		var nearest := point.clamp(obstacle.position, obstacle.end)
 		if nearest.distance_squared_to(point) < radius * radius:

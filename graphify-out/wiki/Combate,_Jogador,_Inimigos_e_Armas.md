@@ -1,46 +1,56 @@
 # Combate, Jogador, Inimigos e Armas
 
-> 12 nodes · cohesion 0.29
+> 15 nodes · cohesion 0.25
 
 ## Key Concepts
 
-- **enemy.gd (scripts/combat)** (12 connections) — `scripts/combat/enemy.gd`
+- **Domínio: scripts/combat (Combate, Atores & Armas)** (13 connections) — `scripts/combat/player.gd`
+- **enemy.gd (scripts/combat)** (13 connections) — `scripts/combat/enemy.gd`
+- **player.gd (scripts/combat)** (11 connections) — `scripts/combat/player.gd`
 - **docs/BESTIARIO.md** (7 connections) — `docs/BESTIARIO.md`
 - **enemy_names.gd (scripts/combat)** (7 connections) — `scripts/combat/enemy_names.gd`
 - **Vilão Final (Nexo): Argos, o Olho do Caos** (6 connections) — `docs/BESTIARIO.md`
-- **docs/OTIMIZACAO_WINDOWS.md** (6 connections) — `docs/OTIMIZACAO_WINDOWS.md`
 - **Boss Netuno: Cervo Abissal (+ Lanceiro Boreal)** (5 connections) — `docs/BESTIARIO.md`
 - **Boss Júpiter: Titã de Íons (+ Núcleo da Tormenta)** (5 connections) — `docs/BESTIARIO.md`
-- **hud_visual.gd (scripts/ui)** (5 connections) — `scripts/ui/hud_visual.gd`
+- **training_session.gd (scripts/combat)** (5 connections) — `scripts/combat/training_session.gd`
 - **Boss Marte: Mandíbula Ferrugem (+ Devorador de Sucata)** (4 connections) — `docs/BESTIARIO.md`
-- **experimental_nest.gd (scripts/expedition)** (3 connections) — `scripts/expedition/experimental_nest.gd`
-- **test:canyon_spatial_budget** (3 connections) — `tests/canyon_spatial_budget.gd`
-- **test:hud_benchmark** (3 connections) — `tests/hud_benchmark.gd`
+- **item_visual_category.gd (scripts/ui)** (4 connections) — `scripts/ui/item_visual_category.gd`
+- **deployables.gd (scripts/combat)** (3 connections) — `scripts/combat/deployables.gd`
+- **hit_flash.gdshader (scripts/combat)** (3 connections) — `scripts/combat/hit_flash.gdshader`
+- **test:hud_visual** (3 connections) — `tests/hud_visual.gd`
+- **weapon_muzzle.gd (scripts/combat)** (2 connections) — `scripts/combat/weapon_muzzle.gd`
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (11 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (5 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (4 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (7 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (6 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (5 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (4 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (4 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (2 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (2 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (3 shared connections)
+- [Cenas de Interface](Cenas_de_Interface.md) (3 shared connections)
+- [Combate, Jogador, Inimigos e Armas (skin_catalog)](Combate,_Jogador,_Inimigos_e_Armas_skin_catalog.md) (2 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (2 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (2 shared connections)
+- [Planetas, Arenas e Terrenos (expedition_vehicles)](Planetas,_Arenas_e_Terrenos_expedition_vehicles.md) (1 shared connections)
 
 ## Source Files
 
 - `docs/BESTIARIO.md`
-- `docs/OTIMIZACAO_WINDOWS.md`
+- `scripts/combat/deployables.gd`
 - `scripts/combat/enemy.gd`
 - `scripts/combat/enemy_names.gd`
-- `scripts/expedition/experimental_nest.gd`
-- `scripts/ui/hud_visual.gd`
-- `tests/canyon_spatial_budget.gd`
-- `tests/hud_benchmark.gd`
+- `scripts/combat/hit_flash.gdshader`
+- `scripts/combat/player.gd`
+- `scripts/combat/training_session.gd`
+- `scripts/combat/weapon_muzzle.gd`
+- `scripts/ui/item_visual_category.gd`
+- `tests/hud_visual.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 64 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

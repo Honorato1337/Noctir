@@ -49,6 +49,10 @@ func _ready() -> void:
 		npc.position = SERVICES[pair[0]].robot
 		add_child(npc)
 	add_child(preload("res://scripts/station/station_counters.gd").new())
+	var lighting := preload("res://scripts/world/arena_lighting.gd").new()
+	lighting.name = "StationLighting"
+	add_child(lighting)
+	lighting.setup_station(game, self)
 	build_ui()
 
 func nearest_service() -> int:

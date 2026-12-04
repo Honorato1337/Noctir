@@ -1,11 +1,12 @@
 [gd_resource type="TileSet" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/environment/dual_grid/jupiter_dualgrid_32x32.png" id="1_fpwbf"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_j7pr3"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/jupiter_tiles.png" id="3_dhk4d"]
+[ext_resource type="Texture2D" path="res://assets/environment/dual_grid/jupiter_dualgrid_32x32.png" id="1_j7pr3"]
+[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_dhk4d"]
+[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/jupiter_tiles.png" id="3_4onnu"]
+[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/jupiter_terrain_32x32.png" id="4_0mq2h"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4onnu"]
-texture = ExtResource("1_fpwbf")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_alxq0"]
+texture = ExtResource("1_j7pr3")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -24,8 +25,8 @@ texture_region_size = Vector2i(32, 32)
 2:3/0 = 0
 3:3/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0mq2h"]
-texture = ExtResource("2_j7pr3")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gfbgw"]
+texture = ExtResource("2_dhk4d")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -48,8 +49,8 @@ texture_region_size = Vector2i(32, 32)
 3:3/0 = 0
 4:3/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_alxq0"]
-texture = ExtResource("3_dhk4d")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kmn0i"]
+texture = ExtResource("3_4onnu")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
@@ -77,8 +78,96 @@ texture_region_size = Vector2i(32, 32)
 3:4/0 = 0
 4:4/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_finin"]
+texture = ExtResource("4_0mq2h")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/top_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/right_side = 0
+3:0/0 = 0
+3:0/0/terrain_set = 0
+3:0/0/terrain = 0
+3:0/0/terrains_peering_bit/right_side = 0
+3:0/0/terrains_peering_bit/top_side = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/top_side = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/terrains_peering_bit/right_side = 0
+2:1/0/terrains_peering_bit/bottom_side = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/terrains_peering_bit/right_side = 0
+3:1/0/terrains_peering_bit/bottom_side = 0
+3:1/0/terrains_peering_bit/top_side = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 0
+0:2/0/terrains_peering_bit/left_side = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/terrains_peering_bit/left_side = 0
+1:2/0/terrains_peering_bit/top_side = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/terrains_peering_bit/right_side = 0
+2:2/0/terrains_peering_bit/left_side = 0
+3:2/0 = 0
+3:2/0/terrain_set = 0
+3:2/0/terrain = 0
+3:2/0/terrains_peering_bit/right_side = 0
+3:2/0/terrains_peering_bit/left_side = 0
+3:2/0/terrains_peering_bit/top_side = 0
+0:3/0 = 0
+0:3/0/terrain_set = 0
+0:3/0/terrain = 0
+0:3/0/terrains_peering_bit/bottom_side = 0
+0:3/0/terrains_peering_bit/left_side = 0
+1:3/0 = 0
+1:3/0/terrain_set = 0
+1:3/0/terrain = 0
+1:3/0/terrains_peering_bit/bottom_side = 0
+1:3/0/terrains_peering_bit/left_side = 0
+1:3/0/terrains_peering_bit/top_side = 0
+2:3/0 = 0
+2:3/0/terrain_set = 0
+2:3/0/terrain = 0
+2:3/0/terrains_peering_bit/right_side = 0
+2:3/0/terrains_peering_bit/bottom_side = 0
+2:3/0/terrains_peering_bit/left_side = 0
+3:3/0 = 0
+3:3/0/terrain_set = 0
+3:3/0/terrain = 0
+3:3/0/terrains_peering_bit/right_side = 0
+3:3/0/terrains_peering_bit/bottom_side = 0
+3:3/0/terrains_peering_bit/left_side = 0
+3:3/0/terrains_peering_bit/top_side = 0
+
 [resource]
 tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_4onnu")
-sources/1 = SubResource("TileSetAtlasSource_0mq2h")
-sources/2 = SubResource("TileSetAtlasSource_alxq0")
+terrain_set_0/mode = 2
+terrain_set_0/terrain_0/name = "Ruínas / Lajes Gungeon"
+terrain_set_0/terrain_0/color = Color(1, 0.8862745, 0.5411765, 1)
+sources/0 = SubResource("TileSetAtlasSource_alxq0")
+sources/1 = SubResource("TileSetAtlasSource_gfbgw")
+sources/2 = SubResource("TileSetAtlasSource_kmn0i")
+sources/3 = SubResource("TileSetAtlasSource_finin")

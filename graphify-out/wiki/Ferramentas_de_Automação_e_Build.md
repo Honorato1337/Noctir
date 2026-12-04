@@ -1,73 +1,78 @@
 # Ferramentas de Automação e Build
 
-> 45 nodes · cohesion 0.06
+> 34 nodes · cohesion 0.07
 
 ## Key Concepts
 
-- **Domínio: tools/ (Automação, Captura & Exportação)** (36 connections) — `tools/export_game.py`
-- **planet_terrain.gd (scripts/world)** (19 connections) — `scripts/world/planet_terrain.gd`
-- **expedition_vehicles.gd (scripts/world)** (10 connections) — `scripts/world/expedition_vehicles.gd`
+- **docs/HANDOFF_AGENTES.md** (60 connections) — `docs/HANDOFF_AGENTES.md`
+- **Domínio: tools/ (Automação, Captura & Exportação)** (37 connections) — `tools/export_game.py`
 - **TASK-006 (15–17/12): Builds Finais (EXE, Linux AppImage, APK 0.4.0) e Galeria Oficial** (10 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
-- **pixel_effects.gd (scripts/combat)** (9 connections) — `scripts/combat/pixel_effects.gd`
-- **Extra: Plutão — Fronteira Gelada (Sobrevivência Infinita)** (7 connections) — `scripts/combat/survival.gd`
-- **Achado de Auditoria: 5 Conjuntos de Sprites Draft Ativos e APK Preset ainda em 0.3.3** (7 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
-- **pixel_art_import.gd (scripts/world)** (7 connections) — `scripts/world/pixel_art_import.gd`
-- **travel_screen.gd (scripts/ui)** (6 connections) — `scripts/ui/travel_screen.gd`
-- **pluto_terrain.gd (scripts/world)** (6 connections) — `scripts/world/pluto_terrain.gd`
 - **tool:capture_gallery.gd** (6 connections) — `tools/capture_gallery.gd`
-- **extraction_rover.gd (scripts/expedition)** (5 connections) — `scripts/expedition/extraction_rover.gd`
-- **arena_weather.gd (scripts/world)** (5 connections) — `scripts/world/arena_weather.gd`
-- **test:art_revision_travel** (5 connections) — `tests/art_revision_travel.gd`
-- **canyon_layout.gd (scripts/expedition)** (4 connections) — `scripts/expedition/canyon_layout.gd`
-- **mars_colony.gd (scripts/expedition)** (4 connections) — `scripts/expedition/mars_colony.gd`
-- **test:extraction_vfx** (4 connections) — `tests/extraction_vfx.gd`
-- **tool:capture_chaos.gd** (4 connections) — `tools/capture_chaos.gd`
-- **tool:capture_repository.gd** (4 connections) — `tools/capture_repository.gd`
-- **travel_screen.tscn (scenes/ui)** (3 connections) — `scenes/ui/travel_screen.tscn`
-- **survival.gd (scripts/combat)** (3 connections) — `scripts/combat/survival.gd`
-- **test:extraction_audio_fixes** (3 connections) — `tests/extraction_audio_fixes.gd`
-- **test:pluto_survival** (3 connections) — `tests/pluto_survival.gd`
-- **test:survival** (3 connections) — `tests/survival.gd`
-- **test:terrain_art** (3 connections) — `tests/terrain_art.gd`
-- *... and 20 more nodes in this community*
+- **tool:capture_station.gd** (5 connections) — `tools/capture_station.gd`
+- **project.godot** (2 connections) — `project.godot`
+- **tool:build_tilesets.gd** (2 connections) — `tools/build_tilesets.gd`
+- **tool:capture_item_shop.gd** (2 connections) — `tools/capture_item_shop.gd`
+- **tool:capture_neptune_super.gd** (2 connections) — `tools/capture_neptune_super.gd`
+- **tool:capture_station_v3.gd** (2 connections) — `tools/capture_station_v3.gd`
+- **tool:capture_training.gd** (2 connections) — `tools/capture_training.gd`
+- **tool:export_game.py** (2 connections) — `tools/export_game.py`
+- **tool:generate_32x32_pixel_art.py** (2 connections) — `tools/generate_32x32_pixel_art.py`
+- **tool:generate_gungeon_art.py** (2 connections) — `tools/generate_gungeon_art.py`
+- **tool:generate_steampunk_art.py** (2 connections) — `tools/generate_steampunk_art.py`
+- **tool:update_graphify.py** (2 connections) — `tools/update_graphify.py`
+- **tool:verify_art_dropin.py** (2 connections) — `tools/verify_art_dropin.py`
+- **tool:check_pixel_font.gd** (1 connections) — `tools/check_pixel_font.gd`
+- **tool:codex_next.ps1** (1 connections) — `tools/codex_next.ps1`
+- **tool:compose_planet_music.py** (1 connections) — `tools/compose_planet_music.py`
+- **tool:export_playtest_windows.ps1** (1 connections) — `tools/export_playtest_windows.ps1`
+- **tool:export_ports.py** (1 connections) — `tools/export_ports.py`
+- **tool:fetch_windows_template.ps1** (1 connections) — `tools/fetch_windows_template.ps1`
+- **tool:generate_sfx.py** (1 connections) — `tools/generate_sfx.py`
+- **tool:generate_transport_audio.py** (1 connections) — `tools/generate_transport_audio.py`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (36 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (15 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (14 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (12 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (7 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (4 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (1 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (16 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (12 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (11 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (8 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (6 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (5 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (3 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (3 shared connections)
+- [Combate, Jogador, Inimigos e Armas (skin_catalog)](Combate,_Jogador,_Inimigos_e_Armas_skin_catalog.md) (3 shared connections)
+- [Cenas de Interface](Cenas_de_Interface.md) (2 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (2 shared connections)
 
 ## Source Files
 
 - `docs/ANALISE_COMPLETA_INCUBACAO.md`
-- `export_presets.cfg`
+- `docs/HANDOFF_AGENTES.md`
 - `project.godot`
-- `scenes/ui/travel_screen.tscn`
-- `scripts/combat/pixel_effects.gd`
-- `scripts/combat/survival.gd`
-- `scripts/expedition/canyon_layout.gd`
-- `scripts/expedition/extraction_rover.gd`
-- `scripts/expedition/mars_colony.gd`
-- `scripts/ui/travel_screen.gd`
-- `scripts/world/arena_weather.gd`
-- `scripts/world/expedition_vehicles.gd`
-- `scripts/world/pixel_art_import.gd`
-- `scripts/world/planet_terrain.gd`
-- `scripts/world/pluto_terrain.gd`
-- `tests/art_revision_travel.gd`
-- `tests/extraction_audio_fixes.gd`
-- `tests/extraction_vfx.gd`
-- `tests/pluto_survival.gd`
-- `tests/survival.gd`
+- `tools/build_tilesets.gd`
+- `tools/capture_gallery.gd`
+- `tools/capture_item_shop.gd`
+- `tools/capture_neptune_super.gd`
+- `tools/capture_station.gd`
+- `tools/capture_station_v3.gd`
+- `tools/capture_training.gd`
+- `tools/check_pixel_font.gd`
+- `tools/codex_next.ps1`
+- `tools/compose_planet_music.py`
+- `tools/export_game.py`
+- `tools/export_playtest_windows.ps1`
+- `tools/export_ports.py`
+- `tools/fetch_windows_template.ps1`
+- `tools/generate_32x32_pixel_art.py`
+- `tools/generate_gungeon_art.py`
+- `tools/generate_sfx.py`
 
 ## Audit Trail
 
-- EXTRACTED: 126 (88%)
-- INFERRED: 18 (12%)
+- EXTRACTED: 104 (89%)
+- INFERRED: 13 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

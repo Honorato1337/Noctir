@@ -2,7 +2,7 @@
 
 > God node · 19 connections · `scripts/world/planet_terrain.gd`
 
-**Community:** [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md)
+**Community:** [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md)
 
 ## Connections by Relation
 
@@ -19,8 +19,8 @@
 - Planeta 4: Nexo — Trono da Convergência (Arena 13 Final) `EXTRACTED`
 
 ### preloads
-- arena_decor.gd (scripts/world) `EXTRACTED`
 - pixel_cover.gd (scripts/world) `EXTRACTED`
+- arena_decor.gd (scripts/world) `EXTRACTED`
 - canyon_routes.gd (scripts/expedition) `EXTRACTED`
 - pixel_art_import.gd (scripts/world) `EXTRACTED`
 - travel_screen.gd (scripts/ui) `EXTRACTED`

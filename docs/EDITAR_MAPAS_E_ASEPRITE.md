@@ -10,10 +10,11 @@ Existem **dois tipos de mapa** no projeto — ambos muito fáceis de editar:
 
 ### A) Arenas da Campanha (13 arenas + Plutão em `scenes/world/*.tscn`)
 1. No Godot, abra qualquer cena em `scenes/world/` (ex.: `arena.tscn`, `mars_hangars.tscn`, `jupiter_docks.tscn`).
-2. Na árvore de nós (painel esquerdo), você verá:
-   - **`Floor`** (`ColorRect`): define o retângulo jogável externo da arena. Se quiser uma arena mais larga, comprida ou estreita, basta arrastar as alças azuis de `Floor` no viewport 2D!
-   - **`Obstacles`** (`Node2D`): contém pilares/rochas (`ColorRect` com `pixel_cover.gd`). Duplique (`Ctrl+D`), mova, redimensione ou apague pilares — a colisão e a rota dos inimigos (`AStarGrid2D`) se atualizam sozinhas quando o jogo roda!
-   - **`PlayerSpawn`**, **`Portal`**, **`BossSpawn`** e **`SpawnGates`**: arraste para escolher onde o jogador nasce, onde pousa o foguete de extração e de onde vêm os inimigos.
+2. As arenas clássicas agora usam **circunferência orgânica natural** (`organic_perimeter = true` em `scripts/world/arena_layout.gd` + `scripts/world/organic_arena.gd`): deixam de ser quadradões duros, mantêm silhueta curva irregular e garantem automaticamente alcovas e rotas livres para `PlayerSpawn`, `Portal`, `BossSpawn`, `SpawnGates`, `Hazards` e `Obstacles`.
+3. Na árvore de nós (painel esquerdo), você verá:
+   - **`Floor`** (`ColorRect`): define os limites externos máximos da arena. Se quiser desativar a curva automática em alguma arena experimental, desmarque `Organic Perimeter` no Inspector do nó raiz `Arena`.
+   - **`Obstacles`** (`Node2D`): pilares/coberturas 2.5D estilo *Enter the Gungeon* (`scripts/world/pixel_cover.gd` + `assets/environment/planet_tiles/gungeon_pillars_32x32.png`). Duplique (`Ctrl+D`), mova ou apague — a colisão e a rota `AStarGrid2D` se atualizam sozinhas.
+   - **`PlayerSpawn`**, **`Portal`**, **`BossSpawn`** e **`SpawnGates`**: arraste para definir spawns e extração.
 
 ### B) Marte Experimental ("Estrada das Bifurcações")
 O mapa contínuo de Marte Experimental é gerado a partir de curvas suaves em `scripts/expedition/canyon_routes.gd` + `scenes/world/mars_experimental.tscn`:
@@ -39,21 +40,23 @@ Com **Grade Dupla**, em vez de escolher manualmente dezenas de cantos e bordas, 
 
 ---
 
-## 3. Como pintar cogumelos, ruínas e lanternas que acendem luz
+## 3. Como usar Godot Terrains (`TilesTerreno`) e pintar props/luzes (`TilesDecoracao`)
 
-Cada cena de arena já traz dois nós prontos acima do chão:
+Cada cena de arena agora traz **três camadas editáveis** acima do chão:
 
-1. **`TilesDecoracao` (`TileMapLayer`)**:
-   - Selecione `TilesDecoracao` na árvore e abra a aba inferior **`TileMap`**.
-   - Troque a fonte no menu superior do TileMap:
-     - **Source 0 (`*_dualgrid_32x32.png`):** os 16 tiles de Grade Dupla.
-     - **Source 1 (`decor_props_32x32.png`):** **20 props 32×32 de civilização antiga / steampunk / flora alienígena**:
-       - *Linha 0:* Cogumelo azul bioluminescente, cogumelo cobre/ciano, trio de cogumelos, cogumelo gigante de esporos, cogumelo cristalino Nexo.
-       - *Linha 1:* Engrenagens antigas enterradas, tubo de cobre com vapor azul, obelisco com glifo, pilar caído, **poste lanterna steampunk**.
-       - *Linha 2:* Musgo brilhante, flor azul-dourada, cristal bruto, **cristal de energia brilhante**, laje antiga rachada.
-       - *Linha 3:* Caixa rebitada steampunk, **baliza luminosa**, cabo partido com faísca, grade com névoa azul, **lanterna de solo acesa**.
-   - **Iluminação automática:** sempre que você pinta uma lanterna `(4,1)` ou `(4,3)`, baliza `(1,3)`, cristal brilhante `(3,2)`, obelisco `(2,1)` ou cogumelo bioluminescente `(0,0)/(2,0)/(3,0)/(4,0)` em `TilesDecoracao`, o sistema `scripts/world/arena_lighting.gd` cria um halo de luz suave ao redor dele quando a fase inicia!
-2. **`PropsManuais` (`Node2D`)**:
+1. **`TilesTerreno` (`TileMapLayer` com Godot 4 Terrains nativo):**
+   - Selecione **`TilesTerreno`** na árvore e abra a aba **`TileMap → Terrains`** no painel inferior do Godot.
+   - Escolha **`Ruínas / Lajes Gungeon`** (Source `3`, `*_terrain_32x32.png`, modo `Match Sides`) e pinte caminhos, calçamentos e praças de civilização antiga diretamente com o pincel de Terrains — as bordas chanfradas 2.5D conectam automaticamente!
+
+2. **`TilesDecoracao` (`TileMapLayer`)**:
+   - Selecione `TilesDecoracao` na árvore e abra a aba inferior **`TileMap → Tiles`**.
+   - Escolha **Source 1 (`decor_props_32x32.png`)** — **20 props 32×32 estilo *Enter the Gungeon* com sombra de contato**:
+     - *Linha 0:* Cogumelo azul bioluminescente `(0,0)`, cogumelo cobre/ciano `(1,0)`, trio de cogumelos `(2,0)`, cogumelo gigante de esporos `(3,0)`, cogumelo cristalino `(4,0)`.
+     - *Linha 1:* Engrenagem steampunk `(0,1)`, tubo de vapor `(1,1)`, obelisco com glifo `(2,1)`, pilar de pedra quebrado `(3,1)`, **poste lanterna steampunk `(4,1)`**.
+     - *Linha 2:* Caixa de suprimentos rebitada `(0,2)`, grade de piso com vapor `(1,2)`, musgo azulado `(2,2)`, **aglomerado de cristais `(3,2)`**, laje antiga com runa `(4,2)`.
+     - *Linha 3:* **Braseiro de latão aceso `(0,3)`**, **baliza luminosa `(1,3)`**, capacete/relíquia antiga `(2,3)`, terminal quebrado `(3,3)`, **lanterna de solo `(4,3)`**.
+   - **Iluminação global & shaders (`scripts/world/arena_lighting.gd`):** lanternas `(4,1)`/`(4,3)`, braseiro `(0,3)`, baliza `(1,3)`, cristal `(3,2)`, obelisco `(2,1)` e cogumelos brilhantes criam automaticamente halos pulsantes via `glow_prop.gdshader`, combinados à vinheta/poeira atmosférica (`arena_atmosphere.gdshader`), `CanvasModulate` global (Arenas + Estação Última Órbita) e flash de impacto (`hit_flash.gdshader`).
+3. **`PropsManuais` (`Node2D`)**:
    - Arraste qualquer `Sprite2D` ou cena `.tscn` sua diretamente para dentro de `PropsManuais` se quiser colocar objetos livres fora da grade de 32×32 (lembre de manter `Filter = Nearest` no Inspector).
 
 ---

@@ -1,82 +1,110 @@
 extends Node2D
 
-## Iluminação atmosférica leve compatível com GL Compatibility:
-## - CanvasModulate sutil por planeta (mantém leitura de projéteis e inimigos alta)
-## - Halos aditivos em 2D (zero luzes dinâmicas ou shaders pesados) para jogador, portal
-##   e automaticamente para lanternas/cristais/cogumelos brilhantes pintados em TilesDecoracao.
+## Iluminação global leve compatível com GL Compatibility (Arenas + Estação Última Órbita):
+## - CanvasModulate sutil por planeta / estação (alta legibilidade de projéteis e inimigos)
+## - Shader atmosférico fullscreen (vinheta suave + poeira/esporos luminosos à deriva)
+## - Halos aditivos com shader pulsante (glow_prop.gdshader) para jogador, portal, boss,
+##   setores da estação e props brilhantes de TilesDecoracao.
+const ATMO_SHADER := preload("res://scripts/world/arena_atmosphere.gdshader")
+const GLOW_SHADER := preload("res://scripts/world/glow_prop.gdshader")
+
 const PLANET_TINTS := [
-	Color(0.88, 0.85, 0.94, 1.0), # Marte (crepúsculo azulado/ferrugem)
-	Color(0.84, 0.88, 0.98, 1.0), # Júpiter (tempestade índigo/latão)
-	Color(0.82, 0.92, 0.98, 1.0), # Netuno (gelo bioluminescente)
-	Color(0.85, 0.82, 0.96, 1.0), # Nexo (convergência violeta/ciano)
+	Color(0.87, 0.84, 0.93, 1.0), # Marte
+	Color(0.83, 0.87, 0.98, 1.0), # Júpiter
+	Color(0.81, 0.91, 0.98, 1.0), # Netuno
+	Color(0.84, 0.81, 0.96, 1.0), # Nexo
+	Color(0.80, 0.89, 0.97, 1.0), # Plutão
+]
+
+const ATMO_TINTS := [
+	Color(0.08, 0.04, 0.11, 1.0), # Marte
+	Color(0.04, 0.07, 0.16, 1.0), # Júpiter
+	Color(0.03, 0.10, 0.17, 1.0), # Netuno
+	Color(0.08, 0.04, 0.16, 1.0), # Nexo
+	Color(0.04, 0.09, 0.16, 1.0), # Plutão
 ]
 
 # Coordenadas em decor_props_32x32.png (source 1) que emitem luz automática
 const LIT_DECOR_CELLS := {
-	Vector2i(0, 0): {"color": Color("44cee3"), "scale": 2.4}, # cogumelo azul
-	Vector2i(2, 0): {"color": Color("7ef2ff"), "scale": 2.2}, # trio brilhante
-	Vector2i(3, 0): {"color": Color("7ef2ff"), "scale": 3.0}, # cogumelo gigante
-	Vector2i(4, 0): {"color": Color("f284c4"), "scale": 2.6}, # cogumelo cristalino
-	Vector2i(4, 1): {"color": Color("7ef2ff"), "scale": 3.8}, # poste lanterna steampunk
-	Vector2i(2, 1): {"color": Color("44cee3"), "scale": 2.6}, # obelisco com glifo
-	Vector2i(3, 2): {"color": Color("7ef2ff"), "scale": 2.8}, # cristal brilhante
-	Vector2i(1, 3): {"color": Color("7ef2ff"), "scale": 3.2}, # baliza de rota
-	Vector2i(4, 3): {"color": Color("ffe28a"), "scale": 3.4}, # lanterna de solo
+	Vector2i(0, 0): {"color": Color("44cee3"), "scale": 2.6}, # cogumelo azul
+	Vector2i(2, 0): {"color": Color("7ef2ff"), "scale": 2.4}, # trio brilhante
+	Vector2i(3, 0): {"color": Color("7ef2ff"), "scale": 3.2}, # cogumelo gigante
+	Vector2i(4, 0): {"color": Color("f284c4"), "scale": 2.7}, # cogumelo cristalino
+	Vector2i(2, 1): {"color": Color("44cee3"), "scale": 2.8}, # obelisco com glifo
+	Vector2i(4, 1): {"color": Color("7ef2ff"), "scale": 4.0}, # poste lanterna steampunk
+	Vector2i(3, 2): {"color": Color("7ef2ff"), "scale": 2.9}, # cristal brilhante
+	Vector2i(0, 3): {"color": Color("ff9e58"), "scale": 3.8}, # braseiro Gungeon aceso
+	Vector2i(1, 3): {"color": Color("7ef2ff"), "scale": 3.4}, # baliza de rota
+	Vector2i(4, 3): {"color": Color("ffe28a"), "scale": 3.6}, # lanterna de solo
 }
 
-static var glow_texture: Texture2D
-static var additive_mat: CanvasItemMaterial
+static var glow_quad: Texture2D
 
 var game: Node2D
+var mode := "arena"
+var canvas_mod: CanvasModulate
+var atmo_layer: CanvasLayer
 var player_halo: Sprite2D
 var portal_halo: Sprite2D
+var boss_halo: Sprite2D
 var pulse_clock := 0.0
 
 
-static func _shared_glow() -> Texture2D:
-	if glow_texture != null:
-		return glow_texture
+static func _shared_quad() -> Texture2D:
+	if glow_quad != null:
+		return glow_quad
 	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
-	var center := Vector2(31.5, 31.5)
-	for y in 64:
-		for x in 64:
-			var dist := Vector2(x, y).distance_to(center) / 31.5
-			var alpha := pow(maxf(0.0, 1.0 - dist), 2.2) * 0.42
-			img.set_pixel(x, y, Color(1, 1, 1, alpha))
-	glow_texture = ImageTexture.create_from_image(img)
-	return glow_texture
+	img.fill(Color(1, 1, 1, 1))
+	glow_quad = ImageTexture.create_from_image(img)
+	return glow_quad
 
 
-static func _shared_mat() -> CanvasItemMaterial:
-	if additive_mat == null:
-		additive_mat = CanvasItemMaterial.new()
-		additive_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	return additive_mat
-
-
-func _make_halo(at: Vector2, color: Color, halo_scale: float) -> Sprite2D:
+func _make_halo(at: Vector2, color: Color, halo_scale: float, phase: float = 0.0, flicker: float = 0.12) -> Sprite2D:
 	var s := Sprite2D.new()
-	s.texture = _shared_glow()
-	s.material = _shared_mat()
+	s.texture = _shared_quad()
+	var mat := ShaderMaterial.new()
+	mat.shader = GLOW_SHADER
+	mat.set_shader_parameter("glow_color", color)
+	mat.set_shader_parameter("phase", phase)
+	mat.set_shader_parameter("flicker_amp", flicker)
+	s.material = mat
 	s.position = at
-	s.modulate = color
 	s.scale = Vector2.ONE * halo_scale
 	s.z_index = 3
 	add_child(s)
 	return s
 
 
+func _create_atmosphere(tint: Color, vignette: float, dust: float) -> void:
+	atmo_layer = CanvasLayer.new()
+	atmo_layer.layer = 1
+	add_child(atmo_layer)
+	var rect := ColorRect.new()
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = ATMO_SHADER
+	mat.set_shader_parameter("tint_color", tint)
+	mat.set_shader_parameter("vignette_strength", vignette)
+	mat.set_shader_parameter("dust_intensity", dust)
+	rect.material = mat
+	atmo_layer.add_child(rect)
+
+
 func setup(target_game: Node2D, arena_node: Node2D, sector_index: int) -> void:
 	game = target_game
+	mode = "arena"
 	if not is_instance_valid(game) or game.smoke_mode or game.mobile_optimized():
 		return
-	var mod := CanvasModulate.new()
-	mod.color = PLANET_TINTS[clampi(sector_index, 0, PLANET_TINTS.size() - 1)]
-	add_child(mod)
+	var idx := clampi(sector_index, 0, PLANET_TINTS.size() - 1)
+	canvas_mod = CanvasModulate.new()
+	canvas_mod.color = PLANET_TINTS[idx]
+	add_child(canvas_mod)
+	_create_atmosphere(ATMO_TINTS[idx], 0.40, 0.14)
 
 	if is_instance_valid(game.player):
-		player_halo = _make_halo(game.player.position, Color(0.45, 0.92, 1.0, 0.55), 3.6)
-	portal_halo = _make_halo(game.portal, Color(1.0, 0.85, 0.50, 0.50), 4.0)
+		player_halo = _make_halo(game.player.position, Color(0.45, 0.92, 1.0, 0.56), 3.6, 0.0, 0.07)
+	portal_halo = _make_halo(game.portal, Color(1.0, 0.85, 0.50, 0.52), 4.2, 1.4, 0.10)
 
 	var decor := arena_node.get_node_or_null("TilesDecoracao") as TileMapLayer
 	if is_instance_valid(decor):
@@ -88,20 +116,66 @@ func setup(target_game: Node2D, arena_node: Node2D, sector_index: int) -> void:
 			if LIT_DECOR_CELLS.has(atlas):
 				var spec: Dictionary = LIT_DECOR_CELLS[atlas]
 				var world_pos := decor.to_global(decor.map_to_local(cell))
-				_make_halo(world_pos, Color(spec.color, 0.65), float(spec.scale))
+				_make_halo(world_pos, Color(spec.color, 0.68), float(spec.scale), float(count) * 0.85, 0.14)
 				count += 1
 				if count >= 48:
 					break
+	_sync_visibility()
+
+
+func setup_station(target_game: Node2D, _station_node: Node2D) -> void:
+	game = target_game
+	mode = "station"
+	if not is_instance_valid(game) or game.smoke_mode or game.mobile_optimized():
+		return
+	canvas_mod = CanvasModulate.new()
+	canvas_mod.color = Color(0.85, 0.89, 0.98, 1.0)
+	add_child(canvas_mod)
+	_create_atmosphere(Color(0.05, 0.08, 0.17, 1.0), 0.28, 0.08)
+
+	if is_instance_valid(game.player):
+		player_halo = _make_halo(game.player.position, Color(0.45, 0.92, 1.0, 0.45), 3.2, 0.2, 0.06)
+
+	var station_lights := [
+		{"at": Vector2(176, 336), "color": Color("44cee3"), "scale": 4.2}, # Bancada ANDR-É
+		{"at": Vector2(320, 344), "color": Color("9b8ce6"), "scale": 4.0}, # Armeiro M-8
+		{"at": Vector2(920, 412), "color": Color("ffb566"), "scale": 5.0}, # Bar Último Turno ZÉ-K
+		{"at": Vector2(576, 200), "color": Color("7ef2ff"), "scale": 5.2}, # Doca / Foguete
+		{"at": Vector2(176, 568), "color": Color("74b8d4"), "scale": 3.8}, # Acervo
+	]
+	for i in station_lights.size():
+		var item: Dictionary = station_lights[i]
+		_make_halo(item.at, Color(item.color, 0.56), float(item.scale), float(i) * 1.1, 0.10)
+	_sync_visibility()
+
+
+func _sync_visibility() -> bool:
+	if not is_instance_valid(game):
+		return false
+	var active: bool = (game.state == "station") if mode == "station" else (game.state in ["playing", "cleared", "exit", "shop", "training"])
+	visible = active
+	if is_instance_valid(canvas_mod):
+		canvas_mod.visible = active
+	if is_instance_valid(atmo_layer):
+		atmo_layer.visible = active
+	return active
 
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(game):
+	if not _sync_visibility():
 		return
 	pulse_clock += delta
 	if is_instance_valid(player_halo) and is_instance_valid(game.player):
 		player_halo.position = game.player.position
-		var boost := 1.15 if game.player.dash_time > 0 else 1.0 + sin(pulse_clock * 3.0) * 0.05
-		player_halo.scale = Vector2.ONE * 3.6 * boost
-	if is_instance_valid(portal_halo):
-		portal_halo.position = game.portal
-		portal_halo.scale = Vector2.ONE * (4.0 + sin(pulse_clock * 2.4) * 0.25)
+		var boost := 1.18 if game.player.dash_time > 0 else 1.0 + sin(pulse_clock * 3.0) * 0.04
+		player_halo.scale = Vector2.ONE * (3.2 if mode == "station" else 3.6) * boost
+	if mode == "arena":
+		if is_instance_valid(portal_halo):
+			portal_halo.position = game.portal
+		if is_instance_valid(game.boss_ref) and not game.boss_ref.is_queued_for_deletion():
+			if not is_instance_valid(boss_halo):
+				boss_halo = _make_halo(game.boss_ref.position, Color(game.planet().accent, 0.62), 4.6, 0.6, 0.15)
+			boss_halo.position = game.boss_ref.position
+			boss_halo.visible = true
+		elif is_instance_valid(boss_halo):
+			boss_halo.visible = false

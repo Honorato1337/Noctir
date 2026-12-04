@@ -1,8 +1,8 @@
 # arena_layout.gd (scripts/world)
 
-> God node · 22 connections · `scripts/world/arena_layout.gd`
+> God node · 24 connections · `scripts/world/arena_layout.gd`
 
-**Community:** [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md)
+**Community:** [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md)
 
 ## Connections by Relation
 
@@ -29,6 +29,7 @@
 ### documents
 - docs/HANDOFF_AGENTES.md `EXTRACTED`
 - docs/HISTORICO_IMPLEMENTACAO.md `EXTRACTED`
+- docs/EDITAR_MAPAS_E_ASEPRITE.md `EXTRACTED`
 
 ### extends
 - canyon_routes.gd (scripts/expedition) `EXTRACTED`
@@ -37,6 +38,7 @@
 
 ### preloads
 - arena_lighting.gd (scripts/world) `EXTRACTED`
+- organic_arena.gd (scripts/world) `EXTRACTED`
 
 ---
 

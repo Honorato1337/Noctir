@@ -1,6 +1,8 @@
 extends Node2D
 
 const Names = preload("res://scripts/combat/enemy_names.gd")
+const HIT_FLASH_SHADER := preload("res://scripts/combat/hit_flash.gdshader")
+var flash_mat: ShaderMaterial
 
 var visual_tick := 0.0
 var mars_only := false
@@ -70,7 +72,20 @@ func _process(_delta: float) -> void:
 		visual_tick = 0
 	update_visual()
 
+func _sync_hit_shader() -> void:
+	if not is_instance_valid(game) or game.smoke_mode or game.mobile_optimized():
+		return
+	if flash_mat == null:
+		flash_mat = ShaderMaterial.new()
+		flash_mat.shader = HIT_FLASH_SHADER
+		for sprite: AnimatedSprite2D in [mars_visual, mars_boss_visual, mars_super_visual, neptune_visual, neptune_boss_visual, neptune_super_visual, jupiter_visual, jupiter_boss_visual, jupiter_super_visual, final_visual]:
+			if is_instance_valid(sprite):
+				sprite.material = flash_mat
+	flash_mat.set_shader_parameter("flash_amount", 0.85 if hit_flash > 0 else 0.0)
+	flash_mat.set_shader_parameter("flash_color", Color(0.55, 0.95, 1.0, 1.0) if shield > 0 else Color(1.0, 0.96, 0.9, 1.0))
+
 func update_visual() -> void:
+	_sync_hit_shader()
 	# Transform only artwork; movement, warnings and collision keep world axes.
 	var pulse := sin(age*7)
 	if kind == 0 and not boss and not god:
