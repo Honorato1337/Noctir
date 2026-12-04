@@ -21,6 +21,7 @@ const SITES = [
 	{"id":"abrigo","name":"07 / HAB-03 / SUPRIMENTOS","pos":Vector2(620,4440),"center":Vector2(780,4600)},
 	{"id":"mina","name":"08 / MINA SECUNDARIA","pos":Vector2(2580,3040),"center":Vector2(2420,3200)},
 	{"id":"antena","name":"09 / ESTACAO DE COMUNICACAO","pos":Vector2(620,1690),"center":Vector2(780,1850)}]
+@export var show_labels := false
 var site_index := -1
 var font: Font:
 	set(value):
@@ -84,7 +85,7 @@ func plate(rect: Rect2, color: Color = METAL) -> void:
 		draw_rect(Rect2(rect.position+offset,Vector2(4,4)),EDGE)
 
 func lettering(at: Vector2, value: String, size: int = 16) -> void:
-	if font != null: draw_string(font,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,size,EDGE)
+	if show_labels and font != null: draw_string(font,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,size,EDGE)
 
 func crate(at: Vector2, color: Color = RUST) -> void:
 	plate(Rect2(at,Vector2(32,28)),color)

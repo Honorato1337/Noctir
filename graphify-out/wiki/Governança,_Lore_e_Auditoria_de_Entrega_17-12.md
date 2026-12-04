@@ -38,10 +38,10 @@
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (6 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (6 shared connections)
 - [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (6 shared connections)
-- [Cenas de Interface](Cenas_de_Interface.md) (5 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (6 shared connections)
+- [Planetas, Arenas e Terrenos (expedition_vehicles)](Planetas,_Arenas_e_Terrenos_expedition_vehicles.md) (4 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (4 shared connections)
-- [Planetas, Arenas e Terrenos (expedition_vehicles)](Planetas,_Arenas_e_Terrenos_expedition_vehicles.md) (3 shared connections)
-- [Combate, Jogador, Inimigos e Armas (skin_catalog)](Combate,_Jogador,_Inimigos_e_Armas_skin_catalog.md) (2 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (1 shared connections)
 
 ## Source Files
 

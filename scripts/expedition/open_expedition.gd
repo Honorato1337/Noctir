@@ -107,10 +107,6 @@ func setup() -> void:
 		if clear: create_prop(point,"ore",false)
 	game.message = "ESTRADA DE MARTE / SOBREVIVA E SIGA AO NORTE / [%s] RÁDIO" % game.controls.hint("radio")
 	game.message_time = 5
-	if not game.smoke_mode and game.preferences.canyon_tips_completed < 7:
-		game.canyon_guidance = preload("res://scripts/expedition/canyon_guidance.gd").new()
-		game.canyon_guidance.game = game
-		add_child(game.canyon_guidance)
 
 func create_prop(point: Vector2, kind: String, required: bool) -> Node2D:
 	var prop := Node2D.new()
