@@ -17,6 +17,7 @@ var enabled := true
 var game: Node2D
 var _audio_rng := RandomNumberGenerator.new()
 var last_voice_pitch := 1.0
+var _music_tweens: Dictionary = {}
 const DEATH_STREAM = preload("res://assets/audio/menu/morte1.mp3")
 var death_voice: AudioStreamPlayer
 const ALARM_STREAM = preload("res://assets/audio/menu/processed/alarme.wav")
@@ -51,6 +52,24 @@ func _ready() -> void:
 		voice.volume_db = -10
 		add_child(voice)
 		voices.append(voice)
+
+func fade_in_music(player: AudioStreamPlayer, target_db: float, duration: float = 0.45) -> void:
+	if not is_instance_valid(player):
+		return
+	var id := player.get_instance_id()
+	var prev: Tween = _music_tweens.get(id, null)
+	if is_instance_valid(prev):
+		prev.kill()
+	_music_tweens.erase(id)
+	if not enabled or (is_instance_valid(game) and game.smoke_mode):
+		player.volume_db = -80.0
+		return
+	player.volume_db = maxf(-42.0, target_db - 22.0)
+	var tw := create_tween()
+	tw.set_trans(Tween.TRANS_SINE)
+	tw.set_ease(Tween.EASE_OUT)
+	tw.tween_property(player, "volume_db", target_db, maxf(0.05, duration))
+	_music_tweens[id] = tw
 
 func play_weapon_shot(weapon_id: String, at: Vector2 = Vector2.INF, spin_ratio: float = 0.0) -> bool:
 	var spec: Dictionary = WEAPON_AUDIO.get(weapon_id, WEAPON_AUDIO["original"])

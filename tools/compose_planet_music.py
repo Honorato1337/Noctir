@@ -1,6 +1,8 @@
 """Three original looping compositions; NumPy synthesizer, no sampled recordings."""
 from pathlib import Path
+import argparse
 import json
+import sys
 import wave
 import numpy as np
 
@@ -43,7 +45,7 @@ def voice(midi, seconds, instrument):
     return y * env
 
 
-def compose(name, bpm, beats, chords, melody, kind):
+def compose(name, bpm, beats, chords, melody, kind, rng=RNG):
     beat = 60 / bpm
     bars = 16 if name == "mars" else 32
     samples = round(bars * beats * beat * RATE)
@@ -81,9 +83,20 @@ def compose(name, bpm, beats, chords, melody, kind):
                 note(chord[[0,2,1,2][i%4]]+12, at+i*.5+.04, .42, .10, 'guitar', .45)
             for b in [1,3]:
                 t = np.arange(int(.13*RATE))/RATE
-                snare = (RNG.normal(0,.065,len(t))+np.sin(2*np.pi*185*t)*.07)*np.exp(-t*32)
+                snare = (rng.normal(0,.065,len(t))+np.sin(2*np.pi*185*t)*.07)*np.exp(-t*32)
                 idx = (round((at+b)*beat*RATE)+np.arange(len(t))) % samples
                 audio[idx] += snare[:,None]
+        elif name == 'nexo':
+            # Urgent Phrygian convergence pulse with interlocking octave bass and high arps.
+            for i in range(8):
+                step = chord[[0, 2, 1, 2, 0, 1, 2, 0][i]]
+                note(step - 12 if i % 2 == 0 else step, at + i * .5, .40, .17, 'bass', -.15)
+                note(chord[[2, 1, 0, 2][i % 4]] + (24 if bar % 2 else 12), at + i * .5, .44, .11, 'pluck', .38)
+            for b in [1, 3]:
+                t = np.arange(int(.12 * RATE)) / RATE
+                snare = (rng.normal(0, .055, len(t)) + np.sin(2 * np.pi * 210 * t) * .06) * np.exp(-t * 34)
+                idx = (round((at + b) * beat * RATE) + np.arange(len(t))) % samples
+                audio[idx] += snare[:, None]
         else:
             # Double-time broken chords push Jupiter beyond Neptune's tempo.
             for i in range(12):
@@ -100,7 +113,7 @@ def compose(name, bpm, beats, chords, melody, kind):
             kick = np.sin(2 * np.pi * (48 * t + 3 * (1 - np.exp(-t * 35)))) * np.exp(-t * 32) * .11
             idx = (round((at + b) * beat * RATE) + np.arange(len(t))) % samples
             audio[idx] += kick[:, None]
-            hat = RNG.normal(0, .018, len(t)) * np.exp(-t * 90)
+            hat = rng.normal(0, .018, len(t)) * np.exp(-t * 90)
             hat = np.concatenate(([0], np.diff(hat)))
             audio[(idx + round(beat * .5 * RATE)) % samples] += hat[:, None]
     # Circular stereo delay/reverb: tails wrap into the start instead of silence.
@@ -170,11 +183,43 @@ if __name__ == '__main__':
         [(0,76,1),(1.5,72,.5),(2,74,1.75)]]
     item[5] = 'guitar'
     specifications[1] = tuple(item)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--nexo-only', action='store_true', help='Generate only nexo.wav and update compositions.json.')
+    cli = parser.parse_args()
+
+    nexo_spec = (
+        'nexo', 168, 4,
+        [(48, 51, 55), (49, 52, 56), (55, 58, 62), (48, 51, 55), (53, 56, 60), (49, 52, 56), (55, 58, 62), (48, 51, 55)],
+        [
+            [(0, 72, .5), (.5, 73, .5), (1, 75, 1), (2, 79, .5), (2.5, 75, .5), (3, 73, 1)],
+            [(0, 73, .5), (.5, 77, .5), (1, 80, 1), (2, 79, .5), (2.5, 75, .5), (3, 72, 1)],
+            [(0, 79, .5), (.5, 77, .5), (1, 75, .5), (1.5, 73, .5), (2, 72, 1), (3, 75, 1)],
+            [(0, 72, 1), (1, 79, .5), (1.5, 75, .5), (2, 73, 1), (3, 72, 1)],
+            [(0, 77, .5), (.5, 80, .5), (1, 84, 1), (2, 80, .5), (2.5, 79, .5), (3, 77, 1)],
+            [(0, 73, .5), (.5, 77, .5), (1, 80, 1), (2, 85, .5), (2.5, 84, .5), (3, 79, 1)],
+            [(0, 82, .5), (.5, 79, .5), (1, 77, .5), (1.5, 75, .5), (2, 73, 1), (3, 79, 1)],
+            [(0, 75, 1), (1, 73, .5), (1.5, 72, .5), (2, 72, 2)],
+        ],
+        'strings',
+    )
+
+    if cli.nexo_only:
+        nexo_rng = np.random.default_rng(9104)
+        _, nexo_meta = compose(*nexo_spec, rng=nexo_rng)
+        comp_path = OUT / 'compositions.json'
+        existing = json.loads(comp_path.read_text(encoding='utf-8')) if comp_path.exists() else []
+        existing = [m for m in existing if m.get('file') != 'nexo.wav']
+        existing.append(nexo_meta)
+        comp_path.write_text(json.dumps(existing, indent=2), encoding='utf-8')
+        raise SystemExit(0)
+
     tracks, metadata = [], []
     for args in specifications:
         track, meta = compose(*args)
         tracks.append(track)
         metadata.append(meta)
+    _, nexo_meta = compose(*nexo_spec, rng=np.random.default_rng(9104))
+    metadata.append(nexo_meta)
     preview = []
     for track in tracks:
         excerpt = track[:RATE * 12].copy()

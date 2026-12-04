@@ -1,15 +1,13 @@
 # Cutscenes HQ e Arco Narrativo
 
-> 21 nodes · cohesion 0.34
+> 19 nodes · cohesion 0.38
 
 ## Key Concepts
 
 - **docs/LORE.md** (27 connections) — `docs/LORE.md`
-- **cutscene_catalog.gd (scripts/narrative)** (18 connections) — `scripts/narrative/cutscene_catalog.gd`
+- **cutscene_catalog.gd (scripts/narrative)** (19 connections) — `scripts/narrative/cutscene_catalog.gd`
 - **cutscene_player.gd (scripts/narrative)** (17 connections) — `scripts/narrative/cutscene_player.gd`
 - **test:cutscenes** (17 connections) — `tests/cutscenes.gd`
-- **Planeta 2: Júpiter — Plataforma Olho da Tempestade (Arenas 5–8)** (12 connections) — `scripts/world/planets.gd`
-- **planets.gd (scripts/world)** (12 connections) — `scripts/world/planets.gd`
 - **TASK-004 (07–10/12): Integrar 18 PNGs Finais em assets/cutscenes/cs01..cs09 + ROTEIRO_CUTSCENES.md** (10 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **HQ CS07: O MONSTRO QUE CRIARAM (ATO 2 — NETUNO)** (9 connections) — `scripts/narrative/cutscene_catalog.gd`
 - **Planeta 3: Netuno — Plataforma Boreal (Arenas 9–12)** (9 connections) — `scripts/world/planets.gd`
@@ -28,15 +26,14 @@
 
 ## Relationships
 
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (11 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (10 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (8 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (6 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (6 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (6 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (5 shared connections)
-- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (4 shared connections)
-- [Cenas de Interface](Cenas_de_Interface.md) (3 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (15 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (7 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (6 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (5 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (4 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (4 shared connections)
+- [Combate, Jogador, Inimigos e Armas (progression)](Combate,_Jogador,_Inimigos_e_Armas_progression.md) (4 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (3 shared connections)
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (2 shared connections)
 
 ## Source Files
@@ -51,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 115 (87%)
-- INFERRED: 17 (13%)
+- EXTRACTED: 98 (85%)
+- INFERRED: 17 (15%)
 - AMBIGUOUS: 0 (0%)
 
 ---

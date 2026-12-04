@@ -19,6 +19,7 @@ var page_index := 0
 var profile: Profile
 var previously_paused := false
 var hold_source := ""
+var _replaying := false
 
 func is_campaign(game: Node) -> bool:
 	return game.run_mode == "campaign" and not game.practice_mode and not game.smoke_mode and not game.experimental_mode and not is_instance_valid(game.training)
@@ -116,16 +117,31 @@ func advance() -> void:
 		page_index += 1
 		render_page()
 
+func replay(game: Node, id: String) -> bool:
+	if id.is_empty() or not Catalog.DATA.has(id) or visible:
+		return false
+	profile = game.progression
+	_replaying = true
+	pending.clear()
+	pending.append(id)
+	game.touch_controls.release_all()
+	previously_paused = get_tree().paused
+	get_tree().paused = true
+	show()
+	open_next()
+	return true
+
 func finish_cutscene() -> void:
 	if current_id.is_empty():
 		return
 	cancel_hold()
-	if not profile.mark_cutscene_seen(current_id):
+	if not _replaying and not profile.mark_cutscene_seen(current_id):
 		push_warning("Falha ao salvar a cutscene %s: %s" % [current_id, error_string(profile.last_save_error)])
 	current_id = ""
 	if not pending.is_empty():
 		open_next()
 		return
+	_replaying = false
 	%Art.texture = null
 	%Portrait.texture = null
 	# Gameplay polls Input in physics. Let the closing press expire before resuming.

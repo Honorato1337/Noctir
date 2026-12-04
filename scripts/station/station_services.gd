@@ -231,8 +231,9 @@ static func archive(game: Node2D) -> void:
 	content.add_child(catalog)
 	catalog.detail.name = "ArchiveDocument"
 	var group := ButtonGroup.new()
-	for section in ["RECURSOS","DIAGRAMAS","DOCUMENTOS"]:
-		var tab := button(tabs,section,func(): load_archive_section(game,catalog,section),section.capitalize()+"Tab")
+	for section: String in ["RECURSOS","DIAGRAMAS","DOCUMENTOS","MEMÓRIAS"]:
+		var tab_name := "MemoriasTab" if section == "MEMÓRIAS" else section.capitalize()+"Tab"
+		var tab := button(tabs,section,func(): load_archive_section(game,catalog,section),tab_name)
 		tab.toggle_mode = true
 		tab.button_group = group
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -266,4 +267,30 @@ static func load_archive_section(game: Node2D, catalog: Control, section: String
 				var record: String = game.loot.DOCUMENTS[key]
 				var parts := record.split(": ",true,1)
 				entries.append({"key":key,"title":parts[0],"icon":Icons.icon("file"),"detail":parts[1] if parts.size() > 1 else record})
+		"MEMÓRIAS":
+			var catalog_script = preload("res://scripts/narrative/cutscene_catalog.gd")
+			for id: String in catalog_script.ORDER:
+				var entry: Dictionary = catalog_script.get_cutscene(id)
+				var unlocked: bool = id in game.progression.seen_cutscenes or game.developer_unlocked
+				var icon_tex: Texture2D = Art.portrait(entry.planet) if Art.COLORS.has(entry.planet) else preload("res://assets/optimized/rocket.png")
+				if unlocked:
+					entries.append({
+						"key": id,
+						"title": "%02d · %s" % [int(entry.order), entry.title],
+						"icon": icon_tex,
+						"state": "DESBLOQUEADA",
+						"summary": entry.act,
+						"detail": "%s — %s\n\n%s" % [entry.act, entry.trigger_label, entry.pages[0].placeholder_text],
+						"action": "REVER CUTSCENE",
+						"callback": func(): game.get_node("CutscenePlayer").replay(game, id),
+					})
+				else:
+					entries.append({
+						"key": id,
+						"title": "%02d · MEMÓRIA BLOQUEADA" % int(entry.order),
+						"icon": icon_tex,
+						"state": "BLOQUEADA",
+						"summary": entry.act,
+						"detail": "Avance na Campanha Clássica (%s) para desbloquear esta memória." % entry.trigger_label,
+					})
 	catalog.set_items(entries,"Explore as expedições para preencher esta seção.")

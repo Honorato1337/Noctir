@@ -25,5 +25,14 @@
     "seconds": 26.666666666666668,
     "original": true,
     "style": "urgent space electronic"
+  },
+  {
+    "file": "nexo.wav",
+    "bpm": 168,
+    "meter": "4/4",
+    "bars": 32,
+    "seconds": 45.714285714285715,
+    "original": true,
+    "style": "urgent space electronic"
   }
 ]

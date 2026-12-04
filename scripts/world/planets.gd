@@ -20,7 +20,7 @@ const JUPITER := {
 	"kind": 2, "speed": 92.0, "campaign_speed": 82.0, "hazard": "TEMPESTADE • o vento empurra seu traje"
 }
 const NEXO := {
-	"id": "nexo", "weather": "chaos", "music": "jupiter",
+	"id": "nexo", "weather": "chaos", "music": "nexo",
 	"dock_hint": "Convergência alienígena.\nConfronto final.",
 	"name": "NEXO", "subtitle": "Trono da Convergência", "floor": Color("171529"), "accent": Color("e4b5ff"), "enemy": Color("f1c4ff"),
 	"kind": 3, "speed": 100.0, "hazard": "CONVERGÊNCIA • todos os inimigos e o Deus Alienígena"

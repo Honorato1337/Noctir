@@ -507,6 +507,32 @@ func _draw() -> void:
 		draw_line(aim * 12, aim * 27, Color("ffe5a0"), 6)
 	if dash_time > 0:
 		draw_line(-dash_dir * 18, -dash_dir * 40, Color("69e5ff"), 7)
+	if game.state == "playing" and not use_placeholder_graphics:
+		_draw_weapon_passive_cue()
+
+func _draw_weapon_passive_cue() -> void:
+	match weapon_id:
+		"original":
+			if precision_ready:
+				draw_arc(Vector2.ZERO, 20.0, aim.angle() - 0.55, aim.angle() + 0.55, 8, Color("78fae6"), 2.5)
+		"rifle":
+			var prog := shot_number % 4
+			var ready_all := prog == 3
+			for i in 4:
+				var col := Color("ffe577") if ready_all else (Color("a8bce2") if i < prog else Color(0.18, 0.22, 0.34, 0.75))
+				draw_rect(Rect2(-12.5 + i * 7.0, 24.0, 4.0, 4.0), col)
+		"smg":
+			var ratio := float(shot_number % 8) / 7.0
+			draw_rect(Rect2(-12.0, 24.0, 24.0, 3.0), Color(0.12, 0.14, 0.22, 0.8))
+			if ratio > 0.0:
+				var col := Color("ffe577") if shot_number % 8 == 7 else Color("dec08b")
+				draw_rect(Rect2(-12.0, 24.0, 24.0 * ratio, 3.0), col)
+		"machinegun":
+			if spin > 0:
+				var ratio := float(spin) / 15.0
+				draw_rect(Rect2(-13.0, 24.0, 26.0, 3.0), Color(0.12, 0.14, 0.22, 0.8))
+				var col := Color("ff88e8") if spin >= 15 else Color("bca5d4")
+				draw_rect(Rect2(-13.0, 24.0, 26.0 * ratio, 3.0), col)
 
 func draw_astro(at: Vector2, color: Color, ghost: bool) -> void:
 	if ghost:

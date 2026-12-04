@@ -1591,6 +1591,7 @@ func on_menu_music_finished() -> void:
 	menu_intro_completed = true
 	if state in ["menu", "settings", "permanent", "testing", "difficulty", "station", "station_bar", "launch_modes", "destinations", "station_workshop", "station_arsenal"]:
 		$MenuMusic.stream = menu_loop_stream
+		$GameAudio.fade_in_music($MenuMusic, -12.0, 0.35)
 		$MenuMusic.play()
 
 func configure_camera() -> void:
@@ -1698,7 +1699,7 @@ func play_planet_music() -> void:
 		planet_music_stream.loop_begin = 0
 		planet_music_stream.loop_end = int(round(planet_music_stream.get_length() * planet_music_stream.mix_rate))
 		$PlanetMusic.stream = planet_music_stream
-		$PlanetMusic.volume_db = -80.0 if smoke_mode else -16.0
+		$GameAudio.fade_in_music($PlanetMusic, -16.0, 0.45)
 		$PlanetMusic.play()
 
 func enemy_ability_rate() -> float:

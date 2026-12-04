@@ -176,6 +176,27 @@ func _input(event: InputEvent) -> void:
 			choose_level_upgrade(level_choices[key_idx].key)
 			get_viewport().set_input_as_handled()
 
+const UPGRADE_META := {
+	"spread": {"color": Color("ff9166"), "icon": "res://assets/weapons/shotgun_32x32.png"},
+	"rate": {"color": Color("78fae6"), "icon": "res://assets/items/overdrive_32x32.png"},
+	"health": {"color": Color("ff707d"), "icon": "res://assets/items/medkit_32x32.png"},
+	"speed": {"color": Color("78cef5"), "icon": "res://assets/items/shield_32x32.png"},
+	"damage": {"color": Color("ffe577"), "icon": "res://assets/items/bomb_32x32.png"},
+	"time": {"color": Color("c8a0f5"), "icon": "res://assets/items/turret_32x32.png"},
+}
+
+func _upgrade_stat_hint(key: String) -> String:
+	if not is_instance_valid(game.player):
+		return ""
+	match key:
+		"health": return "Vida atual: %d / %d" % [game.player.health, game.player.max_health]
+		"damage": return "Dano base: %.2fx" % game.player.damage
+		"speed": return "Velocidade: %d px/s" % int(game.player.speed)
+		"spread": return "Projéteis extras: +%d" % game.player.spread
+		"rate": return "Cadência: %.2f/s" % (1.0 / maxf(0.02, game.player.fire_interval()))
+		"time": return "Bônus de arena + cura (+1)"
+	return ""
+
 func open_level_choices() -> void:
 	var pool: Array[Dictionary] = []
 	for item: Dictionary in game.Planets.UPGRADES:
@@ -190,20 +211,22 @@ func open_level_choices() -> void:
 		pool[j] = tmp
 	level_choices = pool.slice(0, mini(3, pool.size()))
 	game.state = "expedition_levelup"
+	game.play_sfx("item_pickup")
 	level_layer = CanvasLayer.new()
 	level_layer.layer = 9
 	add_child(level_layer)
 	var shade := ColorRect.new()
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.color = Color(0.02, 0.03, 0.06, 0.78)
+	shade.color = Color(0.02, 0.03, 0.06, 0.80)
 	shade.theme = preload("res://ui_theme.tres")
+	shade.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	level_layer.add_child(shade)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.add_child(center)
 	var box := VBoxContainer.new()
-	box.custom_minimum_size = Vector2(720, 0)
-	box.add_theme_constant_override("separation", 14)
+	box.custom_minimum_size = Vector2(780, 0)
+	box.add_theme_constant_override("separation", 16)
 	center.add_child(box)
 	var title := Label.new()
 	title.text = "NÍVEL %d ALCANÇADO — ESCOLHA UMA EVOLUÇÃO [1-3]" % level
@@ -212,22 +235,64 @@ func open_level_choices() -> void:
 	title.add_theme_color_override("font_color", Color("8cff9b"))
 	box.add_child(title)
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 14)
 	box.add_child(row)
 	for index in level_choices.size():
 		var item: Dictionary = level_choices[index]
+		var meta: Dictionary = UPGRADE_META.get(item.key, {"color": Color("8bd7ca"), "icon": "res://assets/items/overdrive_32x32.png"})
+		var accent: Color = meta.color
+		var card := PanelContainer.new()
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.custom_minimum_size = Vector2(240, 210)
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("101829")
+		style.border_color = accent
+		style.set_border_width_all(2)
+		style.set_content_margin_all(12)
+		card.add_theme_stylebox_override("panel", style)
+		row.add_child(card)
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 8)
+		card.add_child(col)
+		var top := HBoxContainer.new()
+		top.add_theme_constant_override("separation", 10)
+		col.add_child(top)
+		var icon := TextureRect.new()
+		icon.texture = load(str(meta.icon))
+		icon.custom_minimum_size = Vector2(36, 36)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		top.add_child(icon)
+		var heading := Label.new()
+		heading.text = "[%d] %s" % [index + 1, item.name]
+		heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		heading.add_theme_font_size_override("font_size", 19)
+		heading.add_theme_color_override("font_color", accent)
+		top.add_child(heading)
+		var desc := Label.new()
+		desc.text = item.desc
+		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		desc.add_theme_font_size_override("font_size", 16)
+		col.add_child(desc)
+		var stat := Label.new()
+		stat.text = _upgrade_stat_hint(item.key)
+		stat.add_theme_font_size_override("font_size", 14)
+		stat.add_theme_color_override("font_color", Color("9daebe"))
+		col.add_child(stat)
 		var btn := Button.new()
-		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.custom_minimum_size = Vector2(220, 140)
-		btn.text = "[%d] %s\n\n%s" % [index + 1, item.name, item.desc]
+		btn.name = "LevelChoice%d" % index
+		btn.custom_minimum_size = Vector2(0, 40)
+		btn.text = "ESCOLHER [%d]" % (index + 1)
 		btn.pressed.connect(choose_level_upgrade.bind(item.key))
-		row.add_child(btn)
+		col.add_child(btn)
 		if index == 0:
 			btn.grab_focus()
 
 func choose_level_upgrade(key: String) -> void:
 	game.apply_upgrade(key)
-	game.play_sfx("upgrade")
+	game.play_sfx("purchase")
 	if is_instance_valid(level_layer):
 		level_layer.queue_free()
 		level_layer = null

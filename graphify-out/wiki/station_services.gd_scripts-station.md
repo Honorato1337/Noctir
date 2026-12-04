@@ -1,6 +1,6 @@
 # station_services.gd (scripts/station)
 
-> God node · 23 connections · `scripts/station/station_services.gd`
+> God node · 25 connections · `scripts/station/station_services.gd`
 
 **Community:** [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md)
 
@@ -21,6 +21,7 @@
 ### preloads
 - [game.gd (scripts/core)](game.gd_scripts-core.md) `EXTRACTED`
 - ui_theme.tres `EXTRACTED`
+- cutscene_catalog.gd (scripts/narrative) `EXTRACTED`
 - resource_catalog.gd (scripts/expedition) `EXTRACTED`
 - fabrication.gd (scripts/station) `EXTRACTED`
 - weapon_catalog.gd (scripts/combat) `EXTRACTED`
@@ -35,6 +36,7 @@
 ### tests_target
 - test:arsenal_visual `EXTRACTED`
 - test:arsenal_visual_stub `EXTRACTED`
+- test:verify_p1_polish `EXTRACTED`
 - test:verify_p0_ux `EXTRACTED`
 
 ### tracks_target

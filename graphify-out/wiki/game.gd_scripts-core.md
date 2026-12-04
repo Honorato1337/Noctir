@@ -2,7 +2,7 @@
 
 > God node · 67 connections · `scripts/core/game.gd`
 
-**Community:** [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md)
+**Community:** [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md)
 
 ## Connections by Relation
 
