@@ -1377,6 +1377,7 @@ func show_settings() -> void:
 	back.get_parent().move_child(reports,back.get_index())
 	panel.find_child("Tabs", true, false).tab_changed.connect(settings_tab_changed)
 	refresh_audio_settings()
+	preload("res://scripts/ui/settings_comfort.gd").attach(self)
 
 func open_performance_reports() -> void:
 	var path := ProjectSettings.globalize_path("user://performance")

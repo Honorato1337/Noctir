@@ -251,7 +251,7 @@ func _physics_process(delta: float) -> void:
 	var move: Vector2 = game.controls.movement()
 	var keyboard_aim: Vector2 = game.controls.aiming()
 	if keyboard_aim != Vector2.ZERO:
-		aim = keyboard_aim.normalized()
+		aim = game.controls.assisted_aim(global_position, keyboard_aim)
 	elif game.controls.last_device == "keyboard" and not game.controls.touch_enabled() and get_global_mouse_position().distance_to(position) > 4:
 		aim = position.direction_to(get_global_mouse_position())
 	if game.combat_input_allowed("dash") and Input.is_action_just_pressed("dash") and dash_cd <= 0:

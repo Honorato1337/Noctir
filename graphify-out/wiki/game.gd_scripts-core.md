@@ -1,6 +1,6 @@
 # game.gd (scripts/core)
 
-> God node · 67 connections · `scripts/core/game.gd`
+> God node · 68 connections · `scripts/core/game.gd`
 
 **Community:** [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md)
 
@@ -35,6 +35,7 @@
 - alien_throne.tscn (scenes/world) `EXTRACTED`
 - arena.tscn (scenes/world) `EXTRACTED`
 - mars_experimental.tscn (scenes/world) `EXTRACTED`
+- user_settings.gd (scripts/core) `EXTRACTED`
 - main_menu.tscn (scenes/ui) `EXTRACTED`
 - permanent_shop.tscn (scenes/ui) `EXTRACTED`
 - jupiter_docks.tscn (scenes/world) `EXTRACTED`
@@ -47,8 +48,7 @@
 - pixel_effects.gd (scripts/combat) `EXTRACTED`
 - neptune_frostfields.tscn (scenes/world) `EXTRACTED`
 - neptune_outpost.tscn (scenes/world) `EXTRACTED`
-- neptune_storm_core.tscn (scenes/world) `EXTRACTED`
-- *…and 33 more `preloads` connection(s) not listed (lowest-degree first to go)*
+- *…and 34 more `preloads` connection(s) not listed (lowest-degree first to go)*
 
 ### tracks_target
 - Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades) `INFERRED`

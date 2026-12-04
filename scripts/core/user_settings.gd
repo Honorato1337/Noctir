@@ -16,6 +16,9 @@ var touch_custom_offsets: Dictionary = {}
 var tutorial_offer_seen := false
 var tutorial_completed := false
 var canyon_tips_completed := 0
+var shake_intensity := 1.0
+var show_damage_numbers := true
+var aim_assist := true
 const RESOLUTIONS := [Vector2i(960, 600), Vector2i(1152, 720), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
 var muted := false
 var played_seconds := 0.0
@@ -67,6 +70,13 @@ func load_settings() -> Error:
 	tutorial_offer_seen = seen if seen is bool else false
 	tutorial_completed = completed if completed is bool else false
 	canyon_tips_completed = clampi(tips,0,7) if tips is int else 0
+	var saved_shake: Variant = config.get_value("comfort", "shake_intensity", 1.0)
+	if (saved_shake is float or saved_shake is int) and is_finite(float(saved_shake)):
+		shake_intensity = clampf(float(saved_shake), 0.0, 1.0)
+	var saved_dmg_nums: Variant = config.get_value("comfort", "show_damage_numbers", true)
+	show_damage_numbers = saved_dmg_nums if saved_dmg_nums is bool else true
+	var saved_aim_assist: Variant = config.get_value("comfort", "aim_assist", true)
+	aim_assist = saved_aim_assist if saved_aim_assist is bool else true
 	if config.has_section("keys"):
 		for action: String in config.get_section_keys("keys"):
 			var code: Variant = config.get_value("keys", action)
@@ -109,6 +119,9 @@ func save_settings() -> Error:
 	config.set_value("tutorial","offer_seen",tutorial_offer_seen)
 	config.set_value("tutorial","completed",tutorial_completed)
 	config.set_value("tutorial","canyon_tips",canyon_tips_completed)
+	config.set_value("comfort", "shake_intensity", clampf(shake_intensity, 0.0, 1.0))
+	config.set_value("comfort", "show_damage_numbers", show_damage_numbers)
+	config.set_value("comfort", "aim_assist", aim_assist)
 	for action: String in keybinds:
 		config.set_value("keys", action, keybinds[action])
 	var error := config.save(save_path + ".tmp")

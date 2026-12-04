@@ -2,6 +2,9 @@ extends Node
 
 const DEFAULT_KEYS := {"left": KEY_A, "right": KEY_D, "up": KEY_W, "down": KEY_S, "aim_left": KEY_LEFT, "aim_right": KEY_RIGHT, "aim_up": KEY_UP, "aim_down": KEY_DOWN, "fire": 0, "dash": KEY_SPACE, "rewind": KEY_Q, "interact": KEY_E, "pause": KEY_ESCAPE, "restart": KEY_R, "slot_one": KEY_1, "slot_two": KEY_2, "slot_three": KEY_3, "berserk": KEY_F, "switch_weapon": KEY_TAB, "radio": KEY_V, "inspect": KEY_I}
 const LABELS := {"left": "Andar: esquerda", "right": "Andar: direita", "up": "Andar: cima", "down": "Andar: baixo", "aim_left": "Tiro: esquerda", "aim_right": "Tiro: direita", "aim_up": "Tiro: cima", "aim_down": "Tiro: baixo", "fire": "Atirar / mouse", "dash": "Dash", "rewind": "Eco", "interact": "Extrair", "pause": "Pausa", "restart": "Reiniciar", "slot_one": "Item 1", "slot_two": "Item 2", "slot_three": "Equipamento", "berserk": "Berserk", "switch_weapon": "Trocar arma", "radio": "Comunicador experimental", "inspect": "Informações / inspeção"}
+const AIM_ASSIST_MAX_ANGLE := deg_to_rad(13.0)
+const AIM_ASSIST_RANGE := 560.0
+const AIM_ASSIST_STRENGTH := 0.72
 var game: Node2D
 var last_device := "keyboard"
 var touch_move := Vector2.ZERO
@@ -77,6 +80,39 @@ func movement() -> Vector2:
 
 func aiming() -> Vector2:
 	return touch_aim if touch_aim.length_squared() > 0 else Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
+
+func assisted_aim(origin: Vector2, raw_dir: Vector2) -> Vector2:
+	if raw_dir == Vector2.ZERO:
+		return Vector2.ZERO
+	var dir := raw_dir.normalized()
+	if not is_instance_valid(game) or game.state != "playing":
+		return dir
+	if is_instance_valid(game.preferences) and not game.preferences.aim_assist:
+		return dir
+	if touch_aim.length_squared() <= 0.0 and last_device != "joypad":
+		return dir
+	var best_score := INF
+	var best_dir := dir
+	var found := false
+	for item in game.damage_targets():
+		var target := item as Node2D
+		if not is_instance_valid(target) or target.is_queued_for_deletion():
+			continue
+		var delta: Vector2 = target.global_position - origin
+		var dist := delta.length()
+		if dist < 12.0 or dist > AIM_ASSIST_RANGE:
+			continue
+		var to_target := delta / dist
+		var angle := absf(dir.angle_to(to_target))
+		if angle > AIM_ASSIST_MAX_ANGLE:
+			continue
+		var is_enemy: bool = target.get_parent() == game.enemies
+		var score := angle + (dist / AIM_ASSIST_RANGE) * 0.06 - (0.04 if is_enemy else 0.0)
+		if score < best_score:
+			best_score = score
+			best_dir = to_target
+			found = true
+	return dir.lerp(best_dir, AIM_ASSIST_STRENGTH).normalized() if found else dir
 
 func wants_fire() -> bool:
 	return Input.is_action_pressed("fire") and (not touch_enabled() or last_device == "joypad")

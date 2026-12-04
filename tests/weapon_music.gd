@@ -34,15 +34,17 @@ func run() -> void:
 	game.player.set_physics_process(false)
 	check(not music.playing, "menu music stops when combat starts")
 	var player = game.player
-	check(player.weapon_sprite.texture.atlas.resource_path.ends_with("assets/drafts/weapons_icons_v1.png") and player.weapon_sprite.texture.region.size == Vector2(32,32), "weapon uses a separate draft atlas while authored effects remain intact")
+	check(player.weapon_sprite.texture is AtlasTexture and player.weapon_sprite.texture.atlas.resource_path.ends_with("assets/gun/gun.png") and player.weapon_sprite.texture.region.size == Vector2(10, 9), "default gun uses authored gun.png sprite region")
+	var rifle_tex = player.weapon_icons.get("rifle")
+	check(rifle_tex != null and rifle_tex.resource_path.ends_with("assets/weapons/rifle_32x32.png"), "secondary weapons load authored 32x32 sprites")
 	for direction in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
 		player.aim = direction
 		player.update_animation()
 		check(is_equal_approx(player.weapon.rotation, direction.angle()) and player.weapon_sprite.flip_v == (direction.x < 0), "gun follows aim %s and remains upright" % direction)
-	check(player.weapon.z_index == 1, "gun is in front when aiming downward")
+	check(player.weapon.z_index == 2, "gun stays layered in front when aiming downward")
 	player.aim = Vector2.UP
 	player.update_animation()
-	check(player.weapon.z_index == -1, "gun goes behind the astronaut when aiming upward")
+	check(player.weapon.z_index == 2, "gun keeps consistent front layer without clipping behind the astronaut")
 	player.immunity = 0.6
 	player.clock = 0
 	player.update_animation()

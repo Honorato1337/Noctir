@@ -99,7 +99,8 @@ func run() -> void:
 			check(game.bullets.get_child_count() == (26 if pattern == 1 else 30), "third-phase fan/cross has the expected density")
 		game.loot.drops.clear()
 		boss.hurt(99999)
-		check(game.loot.drops[0].value == 24 + room, "super boss guarantees its enhanced coin reward")
+		var coin_drops: Array = game.loot.drops.filter(func(d): return d.get("type", "") == "coin")
+		check(coin_drops.size() >= 1 and int(coin_drops[0].value) == 24 + room, "super boss guarantees its enhanced coin reward")
 		await process_frame
 	game.room = 2
 	game.start_room()

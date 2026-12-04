@@ -347,7 +347,8 @@ func hurt(amount: float) -> void:
 	game.play_sfx("hit", position)
 	hit_flash = 0.10
 	game.fx.sparks(position, Color("ffe5a0"), 5, 100)
-	game.fx.floating(position + Vector2(-8, -20), str(snappedf(amount, 0.1)), Color("fff1b8"))
+	if not is_instance_valid(game.preferences) or game.preferences.show_damage_numbers:
+		game.fx.floating(position + Vector2(-8, -20), str(snappedf(amount, 0.1)), Color("fff1b8"))
 	if health <= 0:
 		game.contracts.record("kill")
 		if boss:

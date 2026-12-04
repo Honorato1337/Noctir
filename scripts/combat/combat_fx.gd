@@ -129,7 +129,8 @@ func _process(delta: float) -> void:
 			labels[index] = labels.back()
 			labels.pop_back()
 	shake = 0.0 if game.state == "station" else move_toward(shake, 0, delta * 14)
-	game.get_node("Camera2D").offset = Vector2.ZERO if game.state == "station" else Vector2(sin(Time.get_ticks_msec() * 0.07), cos(Time.get_ticks_msec() * 0.09)) * shake
+	var shake_scale: float = game.preferences.shake_intensity if is_instance_valid(game.preferences) else 1.0
+	game.get_node("Camera2D").offset = Vector2.ZERO if (game.state == "station" or shake_scale <= 0.0) else Vector2(sin(Time.get_ticks_msec() * 0.07), cos(Time.get_ticks_msec() * 0.09)) * (shake * shake_scale)
 	queue_redraw()
 
 func _draw() -> void:

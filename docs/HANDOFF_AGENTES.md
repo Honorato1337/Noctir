@@ -48,6 +48,16 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## CONCLUÍDO
 
+### `P2` — Conforto, Mira Assistida (Toque/Controle) & Limpeza de Testes Legados
+- **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`
+- **Resumo do que foi feito:**
+  - **Preferências de conforto persistentes (`scripts/core/user_settings.gd`):** adicionados `shake_intensity` (`0.0–1.0`), `show_damage_numbers` (`bool`) e `aim_assist` (`bool`) na seção `[comfort]`, com escrita atômica (`.tmp` + rename) e fallback seguro para saves antigos sem `[comfort]`.
+  - **Aplicação em gameplay (`scripts/combat/combat_fx.gd`, `scripts/combat/enemy.gd`, `scripts/core/game_controls.gd`, `scripts/combat/player.gd`):** escala do tremor de câmera aplicada ao `Camera2D.offset`, números de dano flutuantes opcionais (mantendo rótulos críticos como `ESCUDO QUEBRADO`), e assistência leve de mira (`±13°`, alcance `560 px`, somente quando usando toque ou gamepad — sem interferir no mouse/teclado).
+  - **Interface modular (`scripts/ui/settings_comfort.gd` + 1 linha em `scripts/core/game.gd`):** controles `ShakeSlider` (`0%–100%`), `DamageNumbersCheck` e `AimAssistCheck` injetados nas abas `Vídeo` e `Controles` preservando `w95fa` (`ui_theme.tres`).
+  - **Limpeza de testes legados & verificação (`tests/weapon_music.gd`, `tests/superboss_audio.gd`, `tests/verify_p2_comfort.gd`):** expectativas antigas (atlas draft de armas, `weapon.z_index`, índice `drops[0]`) alinhadas ao comportamento atual.
+  - **Preservação de `.wav`:** faixas musicais em `assets/audio/music/*.wav` foram mantidas intactas porque o ambiente local não possui `ffmpeg`/`oggenc` instalados e `tests/planet_mechanics.gd` valida os streams `AudioStreamWAV` diretamente.
+- **Validação:** `24/24` suítes `godot --headless` aprovadas com `0` falhas (`verify_p2_comfort`, `weapon_music`, `superboss_audio`, `interface_settings`, `smoke`, `station`, `station_expansion`, `performance_budget`, `verify_p1_polish`, `verify_p0_ux`, `verify_collisions_and_dungeon_layer`, `cutscenes`, `planet_mechanics`, `open_expedition`, `loop_dungeons`, `mars_colony`, `canyon_layout`, `hud_visual`, `extraction_audio_fixes`, `platform_controls`, `mobile_optimization`, `pluto_survival`, `difficulty`, `neptune`).
+
 ### `TASK-005C` — Arenas Orgânicas Curvas, Godot Terrains Nativos, Overhaul Estilo *Enter the Gungeon* e Shaders/Iluminação Global
 - **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `agy/reorganizacao-graphify`
 - **Resumo do que foi feito:**
