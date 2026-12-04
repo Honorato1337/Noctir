@@ -12,15 +12,15 @@ const TEAL = Color("53a1ad")
 const RUST = Color("b23c40")
 const SAND = Color("ffaa6e")
 const SITES = [
-	{"id":"pouso","name":"01 / CARGUEIRA ABANDONADA","pos":Vector2(3600,7550),"center":Vector2(3300,7450)},
-	{"id":"lavra","name":"02 / FRENTE DE LAVRA","pos":Vector2(1832,5700),"center":Vector2(2250,5650)},
-	{"id":"patio","name":"03 / PATIO DE TRANSFERENCIA","pos":Vector2(3972,4312),"center":Vector2(3350,4350)},
-	{"id":"agua","name":"04 / RESERVATORIO E ESTUFAS","pos":Vector2(1140,3192),"center":Vector2(1450,3200)},
-	{"id":"colonia","name":"05 / COLONIA RESIDENCIAL","pos":Vector2(3300,1932),"center":Vector2(3350,2300)},
-	{"id":"evacuacao","name":"06 / PLATAFORMA DE EVACUACAO","pos":Vector2(3100,572),"center":Vector2(3100,570)},
-	{"id":"abrigo","name":"07 / HAB-03 / SUPRIMENTOS","pos":Vector2(452,4952),"center":Vector2(650,5050)},
-	{"id":"mina","name":"08 / MINA SECUNDARIA","pos":Vector2(6452,4492),"center":Vector2(6250,4620)},
-	{"id":"antena","name":"09 / ESTACAO DE COMUNICACAO","pos":Vector2(5532,1032),"center":Vector2(5450,1050)}]
+	{"id":"pouso","name":"01 / CARGUEIRA ABANDONADA","pos":Vector2(1300,5920),"center":Vector2(1600,5880)},
+	{"id":"lavra","name":"02 / FRENTE DE LAVRA","pos":Vector2(1940,5150),"center":Vector2(1740,5150)},
+	{"id":"patio","name":"03 / PATIO DE TRANSFERENCIA","pos":Vector2(1240,4050),"center":Vector2(1460,4050)},
+	{"id":"agua","name":"04 / RESERVATORIO E ESTUFAS","pos":Vector2(1940,3650),"center":Vector2(1740,3650)},
+	{"id":"colonia","name":"05 / COLONIA RESIDENCIAL","pos":Vector2(1880,2350),"center":Vector2(1660,2350)},
+	{"id":"evacuacao","name":"06 / PLATAFORMA DE EVACUACAO","pos":Vector2(1600,520),"center":Vector2(1600,520)},
+	{"id":"abrigo","name":"07 / HAB-03 / SUPRIMENTOS","pos":Vector2(620,4440),"center":Vector2(780,4600)},
+	{"id":"mina","name":"08 / MINA SECUNDARIA","pos":Vector2(2580,3040),"center":Vector2(2420,3200)},
+	{"id":"antena","name":"09 / ESTACAO DE COMUNICACAO","pos":Vector2(620,1690),"center":Vector2(780,1850)}]
 var site_index := -1
 var font: Font:
 	set(value):
@@ -45,7 +45,7 @@ func bodies(kind: String) -> Array[Rect2]:
 		"lavra": return [Rect2(-80,-48,160,96)]
 		"patio": return [Rect2(-80,-56,160,72),Rect2(-44,44,120,64)]
 		"agua": return [Rect2(-80,-56,160,112)]
-		"colonia": return [Rect2(-232,-64,176,112),Rect2(-16,-72,176,112),Rect2(200,-48,160,96)]
+		"colonia": return [Rect2(-120,-56,120,88),Rect2(20,-56,120,88)]
 		"abrigo": return [Rect2(-88,-56,176,112)]
 		"mina": return [Rect2(-60,-48,120,96)]
 		"antena": return [Rect2(-32,-32,64,64)]

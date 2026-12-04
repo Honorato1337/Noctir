@@ -1,8 +1,15 @@
 extends Control
 
 const Portrait = preload("res://scripts/station/station_robot_portrait.gd")
+const M8_REPORTS := [
+	"RELATÓRIO MARTE: contaminação biológica classe IV. Parasitas e decompositores tomaram as colônias rochosas.",
+	"RELATÓRIO JÚPITER: fusão carne-metal corrompida nas plataformas gasosas. Interferência alienígena confirmada.",
+	"RELATÓRIO NETUNO: arquivos selados pelo governo de Urano. Hibridização genética produziu predadores boreais.",
+	"RELATÓRIO NEXO: convergência de todas as frotas hostis. Mantenha munição e calibração em dia antes do salto."
+]
 var game: Node2D
 var is_armorer := false
+var report_index := 0
 
 func _ready() -> void:
 	theme = preload("res://ui_theme.tres")
@@ -35,16 +42,20 @@ func _ready() -> void:
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	actions.add_theme_constant_override("separation",8)
 	scene.add_child(actions)
+	var story: Label
 	if is_armorer:
 		game.StationServices.button(actions,"ABRIR EQUIPAMENTOS",func(): game.StationServices.arsenal(game),"OpenEquipmentButton").grab_focus()
 		game.StationServices.button(actions,"IR À BANCADA",func(): game.StationServices.workshop(game),"OpenWorkbenchButton")
+		game.StationServices.button(actions,"RELATÓRIO TÁTICO",func():
+			report_index = (report_index + 1) % M8_REPORTS.size()
+			story.text = M8_REPORTS[report_index],"TacticalReportButton")
 	else:
 		for spec in [["PUXAR CONVERSA","talk"],["OUVIR UM RUMOR","rumor"],["FAZER UM BRINDE","toast"]]:
 			game.StationServices.button(actions,spec[0],game.bartender_story.bind(spec[1]),spec[1].capitalize()+"Button")
 	var card: VBoxContainer = game.StationServices.card(box,accent)
 	game.StationServices.label(card,"M-8" if is_armorer else "ZÉ-K",18,accent)
-	var line := "Põe a arma no balcão. O que voltou inteiro ainda dá serviço." if is_armorer else "Você voltou. Eu guardei seu copo. Não pergunte de qual órbita."
-	var story: Label = game.StationServices.label(card,line,22)
+	var line := "Põe a arma no balcão. O que voltou inteiro ainda dá serviço." if is_armorer else "Você voltou. Eu guardei seu copo — direto dos estoques antigos da Missão Horizonte."
+	story = game.StationServices.label(card,line,22)
 	story.name = "ArmorerLine" if is_armorer else "BarStory"
 	story.custom_minimum_size.y = 90
 	story.autowrap_mode = TextServer.AUTOWRAP_WORD

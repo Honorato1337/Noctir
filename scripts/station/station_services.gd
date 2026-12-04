@@ -6,10 +6,31 @@ const THEME = preload("res://ui_theme.tres")
 const Portrait = preload("res://scripts/station/station_robot_portrait.gd")
 const Icons = preload("res://scripts/ui/menu_visuals.gd")
 const TALES := {
-	"talk":["Meu chassi é de carga, mas minha vocação é receber visita. Senta aí: ninguém precisa ser útil o tempo todo.","Eu era o robô do refeitório. Depois da evacuação, virei dono. O aluguel é ótimo; a clientela é que preocupa.","M-8 achou uma gravação nossa de amanhã. Disse pra eu deixar o copo no mesmo lugar.","Guardei a mesa da tripulação antiga. Não por tristeza. Vai que alguém chega atrasado?","Meu manual só tinha três receitas. Aprendi a quarta esperando alguém voltar. Chamei de Mais Uma Órbita."],
-	"rumor":["Marte: os pilares ainda seguram mais que o teto. Usa como cobertura. A ferrugem não pede licença.","Netuno: se o chão acender de frio, sai dançando com o dash. Parado ninguém ganha essa.","Júpiter tem vento até onde não devia ter ar. Não luta contra tudo: usa as paredes para se orientar.","O sinal do Nexo repete sempre a mesma nota. Meu rádio responde sozinho. Desliguei a antena... continuou.","M-8 conta cada arranhão nas armas. Eu conto quem volta. Cada um tem seu inventário."],
-	"toast":["Um brinde a quem volta. Sem pressa de terminar o copo; lá fora já tem relógio demais.","Espuma sintética, copo limpo e companhia. Pela engenharia, isso já é um milagre.","Bati três vezes no balcão. Superstição? Não, sensor de pressão defeituoso. Mas dá sorte também."]
+	"talk":[
+		"Meu chassi é de carga, mas minha vocação é receber visita. Senta aí: depois de sessenta anos à deriva, ninguém precisa correr o tempo todo.",
+		"Eu era o robô de refeitório da Missão Horizonte. Quando a base silenciou, virei dono do balcão. O aluguel é ótimo; a clientela é que preocupa.",
+		"Ainda tenho copos marcados com selos das cúpulas de Urano. Guardei todos sem quebrar um único vidro.",
+		"Guardei a mesa da tripulação antiga por décadas. Não por tristeza — vai que alguém sobreviveu lá fora e chega atrasado?",
+		"Meu manual só tinha três receitas. Aprendi a quarta esperando alguém voltar de Marte, Júpiter e Netuno. Chamei de Última Órbita."
+	],
+	"rumor":[
+		"Marte: os testes biológicos fugiram do controle e viraram praga pura. Usa os pilares como cobertura antes que o enxame feche o caminho.",
+		"Júpiter: carne e metal fundidos na tempestade por influência alienígena. Não luta contra tudo de frente: usa o vento e as paredes a seu favor.",
+		"Netuno: os arquivos do governo de Urano sobre aquelas feras do gelo nunca foram abertos ao público. Quando o chão congelar, sai no dash.",
+		"Nexo: o sinal de lá repete sempre a mesma nota... mas ontem captei um ruído distante diferente no rádio. Por um segundo, pareceu voz humana.",
+		"ANDR-É diz que seu traje aguenta impactos que quebrariam qualquer piloto comum. Eu só sirvo o copo e agradeço por você voltar."
+	],
+	"toast":[
+		"Um brinde a quem volta. Sessenta anos de silêncio e ainda estamos aqui — sem pressa, lá fora já tem relógio demais.",
+		"Espuma sintética, copo limpo e companhia. Entre Urano e o Nexo, isso já conta como milagre de engenharia.",
+		"Bati três vezes no balcão. Superstição? Não, sensor de pressão velho. Mas se ainda houver gente viva na Terra, que chegue até lá."
+	]
 }
+const ANDRE_LINES := [
+	"Traje da Missão Horizonte. Peças antigas, mas a sua resistência continua fora de qualquer curva normal.",
+	"Sessenta anos de ferrugem orbital não apagam um bom chassi. Traga minério e mantenha o aço firme.",
+	"A solda aguenta Marte, Júpiter e o gelo de Netuno. O resto depende do piloto dentro do capacete."
+]
 
 static func label(box: Node, text: String, size: int = 22, color: Color = Color("d5dce5")) -> Label:
 	var node := Label.new()
@@ -160,7 +181,10 @@ static func arsenal(game: Node2D, maintenance: bool = false) -> void:
 	board.maintenance = maintenance
 	content.add_child(board)
 static func workshop(game: Node2D) -> void:
-	var content := screen(game,"station_workshop","BANCADA / MELHORIAS","Prepare a próxima expedição.",game.show_station)
+	var content := screen(game,"station_workshop","BANCADA / OFICINA DE ANDR-É","Prepare a próxima expedição.",game.show_station)
+	var smith := card(content,Color("8bd7ca"))
+	label(smith,"ANDR-É",20,Color("8bd7ca"))
+	label(smith,ANDRE_LINES[posmod(int(game.elapsed)+game.progression.coins,ANDRE_LINES.size())],18)
 	var rows := GridContainer.new()
 	rows.columns = 2
 	rows.add_theme_constant_override("h_separation",16)

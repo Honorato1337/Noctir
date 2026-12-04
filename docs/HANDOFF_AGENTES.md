@@ -11,7 +11,7 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## EM ANDAMENTO
 
-*(Nenhuma tarefa em execução no momento — próxima pronta para o Codex: `TASK-003`.)*
+*(Nenhuma tarefa em execução no momento — próxima pronta: `TASK-004` quando chegarem os PNGs das HQs dos artistas.)*
 
 ---
 
@@ -23,40 +23,42 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## BACKLOG PRIORIZADO
 
-### `TASK-003` — Alinhar diálogos da Estação Última Órbita (`ANDR-É`, `M-8`, `ZÉ-K`) com `docs/LORE.md`
-- **Responsável sugerido:** Codex (`Principal / medium`) · Branch sugerida: `codex/dialogos-estacao-lore`
-- **Diagnóstico detalhado:** ver Seção 4.2 de `docs/ANALISE_COMPLETA_INCUBACAO.md` (`graphify explain "TASK-003"`).
-- **Escopo:**
-  1. Enriquecer falas de `ANDR-É`, `M-8` e `ZÉ-K` em `scripts/station/station_services.gd`, `scripts/station/station_dialogue.gd` e `scripts/station/station.gd` (incluindo presença/voz de `ANDR-É` na Bancada/Oficina e atualização dos 3 `DOCUMENTS` de `scripts/combat/loot_system.gd` que ainda citam loop temporal) com referências sutis à lore oficial (`docs/LORE.md`: origem sob o gelo de Urano, Missão Horizonte, +60 anos em suspensão, Marte biológico, Júpiter biomecânico, Netuno híbrido/governo de Urano, sinal do Nexo e ruído distante da resistência na Terra), seguindo a sequência **Marte → Júpiter → Netuno → Nexo**.
-  2. Preservar a personalidade de cada robô definida em `docs/ESTACAO.md` e `docs/LORE.md` (Seção 6), sem letras de músicas existentes e mantendo o sorteio sem repetição consecutiva do ZÉ-K.
-- **Critérios de aceite:** `smoke.gd`, `station.gd`, `station_expansion.gd` e `performance_budget.gd` passando em `godot --headless`; textos revisados contra `docs/LORE.md` e `python3 tools/update_graphify.py` executado ao final.
-
 ### `TASK-004` — Integrar páginas finais de HQ (`assets/cutscenes/cs01..cs09/p1.png` e `p2.png`) + `docs/ROTEIRO_CUTSCENES.md`
 - **Responsável sugerido:** Codex (`Mini / low`) + validação visual · Branch: `codex/cutscenes-artes`
 - **Escopo:**
   1. Copiar `Roteiro_das_Cutscenes.md` integral para `docs/ROTEIRO_CUTSCENES.md` assim que entregue.
-  2. Adicionar os PNGs finais enviados pelo time de design em `assets/cutscenes/cs01/` .. `cs09/` (`p1.png`, `p2.png`), verificar importação pixel art (`filter=nearest`) e enquadramento em `1152×720` e `1920×1080`.
+  2. Adicionar os PNGs finais enviados pelo time de design em `assets/cutscenes/cs01/` .. `cs09/` (`p1.png`, `p2.png`), rodar `python3 tools/verify_art_dropin.py` e verificar enquadramento em `1152×720` e `1920×1080`.
   3. Validar fallback intacto para quaisquer páginas ainda pendentes.
 
-### `TASK-005` — Polimento pré-Feature Freeze (11/12/2026) & QA ponta a ponta
-- **Responsável sugerido:** Codex (`Principal / medium`) + Antigravity (`Pro`) revisão · Branch: `codex/polimento-incubacao`
-- **Diagnóstico detalhado:** ver Seções 3.2 e 5 de `docs/ANALISE_COMPLETA_INCUBACAO.md` (`graphify explain "TASK-005"`).
+### `TASK-005` — Playtest humano final pré-Feature Freeze (11/12/2026)
+- **Responsável sugerido:** Humano / Antigravity (`Pro`) + Codex (`Principal / medium`) · Branch: `codex/polimento-incubacao`
 - **Escopo:**
-  1. Corrigir os ajustes pendentes mapeados na auditoria: slots cheios no rádio em modo dev (`tests/open_expedition.gd`), alvo inicial 20 vs. 24 no cânion (`tests/loop_director.gd`) e sequência pausa/cutscene/touch em `tests/platform_controls.gd`.
-  2. Playtest completo: Novo Save → CS1/CS2 → Estação → Marte → Júpiter → Netuno → Nexo → Vitória + Plutão.
-  3. Definir e alinhar tipografia (`PixelifySans` atual em `ui_theme.tres` vs. `w95fa` / `after_burner_neue` do `AGENTS.md`), áudio, transições de cena e orçamento de desempenho (`performance_budget.gd`).
-  4. Garantir que a Área Teste (1000×) permaneça isolada de desenvolvedor e que `scripts/core/game.gd` não receba novas responsabilidades.
+  1. Playtest completo em tela real: Novo Save → CS1/CS2 → Estação → Marte (Clássico e Experimental/Bifurcações) → Júpiter → Netuno → Nexo → Vitória + Plutão.
+  2. Definir e fechar tipografia (`PixelifySans` atual em `ui_theme.tres` vs. `w95fa` / `after_burner_neue`) e validar áudio dedicado/variação para o Nexo.
+  3. Garantir que a Área Teste (1000×) permaneça isolada de desenvolvedor e que `scripts/core/game.gd` não receba novas responsabilidades.
 
 ### `TASK-006` — Builds finais (EXE / AppImage / APK), mídia atualizada e entrega da incubação (17/12/2026)
 - **Responsável sugerido:** Codex (`Principal / medium`) + Humano · Branch: `codex/release-incubacao`
 - **Escopo:**
-  1. Atualizar versão em `project.godot` (ex.: `0.4.0`), rodar `tools/bake_runtime_art.gd` se houve mudança de arte-fonte.
+  1. Atualizar versão em `project.godot` (ex.: `0.4.0`) e `export_presets.cfg` (`version/name="0.4.0"` no Android).
   2. Exportar e verificar Windows EXE, Linux AppImage/`tar.gz` e Android APK (com keystore se disponível; documentar assinatura caso nova).
   3. Regenerar galeria (`tools/capture_gallery.gd`, `tools/capture_station.gd`) e alinhar `README.md` / `docs/EXPORTACAO.md` / pitch de encerramento.
 
 ---
 
 ## CONCLUÍDO
+
+### `TASK-005A` — Marte Experimental "Estrada das Bifurcações" (Vampire Survivors) + Reformulação Pixel Art 32×32 + Polimento
+- **Agente:** Antigravity · **Data:** 03/12/2026 · **Branch:** `agy/reorganizacao-graphify`
+- **Resumo do que foi feito:**
+  - **Pixel Art 32×32 coesa com os artistas (`tools/generate_32x32_pixel_art.py`):** astronauta autoral restaurado em `scripts/core/skin_catalog.gd` (`assets/actors/astronauta/astronaut_frames.tres`), novos sprites 32×32 na paleta oficial (`#12173d`, `#6b74b2`, `#909edd`, `#c1d9f2`, `#8cff9b`, `#ff9166`, `#ffe577`) para armas (`assets/weapons/{melee,shotgun,rifle,smg,machinegun}_32x32.png`), 7 itens/implantáveis (`assets/items/*_32x32.png`) e veículos/partículas (`assets/optimized/{rover,rocket,particles}.png`). Pastas de drop-in `assets/cutscenes/cs01..cs09/` + `tools/verify_art_dropin.py` criadas.
+  - **Marte Experimental reconstruído em linha reta (`3200×6400`):** corredor único Sul→Norte largo e suave (`scripts/expedition/canyon_routes.gd`, `scenes/world/mars_experimental.tscn`) com 3 ramais curtos para as 3 dungeons opcionais, prateleiras pré-calculadas sem `offset_polygon` no `_draw()`, hordas densas estilo Vampire Survivors (`scripts/expedition/canyon_director.gd`) e sistema de XP + escolha de 1 entre 3 evoluções em `scripts/expedition/open_expedition.gd` (zero acoplamento extra em `scripts/core/game.gd`).
+  - **Polimento & otimização de combate:** raycast adaptativo e limpeza de rota A* em linha livre (`scripts/combat/enemy.gd`), contorno e núcleo de alto contraste nos tiros hostis (`scripts/combat/projectile.gd`), coleta magnética ampliada na extração/experimental/sobrevivência (`scripts/combat/loot_system.gd`) e correção dos testes `open_expedition.gd`, `loop_director.gd`, `platform_controls.gd` e `shotgun.gd`.
+
+### `TASK-003` — Alinhar diálogos da Estação Última Órbita (`ANDR-É`, `M-8`, `ZÉ-K`) com `docs/LORE.md`
+- **Agente:** Antigravity · **Data:** 03/12/2026 · **Branch:** `agy/reorganizacao-graphify`
+- **Arquivos alterados:** `scripts/station/station.gd`, `scripts/station/station_services.gd`, `scripts/station/station_dialogue.gd`, `scripts/combat/loot_system.gd`.
+- **Resumo:** Título corrigido para `ESTAÇÃO / ÚLTIMA ÓRBITA`, `ANDR-É` reintegrado na Bancada/Oficina com falas da Missão Horizonte, `M-8` ganhou o botão `RELATÓRIO TÁTICO` (Marte biológico, Júpiter biomecânico, Netuno/Urano selado, Nexo), `ZÉ-K` atualizado para a sequência oficial **Marte → Júpiter → Netuno → Nexo** + +60 anos em suspensão + sinal distante da Terra, e os 3 `DOCUMENTS` colecionáveis atualizados para a lore oficial.
 
 ### `TASK-002B` — Reorganização Estrutural de Pastas (`scripts/`, `assets/`, `docs/`) + Integração Graphify
 - **Agente:** Antigravity · **Data:** 03/12/2026 · **Branch:** `agy/reorganizacao-graphify`

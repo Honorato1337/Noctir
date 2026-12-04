@@ -13,10 +13,10 @@ func tick(delta: float) -> void:
 	clock -= delta
 	# Keep the canyon threatening without allowing the director, nests and timed
 	# surges to fill almost the entire global enemy cap at once.
-	var target := mini(expedition.enemy_limit()-10,roundi(20*float(game.difficulty().waves))+pressure*3+mini(10,int(game.elapsed/120)*2))
+	var target := mini(expedition.enemy_limit()-6,roundi(24*float(game.difficulty().waves))+pressure*3+mini(10,int(game.elapsed/120)*2))
 	if clock <= 0:
-		clock = maxf(.55,.9-pressure*.07)
-		for count in 3:
+		clock = maxf(.45,.75-pressure*.06)
+		for count in 4:
 			if game.enemies.get_child_count()+expedition.warnings.size() < target: expedition.queue_spawn(game.player.position)
 	miniboss_clock -= delta
 	if miniboss_clock <= 0 and not expedition.boss_started:

@@ -2,7 +2,7 @@ extends SceneTree
 func _initialize() -> void:
 	var canyon = load("res://scripts/expedition/canyon_routes.gd").new()
 	var points: Array[Vector2] = []
-	for i in 10000: points.append(Vector2((i*173)%9000-500,(i*347)%10000-500))
+	for i in 10000: points.append(Vector2((i*173)%3600-200,(i*347)%6800-200))
 	var expected: Array[bool] = []
 	var start := Time.get_ticks_usec()
 	for point in points:

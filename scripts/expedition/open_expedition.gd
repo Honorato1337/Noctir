@@ -1,12 +1,34 @@
 extends Node2D
 
-const GATE := Rect2(2300,1140,1700,48)
-const NEST_POSITION := Vector2(3100,7000)
-const EXIT := Vector2(3100,570)
-const CACHE := Vector2(650,5050)
-const REQUIRED = [NEST_POSITION,Vector2(2300,6050),Vector2(2500,5150),Vector2(3250,4080),Vector2(3650,3300),Vector2(3100,2580),Vector2(3250,1800)]
-const OPTIONAL = [Vector2(4250,6730),Vector2(4700,5900),Vector2(4620,5120),Vector2(1800,4180),Vector2(1250,3520),Vector2(1580,2850),Vector2(2300,2500),Vector2(850,5350),Vector2(600,4750),Vector2(5750,5350),Vector2(6200,4250),Vector2(4580,1680),Vector2(5480,1320)]
-const FORKS = [Vector2(2350,5500),Vector2(4720,5870),Vector2(3500,2710)]
+const GATE := Rect2(960,1020,1280,48)
+const NEST_POSITION := Vector2(1600,5200)
+const EXIT := Vector2(1600,520)
+const CACHE := Vector2(620,4600)
+const REQUIRED = [
+	NEST_POSITION,
+	Vector2(1480,4550),
+	Vector2(1720,3950),
+	Vector2(1480,3300),
+	Vector2(1720,2650),
+	Vector2(1480,2000),
+	Vector2(1600,1420),
+]
+const OPTIONAL = [
+	Vector2(1300,5050),
+	Vector2(1900,4850),
+	Vector2(980,4600),
+	Vector2(1300,4250),
+	Vector2(1920,3850),
+	Vector2(2180,3200),
+	Vector2(1280,3100),
+	Vector2(1900,2850),
+	Vector2(1300,2350),
+	Vector2(980,1850),
+	Vector2(1920,1850),
+	Vector2(1320,1550),
+	Vector2(1880,1550),
+]
+const FORKS = [Vector2(1200,4600),Vector2(2000,3200),Vector2(1200,1850)]
 const EXPERIMENTAL_ENEMY_LIMIT := 42
 var game: Node2D
 var radio: CanvasLayer
@@ -25,6 +47,13 @@ var final_boss: Node2D
 var gate_visual: Node2D
 var dungeons: Node2D
 var director: RefCounted
+var xp := 0
+var level := 1
+var xp_next := 10
+var last_kills := 0
+var last_nests := 0
+var level_layer: CanvasLayer
+var level_choices: Array[Dictionary] = []
 
 func _ready() -> void:
 	radio = preload("res://scripts/expedition/field_radio.gd").new()
@@ -37,10 +66,14 @@ func _ready() -> void:
 	gate_visual = marker("gate",GATE.position)
 	for index in FORKS.size():
 		var fork := marker("fork",FORKS[index])
-		fork.direction = [Vector2(-1,.2),Vector2(1,-.4),Vector2(1,-1)][index].normalized()
+		fork.direction = [Vector2(-1,0),Vector2(1,0),Vector2(-1,0)][index].normalized()
 	marker("exit",EXIT)
 	dungeons = preload("res://scripts/expedition/optional_dungeons.gd").new(); dungeons.game = game; dungeons.expedition = self; add_child(dungeons)
 	director = preload("res://scripts/expedition/canyon_director.gd").new(); director.expedition = self
+
+func _exit_tree() -> void:
+	if is_instance_valid(level_layer):
+		level_layer.queue_free()
 
 func in_dungeon() -> bool: return is_instance_valid(dungeons) and dungeons.inside
 
@@ -60,6 +93,8 @@ func setup() -> void:
 	game.pending = 0
 	game.loot.coins = 40
 	game.loot.launch_credit = 40
+	last_kills = game.kills
+	last_nests = destroyed_nests
 	game.obstacles.append(GATE)
 	rebuild_navigation()
 	for point: Vector2 in REQUIRED: create_prop(point,"nest",true)
@@ -70,7 +105,7 @@ func setup() -> void:
 		for nest in nests:
 			if nest.position.distance_to(point) < 80: clear = false
 		if clear: create_prop(point,"ore",false)
-	game.message = "EXPEDIÇÃO / 7 NINHOS PRINCIPAIS / [%s] COMUNICADOR" % game.controls.hint("radio")
+	game.message = "ESTRADA DE MARTE / SOBREVIVA E SIGA AO NORTE / [%s] RÁDIO" % game.controls.hint("radio")
 	game.message_time = 5
 	if not game.smoke_mode and game.preferences.canyon_tips_completed < 7:
 		game.canyon_guidance = preload("res://scripts/expedition/canyon_guidance.gd").new()
@@ -107,7 +142,7 @@ func objective() -> String:
 	if boss_started:
 		return "DERROTE O BOSS FINAL" if is_instance_valid(final_boss) and not final_boss.is_queued_for_deletion() else "[E] CONCLUIR / MARCADOR FINAL"
 	if gate_open: return "SIGA AO NORTE / CONFRONTO FINAL"
-	return "NINHOS PRINCIPAIS %d/7 / MINÉRIOS %s / [%s] RÁDIO" % [required_destroyed,"∞" if game.progression.developer_mode else str(minerals),game.controls.hint("radio")]
+	return "NV %d (%d/%d XP) · NINHOS %d/7 · MINÉRIOS %s · [%s] RÁDIO" % [level,xp,xp_next,required_destroyed,"∞" if game.progression.developer_mode else str(minerals),game.controls.hint("radio")]
 
 func local_enemies(at: Vector2, radius: float) -> int:
 	var count := 0
@@ -131,7 +166,89 @@ func queue_spawn(at: Vector2, owner: Node2D = null, miniboss: bool = false) -> b
 			return true
 	return false
 
+func _input(event: InputEvent) -> void:
+	if game.state != "expedition_levelup" or not is_instance_valid(level_layer):
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var key_idx := -1
+		if event.keycode == KEY_1: key_idx = 0
+		elif event.keycode == KEY_2: key_idx = 1
+		elif event.keycode == KEY_3: key_idx = 2
+		if key_idx >= 0 and key_idx < level_choices.size():
+			choose_level_upgrade(level_choices[key_idx].key)
+			get_viewport().set_input_as_handled()
+
+func open_level_choices() -> void:
+	var pool: Array[Dictionary] = []
+	for item: Dictionary in game.Planets.UPGRADES:
+		if game.upgrade_compatible(item.key):
+			pool.append(item)
+	if pool.is_empty():
+		return
+	for i in range(pool.size() - 1, 0, -1):
+		var j: int = game.rng.randi_range(0, i)
+		var tmp := pool[i]
+		pool[i] = pool[j]
+		pool[j] = tmp
+	level_choices = pool.slice(0, mini(3, pool.size()))
+	game.state = "expedition_levelup"
+	level_layer = CanvasLayer.new()
+	level_layer.layer = 9
+	add_child(level_layer)
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.02, 0.03, 0.06, 0.78)
+	shade.theme = preload("res://ui_theme.tres")
+	level_layer.add_child(shade)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.add_child(center)
+	var box := VBoxContainer.new()
+	box.custom_minimum_size = Vector2(720, 0)
+	box.add_theme_constant_override("separation", 14)
+	center.add_child(box)
+	var title := Label.new()
+	title.text = "NÍVEL %d ALCANÇADO — ESCOLHA UMA EVOLUÇÃO [1-3]" % level
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 24)
+	title.add_theme_color_override("font_color", Color("8cff9b"))
+	box.add_child(title)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	box.add_child(row)
+	for index in level_choices.size():
+		var item: Dictionary = level_choices[index]
+		var btn := Button.new()
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.custom_minimum_size = Vector2(220, 140)
+		btn.text = "[%d] %s\n\n%s" % [index + 1, item.name, item.desc]
+		btn.pressed.connect(choose_level_upgrade.bind(item.key))
+		row.add_child(btn)
+		if index == 0:
+			btn.grab_focus()
+
+func choose_level_upgrade(key: String) -> void:
+	game.apply_upgrade(key)
+	game.play_sfx("upgrade")
+	if is_instance_valid(level_layer):
+		level_layer.queue_free()
+		level_layer = null
+	level_choices.clear()
+	game.state = "playing"
+
 func tick(delta: float) -> void:
+	if game.kills > last_kills:
+		xp += game.kills - last_kills
+		last_kills = game.kills
+	if destroyed_nests > last_nests:
+		xp += (destroyed_nests - last_nests) * 5
+		last_nests = destroyed_nests
+	if not game.smoke_mode and not in_dungeon() and game.state == "playing" and level_layer == null and xp >= xp_next:
+		xp -= xp_next
+		level += 1
+		xp_next = int(xp_next * 1.45) + 4
+		open_level_choices()
+		return
 	dungeons.tick(delta)
 	if in_dungeon(): return
 	director.tick(delta)

@@ -37,7 +37,7 @@ func run() -> void:
 	guide._process(.3)
 	check((game.preferences.canyon_tips_completed & 2) != 0,"destroying a nest records the nest discovery")
 	game.elapsed = 10
-	game.player.position = Vector2(3300,7450)
+	game.player.position = Vector2(1600,5880)
 	guide._process(.3)
 	check(guide.topic == 4 and guide.text.text.contains(game.controls.hint("radio")),"radio hint shows the real input binding")
 	game.expedition.radio.open_menu()

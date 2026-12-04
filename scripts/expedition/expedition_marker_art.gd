@@ -7,8 +7,8 @@ func _ready() -> void:
 func _draw() -> void:
 	match kind:
 		"gate":
-			draw_rect(Rect2(0,0,1700,48),Color("12173d"))
-			for x in range(8,1700,24): draw_rect(Rect2(x,6,8,28),Color("ff695a"))
+			draw_rect(Rect2(0,0,1280,48),Color("12173d"))
+			for x in range(8,1280,24): draw_rect(Rect2(x,6,8,28),Color("ff695a"))
 		"fork":
 			var tip := direction*80
 			draw_line(Vector2.ZERO,tip,Color("78fae6"),5)

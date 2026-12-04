@@ -86,6 +86,7 @@ func run() -> void:
 		for i in 4: await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://tmp/shotgun-final-arena.png")
+	DirAccess.make_dir_recursive_absolute("res://tmp")
 	var Profile = load("res://scripts/core/progression.gd")
 	var saved = Profile.new()
 	saved.save_path = "res://tmp/weapon-test.cfg"

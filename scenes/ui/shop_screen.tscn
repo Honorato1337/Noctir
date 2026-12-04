@@ -4,16 +4,16 @@
 [ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2"]
 
 
-[ext_resource type="Texture2D" path="res://assets/drafts/items/medkit-v2.svg" id="medkit"]
+[ext_resource type="Texture2D" path="res://assets/items/medkit_32x32.png" id="medkit"]
 
-[ext_resource type="Texture2D" path="res://assets/drafts/items/bomb-v2.svg" id="bomb"]
+[ext_resource type="Texture2D" path="res://assets/items/bomb_32x32.png" id="bomb"]
 
-[ext_resource type="Texture2D" path="res://assets/drafts/items/shield-v2.svg" id="shield"]
+[ext_resource type="Texture2D" path="res://assets/items/shield_32x32.png" id="shield"]
 
-[ext_resource type="Texture2D" path="res://assets/drafts/items/overdrive-v2.svg" id="overdrive"]
-[ext_resource type="Texture2D" path="res://assets/drafts/items/mine-v2.svg" id="mine"]
-[ext_resource type="Texture2D" path="res://assets/drafts/items/turret-v2.svg" id="turret"]
-[ext_resource type="Texture2D" path="res://assets/drafts/items/beacon-v2.svg" id="beacon"]
+[ext_resource type="Texture2D" path="res://assets/items/overdrive_32x32.png" id="overdrive"]
+[ext_resource type="Texture2D" path="res://assets/items/mine_32x32.png" id="mine"]
+[ext_resource type="Texture2D" path="res://assets/items/turret_32x32.png" id="turret"]
+[ext_resource type="Texture2D" path="res://assets/items/beacon_32x32.png" id="beacon"]
 
 [ext_resource type="Script" path="res://scripts/ui/shop_details.gd" id="details"]
 

@@ -14,7 +14,7 @@ func run() -> void:
 	game.player.set_physics_process(false)
 	var exp = game.expedition
 	var canyon = game.get_node("Arena")
-	check(game.arena.size.y > 8000 and game.arena.size.x > 7000,"expanded canyon dimensions")
+	check(game.arena.size.y >= 6000 and game.arena.size.x >= 3000,"expanded corridor dimensions")
 	check(exp.nests.size() == 20,"twenty fixed nests coexist with horde flow")
 	check(game.enemies.get_child_count() == 0,"static targets do not consume mobile enemy capacity")
 	check(exp.targets.get_child_count() > 70,"mineral deposits distributed throughout routes")
@@ -75,6 +75,7 @@ func run() -> void:
 	game.player.set_physics_process(false)
 	check(game.loot.coins == 1000000000000,"new expedition immediately has unlimited run funds")
 	game.loot.coins = 0
+	game.loot.slots.assign(["",""])
 	game.expedition.radio.open_menu()
 	game.expedition.radio.select_category("consumiveis")
 	check(game.expedition.radio.request("medkit") and game.loot.coins == 0,"developer order bypasses finite balance and never charges")

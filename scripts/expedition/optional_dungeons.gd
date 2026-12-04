@@ -1,5 +1,5 @@
 extends Node2D
-const ENTRIES := [Vector2(650,5050),Vector2(6250,4620),Vector2(5450,1050)]
+const ENTRIES := [Vector2(620,4600),Vector2(2580,3200),Vector2(620,1850)]
 const NAMES := ["HAB-03 / SUBSOLO","MINA SECUNDÁRIA","LABORATÓRIO DO SINAL"]
 var game: Node2D
 var expedition: Node2D

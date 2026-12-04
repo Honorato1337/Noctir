@@ -20,7 +20,7 @@ const SOLIDS := [
 const SERVICES := [
 	{"id":"upgrades","title":"BANCADA","name":"BANCADA DE FABRICAÇÃO","at":Vector2(176,368),"robot":Vector2.ZERO,"color":Color("a5c7c7"),"hint":"Diagramas, fabricação e melhorias"},
 	{"id":"shop","title":"ARMEIRO","name":"M-8 / ARMEIRO","at":Vector2(320,400),"robot":Vector2(320,341),"color":Color("b7a5dc"),"hint":"Equipar armas e armadura"},
-	{"id":"bar","title":"ÚLTIMO TURNO","name":"ZÉ-K / BARTENDER","at":Vector2(920,472),"robot":Vector2(920,405),"color":Color("e6b577"),"hint":"Conversas, rumores e memórias do Loop"},
+	{"id":"bar","title":"ÚLTIMO TURNO","name":"ZÉ-K / BARTENDER","at":Vector2(920,472),"robot":Vector2(920,405),"color":Color("e6b577"),"hint":"Conversas, rumores e memórias da órbita"},
 	{"id":"launch","title":"DOCA","name":"FOGUETE","at":Vector2(576,280),"robot":Vector2.ZERO,"color":Color("85c9db"),"hint":"Destino e dificuldade da próxima run"},
 	{"id":"archive","title":"ACERVO","name":"ACERVO DA EXPEDIÇÃO","at":Vector2(176,608),"robot":Vector2.ZERO,"color":Color("8db6c7"),"hint":"Minérios, diagramas, missões e documentos"}
 ]
@@ -87,7 +87,7 @@ func build_ui() -> void:
 	var layer := CanvasLayer.new(); layer.layer = 3; add_child(layer)
 	ui = Control.new(); ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); ui.mouse_filter = Control.MOUSE_FILTER_IGNORE; ui.theme = THEME; layer.add_child(ui)
 	var top := HBoxContainer.new(); top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE); top.position = Vector2(20,16); top.offset_right = -20; ui.add_child(top)
-	var title := Label.new(); title.text = "ESTAÇÃO / MAIS UMA ÓRBITA"; title.add_theme_font_size_override("font_size",20); title.size_flags_horizontal = Control.SIZE_EXPAND_FILL; top.add_child(title)
+	var title := Label.new(); title.text = "ESTAÇÃO / ÚLTIMA ÓRBITA"; title.add_theme_font_size_override("font_size",20); title.size_flags_horizontal = Control.SIZE_EXPAND_FILL; top.add_child(title)
 	wallet = Label.new(); wallet.add_theme_font_size_override("font_size",18); top.add_child(wallet)
 	var menu := Button.new(); menu.text = "MENU"; menu.pressed.connect(game.show_menu); top.add_child(menu)
 	var footer := HBoxContainer.new()

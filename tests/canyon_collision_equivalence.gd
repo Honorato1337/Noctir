@@ -4,7 +4,7 @@ func _initialize() -> void:
 	var failures := 0
 	var checks := 0
 	var points: Array[Vector2] = []
-	for index in 1500: points.append(Vector2((index*173)%9000-500+.01,(index*347)%10000-500-.01))
+	for index in 1500: points.append(Vector2((index*173)%3600-200+.01,(index*347)%6800-200-.01))
 	for polygon in canyon.areas:
 		for vertex in polygon:
 			for offset in [Vector2.ZERO,Vector2(.001,.001),Vector2(-.001,-.001),Vector2(31.99,-31.99)]: points.append(vertex+offset)

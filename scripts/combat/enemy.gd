@@ -222,8 +222,9 @@ func _physics_process(delta: float) -> void:
 		obstruction_tick = period if perception_started else period*(.5+separation_tick*5)
 		perception_started = true
 		cached_obstructed = false
-		for step in range(1, int(distance / 16) + 1):
-			if game.blocked(position + direction * step * 16, radius + 4):
+		var step_size := 32 if game.experimental_mode else 16
+		for step in range(1, int(distance / step_size) + 1):
+			if game.blocked(position + direction * step * step_size, radius + 4):
 				cached_obstructed = true
 				break
 	var obstructed := cached_obstructed
@@ -235,6 +236,8 @@ func _physics_process(delta: float) -> void:
 			route_points.remove_at(0)
 		if not route_points.is_empty():
 			chase = position.direction_to(route_points[0])
+	elif not route_points.is_empty():
+		route_points.clear()
 	var motion := chase * speed
 	if kind == 1:
 		# Reposition around cover even when already within shooting range.

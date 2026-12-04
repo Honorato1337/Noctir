@@ -23,49 +23,17 @@ static func stats(key: String) -> String:
 	var reach := 100 if key == "melee" else (300 if key == "shotgun" else 1650)
 	return "Dano %.2f × %d / %.2f tiros/s\nAlcance aprox. %d px / munição ilimitada" % [data.damage, maxi(1, data.pellets), 1.0/data.interval, reach]
 
-static var draft_atlas: Texture2D
-static var draft_icons: Dictionary = {}
-const ICON_ORDER = ["original","melee","shotgun","rifle","smg","machinegun"]
 static func using_draft_icons() -> bool:
-	return draft_atlas != null
+	return true
 
 static func icon(key: String) -> Texture2D:
-	# Optional temporary inventory art; authored effects remain untouched.
-	if draft_atlas == null and FileAccess.file_exists("res://assets/drafts/weapons_icons_v1.png.import"):
-		draft_atlas = load("res://assets/drafts/weapons_icons_v1.png")
-	if draft_atlas != null and key in ICON_ORDER:
-		if not draft_icons.has(key):
-			var index: int = ICON_ORDER.find(key)
-			var region := AtlasTexture.new()
-			region.atlas = draft_atlas
-			region.region = Rect2(index%3*32,index/3*32,32,32)
-			draft_icons[key] = region
-		return draft_icons[key]
-	if key == "shotgun": return load("res://assets/gun2/pixil-frame-0.png")
 	if key == "original":
 		var crop := AtlasTexture.new()
 		crop.atlas = load("res://assets/gun/gun.png")
 		crop.region = Rect2(7,12,10,9)
 		return crop
-	var img := Image.create(32,20,false,Image.FORMAT_RGBA8)
-	var outline := Color("171a2a")
-	var body := Color("aab4d0")
-	var accent: Color = DATA[key].color
-	if key == "melee":
-		img.fill_rect(Rect2i(7,4,7,15),outline)
-		img.fill_rect(Rect2i(9,5,3,13),body)
-		img.fill_rect(Rect2i(3,1,15,7),outline)
-		img.fill_rect(Rect2i(5,2,11,4),accent)
-	else:
-		var length := 28 if key != "smg" else 22
-		img.fill_rect(Rect2i(2,5,length,8),outline)
-		img.fill_rect(Rect2i(4,6,length-4,4),body)
-		img.fill_rect(Rect2i(9,12,5,7),outline)
-		img.fill_rect(Rect2i(10,12,3,5),accent)
-		img.fill_rect(Rect2i(3,7,5,3),accent)
-		img.fill_rect(Rect2i(length-2,7,4,3),Color("59627d"))
-		if key == "rifle": img.fill_rect(Rect2i(12,2,9,3),outline)
-		if key == "machinegun":
-			img.fill_rect(Rect2i(17,12,9,7),outline)
-			img.fill_rect(Rect2i(19,13,5,4),accent)
-	return ImageTexture.create_from_image(img)
+	var authored_32 := "res://assets/weapons/%s_32x32.png" % key
+	if ResourceLoader.exists(authored_32):
+		return load(authored_32)
+	if key == "shotgun": return load("res://assets/gun2/pixil-frame-0.png")
+	return load("res://assets/gun/gun.png")

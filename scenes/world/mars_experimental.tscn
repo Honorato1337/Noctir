@@ -2,29 +2,29 @@
 [ext_resource type="Script" path="res://scripts/expedition/canyon_routes.gd" id="layout"]
 [node name="Arena" type="Node2D"]
 script = ExtResource("layout")
-layout_name = "MARTE EXPERIMENTAL / CÂNION DAS BIFURCAÇÕES"
+layout_name = "MARTE EXPERIMENTAL / ESTRADA DAS BIFURCAÇÕES"
 [node name="Floor" type="ColorRect" parent="."]
-offset_left = -512.0
+offset_left = 0.0
 offset_top = 0.0
-offset_right = 7168.0
-offset_bottom = 8448.0
+offset_right = 3200.0
+offset_bottom = 6400.0
 mouse_filter = 2
 [node name="FloorDetails" type="Node2D" parent="."]
 [node name="Border" type="Line2D" parent="."]
 [node name="Obstacles" type="Node2D" parent="."]
 [node name="PlayerSpawn" type="Marker2D" parent="."]
-position = Vector2(3300,7450)
+position = Vector2(1600,5880)
 [node name="Portal" type="Marker2D" parent="."]
-position = Vector2(3100,570)
+position = Vector2(1600,520)
 [node name="BossSpawn" type="Marker2D" parent="."]
-position = Vector2(3100,570)
+position = Vector2(1600,520)
 [node name="SpawnGates" type="Node2D" parent="."]
 [node name="NorthWest" type="Marker2D" parent="SpawnGates"]
-position = Vector2(400,500)
+position = Vector2(1240,1400)
 [node name="NorthEast" type="Marker2D" parent="SpawnGates"]
-position = Vector2(1300,350)
+position = Vector2(1960,1400)
 [node name="SouthWest" type="Marker2D" parent="SpawnGates"]
-position = Vector2(700,1500)
+position = Vector2(1240,5200)
 [node name="SouthEast" type="Marker2D" parent="SpawnGates"]
-position = Vector2(2300,1400)
+position = Vector2(1960,5200)
 [node name="Hazards" type="Node2D" parent="."]

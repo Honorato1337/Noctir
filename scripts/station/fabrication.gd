@@ -59,6 +59,6 @@ static func build(profile: RefCounted,key: String,persist: bool = true) -> bool:
 static func icon(key: String) -> Texture2D:
 	var data: Dictionary = recipes().get(key,{})
 	if data.get("kind","") in ["weapon","calibration"]: return Weapons.icon(data.target)
-	if data.get("icon","") == "shield": return preload("res://assets/drafts/items/shield-v2.svg")
+	if data.get("icon","") == "shield": return preload("res://assets/items/shield_32x32.png")
 	if data.has("icon"): return Resources.icon(data.icon)
 	return Resources.icon("armor" if data.get("kind","") == "armor" else "scanner")

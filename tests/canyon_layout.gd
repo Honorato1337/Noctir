@@ -14,10 +14,10 @@ func run() -> void:
 	var canyon = game.get_node("Arena")
 	var start: Vector2 = game.player.position
 	var nest: Vector2 = game.expedition.NEST_POSITION
-	check(game.arena.size.x > 7000 and game.arena.size.y > 8000,"canyon provides a substantially larger open region")
+	check(game.arena.size.x >= 3000 and game.arena.size.y >= 6000,"canyon provides a substantially larger open region")
 	check(game.blocked(Vector2(110,110),13),"rectangular viewport bounds do not permit walking outside curved canyon")
-	check(game.blocked(Vector2(3200,5500),13),"central canyon void blocks actors and projectiles")
-	for waypoint in [Vector2(2250,5650),Vector2(4720,5870),Vector2(1450,3200)]:
+	check(game.blocked(Vector2(2800,4500),13),"outer mesa outside corridor blocks actors and projectiles")
+	for waypoint in [Vector2(1600,4600),Vector2(720,4600),Vector2(2480,3200),Vector2(720,1850)]:
 		check(not game.blocked(waypoint,13),"branch waypoint lies on open canyon floor")
 		var first: PackedVector2Array = canyon.route(start,waypoint)
 		var second: PackedVector2Array = canyon.route(waypoint,nest)

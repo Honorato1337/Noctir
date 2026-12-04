@@ -50,9 +50,14 @@ func _draw() -> void:
 	if frost:
 		color = Color("78dfff")
 	draw_circle(Vector2.ZERO, radius + 3, Color(color, 0.15))
+	if hostile:
+		draw_line(-velocity.normalized() * 10, Vector2.ZERO, Color("12173d"), radius * 1.9 + 2.0)
+		draw_circle(Vector2.ZERO, radius + 2.0, Color("12173d"))
 	draw_line(-velocity.normalized() * 10, Vector2.ZERO, color, radius * 1.5)
 	if frost:
 		draw_colored_polygon(PackedVector2Array([Vector2(0, -radius - 2), Vector2(radius, 0), Vector2(0, radius + 2), Vector2(-radius, 0)]), color)
-		draw_rect(Rect2(-1, -2, 2, 4), Color("f0fcff"))
+		draw_rect(Rect2(-1, -2, 2, 4), Color("fff5e8"))
 	else:
 		draw_circle(Vector2.ZERO, radius, color)
+		if hostile:
+			draw_circle(Vector2.ZERO, maxf(1.5, radius * 0.45), Color("fff5e8"))

@@ -4,7 +4,7 @@ const Economy = preload("res://scripts/core/economy.gd")
 const VisualCategory = preload("res://scripts/ui/item_visual_category.gd")
 const Resources = preload("res://scripts/expedition/resource_catalog.gd")
 const Fabrication = preload("res://scripts/station/fabrication.gd")
-const DOCUMENTS := {"mars_log":"HAB-03 / O último turno: A antena repete a chamada das 04:17. Ontem escrevi que hoje partiríamos. Este bilhete já estava aqui quando acordei.","evacuation_log":"CARGA 77 / Evacuação: Deixamos os trajes junto das camas, como se alguém pudesse voltar do lado de fora. O manifesto tem mais nomes do que assentos.","signal_log":"TELEMETRIA / Mais uma órbita: A pedra mudou de posição. O sinal não. O relógio termina sempre na mesma nota. Não apague esta gravação."}
+const DOCUMENTS := {"mars_log":"HAB-03 / Contenção Biológica: Os enxames não vieram de fora — os parasitas e decompositores escaparam dos nossos próprios laboratórios de teste em Marte.","evacuation_log":"MISSÃO HORIZONTE / Urano: O Código Vermelho selou as cúpulas sob o gelo. Sobrevivemos apenas porque algumas cápsulas de suspensão foram lançadas antes da emboscada.","signal_log":"TELEMETRIA / Frequência 1420: Entre a estática do Nexo, o receptor captou uma portadora fraca vinda da Terra. Alguém ainda resiste do outro lado."}
 
 const ITEMS = {
 	"medkit": {"name": "Kit médico", "short": "+", "color": Color("81edac")},
@@ -23,13 +23,13 @@ var bomb_pulses: Array[Dictionary] = []
 
 const ITEM_DROP_CHANCE := 0.025
 const ICONS = {
-	"medkit": preload("res://assets/drafts/items/medkit-v2.svg"),
-	"bomb": preload("res://assets/drafts/items/bomb-v2.svg"),
-	"shield": preload("res://assets/drafts/items/shield-v2.svg"),
-	"overdrive": preload("res://assets/drafts/items/overdrive-v2.svg"),
-	"mine": preload("res://assets/drafts/items/mine-v2.svg"),
-	"turret": preload("res://assets/drafts/items/turret-v2.svg"),
-	"beacon": preload("res://assets/drafts/items/beacon-v2.svg")
+	"medkit": preload("res://assets/items/medkit_32x32.png"),
+	"bomb": preload("res://assets/items/bomb_32x32.png"),
+	"shield": preload("res://assets/items/shield_32x32.png"),
+	"overdrive": preload("res://assets/items/overdrive_32x32.png"),
+	"mine": preload("res://assets/items/mine_32x32.png"),
+	"turret": preload("res://assets/items/turret_32x32.png"),
+	"beacon": preload("res://assets/items/beacon_32x32.png")
 }
 var game: Node2D
 var launch_credit := 0
@@ -198,10 +198,16 @@ func _physics_process(delta: float) -> void:
 				drops.remove_at(index)
 				continue
 		var distance: float = drop.pos.distance_to(game.player.position)
-		var radius: float = (Economy.MAGNET_RADIUS if drop.type == "coin" else 24.0) + game.player.pickup_bonus
+		var is_currency: bool = drop.type in ["coin", "material"]
+		var radius: float = (Economy.MAGNET_RADIUS if is_currency else 24.0) + game.player.pickup_bonus
+		if is_currency and (game.experimental_mode or game.run_mode == "endless"):
+			radius += 65.0
+		if is_currency and game.state == "cleared":
+			radius = maxf(radius, 280.0)
+		var pull_speed: float = 540.0 if game.state == "cleared" and is_currency else 360.0
 		var available: bool = drop.type in ["coin","material","diagram","document"] or (game.deployables.inventory.is_empty() if game.deployables.DATA.has(drop.type) else slots.has(""))
 		if available and distance < radius:
-			drop.pos = drop.pos.move_toward(game.player.position, delta * 360)
+			drop.pos = drop.pos.move_toward(game.player.position, delta * pull_speed)
 		if distance < 24:
 			collect(index)
 	queue_redraw()

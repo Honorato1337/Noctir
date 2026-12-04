@@ -1,0 +1,55 @@
+# Core, Orquestração e Persistência (progression)
+
+> 11 nodes · cohesion 0.25
+
+## Key Concepts
+
+- **progression.gd (scripts/core)** (42 connections) — `scripts/core/progression.gd`
+- **docs/PROGRESSAO_PERMANENTE.md** (10 connections) — `docs/PROGRESSAO_PERMANENTE.md`
+- **docs/EXPANSAO_INFINITA.md** (8 connections) — `docs/EXPANSAO_INFINITA.md`
+- **test:spacecoin_prestige** (6 connections) — `tests/spacecoin_prestige.gd`
+- **test:density** (5 connections) — `tests/density.gd`
+- **test:infinite_deployables** (5 connections) — `tests/infinite_deployables.gd`
+- **test:abilities_chances** (4 connections) — `tests/abilities_chances.gd`
+- **test:menu_preview** (4 connections) — `tests/menu_preview.gd`
+- **test:loop_rewards** (3 connections) — `tests/loop_rewards.gd`
+- **test:runtime_benchmark** (3 connections) — `tests/runtime_benchmark.gd`
+- **signal progression.profile_saved** (1 connections) — `scripts/core/progression.gd`
+
+## Relationships
+
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (14 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (10 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (8 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (6 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (5 shared connections)
+- [Cenas de Interface](Cenas_de_Interface.md) (4 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (4 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (3 shared connections)
+- [Cenas de Atores](Cenas_de_Atores.md) (2 shared connections)
+- [Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)](Core,_Orquestração_e_Persistência_docs-COMBATE_E_LOJA.md.md) (2 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (2 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (2 shared connections)
+
+## Source Files
+
+- `docs/EXPANSAO_INFINITA.md`
+- `docs/PROGRESSAO_PERMANENTE.md`
+- `scripts/core/progression.gd`
+- `tests/abilities_chances.gd`
+- `tests/density.gd`
+- `tests/infinite_deployables.gd`
+- `tests/loop_rewards.gd`
+- `tests/menu_preview.gd`
+- `tests/runtime_benchmark.gd`
+- `tests/spacecoin_prestige.gd`
+
+## Audit Trail
+
+- EXTRACTED: 76 (99%)
+- INFERRED: 1 (1%)
+- AMBIGUOUS: 0 (0%)
+
+---
+
+*Part of the graphify knowledge wiki. See [index](index.md) to navigate.*

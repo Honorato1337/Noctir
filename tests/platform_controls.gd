@@ -31,8 +31,11 @@ func touch(index: int, at: Vector2, pressed: bool) -> void:
  event.index = index
  event.position = at
  event.pressed = pressed
- Input.parse_input_event(event)
- Input.flush_buffered_events()
+ if DisplayServer.get_name() == "headless":
+  root.push_input(event)
+ else:
+  Input.parse_input_event(event)
+  Input.flush_buffered_events()
 func capture(name: String) -> void:
  if "--preview" not in OS.get_cmdline_user_args(): return
  for frame in 4: await process_frame
@@ -43,6 +46,9 @@ func run() -> void:
  create_timer(60.0).timeout.connect(func():
   push_error("PLATFORM CONTROLS TIMEOUT: test did not complete")
   quit(1))
+ if DisplayServer.get_name() == "headless":
+  root.content_scale_size = Vector2i(1152, 720)
+  root.size = Vector2i(1152, 720)
  var game = load("res://scenes/main.tscn").instantiate()
  game.smoke_mode = true
  root.add_child(game)
@@ -86,6 +92,7 @@ func run() -> void:
  check(game.controls.key_for("dash") == KEY_J and game.state == "settings" and game.remap_action.is_empty(), "Escape cancels remapping without leaving settings")
  await capture("settings-controls")
  var settings = game.preferences
+ DirAccess.make_dir_recursive_absolute("res://tmp")
  settings.save_path = "res://tmp/platform-settings.cfg"
  settings.resolution_index = 3
  settings.touch_mode = 1
