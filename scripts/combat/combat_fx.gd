@@ -13,12 +13,22 @@ var emission_frame := -1
 var emitted := 0
 var emission_remainder := 0.0
 
+func clear_all() -> void:
+	particles.clear()
+	labels.clear()
+	shake = 0.0
+	emission_remainder = 0.0
+	if is_instance_valid(game) and game.has_node("Camera2D"):
+		game.get_node("Camera2D").offset = Vector2.ZERO
+	queue_redraw()
+
 func visible_bounds() -> Rect2:
 	return get_global_transform_with_canvas().affine_inverse() * get_viewport_rect().grow(96)
 
 func sparks(at: Vector2, color: Color, count: int = 10, power: float = 140.0, kind: int = 0) -> void:
-	var mobile: bool = is_instance_valid(game) and game.mobile_optimized()
-	if not is_instance_valid(game) or not visible_bounds().has_point(at): return
+	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit", "station"]: return
+	var mobile: bool = game.mobile_optimized()
+	if not visible_bounds().has_point(at): return
 	var frame := Engine.get_process_frames()
 	if emission_frame != frame:
 		emission_frame = frame
@@ -40,11 +50,12 @@ func explosion(at: Vector2, color: Color, count: int = 30) -> void:
 	shake = maxf(shake, 3.5 if count < 80 else 7.0)
 
 func floating(at: Vector2, text: String, color: Color) -> void:
-	if labels.size() < (8 if is_instance_valid(game) and game.mobile_optimized() else 32):
+	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit", "station"]: return
+	if labels.size() < (8 if game.mobile_optimized() else 32):
 		labels.append({"pos": at, "text": text, "color": color, "life": 0.65})
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit"]:
+	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit", "station"]:
 		if is_instance_valid(game):
 			game.get_node("Camera2D").offset = Vector2.ZERO
 		return
@@ -72,8 +83,8 @@ func _process(delta: float) -> void:
 		if labels[index].life <= 0:
 			labels[index] = labels.back()
 			labels.pop_back()
-	shake = move_toward(shake, 0, delta * 14)
-	game.get_node("Camera2D").offset = Vector2(sin(Time.get_ticks_msec() * 0.07), cos(Time.get_ticks_msec() * 0.09)) * shake
+	shake = 0.0 if game.state == "station" else move_toward(shake, 0, delta * 14)
+	game.get_node("Camera2D").offset = Vector2.ZERO if game.state == "station" else Vector2(sin(Time.get_ticks_msec() * 0.07), cos(Time.get_ticks_msec() * 0.09)) * shake
 	queue_redraw()
 
 func _draw() -> void:

@@ -1,7 +1,7 @@
 # Graph Report - Noctir-main  (2026-12-04)
 
 ## Corpus Check
-- 318 files · ~165,437 words
+- 318 files · ~165,521 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 13, .woff 1, .woff2 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c674c65`
+- Built from commit: `9d7e16a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

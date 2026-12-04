@@ -124,16 +124,32 @@ func set_skin(key: String) -> void:
 	visual.flip_h = false
 	update_animation()
 
+func clear_visual_trails() -> void:
+	dash_ghosts.clear()
+	echo_frames.clear()
+	history.clear()
+	visual_squash = Vector2.ONE
+	dash_time = 0.0
+	swing_time = 0.0
+	velocity = Vector2.ZERO
+	if is_instance_valid(visual):
+		visual.rotation = 0.0
+	queue_redraw()
+
 func _process(_delta: float) -> void:
 	if is_instance_valid(game) and game.firing_allowed():
 		weapon_animation = maxf(0, weapon_animation - _delta)
+	if is_instance_valid(game) and game.state in ["playing", "cleared", "exit", "station"]:
 		visual_squash = visual_squash.lerp(Vector2.ONE, clampf(_delta * 14.0, 0.0, 1.0))
 		if visual_squash.distance_to(Vector2.ONE) < 0.01:
 			visual_squash = Vector2.ONE
+		var had_ghosts := not dash_ghosts.is_empty()
 		for i in range(dash_ghosts.size() - 1, -1, -1):
 			dash_ghosts[i].life -= _delta
 			if dash_ghosts[i].life <= 0:
 				dash_ghosts.remove_at(i)
+		if had_ghosts:
+			queue_redraw()
 	update_animation()
 
 func update_animation() -> void:
@@ -446,16 +462,17 @@ func hurt(amount: int) -> void:
 		game.handle_player_death()
 
 func _draw() -> void:
-	if not is_instance_valid(game):
+	if not is_instance_valid(game) or not visible:
 		return
-	for ghost: Dictionary in dash_ghosts:
-		var gtex: Texture2D = ghost.tex
-		var gsize: Vector2 = gtex.get_size() * ghost.scale
-		var rect := Rect2((ghost.pos - position) - gsize * 0.5, gsize)
-		if ghost.flip:
-			rect.size.x = -rect.size.x
-			rect.position.x += gsize.x
-		draw_texture_rect(gtex, rect, false, Color(0.45, 0.92, 1.0, clampf(ghost.life / 0.22, 0.0, 1.0) * 0.45))
+	if game.state in ["playing", "cleared", "exit", "station"]:
+		for ghost: Dictionary in dash_ghosts:
+			var gtex: Texture2D = ghost.tex
+			var gsize: Vector2 = gtex.get_size() * ghost.scale
+			var rect := Rect2((ghost.pos - position) - gsize * 0.5, gsize)
+			if ghost.flip:
+				rect.size.x = -rect.size.x
+				rect.position.x += gsize.x
+			draw_texture_rect(gtex, rect, false, Color(0.45, 0.92, 1.0, clampf(ghost.life / 0.22, 0.0, 1.0) * 0.45))
 	if swing_time > 0 and game.state == "playing":
 		draw_arc(Vector2.ZERO,78,aim.angle()-1.1,aim.angle()+1.1,12,Color("ebbd83"),5)
 	if use_placeholder_graphics and not echo_frames.is_empty():

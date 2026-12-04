@@ -402,9 +402,7 @@ func start_room() -> void:
 	clear_container(enemies)
 	clear_container(bullets)
 	effects.clear()
-	fx.particles.clear()
-	fx.labels.clear()
-	fx.shake = 0
+	fx.clear_all()
 	planet_index = room / ARENAS_PER_PLANET
 	play_planet_music()
 	contracts.start_room()
@@ -421,8 +419,7 @@ func start_room() -> void:
 	$Arena.apply_to(self)
 	terrain_layout = $Arena if experimental_mode else null
 	configure_camera()
-	player.history.clear()
-	player.echo_frames.clear()
+	player.clear_visual_trails()
 	player.rewind_ready = true
 	player.immunity = 1.5
 	player.dash_cd = 0
@@ -989,6 +986,7 @@ func finish(won: bool, reason: String, result_sound: bool = true) -> void:
 	if not run_active:
 		return
 	state = "ended"
+	clear_combat_effects()
 	if result_sound: play_sfx("victory" if won else "defeat")
 	if won:
 		score += player.health * 200
@@ -1096,6 +1094,11 @@ func show_menu() -> void:
 	if state == "settings":
 		save_preferences()
 	state = "menu"
+	clear_combat_effects()
+	clear_container(enemies)
+	$UI/HUD.hide()
+	$Arena.hide()
+	if is_instance_valid(player): player.hide()
 	if is_instance_valid(station): station.hide()
 	show_screen("menu")
 	panel.find_child("Version", true, false).text = "v" + str(ProjectSettings.get_setting("application/config/version", "0.3.3"))
@@ -1145,9 +1148,7 @@ func show_station() -> void:
 	weather.clear_active()
 	encounters.reset()
 	deployables.clear_room()
-	fx.particles.clear()
-	fx.labels.clear()
-	fx.shake = 0
+	fx.clear_all()
 	effects.clear()
 	if not is_instance_valid(player):
 		player = Player.instantiate()
@@ -1166,10 +1167,7 @@ func show_station() -> void:
 	$UI/HUD.hide()
 	$Arena.hide()
 	player.show()
-	player.echo_frames.clear()
-	player.history.clear()
-	player.velocity = Vector2.ZERO
-	player.dash_time = 0
+	player.clear_visual_trails()
 	player.dash_cd = 0
 	player.berserk_time = 0
 	player.overdrive_time = 0
@@ -2010,15 +2008,10 @@ func clear_combat_effects() -> void:
 	clear_container(bullets)
 	hazards.clear()
 	effects.clear()
-	fx.particles.clear()
-	fx.labels.clear()
-	fx.shake = 0
-	fx.queue_redraw()
+	fx.clear_all()
 	flash = 0
-	player.echo_frames.clear()
-	player.dash_time = 0
-	player.velocity = Vector2.ZERO
-	player.queue_redraw()
+	if is_instance_valid(player):
+		player.clear_visual_trails()
 	queue_redraw()
 
 func finish_arena() -> void:
