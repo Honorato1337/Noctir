@@ -23,11 +23,11 @@ func run() -> void:
 	# 1. Musica dedicada do Nexo + fade_in_music
 	var Planets = preload("res://scripts/world/planets.gd")
 	check(Planets.NEXO.music == "nexo", "Nexo uses dedicated music key")
-	var nexo_wav := load("res://assets/audio/music/nexo.wav") as AudioStreamWAV
-	check(nexo_wav != null and nexo_wav.get_length() > 10.0, "nexo.wav loads as valid looping stream")
+	var nexo_ogg := load("res://assets/audio/music/nexo.ogg") as AudioStreamOggVorbis
+	check(nexo_ogg != null and nexo_ogg.get_length() > 10.0, "nexo.ogg loads as valid Ogg Vorbis stream")
 	game.start_run(false, 12, "medium", "campaign", -1, false)
 	game.player.set_physics_process(false)
-	check(game.planet().name == "NEXO" and game.planet_music_stream != null and game.planet_music_stream.data == nexo_wav.data, "Nexo campaign arena plays dedicated nexo.wav")
+	check(game.planet().name == "NEXO" and game.planet_music_stream is AudioStreamOggVorbis and game.planet_music_stream.loop and game.planet_music_stream.packet_sequence.packet_data == nexo_ogg.packet_sequence.packet_data, "Nexo campaign arena plays dedicated looping nexo.ogg")
 
 	var audio = game.get_node("GameAudio")
 	audio.enabled = true

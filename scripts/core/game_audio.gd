@@ -53,6 +53,17 @@ func _ready() -> void:
 		add_child(voice)
 		voices.append(voice)
 
+func prepare_music_stream(stream: AudioStream, looping: bool) -> AudioStream:
+	var copy: AudioStream = stream.duplicate()
+	if copy is AudioStreamOggVorbis:
+		copy.loop = looping
+	elif copy is AudioStreamWAV:
+		copy.loop_mode = AudioStreamWAV.LOOP_FORWARD if looping else AudioStreamWAV.LOOP_DISABLED
+		if looping:
+			copy.loop_begin = 0
+			copy.loop_end = int(round(copy.get_length() * copy.mix_rate))
+	return copy
+
 func fade_in_music(player: AudioStreamPlayer, target_db: float, duration: float = 0.45) -> void:
 	if not is_instance_valid(player):
 		return

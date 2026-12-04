@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/main_menu.tscn" id="4"]
 [ext_resource type="Script" uid="uid://cfmrig6txn0c1" path="res://scripts/combat/loot_system.gd" id="5_loot"]
 [ext_resource type="Script" uid="uid://baj2hdo5spm33" path="res://scripts/combat/combat_fx.gd" id="6_fx"]
-[ext_resource type="AudioStream" path="res://assets/audio/menu/processed/soundmenu1.wav" id="7_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/menu/processed/soundmenu1.ogg" id="7_music"]
 [ext_resource type="Script" path="res://scripts/core/game_audio.gd" id="8_audio"]
 
 [ext_resource type="Script" path="res://scripts/world/planet_encounters.gd" id="encounters"]

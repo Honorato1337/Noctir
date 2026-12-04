@@ -1,17 +1,17 @@
 # Graph Report - Noctir-main  (2026-12-04)
 
 ## Corpus Check
-- 328 files · ~178,213 words
+- 334 files · ~178,434 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: (none) 13, .woff 1, .woff2 1)
 
 ## Summary
-- 351 nodes · 1289 edges · 14 communities
+- 351 nodes · 1290 edges · 14 communities
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 99 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1e29d07`
+- Built from commit: `da2fbc2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -124,7 +124,7 @@ Nodes (7): Domínio: scenes/actors (Cenas de Atores), enemy.tscn (scenes/actors)
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `main.tscn (scenes)` connect `Suíte de Testes Headless` to `Estação Última Órbita, Robôs e Fabricação`, `HUD, Menus e Interfaces`, `Marte Experimental, Cânion e Dungeons`, `Planetas, Arenas e Terrenos`, `Cenas de Arenas (Campanha)`, `Combate, Jogador, Inimigos e Armas`, `Ferramentas de Automação e Build`, `Governança, Lore e Auditoria de Entrega (17/12)`, `Core, Orquestração e Persistência`, `Cutscenes HQ e Arco Narrativo`, `Ferramentas de Automação e Build (docs/HANDOFF_AGENTES.md)`, `Combate, Jogador, Inimigos e Armas (docs/PROGRESSAO_PERMANENTE.md)`, `Cenas de Atores`?**
-  _High betweenness centrality (0.296) - this node is a cross-community bridge._
+  _High betweenness centrality (0.294) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `game.gd (scripts/core)` (e.g. with `Habilidades: Eco Temporal (5s) & Berserk (Projeto Híbrido / CS07)` and `Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades)`) actually correct?**
   _`game.gd (scripts/core)` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `station_robot_art.gd (scripts/station)`, `tool:check_pixel_font.gd`, `tool:prepare_alarm_audio.gd` to the rest of the system?**
@@ -132,7 +132,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Estação Última Órbita, Robôs e Fabricação` be split into smaller, more focused modules?**
   _Cohesion score 0.12010796221322537 - nodes in this community are weakly interconnected._
 - **Why does `game.gd (scripts/core)` connect `HUD, Menus e Interfaces` to `Estação Última Órbita, Robôs e Fabricação`, `Marte Experimental, Cânion e Dungeons`, `Planetas, Arenas e Terrenos`, `Cenas de Arenas (Campanha)`, `Combate, Jogador, Inimigos e Armas`, `Suíte de Testes Headless`, `Governança, Lore e Auditoria de Entrega (17/12)`, `Core, Orquestração e Persistência`, `Cutscenes HQ e Arco Narrativo`, `Ferramentas de Automação e Build (docs/HANDOFF_AGENTES.md)`, `Combate, Jogador, Inimigos e Armas (docs/PROGRESSAO_PERMANENTE.md)`, `Cenas de Atores`?**
-  _High betweenness centrality (0.189) - this node is a cross-community bridge._
+  _High betweenness centrality (0.188) - this node is a cross-community bridge._
 - **Should `Marte Experimental, Cânion e Dungeons` be split into smaller, more focused modules?**
   _Cohesion score 0.12100840336134454 - nodes in this community are weakly interconnected._
 - **Why does `Domínio: tools/ (Automação, Captura & Exportação)` connect `Ferramentas de Automação e Build` to `Estação Última Órbita, Robôs e Fabricação`, `Planetas, Arenas e Terrenos`, `Cenas de Arenas (Campanha)`, `Governança, Lore e Auditoria de Entrega (17/12)`, `Core, Orquestração e Persistência`, `Ferramentas de Automação e Build (docs/HANDOFF_AGENTES.md)`?**

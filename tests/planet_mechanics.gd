@@ -37,8 +37,8 @@ func run() -> void:
 		check(durability > previous_boss_durability, "each planetary boss has more combined health and shield")
 		previous_boss_durability = durability
 		var theme: String = ["mars", "jupiter", "neptune"][sector]
-		var expected_music := load("res://assets/audio/music/%s.wav" % theme) as AudioStreamWAV
-		check(game.planet_music_stream.data == expected_music.data, "campaign plays the " + theme + " track")
+		var expected_music := load("res://assets/audio/music/%s.ogg" % theme) as AudioStreamOggVorbis
+		check(game.planet_music_stream is AudioStreamOggVorbis and game.planet_music_stream.loop and expected_music != null and is_equal_approx(game.planet_music_stream.get_length(), expected_music.get_length()) and game.planet_music_stream.packet_sequence.packet_data == expected_music.packet_sequence.packet_data, "campaign plays the " + theme + " track")
 		boss.super_phase = 3
 		encounter.super_attack(boss, 0)
 		var types: Array[String] = []

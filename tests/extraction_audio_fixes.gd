@@ -5,7 +5,7 @@ func _initialize() -> void: call_deferred("run")
 func check(ok: bool, detail: String) -> void:
 	print(("PASS: " if ok else "FAIL: ")+detail)
 	if not ok: failures += 1
-func verify_loop(stream: AudioStreamWAV, label: String) -> void:
+func verify_loop(stream: AudioStream, label: String) -> void:
 	var rate := int(AudioServer.get_mix_rate())
 	var playback := stream.instantiate_playback()
 	var longest := 0.0
@@ -22,7 +22,7 @@ func verify_loop(stream: AudioStreamWAV, label: String) -> void:
 		check(playback.is_playing(),label+" remains playing across seam %d" % cycle)
 		playback.stop()
 	print("LOOP SEAM "+label+": max quiet %.3fs" % longest)
-	check(longest < 0.08 and stream.format == AudioStreamWAV.FORMAT_16_BITS,label+" loops in PCM without audible silent pause")
+	check(longest < 0.08 and (stream is AudioStreamOggVorbis or stream.format == AudioStreamWAV.FORMAT_16_BITS),label+" loops cleanly without audible silent pause")
 func run() -> void:
 	root.size = Vector2i(1152, 720)
 	await process_frame

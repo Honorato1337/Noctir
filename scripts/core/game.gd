@@ -6,8 +6,8 @@ const Economy = preload("res://scripts/core/economy.gd")
 const Progression = preload("res://scripts/core/progression.gd")
 const UserSettings = preload("res://scripts/core/user_settings.gd")
 const MenuVisuals = preload("res://scripts/ui/menu_visuals.gd")
-const MENU_INTRO = preload("res://assets/audio/menu/processed/soundmenu1.wav")
-const MENU_LOOP = preload("res://assets/audio/menu/processed/SoundMenu.wav")
+const MENU_INTRO = preload("res://assets/audio/menu/processed/soundmenu1.ogg")
+const MENU_LOOP = preload("res://assets/audio/menu/processed/SoundMenu.ogg")
 const Player = preload("res://scenes/actors/player.tscn")
 const StationScene = preload("res://scenes/world/station.tscn")
 var station: Node2D
@@ -144,9 +144,9 @@ var preferences_timer: Timer
 var preferences_autosave := 0.0
 var menu_clock_tick := 0.0
 var planet_music_index := -1
-var planet_music_stream: AudioStreamWAV
+var planet_music_stream: AudioStream
 var menu_intro_completed := false
-var menu_loop_stream: AudioStreamWAV = MENU_LOOP.duplicate()
+var menu_loop_stream: AudioStream
 var deployables: Node2D
 var loot: Node2D
 var weather: Node2D
@@ -197,10 +197,10 @@ func _ready() -> void:
 		get_window().content_scale_size = Vector2i(1152, 720)
 		get_viewport().msaa_2d = Viewport.MSAA_DISABLED
 		Engine.max_fps = 60
-	menu_loop_stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	menu_loop_stream.loop_begin = 0
-	menu_loop_stream.loop_end = int(round(menu_loop_stream.get_length() * menu_loop_stream.mix_rate))
 	$GameAudio.game = self
+	menu_loop_stream = $GameAudio.prepare_music_stream(MENU_LOOP, true)
+	if is_instance_valid($MenuMusic) and $MenuMusic.stream is AudioStreamOggVorbis:
+		$MenuMusic.stream.loop = false
 	deployables = $Deployables
 	deployables.game = self
 	weather = $ArenaWeather
@@ -1695,10 +1695,7 @@ func play_planet_music() -> void:
 	$PlanetMusic.pitch_scale = planet_music_rate()
 	if planet_music_index != planet_index or not $PlanetMusic.playing:
 		planet_music_index = planet_index
-		planet_music_stream = load("res://assets/audio/music/%s.wav" % planet().music).duplicate()
-		planet_music_stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		planet_music_stream.loop_begin = 0
-		planet_music_stream.loop_end = int(round(planet_music_stream.get_length() * planet_music_stream.mix_rate))
+		planet_music_stream = $GameAudio.prepare_music_stream(load("res://assets/audio/music/%s.ogg" % planet().music), true)
 		$PlanetMusic.stream = planet_music_stream
 		$GameAudio.fade_in_music($PlanetMusic, -16.0, 0.45)
 		$PlanetMusic.play()

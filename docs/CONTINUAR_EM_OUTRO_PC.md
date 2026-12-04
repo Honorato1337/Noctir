@@ -23,8 +23,8 @@ Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Conf
 - Eco, dash, Berserk, contratos, melhorias permanentes, Prestígio e skins.
 - Quinze segundos para coletar e extrair; perder o prazo remove os itens e um terço das moedas. Loja da campanha com vinte segundos; sobrevivência com dez.
 - Minibosses de Júpiter usam as artes `mob_jupiter2` e `mob_jupiter3`. O menu tem Sair e as descrições de equipamento aparecem em caixas.
-- Windows atual: **0.3.3**, com as otimizações da 0.3.1, novas molduras dos slots e Eco no canto inferior. Mantém dano de 1000× no modo Teste, exclusivo de desenvolvedor. O dano normal não recebe esse multiplicador.
-- Android disponível: **0.3.0**. O código atual contém otimizações adicionais para o perfil móvel; um novo APK ainda não foi exportado. Não houve teste em aparelho nesta etapa. O autor suspeita que o encerramento relatado era do próprio celular; não há diagnóstico confirmado por log.
+- Pacotes publicados atuais (**`v0.4.1`** em [GitHub Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.1)): Windows (`53 MB`), Linux (`46 MB`), macOS (`76 MB`), Android APK assinado (`70 MB`, `versionCode=24`) e Web (`29 MB`, publicado ao vivo em `gh-pages`), já com Ogg Vorbis, P0, P1 e P2 integrados.
+- Backup de assinatura: preserve a pasta local `.export-signing/` (ignorada pelo Git) em local privado para assinar futuras atualizações do APK Android sem obrigar o usuário a desinstalar versões anteriores.
 - A página do itch.io foi trabalhada como rascunho, conforme pedido. Verifique o painel da conta antes de qualquer publicação; o estado do site não faz parte do Git.
 
 ## Principais arquivos
@@ -74,4 +74,4 @@ Há uma transcrição privada desta conversa preparada em `builds/transferencia/
 
 ## Mensagem pronta para um novo chat
 
-> Este é o projeto One More Orbit, repositório Honorato1337/Noctir. Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. A versão Windows é 0.3.3 e o último APK é 0.3.0; não confunda os dois. Continue a partir desse estado e aguarde minha próxima solicitação.
+> Este é o projeto One More Orbit, repositório Honorato1337/Noctir (`v0.4.1`). Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md, docs/LORE.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. Continue a partir desse estado e aguarde minha próxima solicitação.

@@ -21,11 +21,11 @@
 - **test:interface_settings** (4 connections) — `tests/interface_settings.gd`
 - **test:verify_p2_comfort** (4 connections) — `tests/verify_p2_comfort.gd`
 - **developer_session.gd (scripts/core)** (3 connections) — `scripts/core/developer_session.gd`
+- **game_audio.gd (scripts/core)** (3 connections) — `scripts/core/game_audio.gd`
 - **game_controls.gd (scripts/core)** (3 connections) — `scripts/core/game_controls.gd`
 - **run_rewards.gd (scripts/core)** (3 connections) — `scripts/core/run_rewards.gd`
 - **cursor_invert.gdshader (scripts/ui)** (3 connections) — `scripts/ui/cursor_invert.gdshader`
 - **test:performance_recorder** (3 connections) — `tests/performance_recorder.gd`
-- **game_audio.gd (scripts/core)** (2 connections) — `scripts/core/game_audio.gd`
 - **run_contracts.gd (scripts/core)** (2 connections) — `scripts/core/run_contracts.gd`
 - **signal progression.profile_saved** (1 connections) — `scripts/core/progression.gd`
 
@@ -35,9 +35,9 @@
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (14 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (9 shared connections)
 - [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (8 shared connections)
+- [Ferramentas de Automação e Build (docs/HANDOFF_AGENTES.md)](Ferramentas_de_Automação_e_Build_docs-HANDOFF_AGENTES.md.md) (6 shared connections)
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (5 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (5 shared connections)
-- [Ferramentas de Automação e Build (docs/HANDOFF_AGENTES.md)](Ferramentas_de_Automação_e_Build_docs-HANDOFF_AGENTES.md.md) (5 shared connections)
 - [Combate, Jogador, Inimigos e Armas (docs/PROGRESSAO_PERMANENTE.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-PROGRESSAO_PERMANENTE.md.md) (5 shared connections)
 - [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (3 shared connections)
 - [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (3 shared connections)
@@ -68,7 +68,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 108 (94%)
+- EXTRACTED: 109 (94%)
 - INFERRED: 7 (6%)
 - AMBIGUOUS: 0 (0%)
 

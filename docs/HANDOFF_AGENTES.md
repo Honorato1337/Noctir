@@ -48,6 +48,15 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## CONCLUÍDO
 
+### `RELEASE-0.4.1` — Compressão Musical `.ogg` (Ogg Vorbis) & Exportação Multi-Plataforma `v0.4.1`
+- **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`
+- **Resumo do que foi feito:**
+  - **Conversão Ogg Vorbis (`assets/audio/music/{mars,jupiter,neptune,nexo}.ogg`, `assets/audio/menu/processed/{soundmenu1,SoundMenu}.ogg`):** trilhas comprimidas via GStreamer (`vorbisenc quality=0.55`, de `21,7 MB` para `2,6 MB`), mantendo `0.000s` de silêncio nos seams de loop (`extraction_audio_fixes.gd`).
+  - **Pipeline unificado (`scripts/core/game_audio.gd`, `scripts/core/game.gd`, `scenes/main.tscn`):** helper `prepare_music_stream(stream, looping)` compatível com `AudioStreamOggVorbis` e `AudioStreamWAV`, reduzindo `scripts/core/game.gd` em `-2` linhas líquidas.
+  - **Filtros de exportação e versão `0.4.1` (`project.godot`, `export_presets.cfg`):** exclusão de previews/masters (`preview.wav`, `sfx_preview.wav`, `SoundMenu.mp3`, `soundmenu1.mp3`, `alarme.mp3`) nos 5 presets e bump para `0.4.1` (Android `versionCode=24`).
+  - **Pacotes `v0.4.1` gerados e verificados:** Windows (`53 MB`, era `69 MB`), Linux (`46 MB`, era `61 MB`), macOS (`76 MB`, era `91 MB`), Android APK assinado v2/v3 (`70 MB`, era `84 MB`) e Web (`29 MB`, era `44 MB`) + `SHA256SUMS.txt` e deploy no `gh-pages`.
+- **Validação:** `24/24` suítes `godot --headless` aprovadas com `0` falhas + `apksigner verify` aprovado.
+
 ### `P2` — Conforto, Mira Assistida (Toque/Controle) & Limpeza de Testes Legados
 - **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`
 - **Resumo do que foi feito:**

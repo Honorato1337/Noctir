@@ -11,8 +11,8 @@
 ---
 
 > **Versões distribuídas vs. Código-fonte atual:**
-> - **Código-fonte nesta branch:** `0.4.0-dev11` (inclui Estação Última Órbita, arenas orgânicas, Godot Terrains, iluminação global com shaders, Comunicador com câmera lenta de 5s, Dungeons de Esgoto e HUD Touch ergonômico/personalizável).
-> - **Pacotes publicados anteriormente em Releases:** Windows EXE **`v0.3.3`** · Linux **`v0.3.3`** · último Android APK publicado **`0.3.0`** *(novos binários `0.4.0` serão gerados antes do encerramento da incubação; confira [EXPORTACAO.md](docs/EXPORTACAO.md))*.
+> - **Versão atual publicada (`v0.4.1`):** disponível na [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.1) para **Windows**, **Linux**, **macOS**, **Android APK assinado** (`versionCode 24`) e **Web** ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
+> - **Novidades recentes (`P0 + P1 + P2 + Ogg`):** áudio dinâmico por classe de arma, micro-hitstop + tremor escalável (`0%–100%`), música dedicada no Nexo (`nexo.ogg`) + fade musical, trilhas comprimidas em Ogg Vorbis (`-29%` a `-34%` no Web), radar tático em Marte Experimental, galeria `MEMÓRIAS` no Acervo, números de dano opcionais e mira assistida para toque/controle. Confira [EXPORTACAO.md](docs/EXPORTACAO.md).
 
 ![Confronto no Nexo contra Argos](docs/media/gallery/06-nexo-argos.png)
 

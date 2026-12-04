@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **docs/HANDOFF_AGENTES.md** (66 connections) — `docs/HANDOFF_AGENTES.md`
+- **docs/HANDOFF_AGENTES.md** (67 connections) — `docs/HANDOFF_AGENTES.md`
 - **test:station** (6 connections) — `tests/station.gd`
 - **tool:capture_station.gd** (5 connections) — `tools/capture_station.gd`
 - **test:planet_mechanics** (4 connections) — `tests/planet_mechanics.gd`
@@ -25,8 +25,8 @@
 - [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (7 shared connections)
 - [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (7 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (6 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (6 shared connections)
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (5 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (5 shared connections)
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (4 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (4 shared connections)
 - [Cenas de Atores](Cenas_de_Atores.md) (2 shared connections)
@@ -47,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (95%)
+- EXTRACTED: 84 (95%)
 - INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
