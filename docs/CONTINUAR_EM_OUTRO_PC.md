@@ -23,7 +23,7 @@ Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Conf
 - Eco, dash, Berserk, contratos, melhorias permanentes, Prestígio e skins.
 - Quinze segundos para coletar e extrair; perder o prazo remove os itens e um terço das moedas. Loja da campanha com vinte segundos; sobrevivência com dez.
 - Minibosses de Júpiter usam as artes `mob_jupiter2` e `mob_jupiter3`. O menu tem Sair e as descrições de equipamento aparecem em caixas.
-- Pacotes publicados atuais (**`v0.4.1`** em [GitHub Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.1)): Windows (`53 MB`), Linux (`46 MB`), macOS (`76 MB`), Android APK assinado (`70 MB`, `versionCode=24`) e Web (`29 MB`, publicado ao vivo em `gh-pages`), já com Ogg Vorbis, P0, P1 e P2 integrados.
+- Pacotes publicados atuais (**`v0.4.2`** em [GitHub Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.2)): Windows (`OneMoreOrbit-Windows-0.4.2.zip`), Linux (`OneMoreOrbit-Linux-0.4.2.tar.gz`), macOS (`OneMoreOrbit-macOS-0.4.2.zip`), Android APK assinado (`OneMoreOrbit-Android-0.4.2.apk`, `versionCode=25`) e Web (publicado ao vivo em `gh-pages`), com zero cutscenes, páginas dos **Diários do Viajante**, Ogg Vorbis e P0+P1+P2 integrados.
 - Backup de assinatura: preserve a pasta local `.export-signing/` (ignorada pelo Git) em local privado para assinar futuras atualizações do APK Android sem obrigar o usuário a desinstalar versões anteriores.
 - A página do itch.io foi trabalhada como rascunho, conforme pedido. Verifique o painel da conta antes de qualquer publicação; o estado do site não faz parte do Git.
 
@@ -74,4 +74,4 @@ Há uma transcrição privada desta conversa preparada em `builds/transferencia/
 
 ## Mensagem pronta para um novo chat
 
-> Este é o projeto One More Orbit, repositório Honorato1337/Noctir (`v0.4.1`). Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md, docs/LORE.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. Continue a partir desse estado e aguarde minha próxima solicitação.
+> Este é o projeto One More Orbit, repositório Honorato1337/Noctir (`v0.4.2`). Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md, docs/LORE.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. Continue a partir desse estado e aguarde minha próxima solicitação.

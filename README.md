@@ -11,7 +11,7 @@
 ---
 
 > **Versões distribuídas vs. Código-fonte atual:**
-> - **Versão atual publicada (`v0.4.1`):** disponível na [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.1) para **Windows**, **Linux**, **macOS**, **Android APK assinado** (`versionCode 24`) e **Web** ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
+> - **Versão atual publicada (`v0.4.2`):** disponível na [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.2) para **Windows**, **Linux**, **macOS**, **Android APK assinado** (`versionCode 25`) e **Web** ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
 > - **Novidades recentes (`P0 + P1 + P2 + Ogg + Diários do Viajante`):** áudio dinâmico por classe de arma, micro-hitstop + tremor escalável (`0%–100%`), música dedicada no Nexo (`nexo.ogg`) + fade musical, trilhas comprimidas em Ogg Vorbis (`-29%` a `-34%` no Web), radar tático em Marte Experimental, **páginas dos Diários do Viajante dropadas por inimigos** no `ACERVO` (sem cutscenes interrompendo a ação), números de dano opcionais e mira assistida para toque/controle. Confira [EXPORTACAO.md](docs/EXPORTACAO.md).
 
 ![Confronto no Nexo contra Argos](docs/media/gallery/06-nexo-argos.png)

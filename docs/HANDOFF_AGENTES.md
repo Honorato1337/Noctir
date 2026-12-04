@@ -47,6 +47,10 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## CONCLUÍDO
 
+### `RELEASE-0.4.2` — Publicação Multi-Plataforma `v0.4.2` (Zero Cutscenes & Diários do Viajante)
+- **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`
+- **Resumo:** Versão elevada para `0.4.2` (`versionCode=25` no Android), geração dos 5 pacotes nativos (Windows, Linux, macOS, Android APK assinado v2/v3 e Web), atualização do `gh-pages` e publicação da Release `v0.4.2` no GitHub.
+
 ### `DIÁRIOS` — Remoção de Cutscenes no Gameplay & Páginas dos **Diários do Viajante**
 - **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`
 - **Resumo do que foi feito:**
