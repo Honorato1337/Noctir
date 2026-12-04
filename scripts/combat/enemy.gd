@@ -296,6 +296,16 @@ func _physics_process(delta: float) -> void:
 			var reach: float = radius + other.radius + 5
 			if gap.length_squared() < reach * reach:
 				cached_separation += gap.normalized()*75
+		var dep_container: Node2D = game.active_deposit_container()
+		if is_instance_valid(dep_container):
+			for dep in dep_container.get_children():
+				if is_queued_for_deletion() or not is_instance_valid(dep) or dep.is_queued_for_deletion(): continue
+				if dep.kind != "ore" and dep.kind != "nest": continue
+				var gap: Vector2 = position - dep.position
+				var reach: float = radius + dep.radius + 14.0
+				if gap.length_squared() < reach * reach:
+					var dir := Vector2.RIGHT if gap.is_zero_approx() else gap.normalized()
+					cached_separation += dir * 85.0 + dir.orthogonal() * 35.0
 	motion += cached_separation
 	game.move_actor(self, motion * delta, radius)
 	if distance < radius + 13:

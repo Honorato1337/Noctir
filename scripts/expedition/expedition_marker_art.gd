@@ -3,6 +3,9 @@ var kind := "gate"
 var direction := Vector2.ZERO
 var font: Font
 func _ready() -> void:
+	if kind != "gate":
+		z_index = -1
+		z_as_relative = false
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 func _draw() -> void:
 	match kind:

@@ -4,6 +4,8 @@ extends Node2D
 # Temporary, code-native art on the existing four-unit pixel grid.
 # Each visible solid body is also returned to Arena/Obstacles for navigation.
 const Art = preload("res://scripts/world/pixel_art_import.gd")
+const ExpeditionScript = preload("res://scripts/expedition/open_expedition.gd")
+const DungeonsScript = preload("res://scripts/expedition/optional_dungeons.gd")
 const DEBRIS_TEX := preload("res://assets/environment/expedition/debris_props_48x48.png")
 const DARK = Art.OUTLINE
 const METAL = Color("6b74b2")
@@ -53,10 +55,54 @@ func bodies(kind: String) -> Array[Rect2]:
 		"antena": return [Rect2(-32,-32,64,64)]
 	return []
 
+func debris_specs_for_site(site: Dictionary, s_idx: int) -> Array[Dictionary]:
+	var specs: Array[Dictionary] = []
+	var site_bodies: Array[Rect2] = bodies(site.id)
+	var gate_guard: Rect2 = ExpeditionScript.GATE.grow(90.0)
+	var reserved_points: Array = []
+	for entry_pt: Vector2 in DungeonsScript.ENTRIES:
+		reserved_points.append(entry_pt)
+	for st: Dictionary in SITES:
+		reserved_points.append(st.center)
+	reserved_points.append(Vector2(1600, 5920))
+	reserved_points.append(ExpeditionScript.EXIT)
+	for index in 3:
+		var ox := -135 + index * 125
+		var oy := 135 if index != 1 else -108
+		var d_idx := posmod(s_idx * 3 + index, 8)
+		var local_draw := Rect2(Vector2(ox, oy), Vector2(64, 64))
+		var world_rect := Rect2(site.pos + Vector2(ox + 10, oy + 12), Vector2(44, 40))
+		var world_center := world_rect.get_center()
+		var blocked_spot := gate_guard.has_point(world_center)
+		if not blocked_spot:
+			for pt: Vector2 in reserved_points:
+				if world_center.distance_to(pt) < 110.0:
+					blocked_spot = true
+					break
+		if not blocked_spot:
+			for nest_pt in ExpeditionScript.REQUIRED + ExpeditionScript.OPTIONAL:
+				if world_center.distance_to(nest_pt) < 96.0:
+					blocked_spot = true
+					break
+		if not blocked_spot:
+			for b: Rect2 in site_bodies:
+				var world_body := Rect2(site.pos + b.position, b.size)
+				if world_body.grow(6.0).intersects(world_rect):
+					blocked_spot = true
+					break
+		if blocked_spot:
+			continue
+		specs.append({"local_draw": local_draw, "world_rect": world_rect, "d_idx": d_idx})
+	return specs
+
+
 func solid_rects() -> Array[Rect2]:
 	var result: Array[Rect2] = []
-	for site: Dictionary in SITES:
+	for s_idx in SITES.size():
+		var site: Dictionary = SITES[s_idx]
 		for body in bodies(site.id): result.append(Rect2(site.pos+body.position,body.size))
+		for spec: Dictionary in debris_specs_for_site(site, s_idx):
+			result.append(spec.world_rect)
 	return result
 
 func ore_clear(point: Vector2) -> bool:
@@ -200,11 +246,9 @@ func _draw() -> void:
 				cables(PackedVector2Array([Vector2(-12,32),Vector2(-76,92),Vector2(-136,72)]))
 				plate(Rect2(-160,48,56,48),TEAL)
 				lettering(Vector2(-176,132),"REDE COLONIAL / OFF",16)
-		for index in 3:
-			var d_idx := posmod(site_index * 3 + index, 8)
-			var ox := -135 + index * 125
-			var oy := 135 if index != 1 else -108
-			draw_texture_rect_region(DEBRIS_TEX, Rect2(Vector2(ox, oy), Vector2(64, 64)), Rect2((d_idx % 4) * 48, (d_idx / 4) * 48, 48, 48))
+		for spec: Dictionary in debris_specs_for_site(site, site_index):
+			var d_idx: int = int(spec.d_idx)
+			draw_texture_rect_region(DEBRIS_TEX, spec.local_draw, Rect2((d_idx % 4) * 48, (d_idx / 4) * 48, 48, 48))
 		human_traces(site.id)
 		lettering(Vector2(-156,312 if site.id == "evacuacao" else 228),site.name)
 	draw_set_transform(Vector2.ZERO)

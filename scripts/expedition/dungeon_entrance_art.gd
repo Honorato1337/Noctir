@@ -5,6 +5,8 @@ var _clock := 0.0
 var _frame := 0
 
 func _ready() -> void:
+	z_index = -1
+	z_as_relative = false
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func _process(delta: float) -> void:

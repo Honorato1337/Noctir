@@ -1,6 +1,6 @@
 # main.tscn (scenes)
 
-> God node · 106 connections · `scenes/main.tscn`
+> God node · 107 connections · `scenes/main.tscn`
 
 **Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
@@ -69,7 +69,7 @@
 - test:save_safety `EXTRACTED`
 - test:visual_refresh `EXTRACTED`
 - test:weapon_music `EXTRACTED`
-- *…and 54 more `tests_target` connection(s) not listed (lowest-degree first to go)*
+- *…and 55 more `tests_target` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

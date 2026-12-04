@@ -3,22 +3,72 @@ extends Node2D
 
 const OrganicArena = preload("res://scripts/world/organic_arena.gd")
 
+const SOLID_DECOR_CELLS: Array[Vector2i] = [
+	Vector2i(3, 0), # cogumelo gigante
+	Vector2i(1, 1), # tubo de vapor
+	Vector2i(2, 1), # obelisco
+	Vector2i(3, 1), # pilar quebrado
+	Vector2i(4, 1), # poste de lanterna
+	Vector2i(0, 2), # caixa de suprimentos
+	Vector2i(3, 2), # cristal alto
+	Vector2i(0, 3), # braseiro
+	Vector2i(1, 3), # baliza
+	Vector2i(3, 3), # terminal
+]
+
 @export var layout_name := "MARTE / COLONIA FERRUGEM"
 @export_range(0, 4) var sector_index := 0
 @export var organic_perimeter := true
 var navigation := AStarGrid2D.new()
 var boss_navigation := AStarGrid2D.new()
 var organic_shape: Dictionary = {}
+var decor_obstacles: Array[Rect2] = []
 
 # Geometry is authored in arena.tscn and shared by visuals and collision.
 func apply_to(game: Node2D) -> void:
 	game.arena = $Floor.get_global_rect()
 	organic_shape = OrganicArena.build_shape(self, game.arena) if organic_perimeter else {}
 	game.obstacles.clear()
+	decor_obstacles.clear()
 	for cover in $Obstacles.get_children():
 		game.obstacles.append(cover.get_global_rect())
 		cover.color = Color.TRANSPARENT
 		cover.queue_redraw()
+	var primary_obstacles: Array[Rect2] = game.obstacles.duplicate()
+	var decor := get_node_or_null("TilesDecoracao") as TileMapLayer
+	if is_instance_valid(decor):
+		var guard_points: Array[Vector2] = []
+		for m_name: String in ["PlayerSpawn", "Portal", "BossSpawn"]:
+			var m_node := get_node_or_null(m_name) as Node2D
+			if is_instance_valid(m_node):
+				guard_points.append(m_node.global_position)
+		for g_name: String in ["SpawnGates", "Hazards"]:
+			var g_node := get_node_or_null(g_name)
+			if is_instance_valid(g_node):
+				var margin := 104.0 if sector_index >= 3 else 64.0
+				for ch in g_node.get_children():
+					if ch is Node2D:
+						var g_pos: Vector2 = ch.global_position
+						guard_points.append(g_pos)
+						if g_name == "SpawnGates" and organic_perimeter and not organic_shape.is_empty():
+							guard_points.append(OrganicArena.clamp_inside(organic_shape, g_pos, margin))
+		for cell: Vector2i in decor.get_used_cells():
+			if not (decor.get_cell_atlas_coords(cell) in SOLID_DECOR_CELLS):
+				continue
+			var center := decor.to_global(decor.map_to_local(cell))
+			var rect := Rect2(center - Vector2(11, 11), Vector2(22, 22))
+			var safe := true
+			for pt: Vector2 in guard_points:
+				if center.distance_to(pt) < 84.0:
+					safe = false
+					break
+			if safe:
+				for obs: Rect2 in primary_obstacles:
+					if obs.grow(16.0).intersects(rect):
+						safe = false
+						break
+			if safe:
+				decor_obstacles.append(rect)
 	game.hazards.clear()
 	if game.planet().kind == game.Planets.NEPTUNE.kind:
 		for marker in $Hazards.get_children():
@@ -60,7 +110,12 @@ func spawn_gates() -> Array[Vector2]:
 			pos = OrganicArena.clamp_inside(organic_shape, pos, margin)
 			if boss_navigation.region.size != Vector2i.ZERO:
 				for _step in 12:
-					if not perimeter_blocked(pos, 16.0) and not route(origin, pos, 46.0).is_empty() and not route(origin, pos, 14.0).is_empty():
+					var decor_hit := false
+					for d_obs: Rect2 in decor_obstacles:
+						if d_obs.grow(18.0).has_point(pos):
+							decor_hit = true
+							break
+					if not decor_hit and not perimeter_blocked(pos, 16.0) and not route(origin, pos, 46.0).is_empty() and not route(origin, pos, 14.0).is_empty():
 						break
 					pos = pos.move_toward(origin, 48.0)
 		result.append(pos)
@@ -79,6 +134,10 @@ func build_navigation(game: Node2D, grid: AStarGrid2D, clearance: float) -> void
 			var solid: bool = not game.arena.grow(-clearance).has_point(point) or perimeter_blocked(point, clearance)
 			for obstacle in game.obstacles:
 				if obstacle.grow(clearance + 8).has_point(point):
+					solid = true
+			for d_obs: Rect2 in decor_obstacles:
+				var d_pad := clearance * 0.5 if clearance >= 46 else clearance + 4
+				if d_obs.grow(d_pad).has_point(point):
 					solid = true
 			grid.set_point_solid(cell, solid)
 

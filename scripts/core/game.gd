@@ -651,7 +651,12 @@ func shoot(origin: Vector2, direction: Vector2, amount: float, hostile: bool, is
 
 func blocked(point: Vector2, radius: float) -> bool:
 	if is_instance_valid(terrain_layout) and terrain_layout.terrain_blocked(point,radius): return true
-	if state != "station" and has_node("Arena") and $Arena.has_method("perimeter_blocked") and $Arena.perimeter_blocked(point, radius): return true
+	if state != "station" and has_node("Arena"):
+		if $Arena.has_method("perimeter_blocked") and $Arena.perimeter_blocked(point, radius): return true
+		if "decor_obstacles" in $Arena:
+			for d_obs: Rect2 in $Arena.decor_obstacles:
+				if point.clamp(d_obs.position, d_obs.end).distance_squared_to(point) < radius * radius:
+					return true
 	for obstacle in obstacles:
 		var nearest := point.clamp(obstacle.position, obstacle.end)
 		if nearest.distance_squared_to(point) < radius * radius:
@@ -691,11 +696,15 @@ func projectile_targets(at: Vector2) -> Array:
 					target_grid[cell].append(enemy)
 	return target_grid.get(Vector2i((at / TARGET_CELL_SIZE).floor()), [])
 
-func deposit_blocks(deposits: Array, point: Vector2, radius: float) -> bool:
+func deposit_blocks(deposits: Array, point: Vector2, radius: float, origin: Vector2 = Vector2.INF) -> bool:
 	for deposit in deposits:
-		if deposit.kind != "ore" or deposit.is_queued_for_deletion(): continue
+		if (deposit.kind != "ore" and deposit.kind != "nest") or deposit.is_queued_for_deletion(): continue
 		var reach: float = radius + deposit.radius
-		if point.distance_squared_to(deposit.position) < reach*reach: return true
+		var next_d2 := point.distance_squared_to(deposit.position)
+		if next_d2 < reach * reach:
+			if origin != Vector2.INF and origin.distance_squared_to(deposit.position) < reach * reach and next_d2 >= origin.distance_squared_to(deposit.position):
+				continue
+			return true
 	return false
 
 func move_actor(actor: Node2D, movement: Vector2, radius: float) -> void:
@@ -703,18 +712,17 @@ func move_actor(actor: Node2D, movement: Vector2, radius: float) -> void:
 	var steps := maxi(1, ceili(movement.length() / 12.0))
 	var part := movement / steps
 	var deposits: Array
-	# Keep destructible cover solid for the astronaut without trapping hordes
-	# on obstacles outside the canyon's precomputed navigation.
-	if actor == player and state in ["playing","cleared","exit"]:
+	# Keep destructible deposits (ores and nests) solid for both astronaut and enemies.
+	if state in ["playing","cleared","exit"]:
 		var container := active_deposit_container()
 		if is_instance_valid(container): deposits = container.get_children()
 	var has_deposits := not deposits.is_empty()
 	for step in steps:
 		var next := actor.position + Vector2(part.x, 0)
-		if not blocked(next, radius) and not (has_deposits and deposit_blocks(deposits,next,radius)) and not (state == "station" and station.blocked(next, radius)):
+		if not blocked(next, radius) and not (has_deposits and deposit_blocks(deposits, next, radius, actor.position)) and not (state == "station" and station.blocked(next, radius)):
 			actor.position.x = clampf(next.x, arena.position.x + radius, arena.end.x - radius)
 		next = actor.position + Vector2(0, part.y)
-		if not blocked(next, radius) and not (has_deposits and deposit_blocks(deposits,next,radius)) and not (state == "station" and station.blocked(next, radius)):
+		if not blocked(next, radius) and not (has_deposits and deposit_blocks(deposits, next, radius, actor.position)) and not (state == "station" and station.blocked(next, radius)):
 			actor.position.y = clampf(next.y, arena.position.y + radius, arena.end.y - radius)
 
 func burst(at: Vector2, color: Color) -> void:

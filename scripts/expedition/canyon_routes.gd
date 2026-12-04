@@ -309,6 +309,9 @@ func build_navigation(game: Node2D, grid: AStarGrid2D, clearance: float) -> void
 			for obstacle in game.obstacles:
 				if obstacle.grow(clearance + 12).has_point(point):
 					solid = true
+			for d_obs: Rect2 in decor_obstacles:
+				if d_obs.grow(clearance + 12).has_point(point):
+					solid = true
 			grid.set_point_solid(cell, solid)
 
 

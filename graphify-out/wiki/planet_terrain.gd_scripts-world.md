@@ -2,7 +2,7 @@
 
 > God node · 19 connections · `scripts/world/planet_terrain.gd`
 
-**Community:** [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md)
+**Community:** [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md)
 
 ## Connections by Relation
 
