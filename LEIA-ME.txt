@@ -1,6 +1,0 @@
-One More Orbit v0.4.0 — Web (HTML5 / WebAssembly)
-
-Como rodar localmente:
-  python3 -m http.server 8000
-Depois abra http://localhost:8000/ no navegador.
-Versao online oficial: https://honorato1337.github.io/Noctir/
