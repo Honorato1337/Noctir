@@ -1,72 +1,47 @@
 # Galeria de One More Orbit
 
-[Voltar ao jogo](../../README.md) · [Baixar as 10 prints em ZIP](one-more-orbit-prints.zip) · [Bestiário](../BESTIARIO.md)
+[Voltar ao README principal](../../README.md) · [Bestiário](../BESTIARIO.md) · [História / Lore](../LORE.md) · [Arenas e Mapas](../ARENAS.md)
 
-Capturas de 18/10/2026, em **1920×1080**, da versão **0.3.3**, incluindo as novas molduras dos slots e do Eco. Cenários de computador preparados por script e renderizados pelo próprio jogo, sem efeitos externos nos PNGs.
+Capturas em **1920×1080**, renderizadas diretamente pelo **Godot 4.7.2** (`gl_compatibility`) na branch atual (`0.4.0-dev11`) via [capture_showcase.gd](../../tools/capture_showcase.gd), exibindo as novas arenas orgânicas curvas, Godot Terrains nativos, iluminação global, Marte Experimental com estruturas externas, dungeons de esgoto e o HUD touch ergonômico.
 
-[Vídeo de 30 segundos na arena final](https://github.com/Honorato1337/Noctir/releases/download/v0.3.3/OneMoreOrbit-Nexo-30s.mp4).
+## 1. Menu Principal
+![Menu principal](gallery/01-menu.png)
 
-## Menu principal e astronauta
+## 2. Estação Última Órbita (Hub + Iluminação Global)
+![Estação Última Órbita com ANDR-É, M-8, ZÉ-K e Doca](gallery/02-estacao.png)
 
-![Menu principal e astronauta](gallery/01-menu.png)
+## 3. Ato 1 — Marte (Arena Orgânica Curva + Godot Terrains)
+![Marte em combate na arena orgânica](gallery/03-marte.png)
 
-## Marte: Mandíbula Ferrugem e Gosmas Rubras
+## 4. Ato 2, Parte 1 — Júpiter (Titã de Íons)
+![Júpiter e Titã de Íons](gallery/04-jupiter.png)
 
-![Marte: Mandíbula Ferrugem e Gosmas Rubras](gallery/02-marte.png)
+## 5. Ato 2, Parte 2 — Netuno (Cervo Abissal)
+![Netuno e Cervo Abissal](gallery/05-netuno.png)
 
-## Netuno: Cervo Abissal e Espinhos Boreais
+## 6. Ato 3 — Nexo (Argos, o Olho do Caos)
+![Confronto final contra Argos no Nexo](gallery/06-nexo-argos.png)
 
-![Netuno: Cervo Abissal e Espinhos Boreais](gallery/03-netuno.png)
+## 7. Marte Experimental (Borda Incandescente, Estruturas Externas & Entrada de Esgoto)
+![Marte Experimental com minérios, ninhos, estruturas externas e esgoto](gallery/07-marte-experimental.png)
 
-## Júpiter: Cubos da Tormenta e Titã de Íons
+## 8. Dungeon de Esgoto Subterrâneo
+![Dungeon de Esgoto escura com lanterna focada e itens espalhados](gallery/08-dungeon-esgoto.png)
 
-![Júpiter: Cubos da Tormenta e Titã de Íons](gallery/04-jupiter.png)
+## 9. Sobrevivência Infinita — Plutão
+![Plutão em modo sobrevivência](gallery/09-sobrevivencia-plutao.png)
 
-## Horda 9 em Plutão com inimigos de todos os planetas
+## 10. Adaptação Mobile (HUD Touch Ergonômico e Personalizável)
+![Controles touch ergonômicos em combate](gallery/10-mobile-touch.png)
 
-![Horda 9 em Plutão com inimigos de todos os planetas](gallery/05-sobrevivencia.png)
+---
 
-## Argos em combate denso: mobs, rajadas, meteoros e Berserk
+## GIFs de Mecânicas
 
-![Argos em combate denso: mobs, rajadas, meteoros e Berserk](gallery/06-caos-argos.png)
+[Ver os oito GIFs de combate](gifs/README.md) · [Baixar pacote de GIFs em ZIP](one-more-orbit-gifs.zip)
 
-## Três segundos para embarcar: itens e moedas em risco
+## Como regerar esta galeria
 
-![Três segundos para embarcar: itens e moedas em risco](gallery/07-extracao.png)
-
-## Loja com prazo de 20 segundos e penalidade por atraso
-
-![Loja com prazo de 20 segundos e penalidade por atraso](gallery/08-loja.png)
-
-## Eco e slots de consumíveis e equipamento
-
-![Eco e slots pixelados](gallery/09-eco-e-slots.png)
-
-## Configurações de áudio com volumes separados
-
-![Configurações de áudio com volumes separados](gallery/10-configuracoes.png)
-
-## Conclusão da campanha
-
-![Órbita completa: missão cumprida](../preview-victory.png)
-
-A tela de vitória foi renderizada pelo jogo com estatísticas de demonstração, para apresentar o layout. Não é o registro de uma campanha jogada até o fim.
-
-## GIFs das mecânicas
-
-[Ver as oito animações](gifs/README.md) · [Baixar GIFs em ZIP](one-more-orbit-gifs.zip).
-
-## Reproduzir e empacotar
-
-```powershell
-godot --path . --script tools/capture_gallery.gd
-python tools/package_screenshots.py
+```bash
+godot --path . --script tools/capture_showcase.gd
 ```
-
-O ZIP inclui dez PNGs, legendas, manifesto e hashes SHA-256. O script valida a resolução e a integridade de cada arquivo. As capturas são feitas com perfil temporário em memória, sem progresso ou compras no save do jogador.
-
-## Arquivos anteriores e arte de cenário
-
-Os PNGs numerados diretamente nesta pasta pertencem a capturas anteriores e foram preservados como histórico; a galeria atual fica em `gallery/`.
-
-[Fundo de Júpiter](jupiter-fundo.png) · [Tile de Júpiter](jupiter-tile.png) · [Pedras de Júpiter em ZIP](jupiter-rochas.zip).

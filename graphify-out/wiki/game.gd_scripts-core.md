@@ -1,6 +1,6 @@
 # game.gd (scripts/core)
 
-> God node · 66 connections · `scripts/core/game.gd`
+> God node · 67 connections · `scripts/core/game.gd`
 
 **Community:** [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md)
 
@@ -48,7 +48,7 @@
 - neptune_frostfields.tscn (scenes/world) `EXTRACTED`
 - neptune_outpost.tscn (scenes/world) `EXTRACTED`
 - neptune_storm_core.tscn (scenes/world) `EXTRACTED`
-- *…and 32 more `preloads` connection(s) not listed (lowest-degree first to go)*
+- *…and 33 more `preloads` connection(s) not listed (lowest-degree first to go)*
 
 ### tracks_target
 - Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades) `INFERRED`

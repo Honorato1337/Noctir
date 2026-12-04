@@ -1334,6 +1334,9 @@ func show_settings() -> void:
 		touch.add_item(text)
 	touch.select(preferences.touch_mode)
 	touch.item_selected.connect(set_touch_mode)
+	var custom_touch := panel.find_child("CustomizeTouchButton", true, false) as Button
+	if is_instance_valid(custom_touch):
+		custom_touch.pressed.connect(func(): preload("res://scripts/ui/touch_hud_editor.gd").open(self))
 	var bindings: GridContainer = panel.find_child("Bindings", true, false)
 	for action: String in controls.DEFAULT_KEYS:
 		var label := Label.new()

@@ -1,7 +1,22 @@
 extends Control
 
-const ABILITY_ICONS = {"berserk":preload("res://assets/icons/berserk.svg"),"rewind":preload("res://assets/icons/echo.svg")}
+const ABILITY_ICONS = {"berserk": preload("res://assets/icons/berserk.svg"), "rewind": preload("res://assets/icons/echo.svg")}
 const SlotFrame = preload("res://scripts/ui/pixel_slot.gd")
+const CONTROL_ORDER := ["left_stick", "right_stick", "dash", "rewind", "berserk", "interact", "radio", "pause", "slot_one", "slot_two", "slot_three"]
+const CONTROL_LABELS := {
+	"left_stick": "MOVER",
+	"right_stick": "MIRAR",
+	"dash": "DASH",
+	"rewind": "ECO",
+	"berserk": "FÚRIA",
+	"interact": "USAR / ROVER",
+	"radio": "RÁDIO",
+	"pause": "PAUSA",
+	"slot_one": "SLOT 1",
+	"slot_two": "SLOT 2",
+	"slot_three": "SLOT 3",
+}
+
 var game: Node2D
 var fingers: Dictionary = {}
 var left_id := -1
@@ -9,22 +24,123 @@ var right_id := -1
 var left_offset := Vector2.ZERO
 var right_offset := Vector2.ZERO
 
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+
+func hud_scale() -> float:
+	if is_instance_valid(game) and is_instance_valid(game.preferences):
+		return clampf(game.preferences.touch_scale, 0.75, 1.45)
+	return 1.0
+
+
+func hud_opacity() -> float:
+	if is_instance_valid(game) and is_instance_valid(game.preferences):
+		return clampf(game.preferences.touch_opacity, 0.30, 1.0)
+	return 0.85
+
+
+func hud_preset() -> int:
+	if is_instance_valid(game) and is_instance_valid(game.preferences):
+		return clampi(game.preferences.touch_preset, 0, 3)
+	return 0
+
+
+func button_radius() -> float:
+	return 38.0 * hud_scale()
+
+
+func stick_radius() -> float:
+	return 68.0 * hud_scale()
+
+
+static func default_layout_for(preset: int, view_size: Vector2) -> Dictionary:
+	var w := maxf(640.0, view_size.x)
+	var h := maxf(360.0, view_size.y)
+	# Preset 0: Ergonomico (Arco natural do polegar direito + sticks confortaveis)
+	var layout := {
+		"left_stick": Vector2(142.0, h - 122.0),
+		"right_stick": Vector2(w - 148.0, h - 122.0),
+		"dash": Vector2(w - 58.0, h - 252.0),
+		"rewind": Vector2(w - 142.0, h - 294.0),
+		"berserk": Vector2(w - 236.0, h - 270.0),
+		"interact": Vector2(w - 284.0, h - 180.0),
+		"radio": Vector2(78.0, h - 258.0),
+		"pause": Vector2(w - 46.0, 118.0),
+		"slot_one": Vector2(w * 0.5 - 98.0, h - 66.0),
+		"slot_two": Vector2(w * 0.5, h - 66.0),
+		"slot_three": Vector2(w * 0.5 + 98.0, h - 66.0),
+	}
+	if preset == 1:
+		# Compacto: puxado para as bordas inferiores (telas menores)
+		layout.left_stick = Vector2(108.0, h - 98.0)
+		layout.right_stick = Vector2(w - 114.0, h - 98.0)
+		layout.dash = Vector2(w - 52.0, h - 216.0)
+		layout.rewind = Vector2(w - 134.0, h - 232.0)
+		layout.berserk = Vector2(w - 214.0, h - 212.0)
+		layout.interact = Vector2(w - 236.0, h - 132.0)
+		layout.radio = Vector2(64.0, h - 216.0)
+		layout.pause = Vector2(w - 38.0, 108.0)
+		layout.slot_one = Vector2(w * 0.5 - 82.0, h - 54.0)
+		layout.slot_two = Vector2(w * 0.5, h - 54.0)
+		layout.slot_three = Vector2(w * 0.5 + 82.0, h - 54.0)
+	elif preset == 2:
+		# Canhoto: espelha sticks e arco de acoes horizontalmente
+		for k: String in layout.keys():
+			if k in ["slot_one", "slot_two", "slot_three"]:
+				continue
+			layout[k] = Vector2(w - layout[k].x, layout[k].y)
+	return layout
+
+
+func resolved_layout(view_size: Vector2 = Vector2.ZERO) -> Dictionary:
+	var vs := view_size if view_size != Vector2.ZERO else size
+	if vs.x < 10.0 or vs.y < 10.0:
+		vs = get_viewport_rect().size
+	var preset := hud_preset()
+	var base := default_layout_for(0 if preset == 3 else preset, vs)
+	if preset == 3 and is_instance_valid(game) and is_instance_valid(game.preferences):
+		var customs: Dictionary = game.preferences.touch_custom_offsets
+		for k: String in customs:
+			if base.has(k) and customs[k] is Vector2:
+				var norm: Vector2 = customs[k]
+				base[k] = Vector2(clampf(norm.x, 0.03, 0.97) * vs.x, clampf(norm.y, 0.08, 0.94) * vs.y)
+	return base
+
+
 func left_center() -> Vector2:
-	return Vector2(110, size.y - 100)
+	return resolved_layout().left_stick
+
+
 func right_center() -> Vector2:
-	return Vector2(size.x - 120, size.y - 100)
+	return resolved_layout().right_stick
+
+
 func buttons() -> Dictionary:
+	var layout := resolved_layout()
 	if is_instance_valid(game) and game.state == "station":
-		return {"dash":Vector2(size.x-65,size.y-240), "interact":Vector2(size.x-65,size.y-340), "pause":Vector2(size.x-38,116)}
-	return {"dash": Vector2(size.x - 65, size.y - 240), "rewind": Vector2(size.x - 170, size.y - 245), "berserk": Vector2(size.x - 270, size.y - 235), "interact": Vector2(size.x - 65, size.y - 340), "pause": Vector2(size.x - 38, 116), "slot_one": Vector2(size.x * 0.5 - 95, size.y - 66), "slot_two": Vector2(size.x * 0.5, size.y - 66), "slot_three": Vector2(size.x * 0.5 + 95, size.y - 66)}
+		return {"dash": layout.dash, "interact": layout.interact, "pause": layout.pause}
+	var result := {
+		"dash": layout.dash,
+		"rewind": layout.rewind,
+		"berserk": layout.berserk,
+		"interact": layout.interact,
+		"pause": layout.pause,
+		"slot_one": layout.slot_one,
+		"slot_two": layout.slot_two,
+		"slot_three": layout.slot_three,
+	}
+	if is_instance_valid(game) and game.experimental_mode and game.state == "playing":
+		result["radio"] = layout.radio
+	return result
+
 
 func release_all() -> void:
 	for action: String in fingers.values():
-		if action not in ["move", "aim"]: Input.action_release(action)
+		if action not in ["move", "aim"]:
+			Input.action_release(action)
 	fingers.clear()
 	left_id = -1
 	right_id = -1
@@ -34,34 +150,43 @@ func release_all() -> void:
 		game.controls.touch_move = Vector2.ZERO
 		game.controls.touch_aim = Vector2.ZERO
 
+
 func _process(_delta: float) -> void:
 	visible = is_instance_valid(game) and game.controls.touch_enabled() and game.state in ["playing", "cleared", "exit", "station"]
-	if not visible and not fingers.is_empty(): release_all()
+	if not visible and not fingers.is_empty():
+		release_all()
 	queue_redraw()
 
+
 func update_stick(index: int, point: Vector2) -> void:
+	var travel := 64.0 * hud_scale()
 	if index == left_id:
-		left_offset = (point-left_center()).limit_length(64)
-		game.controls.touch_move = left_offset / 64 if left_offset.length() > 10 else Vector2.ZERO
+		left_offset = (point - left_center()).limit_length(travel)
+		game.controls.touch_move = left_offset / travel if left_offset.length() > 10.0 * hud_scale() else Vector2.ZERO
 	if index == right_id:
-		right_offset = (point-right_center()).limit_length(64)
-		game.controls.touch_aim = right_offset / 64 if right_offset.length() > 10 else Vector2.ZERO
+		right_offset = (point - right_center()).limit_length(travel)
+		game.controls.touch_aim = right_offset / travel if right_offset.length() > 10.0 * hud_scale() else Vector2.ZERO
+
 
 func _input(event: InputEvent) -> void:
-	if not is_instance_valid(game) or not game.controls.touch_enabled() or game.state not in ["playing", "cleared", "exit", "station"]: return
+	if not is_instance_valid(game) or not game.controls.touch_enabled() or game.state not in ["playing", "cleared", "exit", "station"]:
+		return
+	var btns := buttons()
+	var hit_r := button_radius() + 6.0
+	var stick_hit_r := 105.0 * hud_scale()
 	if event is InputEventScreenTouch:
 		var point: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
 		if event.pressed:
-			for action: String in buttons():
-				if point.distance_to(buttons()[action]) <= 38:
+			for action: String in btns:
+				if point.distance_to(btns[action]) <= hit_r:
 					fingers[event.index] = action
 					Input.action_press(action)
 					get_viewport().set_input_as_handled()
 					return
-			if left_id < 0 and point.distance_to(left_center()) < 105:
+			if left_id < 0 and point.distance_to(left_center()) < stick_hit_r:
 				left_id = event.index
 				fingers[event.index] = "move"
-			elif game.state != "station" and right_id < 0 and point.distance_to(right_center()) < 105:
+			elif game.state != "station" and right_id < 0 and point.distance_to(right_center()) < stick_hit_r:
 				right_id = event.index
 				fingers[event.index] = "aim"
 			update_stick(event.index, point)
@@ -76,31 +201,56 @@ func _input(event: InputEvent) -> void:
 				right_id = -1
 				right_offset = Vector2.ZERO
 				game.controls.touch_aim = Vector2.ZERO
-			elif not fingers.values().has(action): Input.action_release(action)
-		if fingers.has(event.index) or not event.pressed: get_viewport().set_input_as_handled()
+			elif not fingers.values().has(action):
+				Input.action_release(action)
+		if fingers.has(event.index) or not event.pressed:
+			get_viewport().set_input_as_handled()
 	elif event is InputEventScreenDrag and fingers.has(event.index):
 		update_stick(event.index, get_global_transform_with_canvas().affine_inverse() * event.position)
 		get_viewport().set_input_as_handled()
 
+
 func _draw() -> void:
-	if not visible or not is_instance_valid(game) or not is_instance_valid(game.player): return
-	var color := Color(0.44, 0.9, 0.82, 0.65)
-	for center in ([left_center()] if game.state == "station" else [left_center(), right_center()]):
-		draw_circle(center, 68, Color(0, 0, 0, 0.45))
-		draw_arc(center, 68, 0, TAU, 32, color, 3)
-	draw_circle(left_center()+left_offset, 23, color)
-	if game.state != "station": draw_circle(right_center()+right_offset, 23, color)
-	var labels := {"dash": "DASH", "rewind": "ECO", "berserk": "FÚRIA", "interact": "ROVER", "pause": "II", "slot_one": "1", "slot_two": "2", "slot_three": "3"}
-	if game.state == "station": labels.interact = "USAR"
-	for action: String in buttons():
-		var point: Vector2 = buttons()[action]
+	if not visible or not is_instance_valid(game) or not is_instance_valid(game.player):
+		return
+	var op := hud_opacity()
+	var sc := hud_scale()
+	var sr := stick_radius()
+	var br := button_radius()
+	var color := Color(0.44, 0.9, 0.82, 0.72 * op)
+	var lc := left_center()
+	var rc := right_center()
+	var active_actions := fingers.values()
+
+	for center: Vector2 in ([lc] if game.state == "station" else [lc, rc]):
+		draw_circle(center, sr, Color(0.03, 0.05, 0.09, 0.46 * op))
+		draw_arc(center, sr, 0, TAU, 32, color, 3.0)
+		draw_arc(center, sr * 0.48, 0, TAU, 24, Color(0.44, 0.9, 0.82, 0.22 * op), 1.5)
+	draw_circle(lc + left_offset, 24.0 * sc, Color(0.49, 0.95, 1.0, (0.95 if "move" in active_actions else 0.72) * op))
+	if game.state != "station":
+		draw_circle(rc + right_offset, 24.0 * sc, Color(0.49, 0.95, 1.0, (0.95 if "aim" in active_actions else 0.72) * op))
+
+	var labels := {"dash": "DASH", "rewind": "ECO", "berserk": "FÚRIA", "interact": "ROVER", "radio": "RÁDIO", "pause": "II", "slot_one": "1", "slot_two": "2", "slot_three": "3"}
+	if game.state == "station":
+		labels.interact = "USAR"
+	var btns := buttons()
+	var font_sz := clampi(roundi(21.0 * sc), 14, 28)
+	for action: String in btns:
+		var point: Vector2 = btns[action]
+		var pressed_now := action in active_actions
 		if action in ["slot_one", "slot_two", "slot_three", "rewind"]:
 			var charge := 1.0
-			if action == "rewind": charge = (1.0-game.echo_cd/game.ENDLESS_ECHO_COOLDOWN) if game.run_mode == "endless" else (1.0 if game.player.rewind_ready else 0.0)
-			SlotFrame.paint(self,Rect2(point-Vector2.ONE*32,Vector2.ONE*64),Color("71e4c5"),charge)
+			if action == "rewind":
+				charge = (1.0 - game.echo_cd / game.ENDLESS_ECHO_COOLDOWN) if game.run_mode == "endless" else (1.0 if game.player.rewind_ready else 0.0)
+			var box_sz := 64.0 * sc
+			var frame_col := Color(0.75, 1.0, 0.95, op) if pressed_now else Color(0.44, 0.90, 0.77, op)
+			SlotFrame.paint(self, Rect2(point - Vector2.ONE * (box_sz * 0.5), Vector2.ONE * box_sz), frame_col, charge)
 		else:
-			draw_circle(point, 36, Color(0, 0, 0, 0.65))
-			draw_arc(point, 36, 0, TAU, 24, color, 2)
+			var fill_col := Color(0.14, 0.36, 0.44, 0.78 * op) if pressed_now else Color(0.03, 0.05, 0.10, 0.68 * op)
+			var rim_col := Color(0.75, 1.0, 1.0, op) if pressed_now else color
+			draw_circle(point, br, fill_col)
+			draw_arc(point, br, 0, TAU, 24, rim_col, 3.0 if pressed_now else 2.0)
+
 		var text: String = labels[action]
 		if action == "interact" and game.state == "cleared":
 			text = "IR"
@@ -109,17 +259,20 @@ func _draw() -> void:
 		if action == "dash" and is_instance_valid(game.player) and game.player.dash_cd > 0:
 			text = "%.1f" % game.player.dash_cd
 		elif action == "berserk" and is_instance_valid(game.player):
-			text = "%.0fs" % game.player.berserk_time if game.player.berserk_time > 0 else ("USADO" if game.berserk_used else "BERS")
+			text = "%.0fs" % game.player.berserk_time if game.player.berserk_time > 0 else ("USADO" if game.berserk_used else "FÚRIA")
 		if action in ABILITY_ICONS:
-			draw_texture_rect(ABILITY_ICONS[action],Rect2(point-Vector2(10,29),Vector2(20,20)),false)
-			point.y += 7
+			var isz := 20.0 * sc
+			draw_texture_rect(ABILITY_ICONS[action], Rect2(point - Vector2(isz * 0.5, isz * 1.4), Vector2.ONE * isz), false, Color(1, 1, 1, op))
+			point.y += 7.0 * sc
 			if game.run_mode == "endless":
 				var cd: float = game.berserk_cd if action == "berserk" else game.echo_cd
-				text = "%ds" % ceili(cd) if cd > 0 else ("BERS" if action == "berserk" else "ECO")
-				if action == "berserk" and game.player.berserk_time > 0: text = "ATIVO"
+				text = "%ds" % ceili(cd) if cd > 0 else ("FÚRIA" if action == "berserk" else "ECO")
+				if action == "berserk" and game.player.berserk_time > 0:
+					text = "ATIVO"
 		if action in ["slot_one", "slot_two", "slot_three"]:
 			var kind: String = game.deployables.inventory if action == "slot_three" else game.loot.slots[0 if action == "slot_one" else 1]
 			if game.loot.ICONS.has(kind):
-				draw_texture_rect(game.loot.ICONS[kind], Rect2(point - Vector2(16, 26), Vector2(32, 32)), false)
-			point.y += 18
-		draw_string(game.font, point+Vector2(-game.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x/2, 7), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color.WHITE)
+				var icon_sz := 32.0 * sc
+				draw_texture_rect(game.loot.ICONS[kind], Rect2(point - Vector2(icon_sz * 0.5, icon_sz * 0.8), Vector2.ONE * icon_sz), false, Color(1, 1, 1, op))
+			point.y += 18.0 * sc
+		draw_string(game.font, point + Vector2(-game.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_sz).x / 2, 7.0 * sc), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_sz, Color(1, 1, 1, op))

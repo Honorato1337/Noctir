@@ -9,6 +9,10 @@ var fullscreen := false
 var keyboard_preset := 0
 var keybinds: Dictionary = {}
 var touch_mode := 0
+var touch_preset := 0
+var touch_scale := 1.0
+var touch_opacity := 0.85
+var touch_custom_offsets: Dictionary = {}
 var tutorial_offer_seen := false
 var tutorial_completed := false
 var canyon_tips_completed := 0
@@ -42,6 +46,20 @@ func load_settings() -> Error:
 	keyboard_preset = clampi(preset, 0, 1) if preset is int else 0
 	var touch: Variant = config.get_value("controls", "touch", 0)
 	touch_mode = clampi(touch, 0, 2) if touch is int else 0
+	var t_preset: Variant = config.get_value("touch_hud", "preset", 0)
+	touch_preset = clampi(t_preset, 0, 3) if t_preset is int else 0
+	var t_scale: Variant = config.get_value("touch_hud", "scale", 1.0)
+	if (t_scale is float or t_scale is int) and is_finite(float(t_scale)):
+		touch_scale = clampf(float(t_scale), 0.75, 1.45)
+	var t_opacity: Variant = config.get_value("touch_hud", "opacity", 0.85)
+	if (t_opacity is float or t_opacity is int) and is_finite(float(t_opacity)):
+		touch_opacity = clampf(float(t_opacity), 0.30, 1.0)
+	touch_custom_offsets.clear()
+	if config.has_section("touch_hud_offsets"):
+		for key: String in config.get_section_keys("touch_hud_offsets"):
+			var val: Variant = config.get_value("touch_hud_offsets", key)
+			if val is Vector2 and is_finite(val.x) and is_finite(val.y):
+				touch_custom_offsets[key] = Vector2(clampf(val.x, 0.03, 0.97), clampf(val.y, 0.08, 0.94))
 	keybinds.clear()
 	var seen: Variant = config.get_value("tutorial","offer_seen",false)
 	var completed: Variant = config.get_value("tutorial","completed",false)
@@ -81,6 +99,13 @@ func save_settings() -> Error:
 	config.set_value("video", "fullscreen", fullscreen)
 	config.set_value("controls", "preset", keyboard_preset)
 	config.set_value("controls", "touch", touch_mode)
+	config.set_value("touch_hud", "preset", touch_preset)
+	config.set_value("touch_hud", "scale", touch_scale)
+	config.set_value("touch_hud", "opacity", touch_opacity)
+	for key: String in touch_custom_offsets:
+		var pt: Variant = touch_custom_offsets[key]
+		if pt is Vector2:
+			config.set_value("touch_hud_offsets", key, pt)
 	config.set_value("tutorial","offer_seen",tutorial_offer_seen)
 	config.set_value("tutorial","completed",tutorial_completed)
 	config.set_value("tutorial","canyon_tips",canyon_tips_completed)

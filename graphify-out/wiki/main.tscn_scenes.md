@@ -1,6 +1,6 @@
 # main.tscn (scenes)
 
-> God node · 105 connections · `scenes/main.tscn`
+> God node · 106 connections · `scenes/main.tscn`
 
 **Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
@@ -39,6 +39,7 @@
 - tool:capture_chaos.gd `EXTRACTED`
 - tool:capture_repository.gd `EXTRACTED`
 - tool:capture_mechanics.gd `EXTRACTED`
+- tool:capture_showcase.gd `EXTRACTED`
 - tool:capture_item_shop.gd `EXTRACTED`
 - tool:capture_neptune_super.gd `EXTRACTED`
 - tool:capture_station_v3.gd `EXTRACTED`
@@ -52,20 +53,20 @@
 - test:smoke `EXTRACTED`
 - test:station_expansion `EXTRACTED`
 - test:performance_budget `EXTRACTED`
-- test:shotgun `EXTRACTED`
+- test:platform_controls `EXTRACTED`
 - test:economy `EXTRACTED`
 - test:jupiter_boss_art `EXTRACTED`
 - test:neptune `EXTRACTED`
 - test:open_expedition `EXTRACTED`
-- test:platform_controls `EXTRACTED`
 - test:progression `EXTRACTED`
+- test:shotgun `EXTRACTED`
 - test:spacecoin_prestige `EXTRACTED`
+- test:station `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
 - test:density `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:loop_director `EXTRACTED`
 - test:save_safety `EXTRACTED`
-- test:station `EXTRACTED`
 - test:visual_refresh `EXTRACTED`
 - test:weapon_music `EXTRACTED`
 - *…and 54 more `tests_target` connection(s) not listed (lowest-degree first to go)*

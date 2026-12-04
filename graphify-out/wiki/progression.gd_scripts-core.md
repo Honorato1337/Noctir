@@ -1,6 +1,6 @@
 # progression.gd (scripts/core)
 
-> God node · 42 connections · `scripts/core/progression.gd`
+> God node · 43 connections · `scripts/core/progression.gd`
 
 **Community:** [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md)
 
@@ -42,12 +42,13 @@
 - tool:capture_repository.gd `EXTRACTED`
 - attribute_panel.gd (scripts/ui) `EXTRACTED`
 - tool:capture_mechanics.gd `EXTRACTED`
+- tool:capture_showcase.gd `EXTRACTED`
 
 ### tests_target
 - test:cutscenes `EXTRACTED`
 - test:station_expansion `EXTRACTED`
-- test:shotgun `EXTRACTED`
 - test:progression `EXTRACTED`
+- test:shotgun `EXTRACTED`
 - test:spacecoin_prestige `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:save_safety `EXTRACTED`

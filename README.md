@@ -1,146 +1,144 @@
-# One More Orbit
+# One More Orbit (`Honorato1337/Noctir`)
 
-Um traje. Treze arenas. Cinco segundos para mudar tudo.
+> **1º Lugar na Game Jam+** · Em fase de incubação oficial (entrega: **17/12/2026**) · Feito em **Godot 4.7.2 Standard** (`GDScript` / `gl_compatibility`)
 
-**Sobreviva às hordas, rebobine o combate e alcance a extração antes que o tempo acabe.** One More Orbit é um jogo 2D de ação em pixel art, com campanha pelo Sistema Solar, sobrevivência infinita e progressão entre tentativas.
+**Um traje. Treze arenas. Cinco segundos para mudar tudo.**
 
-[**Windows — v0.3.3**](https://github.com/Honorato1337/Noctir/releases/download/v0.3.3/OneMoreOrbit.exe) · [**Linux x64 — v0.3.3**](https://github.com/Honorato1337/Noctir/releases/download/v0.3.3/OneMoreOrbit-Linux-x86_64.tar.gz) · [**Android — v0.3.3**](https://github.com/Honorato1337/Noctir/releases/download/v0.3.3/OneMoreOrbit.apk) · [Todas as versões](https://github.com/Honorato1337/Noctir/releases)
+**One More Orbit** é um *top-down shooter* 2D em pixel art que mistura estética espacial **alienígena/steampunk azul** com combate *bullet-hell* ágil, **Eco Temporal** de 5 segundos, exploração estilo *Vampire Survivors* e dungeons subterrâneas.
 
-Versão **0.3.3** para Windows, Linux x64 e Android, com molduras pixeladas nos slots 1, 2, 3 e Eco, nome ECO abaixo do ícone e indicação de recarga. Inclui as otimizações de desempenho, botão Sair e dano de 1000× exclusivo do Teste. Os novos ports passaram nas verificações de pacote; execução em Linux e aparelho Android ainda não foi validada. **O APK usa assinatura nova: pode exigir desinstalar a versão antiga, apagando o progresso.** [Instruções e verificações](docs/EXPORTACAO.md).
+[História & Universo](#-história--universo) · [Mapas & Modos](#-mapas--modos-de-jogo) · [Galeria](#-galeria) · [Mobile & Controles](#-controles--adaptação-mobile) · [Multi-Plataforma](#-publicação-multi-plataforma) · [Documentação](#-documentação)
 
-Linux também disponível em [**AppImage x86_64**](https://github.com/Honorato1337/Noctir/releases/download/v0.3.3/OneMoreOrbit-x86_64.AppImage). Dê permissão com `chmod +x OneMoreOrbit-x86_64.AppImage` e execute o arquivo.
+---
 
-[**Vídeo de 30 segundos na arena final**](https://github.com/Honorato1337/Noctir/releases/download/v0.3.3/OneMoreOrbit-Nexo-30s.mp4) · [**Dez prints em ZIP**](https://github.com/Honorato1337/Noctir/releases/download/v0.3.3/one-more-orbit-prints.zip)
+> **Versões distribuídas vs. Código-fonte atual:**
+> - **Código-fonte nesta branch:** `0.4.0-dev11` (inclui Estação Última Órbita, arenas orgânicas, Godot Terrains, iluminação global com shaders, Comunicador com câmera lenta de 5s, Dungeons de Esgoto e HUD Touch ergonômico/personalizável).
+> - **Pacotes publicados anteriormente em Releases:** Windows EXE **`v0.3.3`** · Linux **`v0.3.3`** · último Android APK publicado **`0.3.0`** *(novos binários `0.4.0` serão gerados antes do encerramento da incubação; confira [EXPORTACAO.md](docs/EXPORTACAO.md))*.
 
-O vídeo é uma demonstração controlada por script, com atributos e módulos elevados, dano ativo e uma continuação após morte. [Detalhes da gravação](docs/GRAVACAO.md).
+![Confronto no Nexo contra Argos](docs/media/gallery/06-nexo-argos.png)
 
-Vai continuar em outro computador? Leia o [guia de continuidade](docs/CONTINUAR_EM_OUTRO_PC.md).
+---
 
-No código-fonte, **Iniciar expedição** leva à estação Última Órbita: átrio com quatro alas próximas, escadarias, iluminação e atalhos F1–F4. A doca oferece Marte, Júpiter, Netuno e Nexo antes da dificuldade; o arsenal tem seis classes com passivas e dois espaços de arma; ANDR-É cuida do personagem e dos equipamentos, e ZÉ-K recebe o jogador no bar. O dash permanece disponível após limpar a arena. Esta etapa ainda não foi reexportada: Windows distribuído 0.3.3; último APK 0.3.0 conforme indicação do autor. [Fluxo, balanceamento, controles e limites](docs/ESTACAO.md).
+## 📖 História & Universo
 
-![Argos, o Olho do Caos, cercado por hordas e rajadas](docs/media/gallery/06-caos-argos.png)
+Em um futuro no limite do colapso, as cúpulas submersas de **Urano** sufocam em escassez e repressão. Você embarca às pressas na **Missão Horizonte**, buscando escapar da órbita congelada — mas uma anomalia lança sua nave em suspensão criogênica por **mais de 60 anos**.
 
-## Só mais uma órbita
+Ao despertar na **Estação Última Órbita**, o silêncio da humanidade é quebrado apenas por três sobreviventes sintéticos que mantiveram o posto operante:
+- **ANDR-É** *(Bancada / Oficina)* — engenharia de campo e fabricação a partir de diagramas e minérios coletados.
+- **M-8** *(Armeiro)* — arsenal tático de 6 classes com passivas únicas e relatórios de ameaça planetária.
+- **ZÉ-K** *(Bar Último Turno)* — guardião das memórias da órbita, rumores antigos e sinais distantes da Terra.
 
-- **Eco temporal:** volte até cinco segundos e deixe uma cópia repetindo seus movimentos e disparos.
-- **Armas:** comece com a arma original de tiro simples. Desbloqueie a espingarda por 3 SpaceCoins em Loja → Equipamentos: três projéteis, cadência menor e animação própria. Escolha a arma das próximas runs na aba Equipamentos; compra e seleção ficam salvas.
-- **Campanha:** quatro arenas em Marte, quatro em Júpiter, quatro em Netuno e o confronto final no Nexo. Os quatro destinos da campanha usam tilesets autorais com cores próprias.
-- **Sobrevivência:** hordas crescentes em Plutão, inimigos dos três planetas e loja de dez segundos entre ondas.
-- **Bosses:** ataques próprios, escudos, investidas e eventos de arena. Cada boss planetário da campanha devolve uma chance.
-- **Bomba com alcance limitado:** no máximo 12 alvos próximos, com dano de 100%/50%/25% nas faixas de 120/240/360 px.
-- **Extração urgente:** quinze segundos para coletar e embarcar. Atrasar custa os três slots e um terço das moedas da run.
-- **Escolhas entre partidas:** melhorias permanentes, contratos por SpaceCoin, habilidades, Prestígio e skins.
-- **Perfil móvel:** menos inimigos por horda, até 24 ativos, partículas reduzidas e renderização interna com limites próprios de efeitos, incluídos no APK 0.3.3.
-- **Três dificuldades:** Fácil, Médio e Difícil; teclado, joystick e controles por toque.
+A campanha segue uma ordem narrativa oficial em **3 Atos e 9 Cutscenes em HQ** ([docs/LORE.md](docs/LORE.md)):
+1. **Ato 1 — Marte (Arenas 1–4):** colônia ferrugem tomada por enxames orgânicos (*Gosma Rubra*, *Devorador de Sucata*, *Mandíbula Ferrugem*).
+2. **Ato 2, Parte 1 — Júpiter (Arenas 5–8):** plataformas de tempestade e autômatos biomecânicos (*Cubos da Tormenta*, *Núcleo da Tormenta*, *Titã de Íons*).
+3. **Ato 2, Parte 2 — Netuno (Arenas 9–12):** selamento glacial antigo e predadores abissais (*Espinho Boreal*, *Lanceiro Boreal*, *Cervo Abissal*).
+4. **Ato 3 — Nexo (Arena 13):** convergência final onde a verdade sobre o Projeto Híbrido e **Argos, o Olho do Caos**, é revelada.
 
-[Ver a espingarda em Loja → Equipamentos](docs/media/equipamentos-espingarda.png). Compra permanente de **3 SpaceCoins**, seleção salva e arma original gratuita.
+---
 
-## Galeria
+## 🗺️ Mapas & Modos de Jogo
 
-| Marte · Mandíbula Ferrugem | Netuno · Cervo Abissal |
-| --- | --- |
-| ![Marte em combate](docs/media/gallery/02-marte.png) | ![Netuno em combate](docs/media/gallery/03-netuno.png) |
-| **Júpiter · Cubos da Tormenta** | **Plutão · Sobrevivência** |
-| ![Júpiter e Titã de Íons](docs/media/gallery/04-jupiter.png) | ![Hordas em Plutão](docs/media/gallery/05-sobrevivencia.png) |
-| **Extração · Três segundos restantes** | **Loja · Decisões sob pressão** |
-| ![Foguete e prazo de extração](docs/media/gallery/07-extracao.png) | ![Loja entre arenas](docs/media/gallery/08-loja.png) |
-| **Menu principal** | **Eco e slots pixelados** |
-| ![Menu principal](docs/media/gallery/01-menu.png) | ![Eco e slots pixelados](docs/media/gallery/09-eco-e-slots.png) |
+| Modo | Mapas & Características |
+| :--- | :--- |
+| **Estação Última Órbita** | Hub jogável com Bancada de Fabricação, Armeiro (`M-8`), Bar (`ZÉ-K`), Acervo de Expedição e Doca de Lançamento com iluminação atmosférica global. |
+| **Campanha Clássica (13 Arenas)** | Arenas remodeladas em **circunferência orgânica natural** (sem quadradões), combinando **Grade Dupla (Dual-Grid 4×4)**, **Godot 4 Terrains nativos** (`TilesTerreno`), coberturas 2.5D estilo *Enter the Gungeon* e iluminação/shaders leves. |
+| **Marte Experimental *(Estrada das Bifurcações)*** | Corredor Sul → Norte contínuo (`3200×6400`) com bordas incandescentes, silos e refinarias externas, 20 ninhos, minérios cristalinos, **Comunicador tático com 5s de câmera lenta**, escolhas de evolução por XP e **3 Dungeons de Esgoto** longas e escuras com itens espalhados e emboscadas. |
+| **Sobrevivência Infinita (Plutão)** | Arena dupla (`2048×1344`) com eventos ambientais telegráficos (nitrogênio líquido, meteoros, fendas gravitacionais e nevasca), ondas infinitas e recarga contínua de Eco/Fúria. |
+| **Treino Interativo** | Simulação segura para testar movimentação, Eco de 5s, dash e armas sem risco ao save. |
 
-[**Baixar as 10 prints em ZIP**](docs/media/one-more-orbit-prints.zip) · [Galeria completa e legendas](docs/media/README.md)
+> **Mecânicas de Combate:** **Eco Temporal** (rebobina até 5s restaurando posição/vida e deixando um clone repetindo seus movimentos e tiros), **Fúria/Berserk**, **6 classes de armas** (Pistola, Espingarda, Rifle, Submetralhadora, Metralhadora e Lâmina de Plasma) e extração urgente em **Rover** ou **Foguete**.
 
-Capturas Full HD **1920×1080**, renderizadas no Godot a partir da branch `main`. São cenários de demonstração montados por script para mostrar as artes, o combate e as interfaces atuais. Os PNGs não receberam montagens ou efeitos externos. As imagens antigas foram mantidas fora da galeria principal.
+---
 
-## Mecânicas em movimento
+## 🖼️ Galeria
 
-| Movimento | Andando e atirando |
-| --- | --- |
-| ![Astronauta andando](docs/media/gifs/01-andando.gif) | ![Astronauta andando e disparando](docs/media/gifs/03-andando-atirando.gif) |
-| **Espingarda** | **Eco temporal** |
-| ![Espingarda: três projéteis](docs/media/gifs/02-espingarda.gif) | ![Eco temporal repetindo os tiros](docs/media/gifs/06-eco.gif) |
+| Estação Última Órbita | Marte · Ato 1 (Arena Orgânica) |
+| :---: | :---: |
+| ![Estação Última Órbita](docs/media/gallery/02-estacao.png) | ![Marte](docs/media/gallery/03-marte.png) |
+| **Júpiter · Ato 2 (Pt. 1)** | **Netuno · Ato 2 (Pt. 2)** |
+| ![Júpiter](docs/media/gallery/04-jupiter.png) | ![Netuno](docs/media/gallery/05-netuno.png) |
+| **Marte Experimental (Estrada & Silos Externos)** | **Dungeon de Esgoto Subterrâneo** |
+| ![Marte Experimental](docs/media/gallery/07-marte-experimental.png) | ![Dungeon de Esgoto](docs/media/gallery/08-dungeon-esgoto.png) |
+| **Plutão · Sobrevivência Infinita** | **Adaptação Mobile · HUD Touch Ergonômico** |
+| ![Plutão Sobrevivência](docs/media/gallery/09-sobrevivencia-plutao.png) | ![HUD Mobile Ergonômico](docs/media/gallery/10-mobile-touch.png) |
 
-[**Ver os oito GIFs**](docs/media/gifs/README.md) · [**Baixar o pacote em ZIP**](docs/media/one-more-orbit-gifs.zip)
+[Ver galeria completa com legendas](docs/media/README.md) · [Ver GIFs de mecânicas](docs/media/gifs/README.md) · [Bestiário ilustrado](docs/BESTIARIO.md)
 
-Inclui movimento, espingarda comprada, movimento com a arma original, Prisma, dash, Eco, Berserk e tiro simples. A arma original é a inicial gratuita; a espingarda é um equipamento opcional de 3 SpaceCoins. A arma escolhida na aba Equipamentos inicia as próximas runs.
+---
 
-## Habitantes de cada órbita
+## 🎮 Controles & Adaptação Mobile
 
-| Local | Inimigos | Miniboss | Boss |
-| --- | --- | --- | --- |
-| Marte | Gosma Rubra | Devorador de Sucata | Mandíbula Ferrugem |
-| Netuno | Espinho Boreal | Lanceiro Boreal | Cervo Abissal |
-| Júpiter | Cubo Investidor, Cubo Artilheiro e Cubo Gravitacional | Núcleo da Tormenta | Titã de Íons |
-| Nexo | Espécies dos três planetas | **Argos, o Olho do Caos** | Confronto final |
+### Teclado, Mouse e Joystick
+| Ação | Teclado / Mouse | Joystick |
+| :--- | :--- | :--- |
+| Mover | `WASD` *(ou preset Setas)* | Analógico Esquerdo |
+| Mirar & Atirar | Mouse + Clique Esq. / Setas | Analógico Direito |
+| Dash | `Espaço` | `A` |
+| Eco Temporal (5s) | `Q` | `LB` |
+| Fúria (Berserk) | `F` | `LT` |
+| Consumíveis / Equip. | `1`, `2` e `3` | `Y`, `B`, `RB` |
+| Interagir / Embarcar | `E` | `X` |
+| Comunicador *(Experimental)* | `V` *(+ atalhos `1–6` e slow-mo 5s)* | Direcional / Toque |
+| Pausar | `Esc` | `Start` |
 
-Os nomes acompanham as silhuetas: gosmas e mandíbulas de ferrugem em Marte, espinhos e formas animais em Netuno, autômatos cúbicos em Júpiter e um organismo de vários olhos no Nexo.
+### HUD Mobile Ergonômico & Personalizável (`scripts/ui/touch_controls.gd`)
+Pensado para jogar confortavelmente no celular em modo paisagem:
+- **Presets prontos:** **Ergonômico** (arco natural de polegar direito), **Compacto** (telas menores) e **Canhoto** (espelhado).
+- **Editor Visual do HUD (`Configurações → Controles → PERSONALIZAR HUD`):** arraste livremente com o dedo ou mouse **qualquer botão ou analógico** (`MOVER`, `MIRAR`, `DASH`, `ECO`, `FÚRIA`, `USAR/ROVER`, `RÁDIO`, `PAUSA`, `SLOT 1/2/3`), ajuste **Tamanho (`75%–145%`)** e **Opacidade (`30%–100%`)**, com persistência automática em `user://settings.cfg`.
+- **Perfil de Desempenho Mobile:** teto adaptativo de horda (`24` inimigos ativos), `96` partículas e desativação automática de pós-processamento pesado.
 
-[**Ver o bestiário ilustrado**](docs/BESTIARIO.md)
+---
 
-## Como jogar
+## 🌐 Publicação Multi-Plataforma
 
-No Windows, baixe o `.exe` e execute. No Android, instale o `.apk` da seção Releases. Não é necessário instalar o Godot para jogar.
+O projeto possui presets nativos configurados em [`export_presets.cfg`](export_presets.cfg) para **5 plataformas**:
 
-| Ação | Tecla padrão |
-| --- | --- |
-| Mover | WASD |
-| Mirar e atirar | Mouse + botão esquerdo ou setas |
-| Dash | Espaço |
-| Eco temporal | Q |
-| Berserk, após desbloquear | F |
-| Consumíveis | 1 e 2 |
-| Equipamento de chão | 3 |
-| Embarcar | E, próximo ao veículo |
-| Pausar | Esc |
+| Plataforma | Preset | Saída Padrão |
+| :--- | :--- | :--- |
+| **Windows** | `Windows Desktop` | `builds/windows/OneMoreOrbit.exe` |
+| **macOS** | `macOS` *(Universal arm64 + x86_64)* | `builds/macos/OneMoreOrbit.zip` |
+| **Linux** | `Linux` *(x86_64 `.pck` embutido)* | `builds/linux/OneMoreOrbit.x86_64` |
+| **Android** | `Android` *(arm64-v8a + armeabi-v7a)* | `builds/android/OneMoreOrbit.apk` |
+| **Web (HTML5)** | `Web` *(single-threaded, ideal para GitHub Pages / itch.io)* | `builds/web/index.html` |
 
-Em Configurações, ajuste os volumes de música, efeitos e interface, a resolução e as teclas. Há preset de movimento pelas setas, suporte a joystick e controles por toque. [Detalhes dos controles](docs/CONFIGURACOES_E_CONTROLES.md).
-
-Você começa com **três chances por run**. Na campanha, o Eco tem uma carga por arena e Berserk é usado uma vez por run; na sobrevivência, ambos recarregam durante o combate. A loja da campanha dura vinte segundos. Rover transporta entre arenas do mesmo planeta; foguete faz as viagens entre planetas.
-
-## Abrir o projeto
-
-Feito em **Godot 4.7.2 Standard / GDScript**, sem plugins obrigatórios.
-
-```powershell
-git clone https://github.com/Honorato1337/Noctir.git
+Exportação automatizada via CLI (após baixar os Export Templates 4.7.2 no Godot):
+```bash
+python3 tools/export_all.py --targets all
 ```
+Consulte o guia completo em [docs/EXPORTACAO.md](docs/EXPORTACAO.md).
 
-Importe o `project.godot` da raiz, espere a importação dos recursos e pressione **F5**. Telas e arenas têm cenas editáveis em `scenes/`; o código fica em `scripts/`.
+---
 
-| Documentação | Conteúdo |
-| --- | --- |
-| [Editar no Godot](docs/EDITAR_NO_GODOT.md) | Cenas, HUD e menus |
-| [Arenas](docs/ARENAS.md) | Organização dos mapas |
-| [Bestiário](docs/BESTIARIO.md) | Artes, nomes e comportamentos |
-| [Combate e loja](docs/COMBATE_E_LOJA.md) | Itens, economia e módulos |
-| [Progressão](docs/PROGRESSAO_PERMANENTE.md) | Coins, atributos e saves |
-| [Exportação](docs/EXPORTACAO.md) | Gerar e verificar EXE/APK |
-| [Desempenho](docs/PERFORMANCE.md) | Limites, otimizações e verificações |
-| [Continuar em outro PC](docs/CONTINUAR_EM_OUTRO_PC.md) | Estado atual, instalação e contexto para retomar |
-| [Histórico de implementação](docs/HISTORICO_IMPLEMENTACAO.md) | Registro das etapas anteriores |
+## 🛠️ Abrir o Projeto, Testes & Arquitetura
 
-Para gerar as capturas atuais:
+1. Instale o **Godot 4.7.2 Standard** (zero plugins externos obrigatórios).
+2. Clone o repositório e importe [`project.godot`](project.godot):
+   ```bash
+   git clone https://github.com/Honorato1337/Noctir.git
+   ```
+3. Pressione **F5** para executar ou rode os testes automatizados em modo headless:
+   ```bash
+   godot --headless --path . --script res://tests/smoke.gd
+   godot --headless --path . --script res://tests/station.gd
+   godot --headless --path . --script res://tests/performance_budget.gd
+   godot --headless --path . --script res://tests/platform_controls.gd
+   godot --headless --path . --script res://tests/loop_dungeons.gd
+   ```
 
-```powershell
-godot --path . --script tools/capture_gallery.gd
-python tools/package_screenshots.py
-```
+### Documentação (`docs/`)
+| Documento | Assunto |
+| :--- | :--- |
+| [docs/LORE.md](docs/LORE.md) | Bíblia narrativa oficial, ordem dos planetas e mapa das 9 cutscenes |
+| [docs/ESTACAO.md](docs/ESTACAO.md) | Estação Última Órbita, ANDR-É, M-8, ZÉ-K e destinos |
+| [docs/ARENAS.md](docs/ARENAS.md) | Geometria das arenas clássicas, Marte Experimental e Dungeons |
+| [docs/EDITAR_MAPAS_E_ASEPRITE.md](docs/EDITAR_MAPAS_E_ASEPRITE.md) | Como usar Dual-Grid, Godot Terrains, shaders e paleta Aseprite |
+| [docs/BESTIARIO.md](docs/BESTIARIO.md) | Inimigos, minibosses e bosses de cada planeta |
+| [docs/COMBATE_E_LOJA.md](docs/COMBATE_E_LOJA.md) | Armas, consumíveis, economia e upgrades |
+| [docs/PROGRESSAO_PERMANENTE.md](docs/PROGRESSAO_PERMANENTE.md) | Coins, SpaceCoins, Prestígio e salvamento seguro |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Orçamentos de FPS, partículas e perfil mobile |
+| [docs/EXPORTACAO.md](docs/EXPORTACAO.md) | Exportação Windows, macOS, Linux, Android e Web |
+| [docs/INCUBACAO_ROADMAP.md](docs/INCUBACAO_ROADMAP.md) | Cronograma até a entrega final (17/12/2026) |
 
-Testes de referência: `tests/smoke.gd`, `tests/enemy_art.gd`, `tests/shotgun.gd` e `tests/planet_mechanics.gd`. Execute com `godot --headless --path . --script CAMINHO_DO_TESTE`.
+---
 
-## Arte e áudio
-
-Os sprites do astronauta, Guanapo, espingarda e inimigos foram criados pelo autor do projeto. As artes originais ficam preservadas em `assets/` e `assets/actors/astronauta/`. O miniboss e o boss de Júpiter usam os sprites autorais `mob_jupiter2` e `mob_jupiter3`, com animações e transformações durante ataques. Há cenários e efeitos gerados durante o desenvolvimento. O menu usa o áudio fornecido pelo autor, e as trilhas planetárias originais combinam eletrônica espacial com identidades próprias: Marte a 128 BPM, Netuno com post-punk a 160 BPM e Júpiter a 216 BPM.
-
-Projeto em desenvolvimento. As capturas mostram o estado atual da branch principal; os instaladores seguem a versão indicada na release.
-
-## Atualização 0.3.3
-
-Os três slots de inventário compartilham uma moldura de metal e energia na paleta do astronauta. O Eco fica no canto inferior, com seu nome abaixo, indicação de uso e recarga no modo sobrevivência. A moldura é desenhada pelo Godot e permanece nítida em diferentes resoluções. Foram renovadas dez capturas de computador e uma demonstração de 30 segundos com dano ativo.
-
-## Histórico: atualização 0.3.2
-
-As otimizações da 0.3.1 estão incorporadas: limites por quadro para partículas, densidade adaptativa, busca espacial para colisões, HUD a 30 Hz e texturas preparadas. O modo Teste causa 1000× de dano; as partidas normais conservam seu dano. A documentação, os links de download e o guia para continuar em outro computador foram atualizados. Veja [desempenho](docs/PERFORMANCE.md) e [tela de conclusão](docs/media/previews/preview-victory.png).
-
-## Histórico: atualização 0.3.0
-
-Argos ficou duas vezes maior, e os Cubos da Tormenta, 50% maiores, com colisões e navegação ajustadas. As artes existentes ganharam pulsação, flutuação e pequenos saltos por transformação dos sprites. O Android possui perfil automático de desempenho; veja os [limites e detalhes](docs/CONFIGURACOES_E_CONTROLES.md#perfil-de-desempenho-do-celular-030).
+## 🎨 Arte, Áudio e Créditos
+Os sprites originais do astronauta (`assets/actors/astronauta/`), Guanapo, chefes de Júpiter (`mobs_jupiter2`, `mobs_jupiter3`), Argos (`mob_final`), tilesets base dos planetas (`*_tiles.png`) e trilhas musicais foram criados pelos autores do projeto e preservados integralmente, complementados por novos tilesets Dual-Grid/Terrains, construções 2.5D e iluminação leve em `gl_compatibility`.

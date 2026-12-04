@@ -2,7 +2,7 @@
 
 > God node · 19 connections · `scripts/world/planet_terrain.gd`
 
-**Community:** [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md)
+**Community:** [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md)
 
 ## Connections by Relation
 

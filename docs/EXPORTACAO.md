@@ -1,4 +1,28 @@
-# Exportação Windows, Linux e Android
+# Exportação Multi-Plataforma (Windows, macOS, Linux, Android e Web)
+
+## 1. Presets Nativos Configurados em `export_presets.cfg`
+
+O projeto está pré-configurado para exportar nativamente no **Godot 4.7.2 Standard** (`gl_compatibility`) para todas as 5 plataformas:
+
+| Preset | Saída | Observações |
+| :--- | :--- | :--- |
+| **`Windows Desktop`** | `builds/windows/OneMoreOrbit.exe` | x86_64 com `.pck` embutido e ícone oficial |
+| **`Linux`** | `builds/linux/OneMoreOrbit.x86_64` | x86_64 com `.pck` embutido (OpenGL 3.3+) |
+| **`macOS`** | `builds/macos/OneMoreOrbit.zip` | Binário Universal (`arm64` + `x86_64`), bundle `com.noctir.onemoreorbit` |
+| **`Android`** | `builds/android/OneMoreOrbit.apk` | `arm64-v8a` + `armeabi-v7a`, modo paisagem imersivo, versão `0.4.0` (`code 23`) |
+| **`Web`** | `builds/web/index.html` | HTML5/Wasm *single-threaded* (compatível com GitHub Pages e itch.io sem headers COOP/COEP) |
+
+### Como exportar no Editor ou CLI
+1. No Editor do Godot 4.7.2: **Editor → Gerenciar Modelos de Exportação → Baixar e Instalar** (instala os *Export Templates* 4.7.2 uma única vez).
+2. Pelo editor, acesse **Projeto → Exportar...** e selecione qualquer um dos 5 presets (`Windows Desktop`, `Linux`, `macOS`, `Android`, `Web`).
+3. Ou execute via linha de comando:
+```bash
+python3 tools/export_all.py --targets all
+# ou alvos específicos:
+python3 tools/export_all.py --targets windows linux macos web
+```
+
+---
 
 ## Linux AppImage 0.3.3
 

@@ -23,6 +23,7 @@ var population := 0
 var ambush_index := 0
 var warnings: Array[Dictionary] = []
 var hint: Label
+var entry_markers: Array[Node2D] = []
 
 
 func _ready() -> void:
@@ -38,6 +39,7 @@ func _ready() -> void:
 		var marker := preload("res://scripts/expedition/dungeon_entrance_art.gd").new()
 		marker.position = entry
 		add_child(marker)
+		entry_markers.append(marker)
 
 
 func nearest_entry() -> int:
@@ -141,6 +143,8 @@ func enter(entry_index: int) -> bool:
 	game.pending = 0
 	expedition.targets.hide()
 	expedition.targets.process_mode = Node.PROCESS_MODE_DISABLED
+	for m: Node2D in entry_markers:
+		m.hide()
 	var layout := preload("res://scripts/expedition/dungeon_layout.gd").new()
 	layout.variant = entry_index
 	layout.name = "Arena"
@@ -193,6 +197,8 @@ func leave() -> void:
 	targets = null
 	expedition.targets.show()
 	expedition.targets.process_mode = Node.PROCESS_MODE_INHERIT
+	for m: Node2D in entry_markers:
+		m.show()
 	game.arena = saved.arena
 	game.obstacles.assign(saved.obstacles)
 	game.hazards.assign(saved.hazards)

@@ -11,21 +11,21 @@
 - test:smoke `EXTRACTED`
 - test:station_expansion `EXTRACTED`
 - test:performance_budget `EXTRACTED`
-- test:shotgun `EXTRACTED`
+- test:platform_controls `EXTRACTED`
 - test:economy `EXTRACTED`
 - test:jupiter_boss_art `EXTRACTED`
 - test:neptune `EXTRACTED`
 - test:open_expedition `EXTRACTED`
-- test:platform_controls `EXTRACTED`
 - test:progression `EXTRACTED`
+- test:shotgun `EXTRACTED`
 - test:spacecoin_prestige `EXTRACTED`
+- test:station `EXTRACTED`
 - test:arsenal_visual `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
 - test:density `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:loop_director `EXTRACTED`
 - test:save_safety `EXTRACTED`
-- test:station `EXTRACTED`
 - test:visual_refresh `EXTRACTED`
 - *…and 60 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 
