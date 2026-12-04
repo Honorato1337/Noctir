@@ -2,6 +2,7 @@
 extends Node2D
 
 const Terrain = preload("res://scripts/world/planet_terrain.gd")
+const MESA_BUILDINGS_TEX := preload("res://assets/environment/expedition/mesa_buildings_96x96.png")
 const ABYSS_TINTS := [
 	Color("130d18"), # Marte
 	Color("0d1122"), # Júpiter
@@ -38,6 +39,18 @@ func _draw() -> void:
 					var px := bounds.position.x - 96.0 + gx * step + float((gx * 13 + gy * 7) % 24)
 					var py := bounds.position.y - 96.0 + gy * step + float((gx * 5 + gy * 19) % 24)
 					draw_rect(Rect2(px, py, 16, 8), pebble)
+		# Silhuetas industriais/rochosas sutis fora da borda organica (clima do print)
+		var out_tint := Color(0.56, 0.50, 0.62, 0.85) if sector == 0 else Color(0.45, 0.52, 0.68, 0.85)
+		var outer_spots := [
+			Vector2(bounds.position.x - 56.0, bounds.position.y + bounds.size.y * 0.22),
+			Vector2(bounds.position.x - 56.0, bounds.position.y + bounds.size.y * 0.78),
+			Vector2(bounds.end.x + 56.0, bounds.position.y + bounds.size.y * 0.22),
+			Vector2(bounds.end.x + 56.0, bounds.position.y + bounds.size.y * 0.78),
+		]
+		for i in outer_spots.size():
+			var b_pos: Vector2 = outer_spots[i]
+			var b_col := posmod(sector + i, 4)
+			draw_texture_rect_region(MESA_BUILDINGS_TEX, Rect2(b_pos - Vector2(68, 68), Vector2(136, 136)), Rect2(b_col * 96, 0, 96, 96), out_tint)
 		return
 	Terrain.draw_floor(self, bounds, sector)
 	Terrain.draw_walls(self, bounds, sector)

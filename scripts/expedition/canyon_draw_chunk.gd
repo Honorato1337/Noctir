@@ -35,9 +35,12 @@ func take_mesh() -> ArrayMesh:
 	colors = PackedColorArray()
 	return mesh
 func finalize() -> void:
-	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("592431"),26)
+	# Borda incandescente estilo lava/brasa do print de referencia em 4 camadas.
+	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("140a14"),40)
+	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("4a1c28"),26)
 	wall_mesh = take_mesh()
-	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("9f4a48"),6)
+	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("d9451e"),12)
+	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("ff9d2e"),4)
 	edge_mesh = take_mesh()
 	for item in debris:
 		var point: Vector2 = item.pos

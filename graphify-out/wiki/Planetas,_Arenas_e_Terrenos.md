@@ -1,78 +1,69 @@
 # Planetas, Arenas e Terrenos
 
-> 46 nodes · cohesion 0.17
+> 20 nodes · cohesion 0.15
 
 ## Key Concepts
 
-- **game.gd (scripts/core)** (66 connections) — `scripts/core/game.gd`
-- **arena_layout.gd (scripts/world)** (24 connections) — `scripts/world/arena_layout.gd`
-- **dual_grid_layer.gd (scripts/world)** (20 connections) — `scripts/world/dual_grid_layer.gd`
-- **planet_terrain.gd (scripts/world)** (19 connections) — `scripts/world/planet_terrain.gd`
-- **pixel_cover.gd (scripts/world)** (18 connections) — `scripts/world/pixel_cover.gd`
-- **assets/environment/planet_tiles/dual_grid_logic_tileset.tres** (17 connections) — `assets/environment/planet_tiles/dual_grid_logic_tileset.tres`
-- **Domínio: scenes/world (Cenas de Arenas e Estação)** (17 connections) — `scenes/world/arena.tscn`
 - **Domínio: scripts/world (Planetas, Arenas & Clima)** (17 connections) — `scripts/world/planets.gd`
-- **arena_decor.gd (scripts/world)** (17 connections) — `scripts/world/arena_decor.gd`
-- **docs/ARENAS.md** (13 connections) — `docs/ARENAS.md`
-- **Planeta 2: Júpiter — Plataforma Olho da Tempestade (Arenas 5–8)** (12 connections) — `scripts/world/planets.gd`
-- **Planeta 1: Marte — Colônia Ferrugem (Arenas 1–4 / Experimental)** (12 connections) — `scripts/world/planets.gd`
-- **planets.gd (scripts/world)** (12 connections) — `scripts/world/planets.gd`
-- **alien_throne.tscn (scenes/world)** (11 connections) — `scenes/world/alien_throne.tscn`
-- **docs/EDITAR_MAPAS_E_ASEPRITE.md** (10 connections) — `docs/EDITAR_MAPAS_E_ASEPRITE.md`
-- **arena.tscn (scenes/world)** (10 connections) — `scenes/world/arena.tscn`
-- **mars_experimental.tscn (scenes/world)** (10 connections) — `scenes/world/mars_experimental.tscn`
-- **jupiter_docks.tscn (scenes/world)** (9 connections) — `scenes/world/jupiter_docks.tscn`
-- **jupiter_eye.tscn (scenes/world)** (9 connections) — `scenes/world/jupiter_eye.tscn`
-- **jupiter_heart.tscn (scenes/world)** (9 connections) — `scenes/world/jupiter_heart.tscn`
-- **jupiter_relays.tscn (scenes/world)** (9 connections) — `scenes/world/jupiter_relays.tscn`
-- **mars_hangars.tscn (scenes/world)** (9 connections) — `scenes/world/mars_hangars.tscn`
-- **mars_quarry.tscn (scenes/world)** (9 connections) — `scenes/world/mars_quarry.tscn`
-- **mars_reactor.tscn (scenes/world)** (9 connections) — `scenes/world/mars_reactor.tscn`
-- **endless_arena.tscn (scenes/world)** (8 connections) — `scenes/world/endless_arena.tscn`
-- *... and 21 more nodes in this community*
+- **expedition_vehicles.gd (scripts/world)** (10 connections) — `scripts/world/expedition_vehicles.gd`
+- **pixel_effects.gd (scripts/combat)** (9 connections) — `scripts/combat/pixel_effects.gd`
+- **arena_lighting.gd (scripts/world)** (8 connections) — `scripts/world/arena_lighting.gd`
+- **Achado de Auditoria: 5 Conjuntos de Sprites Draft Ativos e APK Preset ainda em 0.3.3** (7 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
+- **pixel_art_import.gd (scripts/world)** (7 connections) — `scripts/world/pixel_art_import.gd`
+- **travel_screen.gd (scripts/ui)** (6 connections) — `scripts/ui/travel_screen.gd`
+- **planet_encounters.gd (scripts/world)** (6 connections) — `scripts/world/planet_encounters.gd`
+- **pluto_terrain.gd (scripts/world)** (6 connections) — `scripts/world/pluto_terrain.gd`
+- **extraction_rover.gd (scripts/expedition)** (5 connections) — `scripts/expedition/extraction_rover.gd`
+- **arena_weather.gd (scripts/world)** (5 connections) — `scripts/world/arena_weather.gd`
+- **test:art_revision_travel** (5 connections) — `tests/art_revision_travel.gd`
+- **mars_colony.gd (scripts/expedition)** (4 connections) — `scripts/expedition/mars_colony.gd`
+- **destination_art.gd (scripts/world)** (4 connections) — `scripts/world/destination_art.gd`
+- **test:extraction_vfx** (4 connections) — `tests/extraction_vfx.gd`
+- **travel_screen.tscn (scenes/ui)** (3 connections) — `scenes/ui/travel_screen.tscn`
+- **test:extraction_audio_fixes** (3 connections) — `tests/extraction_audio_fixes.gd`
+- **export_presets.cfg** (2 connections) — `export_presets.cfg`
+- **arena_atmosphere.gdshader (scripts/world)** (2 connections) — `scripts/world/arena_atmosphere.gdshader`
+- **glow_prop.gdshader (scripts/world)** (2 connections) — `scripts/world/glow_prop.gdshader`
 
 ## Relationships
 
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (18 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (16 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (16 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (12 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (12 shared connections)
-- [Planetas, Arenas e Terrenos (expedition_vehicles)](Planetas,_Arenas_e_Terrenos_expedition_vehicles.md) (12 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (11 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (10 shared connections)
-- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (9 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (6 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (5 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (4 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (15 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (9 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (9 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (7 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (7 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (5 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (4 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (1 shared connections)
 
 ## Source Files
 
-- `assets/environment/planet_tiles/dual_grid_logic_tileset.tres`
-- `assets/environment/planet_tiles/jupiter_tileset.tres`
-- `assets/environment/planet_tiles/mars_tileset.tres`
-- `assets/environment/planet_tiles/neptune_tileset.tres`
-- `assets/environment/planet_tiles/nexo_tileset.tres`
-- `docs/ARENAS.md`
-- `docs/EDITAR_MAPAS_E_ASEPRITE.md`
-- `scenes/world/alien_throne.tscn`
-- `scenes/world/arena.tscn`
-- `scenes/world/endless_arena.tscn`
-- `scenes/world/jupiter_docks.tscn`
-- `scenes/world/jupiter_eye.tscn`
-- `scenes/world/jupiter_heart.tscn`
-- `scenes/world/jupiter_relays.tscn`
-- `scenes/world/mars_experimental.tscn`
-- `scenes/world/mars_hangars.tscn`
-- `scenes/world/mars_quarry.tscn`
-- `scenes/world/mars_reactor.tscn`
-- `scenes/world/neptune_frostfields.tscn`
-- `scenes/world/neptune_outpost.tscn`
+- `docs/ANALISE_COMPLETA_INCUBACAO.md`
+- `export_presets.cfg`
+- `scenes/ui/travel_screen.tscn`
+- `scripts/combat/pixel_effects.gd`
+- `scripts/expedition/extraction_rover.gd`
+- `scripts/expedition/mars_colony.gd`
+- `scripts/ui/travel_screen.gd`
+- `scripts/world/arena_atmosphere.gdshader`
+- `scripts/world/arena_lighting.gd`
+- `scripts/world/arena_weather.gd`
+- `scripts/world/destination_art.gd`
+- `scripts/world/expedition_vehicles.gd`
+- `scripts/world/glow_prop.gdshader`
+- `scripts/world/pixel_art_import.gd`
+- `scripts/world/planet_encounters.gd`
+- `scripts/world/planets.gd`
+- `scripts/world/pluto_terrain.gd`
+- `tests/art_revision_travel.gd`
+- `tests/extraction_audio_fixes.gd`
+- `tests/extraction_vfx.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 304 (99%)
-- INFERRED: 4 (1%)
+- EXTRACTED: 78 (90%)
+- INFERRED: 9 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

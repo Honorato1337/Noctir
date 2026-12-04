@@ -4,6 +4,7 @@ extends Node2D
 # Temporary, code-native art on the existing four-unit pixel grid.
 # Each visible solid body is also returned to Arena/Obstacles for navigation.
 const Art = preload("res://scripts/world/pixel_art_import.gd")
+const DEBRIS_TEX := preload("res://assets/environment/expedition/debris_props_48x48.png")
 const DARK = Art.OUTLINE
 const METAL = Color("6b74b2")
 const LIGHT = Color("909edd")
@@ -199,6 +200,11 @@ func _draw() -> void:
 				cables(PackedVector2Array([Vector2(-12,32),Vector2(-76,92),Vector2(-136,72)]))
 				plate(Rect2(-160,48,56,48),TEAL)
 				lettering(Vector2(-176,132),"REDE COLONIAL / OFF",16)
+		for index in 3:
+			var d_idx := posmod(site_index * 3 + index, 8)
+			var ox := -135 + index * 125
+			var oy := 135 if index != 1 else -108
+			draw_texture_rect_region(DEBRIS_TEX, Rect2(Vector2(ox, oy), Vector2(64, 64)), Rect2((d_idx % 4) * 48, (d_idx / 4) * 48, 48, 48))
 		human_traces(site.id)
 		lettering(Vector2(-156,312 if site.id == "evacuacao" else 228),site.name)
 	draw_set_transform(Vector2.ZERO)

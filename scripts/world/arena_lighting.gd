@@ -123,6 +123,27 @@ func setup(target_game: Node2D, arena_node: Node2D, sector_index: int) -> void:
 	_sync_visibility()
 
 
+func setup_dungeon(target_game: Node2D, dungeon_node: Node2D) -> void:
+	game = target_game
+	mode = "arena"
+	if not is_instance_valid(game) or game.smoke_mode or game.mobile_optimized():
+		return
+	canvas_mod = CanvasModulate.new()
+	canvas_mod.color = Color(0.46, 0.52, 0.60, 1.0)
+	add_child(canvas_mod)
+	_create_atmosphere(Color(0.02, 0.07, 0.06, 1.0), 0.66, 0.16)
+
+	if is_instance_valid(game.player):
+		player_halo = _make_halo(game.player.position, Color(0.65, 0.94, 1.0, 0.80), 4.6, 0.0, 0.08)
+	portal_halo = _make_halo(game.portal, Color(0.48, 0.92, 0.58, 0.65), 3.8, 1.2, 0.14)
+	if dungeon_node.has_method("light_points"):
+		var pts: Array = dungeon_node.light_points()
+		for i in pts.size():
+			var item: Dictionary = pts[i]
+			_make_halo(item.pos, item.color, float(item.scale), float(i) * 0.9, 0.22)
+	_sync_visibility()
+
+
 func setup_station(target_game: Node2D, _station_node: Node2D) -> void:
 	game = target_game
 	mode = "station"

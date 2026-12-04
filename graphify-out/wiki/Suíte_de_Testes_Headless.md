@@ -1,6 +1,6 @@
 # Suíte de Testes Headless
 
-> 36 nodes · cohesion 0.12
+> 37 nodes · cohesion 0.12
 
 ## Key Concepts
 
@@ -8,9 +8,10 @@
 - **Domínio: tests/ (Suíte Godot Headless)** (80 connections) — `tests/smoke.gd`
 - **AGENTS.md** (33 connections) — `AGENTS.md`
 - **test:jupiter_boss_art** (6 connections) — `tests/jupiter_boss_art.gd`
+- **test:neptune** (6 connections) — `tests/neptune.gd`
 - **test:station** (5 connections) — `tests/station.gd`
-- **test:weapon_music** (5 connections) — `tests/weapon_music.gd`
-- **test:abilities_chances** (4 connections) — `tests/abilities_chances.gd`
+- **test:menu_preview** (4 connections) — `tests/menu_preview.gd`
+- **test:mobile_optimization** (4 connections) — `tests/mobile_optimization.gd`
 - **test:planet_mechanics** (4 connections) — `tests/planet_mechanics.gd`
 - **test:safe_collection** (4 connections) — `tests/safe_collection.gd`
 - **test:superboss_audio** (4 connections) — `tests/superboss_audio.gd`
@@ -28,29 +29,27 @@
 - **test:expansion_preview** (2 connections) — `tests/expansion_preview.gd`
 - **test:extraction_rewards** (2 connections) — `tests/extraction_rewards.gd`
 - **test:input_flow** (2 connections) — `tests/input_flow.gd`
-- **test:loop_dungeons** (2 connections) — `tests/loop_dungeons.gd`
-- *... and 11 more nodes in this community*
+- *... and 12 more nodes in this community*
 
 ## Relationships
 
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (25 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (24 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (20 shared connections)
-- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (18 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (16 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (15 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (12 shared connections)
-- [Planetas, Arenas e Terrenos (expedition_vehicles)](Planetas,_Arenas_e_Terrenos_expedition_vehicles.md) (12 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (19 shared connections)
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (12 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (10 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (11 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (9 shared connections)
 - [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (9 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (4 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (4 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (9 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (9 shared connections)
+- [Cenas de Atores](Cenas_de_Atores.md) (6 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (5 shared connections)
 
 ## Source Files
 
 - `AGENTS.md`
 - `scenes/main.tscn`
-- `tests/abilities_chances.gd`
 - `tests/ability_cooldowns.gd`
 - `tests/arena_weather.gd`
 - `tests/astronaut_animation.gd`
@@ -66,13 +65,14 @@
 - `tests/loop_dungeons.gd`
 - `tests/loop_rewards.gd`
 - `tests/mars_preview.gd`
-- `tests/neptune_fullhd.gd`
-- `tests/planet_encounters_preview.gd`
+- `tests/menu_preview.gd`
+- `tests/mobile_optimization.gd`
+- `tests/neptune.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 230 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 232 (99%)
+- INFERRED: 3 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

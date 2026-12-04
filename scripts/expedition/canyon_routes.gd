@@ -166,7 +166,8 @@ func contains_exact(point: Vector2) -> bool:
 
 
 func build_mesa_relics() -> void:
-	var spacing := maxi(2, edges.size() / 90)
+	# Popula a parte de fora do mapa com silos, galpões, refinarias, rochas e destroços (estilo print).
+	var spacing := maxi(2, edges.size() / 160)
 	for edge_index in range(0, edges.size(), spacing):
 		var first: Vector2 = edges[edge_index]
 		var last: Vector2 = edges[edge_index + 1]
@@ -176,18 +177,27 @@ func build_mesa_relics() -> void:
 		var normal := tangent.orthogonal()
 		var midpoint := (first + last) * 0.5
 		var outward := normal if not contains(midpoint + normal * 12) else -normal
-		var at := (midpoint + outward * 165).snapped(Vector2(4, 4))
-		if not Rect2(0, 0, 3200, 6400).has_point(at) or contains(at):
+		var building := mesa_relics.size() % 3 != 2
+		var offset_dist := 148.0 if building else 108.0
+		var at := (midpoint + outward * offset_dist).snapped(Vector2(4, 4))
+		if not Rect2(-120, -120, 3440, 6640).has_point(at) or contains(at):
 			continue
+		var min_gap := 240.0 if building else 150.0
 		var crowded := false
 		for relic in mesa_relics:
-			if relic.position.distance_squared_to(at) < 900.0 * 900.0:
+			if relic.position.distance_squared_to(at) < min_gap * min_gap:
 				crowded = true
 				break
 		if crowded:
 			continue
-		mesa_relics.append({"position": at, "kind": posmod(mesa_relics.size(), 4), "angle": tangent.angle()})
-		if mesa_relics.size() >= 6:
+		mesa_relics.append({
+			"position": at,
+			"kind": posmod(mesa_relics.size(), 4 if building else 8),
+			"angle": 0.0,
+			"is_building": building,
+			"scale": 1.15 if building else 1.0,
+		})
+		if mesa_relics.size() >= 34:
 			return
 
 
@@ -271,8 +281,10 @@ func build_draw_chunks() -> void:
 	for relic in mesa_relics:
 		var prop = preload("res://scripts/expedition/canyon_remnant.gd").new()
 		prop.position = relic.position
-		prop.rotation = relic.angle
-		prop.kind = relic.kind
+		prop.rotation = float(relic.get("angle", 0.0))
+		prop.kind = int(relic.kind)
+		prop.is_building = bool(relic.get("is_building", false))
+		prop.visual_scale = float(relic.get("scale", 1.0))
 		relic_parent.add_child(prop)
 
 
@@ -312,14 +324,14 @@ func nearest_open(point: Vector2, grid: AStarGrid2D) -> Vector2i:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(-1200, -1200, 5600, 8800), Color("211322"))
+	draw_rect(Rect2(-1200, -1200, 5600, 8800), Color("1b101d"))
 	for layer: Dictionary in strata_shelves:
 		for shelf: PackedVector2Array in layer.polygons:
 			draw_colored_polygon(shelf, layer.color)
 	for polygon in areas:
-		draw_colored_polygon(polygon, Color("381e2b"))
+		draw_colored_polygon(polygon, Color("3b1e29"))
 		if tile != null:
 			var uv := PackedVector2Array()
 			for point in polygon:
 				uv.append(point / 64.0)
-			draw_polygon(polygon, PackedColorArray([Color(0.32, 0.21, 0.25, 0.45)]), uv, tile)
+			draw_polygon(polygon, PackedColorArray([Color(0.32, 0.21, 0.25, 0.40)]), uv, tile)

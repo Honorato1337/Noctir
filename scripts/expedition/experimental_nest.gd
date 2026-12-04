@@ -1,8 +1,10 @@
 extends "res://scripts/combat/enemy.gd"
 
+const NESTS_TEX := preload("res://assets/environment/expedition/nests_64x64.png")
 var expedition: Node2D
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	for child in get_children():
 		if child is CanvasItem: child.hide()
 	health = 45.0
@@ -24,9 +26,6 @@ func hurt(amount: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(-32,-24,64,48),Color("12173d"))
-	draw_rect(Rect2(-26,-20,52,40),Color("721c2f"))
-	for at in [Vector2(-18,-12),Vector2(8,-16),Vector2(-4,4)]:
-		draw_rect(Rect2(at,Vector2(16,12)),Color("ff695a"))
-	draw_rect(Rect2(-30,-34,60,5),Color("12173d"))
-	draw_rect(Rect2(-30,-34,60*maxf(0,health/max_health),5),Color("ffaa6e"))
+	draw_texture_rect_region(NESTS_TEX, Rect2(-44, -44, 88, 88), Rect2(0, 0, 64, 64))
+	draw_rect(Rect2(-34,-44,68,5),Color("12173d"))
+	draw_rect(Rect2(-34,-44,68*maxf(0,health/max_health),5),Color("ffaa6e"))
