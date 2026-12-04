@@ -2,7 +2,7 @@
 
 > God node · 19 connections · `scripts/world/planet_terrain.gd`
 
-**Community:** [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md)
+**Community:** [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md)
 
 ## Connections by Relation
 

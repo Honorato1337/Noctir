@@ -48,6 +48,14 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## CONCLUÍDO
 
+### `TASK-005B` — Arte Alienígena/Steampunk Azul (48×48 & 32×32), Grade Dupla (Dual-Grid), Fluidez e Iluminação
+- **Agente:** Antigravity · **Data:** 03/12/2026 · **Branch:** `agy/reorganizacao-graphify`
+- **Resumo do que foi feito:**
+  - **Arte Steampunk Azul (`tools/generate_steampunk_art.py`):** 4 tilesets Dual-Grid `4×4` (`128×128`) em `assets/environment/dual_grid/`, atlas `decor_props_32x32.png` (`5×4` de cogumelos azuis, engrenagens, tubulações, obeliscos, pilares caídos e lanternas), astronauta `48×48` (`assets/actors/steampunk_astronaut/` com 4 frames idle + 8 walk cadastrado como `"steampunk"` em `scripts/core/skin_catalog.gd`) e partículas VFX estilo Aseprite (`assets/optimized/particles.png`).
+  - **Dual-Grid & Editor Godot 4.7 (`scripts/world/dual_grid_layer.gd` + `tools/build_tilesets.gd` + `tools/wire_arena_tilemaps.gd`):** gerados 5 `TileSet` nativos (`.tres`) e conectados os nós `MapaLogico`, `TilesDualGrid`, `TilesDecoracao` e `PropsManuais` nas 16 cenas de `scenes/world/*.tscn`, com amostra decorativa em `mars_experimental.tscn`.
+  - **Movimento Fluido & Iluminação (`scripts/combat/player.gd` + `scripts/world/arena_lighting.gd`):** squash & stretch, inclinação na corrida, pós-imagem ciano no dash, poeira de passos e iluminação aditiva automática em `CanvasModulate` para jogador, portal e lanternas/cogumelos/cristais pintados em `TilesDecoracao`.
+  - **Guia completo:** `docs/EDITAR_MAPAS_E_ASEPRITE.md`.
+
 ### `TASK-005A` — Marte Experimental "Estrada das Bifurcações" (Vampire Survivors) + Reformulação Pixel Art 32×32 + Polimento
 - **Agente:** Antigravity · **Data:** 03/12/2026 · **Branch:** `agy/reorganizacao-graphify`
 - **Resumo do que foi feito:**

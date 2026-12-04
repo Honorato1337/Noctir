@@ -167,6 +167,8 @@ def collect_project_graph() -> dict:
         "scripts/**/*.gdshader",
         "scenes/**/*.tscn",
         "assets/actors/astronauta/astronaut_frames.tres",
+        "assets/actors/steampunk_astronaut/steampunk_frames.tres",
+        "assets/environment/planet_tiles/*.tres",
         "fonts/*.tres",
         "tests/*.gd",
         "tools/*.gd",

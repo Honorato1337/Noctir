@@ -26,10 +26,10 @@
 - docs/GUIA_DA_JAM.md `EXTRACTED`
 
 ### instantiates_scene
+- arena.tscn (scenes/world) `EXTRACTED`
 - main_menu.tscn (scenes/ui) `EXTRACTED`
 - hud.tscn (scenes/ui) `EXTRACTED`
 - cutscene_player.tscn (scenes/ui) `EXTRACTED`
-- arena.tscn (scenes/world) `EXTRACTED`
 
 ### preloads
 - tool:capture_gallery.gd `EXTRACTED`

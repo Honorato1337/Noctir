@@ -1,6 +1,6 @@
 # arena_layout.gd (scripts/world)
 
-> God node · 21 connections · `scripts/world/arena_layout.gd`
+> God node · 22 connections · `scripts/world/arena_layout.gd`
 
 **Community:** [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md)
 
@@ -34,6 +34,9 @@
 - canyon_routes.gd (scripts/expedition) `EXTRACTED`
 - canyon_layout.gd (scripts/expedition) `EXTRACTED`
 - dungeon_layout.gd (scripts/expedition) `EXTRACTED`
+
+### preloads
+- arena_lighting.gd (scripts/world) `EXTRACTED`
 
 ---
 

@@ -28,6 +28,13 @@ func apply_to(game: Node2D) -> void:
 	$Border.points = PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y), rect.position])
 	build_navigation(game, navigation, 16)
 	build_navigation(game, boss_navigation, 90 if sector_index >= 3 else 46)
+	var old_light := get_node_or_null("ArenaLighting")
+	if is_instance_valid(old_light):
+		old_light.queue_free()
+	var lighting := preload("res://scripts/world/arena_lighting.gd").new()
+	lighting.name = "ArenaLighting"
+	add_child(lighting)
+	lighting.setup(game, self, sector_index)
 
 func spawn_gates() -> Array[Vector2]:
 	var result: Array[Vector2] = []

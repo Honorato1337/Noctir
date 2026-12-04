@@ -1,30 +1,65 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://assets/environment/planet_tiles/dual_grid_logic_tileset.tres" id="2_0ft0x"]
+[ext_resource type="TileSet" path="res://assets/environment/planet_tiles/mars_tileset.tres" id="3_lb3tv"]
+[ext_resource type="Script" path="res://scripts/world/dual_grid_layer.gd" id="4_b6vdu"]
 [ext_resource type="Script" path="res://scripts/expedition/canyon_routes.gd" id="layout"]
-[node name="Arena" type="Node2D"]
+
+[node name="Arena" type="Node2D" unique_id=1437165131]
 script = ExtResource("layout")
 layout_name = "MARTE EXPERIMENTAL / ESTRADA DAS BIFURCAÇÕES"
-[node name="Floor" type="ColorRect" parent="."]
-offset_left = 0.0
-offset_top = 0.0
+
+[node name="Floor" type="ColorRect" parent="." unique_id=2024639979]
 offset_right = 3200.0
 offset_bottom = 6400.0
 mouse_filter = 2
-[node name="FloorDetails" type="Node2D" parent="."]
-[node name="Border" type="Line2D" parent="."]
-[node name="Obstacles" type="Node2D" parent="."]
-[node name="PlayerSpawn" type="Marker2D" parent="."]
-position = Vector2(1600,5880)
-[node name="Portal" type="Marker2D" parent="."]
-position = Vector2(1600,520)
-[node name="BossSpawn" type="Marker2D" parent="."]
-position = Vector2(1600,520)
-[node name="SpawnGates" type="Node2D" parent="."]
-[node name="NorthWest" type="Marker2D" parent="SpawnGates"]
-position = Vector2(1240,1400)
-[node name="NorthEast" type="Marker2D" parent="SpawnGates"]
-position = Vector2(1960,1400)
-[node name="SouthWest" type="Marker2D" parent="SpawnGates"]
-position = Vector2(1240,5200)
-[node name="SouthEast" type="Marker2D" parent="SpawnGates"]
-position = Vector2(1960,5200)
-[node name="Hazards" type="Node2D" parent="."]
+
+[node name="FloorDetails" type="Node2D" parent="." unique_id=1763528352]
+
+[node name="MapaLogico" type="TileMapLayer" parent="." unique_id=597834337]
+modulate = Color(1, 1, 1, 0.35)
+texture_filter = 1
+tile_set = ExtResource("2_0ft0x")
+
+[node name="TilesDualGrid" type="TileMapLayer" parent="." unique_id=1909190975]
+texture_filter = 1
+position = Vector2(-16, -16)
+tile_set = ExtResource("3_lb3tv")
+script = ExtResource("4_b6vdu")
+
+[node name="TilesDecoracao" type="TileMapLayer" parent="." unique_id=886016965]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAArALMAAQAEAAEAAAA4ALMAAQAEAAEAAAAqALYAAQAAAAEAAAA5ALcAAQACAAEAAAAsALoAAQAAAAAAAAA3ALsAAQACAAAAAAAtALAAAQADAAIAAAA2ALAAAQABAAEAAAAkAI0AAQABAAMAAAAjAJEAAQADAAAAAAAhAI4AAQAEAAIAAAA/AGIAAQABAAMAAABAAGYAAQAAAAEAAABBAGMAAQABAAAAAAAkADcAAQAEAAEAAAAjADsAAQADAAIAAAAiADkAAQADAAEAAAA=")
+tile_set = ExtResource("3_lb3tv")
+
+[node name="PropsManuais" type="Node2D" parent="." unique_id=363188478]
+texture_filter = 1
+
+[node name="Border" type="Line2D" parent="." unique_id=127223226]
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1377071974]
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=423355730]
+position = Vector2(1600, 5880)
+
+[node name="Portal" type="Marker2D" parent="." unique_id=1600096582]
+position = Vector2(1600, 520)
+
+[node name="BossSpawn" type="Marker2D" parent="." unique_id=923328110]
+position = Vector2(1600, 520)
+
+[node name="SpawnGates" type="Node2D" parent="." unique_id=1306461615]
+
+[node name="NorthWest" type="Marker2D" parent="SpawnGates" unique_id=1363492183]
+position = Vector2(1240, 1400)
+
+[node name="NorthEast" type="Marker2D" parent="SpawnGates" unique_id=186881611]
+position = Vector2(1960, 1400)
+
+[node name="SouthWest" type="Marker2D" parent="SpawnGates" unique_id=957866369]
+position = Vector2(1240, 5200)
+
+[node name="SouthEast" type="Marker2D" parent="SpawnGates" unique_id=49000496]
+position = Vector2(1960, 5200)
+
+[node name="Hazards" type="Node2D" parent="." unique_id=521066557]

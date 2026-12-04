@@ -275,8 +275,194 @@ def make_vehicles_and_particles() -> None:
     particles.save(opt_dir / "particles.png")
 
 
+def make_decor_props() -> None:
+    """Gera atlas 160x128 (5x4 de tiles 32x32) de cogumelos, flora, rochas e ruinas."""
+    out_dir = ROOT / "assets/environment/planet_tiles"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    sheet = Image.new("RGBA", (160, 128), CLEAR)
+
+    NEPT_HI = (207, 254, 112, 255)   # #cffe70
+    NEPT_MID = (143, 222, 94, 255)   # #8fde5e
+    MARS_DEEP = (114, 28, 47, 255)   # #721c2f
+
+    def put(col: int, row: int, tile: Image.Image, outlined: bool = True) -> None:
+        sheet.paste(add_outline(tile) if outlined else tile, (col * 32, row * 32))
+
+    # Row 0: Cogumelos alienígenas
+    # (0,0) Cogumelo vermelho de Marte
+    im, d = new_32()
+    d.rectangle([13, 17, 18, 27], fill=ICE)
+    d.rectangle([14, 18, 16, 26], fill=WHITE)
+    d.ellipse([7, 9, 24, 19], fill=RED)
+    d.ellipse([9, 10, 22, 15], fill=MARS)
+    d.rectangle([11, 11, 13, 13], fill=GOLD)
+    d.rectangle([18, 12, 20, 14], fill=GOLD)
+    put(0, 0, im)
+
+    # (1,0) Cogumelo bioluminescente azul/verde
+    im, d = new_32()
+    d.rectangle([14, 17, 17, 27], fill=TEAL)
+    d.ellipse([8, 10, 23, 19], fill=MINT_DARK)
+    d.ellipse([9, 10, 22, 16], fill=MINT)
+    d.ellipse([12, 11, 19, 14], fill=MINT_HI)
+    d.point([(11, 14), (20, 14)], fill=ICE)
+    put(1, 0, im)
+
+    # (2,0) Trio de cogumelos pequenos
+    im, d = new_32()
+    for cx, cy, cap, dot in [(9, 20, MARS, GOLD), (16, 17, ROSE, ROSE_LT), (23, 21, NEPT_MID, NEPT_HI)]:
+        d.rectangle([cx - 1, cy, cx + 1, 27], fill=ICE)
+        d.ellipse([cx - 4, cy - 5, cx + 4, cy + 1], fill=cap)
+        d.point([(cx - 1, cy - 3), (cx + 2, cy - 2)], fill=dot)
+    put(2, 0, im)
+
+    # (3,0) Cogumelo gigante de esporos
+    im, d = new_32()
+    d.rectangle([12, 16, 19, 28], fill=STEEL_HI)
+    d.rectangle([14, 17, 17, 27], fill=ICE)
+    d.ellipse([4, 6, 27, 19], fill=AMBER)
+    d.ellipse([6, 7, 25, 14], fill=GOLD)
+    d.rectangle([9, 9, 12, 11], fill=WHITE)
+    d.rectangle([19, 10, 22, 12], fill=WHITE)
+    d.point([(6, 22), (25, 21), (8, 25)], fill=MINT_HI)
+    put(3, 0, im)
+
+    # (4,0) Cogumelo cristalino magenta do Nexo
+    im, d = new_32()
+    d.rectangle([14, 18, 17, 27], fill=STEEL)
+    d.polygon([(16, 6), (6, 16), (11, 19), (21, 19), (25, 16)], fill=ROSE)
+    d.polygon([(16, 8), (10, 15), (20, 15)], fill=ROSE_LT)
+    d.point([(15, 11), (16, 11)], fill=WHITE)
+    put(4, 0, im)
+
+    # Row 1: Flora & Cristais
+    # (0,1) Tufo de musgo/liquen alienígena
+    im, d = new_32()
+    d.ellipse([6, 19, 16, 27], fill=MINT_DARK)
+    d.ellipse([14, 18, 25, 27], fill=MINT_DARK)
+    d.ellipse([9, 16, 22, 26], fill=MINT)
+    d.ellipse([12, 17, 19, 22], fill=NEPT_HI)
+    put(0, 1, im)
+
+    # (1,1) Flor alienígena luminosa
+    im, d = new_32()
+    d.rectangle([15, 16, 16, 27], fill=MINT)
+    d.rectangle([11, 21, 15, 23], fill=NEPT_MID)
+    d.rectangle([17, 19, 21, 21], fill=NEPT_MID)
+    d.ellipse([10, 8, 21, 17], fill=TEAL)
+    d.ellipse([13, 10, 18, 15], fill=GOLD)
+    d.point([(15, 12)], fill=WHITE)
+    put(1, 1, im)
+
+    # (2,1) Cristal mineral pequeno
+    im, d = new_32()
+    d.polygon([(11, 26), (9, 15), (14, 9), (18, 16), (16, 26)], fill=STEEL_HI)
+    d.polygon([(14, 9), (16, 16), (14, 25), (12, 15)], fill=ICE)
+    d.polygon([(17, 26), (18, 17), (22, 14), (23, 25)], fill=TEAL)
+    put(2, 1, im)
+
+    # (3,1) Cristal brilhante verde/ciano
+    im, d = new_32()
+    d.polygon([(8, 26), (7, 16), (11, 12), (14, 26)], fill=MINT)
+    d.polygon([(13, 26), (13, 10), (17, 5), (20, 13), (19, 26)], fill=MINT_HI)
+    d.polygon([(16, 8), (18, 14), (17, 25), (15, 14)], fill=WHITE)
+    d.polygon([(19, 26), (20, 16), (24, 14), (24, 26)], fill=TEAL)
+    put(3, 1, im)
+
+    # (4,1) Casulo / esporo de solo
+    im, d = new_32()
+    d.ellipse([8, 14, 23, 26], fill=MARS_DEEP)
+    d.ellipse([10, 11, 21, 24], fill=MARS)
+    d.ellipse([13, 13, 18, 19], fill=AMBER)
+    d.ellipse([14, 10, 17, 13], fill=GOLD)
+    put(4, 1, im)
+
+    # Row 2: Rochas & Solo
+    # (0,2) Pedrinhas decorativas
+    im, d = new_32()
+    d.ellipse([6, 19, 13, 25], fill=STEEL)
+    d.ellipse([7, 20, 11, 22], fill=STEEL_HI)
+    d.ellipse([17, 21, 25, 26], fill=SHADOW)
+    d.ellipse([18, 22, 23, 24], fill=STEEL)
+    d.ellipse([13, 14, 19, 18], fill=STEEL_HI)
+    put(0, 2, im)
+
+    # (1,2) Rachadura no chão
+    im, d = new_32()
+    d.line([(6, 10), (13, 15), (11, 21), (22, 26)], fill=OUTLINE, width=2)
+    d.line([(13, 15), (24, 12)], fill=OUTLINE, width=2)
+    d.line([(11, 21), (6, 25)], fill=MARS_DEEP, width=1)
+    put(1, 2, im, outlined=False)
+
+    # (2,2) Cratera rasa
+    im, d = new_32()
+    d.ellipse([5, 11, 26, 24], fill=MARS_DEEP)
+    d.ellipse([7, 13, 24, 22], fill=OUTLINE)
+    d.arc([5, 11, 26, 24], start=190, end=350, fill=MARS, width=2)
+    put(2, 2, im, outlined=False)
+
+    # (3,2) Carapaça / fóssil alienígena
+    im, d = new_32()
+    d.ellipse([7, 14, 24, 25], fill=ICE)
+    d.ellipse([9, 16, 22, 23], fill=STEEL_HI)
+    for rx in (11, 15, 19):
+        d.line([(rx, 15), (rx, 24)], fill=SHADOW, width=2)
+    put(3, 2, im)
+
+    # (4,2) Placa metálica enterrada
+    im, d = new_32()
+    d.polygon([(6, 17), (23, 13), (26, 23), (9, 26)], fill=STEEL)
+    d.polygon([(8, 18), (22, 15), (23, 18), (9, 21)], fill=STEEL_HI)
+    d.point([(10, 19), (21, 16), (11, 24), (24, 21)], fill=ICE)
+    put(4, 2, im)
+
+    # Row 3: Ruínas & Sinalização
+    # (0,3) Caixa colonial
+    im, d = new_32()
+    d.rectangle([7, 11, 24, 26], fill=STEEL)
+    d.rectangle([8, 12, 23, 15], fill=ICE)
+    d.rectangle([9, 17, 22, 24], fill=SHADOW)
+    d.rectangle([13, 18, 18, 22], fill=AMBER)
+    put(0, 3, im)
+
+    # (1,3) Baliza de rota
+    im, d = new_32()
+    d.rectangle([12, 23, 19, 27], fill=STEEL)
+    d.rectangle([14, 11, 17, 23], fill=ICE)
+    d.rectangle([13, 7, 18, 11], fill=TEAL)
+    d.rectangle([14, 8, 17, 10], fill=MINT_HI)
+    put(1, 3, im)
+
+    # (2,3) Cabo partido
+    im, d = new_32()
+    d.line([(4, 23), (12, 18), (18, 21), (26, 15)], fill=SHADOW, width=3)
+    d.line([(4, 22), (12, 17), (18, 20), (26, 14)], fill=TEAL, width=1)
+    d.point([(27, 13), (28, 15)], fill=GOLD)
+    put(2, 3, im)
+
+    # (3,3) Grade metálica no chão
+    im, d = new_32()
+    d.rectangle([6, 10, 25, 25], fill=SHADOW)
+    d.rectangle([7, 11, 24, 24], fill=STEEL)
+    for gx in (9, 13, 17, 21):
+        d.rectangle([gx, 13, gx + 1, 22], fill=OUTLINE)
+    put(3, 3, im)
+
+    # (4,3) Lanterna baixa acesa
+    im, d = new_32()
+    d.rectangle([11, 23, 20, 27], fill=STEEL)
+    d.rectangle([12, 14, 19, 23], fill=STEEL_HI)
+    d.rectangle([13, 15, 18, 21], fill=AMBER)
+    d.rectangle([14, 16, 17, 20], fill=GOLD)
+    d.rectangle([11, 12, 20, 14], fill=ICE)
+    put(4, 3, im)
+
+    sheet.save(out_dir / "decor_props_32x32.png")
+
+
 if __name__ == "__main__":
     make_weapons()
     make_items()
     make_vehicles_and_particles()
-    print("Generated cohesive 32x32 pixel art in assets/weapons/, assets/items/, and assets/optimized/.")
+    make_decor_props()
+    print("Generated cohesive 32x32 pixel art in assets/weapons/, assets/items/, assets/optimized/, and planet_tiles/decor_props_32x32.png.")

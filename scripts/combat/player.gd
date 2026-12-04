@@ -85,6 +85,9 @@ var overdrive_time := 0.0
 var trail_cd := 0.0
 var pickup_bonus := 0.0
 var berserk_time := 0.0
+var visual_squash := Vector2.ONE
+var step_dust_cd := 0.0
+var dash_ghosts: Array[Dictionary] = []
 
 func _ready() -> void:
 	health = max_health
@@ -122,6 +125,13 @@ func set_skin(key: String) -> void:
 func _process(_delta: float) -> void:
 	if is_instance_valid(game) and game.firing_allowed():
 		weapon_animation = maxf(0, weapon_animation - _delta)
+		visual_squash = visual_squash.lerp(Vector2.ONE, clampf(_delta * 14.0, 0.0, 1.0))
+		if visual_squash.distance_to(Vector2.ONE) < 0.01:
+			visual_squash = Vector2.ONE
+		for i in range(dash_ghosts.size() - 1, -1, -1):
+			dash_ghosts[i].life -= _delta
+			if dash_ghosts[i].life <= 0:
+				dash_ghosts.remove_at(i)
 	update_animation()
 
 func update_animation() -> void:
@@ -155,6 +165,9 @@ func update_animation() -> void:
 			animation = &"walk_back" if moving else &"idle_back"
 			visual.flip_h = false
 		visual.speed_scale = 1.8 if dash_time > 0 else 1.0
+		var base_scale: float = 1.5 if skin_id == "steampunk" else 2.0
+		visual.scale = Vector2(base_scale * visual_squash.x, base_scale * visual_squash.y)
+		visual.rotation = lerpf(visual.rotation, clampf(velocity.x / 280.0, -0.09, 0.09) if moving else 0.0, 0.25)
 		if visual.animation != animation:
 			visual.play(animation)
 		elif moving and not visual.is_playing():
@@ -220,14 +233,24 @@ func _physics_process(delta: float) -> void:
 		dash_cd = dash_recharge
 		immunity = maxf(immunity, dash_duration + .08)
 		precision_ready = true
+		visual_squash = Vector2(1.24, 0.78)
+		game.fx.sparks(position, Color("7ef2ff"), 6, 95, 2)
 	var motion: Vector2 = move * speed
 	if combat_active and weapon_id == "machinegun" and idle_fire < 0.18: motion *= 0.88
 	if combat_active: motion *= game.frost_slowdown(position) * game.encounters.movement_multiplier(position)
+	step_dust_cd = maxf(0, step_dust_cd - delta)
 	if dash_time > 0:
 		motion = dash_dir * dash_speed
 		if trail_cd <= 0:
-			game.fx.sparks(position - dash_dir * 12, Color("78d6ff"), 4, 65)
+			game.fx.sparks(position - dash_dir * 12, Color("7ef2ff"), 4, 65, 0)
+			if not use_placeholder_graphics and visual.sprite_frames != null:
+				var tex: Texture2D = visual.sprite_frames.get_frame_texture(visual.animation, visual.frame)
+				if tex != null and dash_ghosts.size() < 6:
+					dash_ghosts.append({"pos": position + Vector2(0, -8), "tex": tex, "flip": visual.flip_h, "scale": visual.scale, "life": 0.22})
 			trail_cd = 0.035
+	elif move.length_squared() > 0.1 and step_dust_cd <= 0 and not game.mobile_optimized():
+		game.fx.sparks(position + Vector2(0, 14), Color("9fd0f5"), 1, 30, 1)
+		step_dust_cd = 0.22
 	elif combat_active and game.planet().kind == game.Planets.NEPTUNE.kind:
 		motion += game.neptune_wind()
 	elif combat_active and game.planet().kind == game.Planets.JUPITER.kind:
@@ -413,6 +436,14 @@ func hurt(amount: int) -> void:
 func _draw() -> void:
 	if not is_instance_valid(game):
 		return
+	for ghost: Dictionary in dash_ghosts:
+		var gtex: Texture2D = ghost.tex
+		var gsize: Vector2 = gtex.get_size() * ghost.scale
+		var rect := Rect2((ghost.pos - position) - gsize * 0.5, gsize)
+		if ghost.flip:
+			rect.size.x = -rect.size.x
+			rect.position.x += gsize.x
+		draw_texture_rect(gtex, rect, false, Color(0.45, 0.92, 1.0, clampf(ghost.life / 0.22, 0.0, 1.0) * 0.45))
 	if swing_time > 0 and game.state == "playing":
 		draw_arc(Vector2.ZERO,78,aim.angle()-1.1,aim.angle()+1.1,12,Color("ebbd83"),5)
 	if use_placeholder_graphics and not echo_frames.is_empty():

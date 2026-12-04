@@ -32,22 +32,22 @@
 - [station_services.gd (scripts/station)](station_services.gd_scripts-station.md) `EXTRACTED`
 - open_expedition.gd (scripts/expedition) `EXTRACTED`
 - planets.gd (scripts/world) `EXTRACTED`
+- alien_throne.tscn (scenes/world) `EXTRACTED`
+- arena.tscn (scenes/world) `EXTRACTED`
+- mars_experimental.tscn (scenes/world) `EXTRACTED`
 - main_menu.tscn (scenes/ui) `EXTRACTED`
 - permanent_shop.tscn (scenes/ui) `EXTRACTED`
-- pixel_effects.gd (scripts/combat) `EXTRACTED`
-- alien_throne.tscn (scenes/world) `EXTRACTED`
-- user_settings.gd (scripts/core) `EXTRACTED`
-- fabrication_panel.gd (scripts/station) `EXTRACTED`
-- enemy.tscn (scenes/actors) `EXTRACTED`
-- shop_screen.tscn (scenes/ui) `EXTRACTED`
-- arena.tscn (scenes/world) `EXTRACTED`
-- economy.gd (scripts/core) `EXTRACTED`
-- player.tscn (scenes/actors) `EXTRACTED`
 - jupiter_docks.tscn (scenes/world) `EXTRACTED`
 - jupiter_eye.tscn (scenes/world) `EXTRACTED`
 - jupiter_heart.tscn (scenes/world) `EXTRACTED`
 - jupiter_relays.tscn (scenes/world) `EXTRACTED`
-- mars_experimental.tscn (scenes/world) `EXTRACTED`
+- mars_hangars.tscn (scenes/world) `EXTRACTED`
+- mars_quarry.tscn (scenes/world) `EXTRACTED`
+- mars_reactor.tscn (scenes/world) `EXTRACTED`
+- pixel_effects.gd (scripts/combat) `EXTRACTED`
+- neptune_frostfields.tscn (scenes/world) `EXTRACTED`
+- neptune_outpost.tscn (scenes/world) `EXTRACTED`
+- neptune_storm_core.tscn (scenes/world) `EXTRACTED`
 - *…and 32 more `preloads` connection(s) not listed (lowest-degree first to go)*
 
 ### tracks_target

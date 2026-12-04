@@ -1,8 +1,8 @@
 # Domínio: docs/ (Arquitetura, Performance & Lore)
 
-> God node · 33 connections · `AGENTS.md`
+> God node · 34 connections · `AGENTS.md`
 
-**Community:** [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md)
+**Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
 ## Connections by Relation
 
@@ -23,11 +23,11 @@
 - docs/PROGRESSAO_PERMANENTE.md `EXTRACTED`
 - docs/EXPANSAO_INFINITA.md `EXTRACTED`
 - docs/BESTIARIO.md `EXTRACTED`
+- docs/EDITAR_MAPAS_E_ASEPRITE.md `EXTRACTED`
 - docs/EXPORTACAO.md `EXTRACTED`
 - docs/SALVAMENTO_SEGURO.md `EXTRACTED`
 - docs/ANIMACAO_ASTRONAUTA.md `EXTRACTED`
-- docs/OTIMIZACAO_WINDOWS.md `EXTRACTED`
-- *…and 13 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
+- *…and 14 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

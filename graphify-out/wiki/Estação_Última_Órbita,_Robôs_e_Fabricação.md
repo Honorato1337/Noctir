@@ -1,12 +1,10 @@
 # Estação Última Órbita, Robôs e Fabricação
 
-> 49 nodes · cohesion 0.10
+> 44 nodes · cohesion 0.11
 
 ## Key Concepts
 
-- **docs/ANALISE_COMPLETA_INCUBACAO.md** (28 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **station_services.gd (scripts/station)** (22 connections) — `scripts/station/station_services.gd`
-- **loot_system.gd (scripts/combat)** (15 connections) — `scripts/combat/loot_system.gd`
 - **resource_catalog.gd (scripts/expedition)** (15 connections) — `scripts/expedition/resource_catalog.gd`
 - **station.gd (scripts/station)** (15 connections) — `scripts/station/station.gd`
 - **docs/ESTACAO.md** (13 connections) — `docs/ESTACAO.md`
@@ -18,6 +16,7 @@
 - **player.gd (scripts/combat)** (10 connections) — `scripts/combat/player.gd`
 - **arsenal_panel.gd (scripts/station)** (9 connections) — `scripts/station/arsenal_panel.gd`
 - **station_dialogue.gd (scripts/station)** (9 connections) — `scripts/station/station_dialogue.gd`
+- **ui_pixel_preview.gd (scripts/ui)** (9 connections) — `scripts/ui/ui_pixel_preview.gd`
 - **test:station_expansion** (9 connections) — `tests/station_expansion.gd`
 - **Arsenal: 6 Classes de Armas (Pistola, Chave, Escopeta, Rifle, SMG, Metralhadora)** (8 connections) — `scripts/combat/weapon_catalog.gd`
 - **Robô M-8 (Armeiro / Intendente do Arsenal)** (8 connections) — `scripts/station/station_dialogue.gd`
@@ -26,25 +25,22 @@
 - **fabrication_panel.gd (scripts/station)** (8 connections) — `scripts/station/fabrication_panel.gd`
 - **station_robot_portrait.gd (scripts/station)** (8 connections) — `scripts/station/station_robot_portrait.gd`
 - **Robô ANDR-É (Oficina / Bancada — pendente reativar voz na Estação v3)** (7 connections) — `docs/LORE.md`
-- **Extra: Plutão — Fronteira Gelada (Sobrevivência Infinita)** (7 connections) — `scripts/combat/survival.gd`
 - **test:shotgun** (7 connections) — `tests/shotgun.gd`
 - **training_session.gd (scripts/combat)** (5 connections) — `scripts/combat/training_session.gd`
-- *... and 24 more nodes in this community*
+- **station_npc.gd (scripts/station)** (5 connections) — `scripts/station/station_npc.gd`
+- **station_v2_decor.gd (scripts/station)** (5 connections) — `scripts/station/station_v2_decor.gd`
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (27 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (16 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (16 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (12 shared connections)
-- [Cenas de Interface](Cenas_de_Interface.md) (12 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (10 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (10 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (9 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (7 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (3 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (2 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (45 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (19 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (15 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (10 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (7 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (6 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (4 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (2 shared connections)
 
 ## Source Files
 
@@ -53,10 +49,8 @@
 - `docs/ESTACAO.md`
 - `docs/ESTACAO_VISUAL.md`
 - `docs/LORE.md`
-- `scripts/combat/deployables.gd`
-- `scripts/combat/loot_system.gd`
+- `scenes/world/station.tscn`
 - `scripts/combat/player.gd`
-- `scripts/combat/survival.gd`
 - `scripts/combat/training_session.gd`
 - `scripts/combat/weapon_catalog.gd`
 - `scripts/combat/weapon_muzzle.gd`
@@ -68,11 +62,13 @@
 - `scripts/station/station_counters.gd`
 - `scripts/station/station_dialogue.gd`
 - `scripts/station/station_npc.gd`
+- `scripts/station/station_robot_art.gd`
+- `scripts/station/station_robot_portrait.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 221 (89%)
-- INFERRED: 26 (11%)
+- EXTRACTED: 192 (91%)
+- INFERRED: 20 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

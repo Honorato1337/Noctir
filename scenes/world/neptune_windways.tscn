@@ -1,17 +1,18 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
+
 [ext_resource type="Script" path="res://scripts/world/arena_layout.gd" id="1"]
-
 [ext_resource type="Script" path="res://scripts/world/arena_decor.gd" id="2_decor"]
+[ext_resource type="TileSet" path="res://assets/environment/planet_tiles/dual_grid_logic_tileset.tres" id="3_014ng"]
 [ext_resource type="Script" path="res://scripts/world/pixel_cover.gd" id="3_cover"]
+[ext_resource type="TileSet" path="res://assets/environment/planet_tiles/neptune_tileset.tres" id="4_h730p"]
+[ext_resource type="Script" path="res://scripts/world/dual_grid_layer.gd" id="5_8fbyb"]
 
-
-
-[node name="Arena" type="Node2D"]
+[node name="Arena" type="Node2D" unique_id=1451617548]
 script = ExtResource("1")
 layout_name = "NETUNO / CORREDORES DE VENTO"
 sector_index = 2
 
-[node name="Floor" type="ColorRect" parent="."]
+[node name="Floor" type="ColorRect" parent="." unique_id=353954066]
 offset_left = 64.0
 offset_top = 104.0
 offset_right = 1600.0
@@ -19,18 +20,35 @@ offset_bottom = 1000.0
 mouse_filter = 2
 color = Color(0.07, 0.16, 0.24, 1)
 
-[node name="FloorDetails" type="Node2D" parent="."]
+[node name="FloorDetails" type="Node2D" parent="." unique_id=1245701926]
 script = ExtResource("2_decor")
 
-[node name="Border" type="Line2D" parent="."]
-points = PackedVector2Array(64,104,1600,104,1600,1000,64,1000,64,104)
+[node name="MapaLogico" type="TileMapLayer" parent="." unique_id=1932079058]
+modulate = Color(1, 1, 1, 0.35)
+texture_filter = 1
+tile_set = ExtResource("3_014ng")
+
+[node name="TilesDualGrid" type="TileMapLayer" parent="." unique_id=755284583]
+texture_filter = 1
+position = Vector2(-16, -16)
+tile_set = ExtResource("4_h730p")
+script = ExtResource("5_8fbyb")
+
+[node name="TilesDecoracao" type="TileMapLayer" parent="." unique_id=1923800665]
+texture_filter = 1
+tile_set = ExtResource("4_h730p")
+
+[node name="PropsManuais" type="Node2D" parent="." unique_id=501103204]
+texture_filter = 1
+
+[node name="Border" type="Line2D" parent="." unique_id=1827418915]
+points = PackedVector2Array(64, 104, 1600, 104, 1600, 1000, 64, 1000, 64, 104)
 width = 4.0
 default_color = Color(0.6, 0.8, 0.8, 1)
 
-[node name="Obstacles" type="Node2D" parent="."]
+[node name="Obstacles" type="Node2D" parent="." unique_id=122941273]
 
-
-[node name="PillarA" type="ColorRect" parent="Obstacles"]
+[node name="PillarA" type="ColorRect" parent="Obstacles" unique_id=1998400871]
 offset_left = 544.0
 offset_top = 244.0
 offset_right = 640.0
@@ -39,7 +57,7 @@ mouse_filter = 2
 color = Color(0.18, 0.38, 0.5, 1)
 script = ExtResource("3_cover")
 
-[node name="PillarB" type="ColorRect" parent="Obstacles"]
+[node name="PillarB" type="ColorRect" parent="Obstacles" unique_id=532530579]
 offset_left = 544.0
 offset_top = 656.0
 offset_right = 640.0
@@ -48,7 +66,7 @@ mouse_filter = 2
 color = Color(0.18, 0.38, 0.5, 1)
 script = ExtResource("3_cover")
 
-[node name="Cover3" type="ColorRect" parent="Obstacles"]
+[node name="Cover3" type="ColorRect" parent="Obstacles" unique_id=1316777986]
 offset_left = 1024.0
 offset_top = 400.0
 offset_right = 1120.0
@@ -57,40 +75,38 @@ mouse_filter = 2
 color = Color(0.18, 0.38, 0.5, 1)
 script = ExtResource("3_cover")
 
-[node name="PlayerSpawn" type="Marker2D" parent="."]
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1452652899]
 position = Vector2(184, 552)
 gizmo_extents = 24.0
 
-[node name="Portal" type="Marker2D" parent="."]
+[node name="Portal" type="Marker2D" parent="." unique_id=2076733997]
 position = Vector2(1528, 552)
 gizmo_extents = 24.0
 
-[node name="BossSpawn" type="Marker2D" parent="."]
+[node name="BossSpawn" type="Marker2D" parent="." unique_id=1163047223]
 position = Vector2(1384, 552)
 gizmo_extents = 24.0
 
-[node name="SpawnGates" type="Node2D" parent="."]
+[node name="SpawnGates" type="Node2D" parent="." unique_id=1823688467]
 
-
-[node name="NorthWest" type="Marker2D" parent="SpawnGates"]
+[node name="NorthWest" type="Marker2D" parent="SpawnGates" unique_id=417166411]
 position = Vector2(136, 180)
 
-[node name="NorthEast" type="Marker2D" parent="SpawnGates"]
+[node name="NorthEast" type="Marker2D" parent="SpawnGates" unique_id=1560633497]
 position = Vector2(1528, 180)
 
-[node name="SouthWest" type="Marker2D" parent="SpawnGates"]
+[node name="SouthWest" type="Marker2D" parent="SpawnGates" unique_id=1340784324]
 position = Vector2(136, 924)
 
-[node name="SouthEast" type="Marker2D" parent="SpawnGates"]
+[node name="SouthEast" type="Marker2D" parent="SpawnGates" unique_id=1361775923]
 position = Vector2(1528, 924)
 
-[node name="Hazards" type="Node2D" parent="."]
+[node name="Hazards" type="Node2D" parent="." unique_id=1663546333]
 
-
-[node name="Hazard1" type="Marker2D" parent="Hazards"]
+[node name="Hazard1" type="Marker2D" parent="Hazards" unique_id=1761487575]
 position = Vector2(832, 272)
 gizmo_extents = 54.0
 
-[node name="Hazard2" type="Marker2D" parent="Hazards"]
+[node name="Hazard2" type="Marker2D" parent="Hazards" unique_id=1198996878]
 position = Vector2(832, 832)
 gizmo_extents = 54.0
