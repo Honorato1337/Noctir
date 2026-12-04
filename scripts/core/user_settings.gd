@@ -87,7 +87,7 @@ func load_settings() -> Error:
 func apply_audio() -> void:
 	for channel: String in ["Music", "SFX", "UI"]:
 		if AudioServer.get_bus_index(channel) < 0:
-			AudioServer.add_bus()
+			AudioServer.add_bus(AudioServer.bus_count)
 			var index := AudioServer.bus_count - 1
 			AudioServer.set_bus_name(index, channel)
 			AudioServer.set_bus_send(index, "Master")

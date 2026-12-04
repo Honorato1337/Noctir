@@ -19,6 +19,10 @@ config/windows_native_icon="res://assets/branding/one-more-orbit.ico"
 config/use_custom_user_dir.windows=true
 config/custom_user_dir_name.windows="Godot/app_userdata/NOCTIR- One More Orbit"
 
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+
 [display]
 
 window/size/viewport_height=720
