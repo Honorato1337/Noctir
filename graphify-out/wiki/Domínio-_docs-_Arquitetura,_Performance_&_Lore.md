@@ -2,7 +2,7 @@
 
 > God node · 34 connections · `AGENTS.md`
 
-**Community:** [Governança, Lore e Auditoria de Entrega (17/12) (docs/ARENAS.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-ARENAS.md.md)
+**Community:** [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md)
 
 ## Connections by Relation
 

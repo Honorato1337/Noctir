@@ -3,7 +3,6 @@ extends RefCounted
 # Official Traveler's Diary slots (9 collectible pages dropped by enemies).
 # To fill a page with official text without touching code, drop a UTF-8 file at
 # res://assets/diary/p01.txt .. res://assets/diary/p09.txt (loaded automatically).
-const I18n = preload("res://scripts/core/i18n.gd")
 const DEFAULT_EMPTY_BODY := "Página coletada em campo. Conteúdo oficial dos Diários do Viajante aguardando edição."
 
 const PAGES: Array[Dictionary] = [
@@ -43,20 +42,20 @@ static func get_page(id: String) -> Dictionary:
 static func page_title(id: String) -> String:
 	var entry := get_page(id)
 	if entry.is_empty():
-		return I18n.t("DIÁRIOS DO VIAJANTE")
-	return I18n.tf("DIÁRIO DO VIAJANTE — PÁGINA %02d", [int(entry.get("number", 1))])
+		return "DIÁRIOS DO VIAJANTE"
+	return "DIÁRIO DO VIAJANTE — PÁGINA %02d" % int(entry.get("number", 1))
 
 
 static func page_body(id: String) -> String:
 	var entry := get_page(id)
 	if entry.is_empty():
-		return I18n.t(DEFAULT_EMPTY_BODY)
+		return DEFAULT_EMPTY_BODY
 	var path := str(entry.get("text_path", ""))
 	if not path.is_empty() and FileAccess.file_exists(path):
 		var raw := FileAccess.get_file_as_string(path).strip_edges()
 		if not raw.is_empty():
 			return raw
-	return I18n.t(DEFAULT_EMPTY_BODY)
+	return DEFAULT_EMPTY_BODY
 
 
 static func documents_map() -> Dictionary:

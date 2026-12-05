@@ -15,22 +15,22 @@ func check(ok: bool, detail: String) -> void:
 func run() -> void:
 	create_timer(60).timeout.connect(func(): push_error("TIMEOUT"); quit(1))
 
-	# 1. Boot symbol + Photosensitivity warning flow
+	# 1. Boot symbol + Photosensitivity warning flow (2 fases, apenas Português)
 	var sym_tex := load("res://assets/branding/boot_symbol.png") as Texture2D
 	check(sym_tex != null and sym_tex.get_size().x >= 256, "boot_symbol.png loads cleanly")
+	var sym_img := sym_tex.get_image()
+	check(sym_img != null and sym_img.get_pixel(0, 0).a < 0.05, "boot_symbol.png has transparent corner background")
 	var intro := BootIntroScript.new()
 	root.add_child(intro)
 	check(intro.phase == 0 and intro.symbol_wrap.visible and not intro.warning_wrap.visible, "boot intro starts with symbol splash")
+	intro.phase_clock = 0.4
 	var key := InputEventKey.new()
 	key.keycode = KEY_SPACE
 	key.pressed = true
 	intro._input(key)
-	check(intro.phase == 1 and intro.lang_wrap.visible, "input advances boot intro to language selector")
-	intro.select_language("en")
-	check(intro.phase == 2 and intro.warning_wrap.visible, "selecting language advances boot intro to photosensitivity warning")
+	check(intro.phase == 1 and intro.warning_wrap.visible and "FOTOSSENSIBILIDADE" in intro.warning_title.text, "input advances boot intro directly to Portuguese photosensitivity warning")
 	intro._input(key)
 	check(intro.closing, "skip input on photosensitivity warning starts fade out cleanly")
-	preload("res://scripts/core/i18n.gd").set_language("pt")
 	intro.queue_free()
 	await process_frame
 

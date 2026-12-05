@@ -218,7 +218,6 @@ func _ready() -> void:
 	if not smoke_mode:
 		progression.load_profile()
 		preferences.load_settings()
-	preferences.apply_language()
 	preferences.apply_audio()
 	$MenuMusic.bus = &"Music"
 	$PlanetMusic.bus = &"Music"

@@ -1,13 +1,15 @@
 # Core, Orquestração e Persistência
 
-> 20 nodes · cohesion 0.13
+> 22 nodes · cohesion 0.12
 
 ## Key Concepts
 
-- **Domínio: scripts/core (Orquestração & Saves)** (16 connections) — `scripts/core/game.gd`
-- **user_settings.gd (scripts/core)** (12 connections) — `scripts/core/user_settings.gd`
+- **Domínio: scripts/core (Orquestração & Saves)** (15 connections) — `scripts/core/game.gd`
+- **user_settings.gd (scripts/core)** (10 connections) — `scripts/core/user_settings.gd`
 - **docs/SALVAMENTO_SEGURO.md** (7 connections) — `docs/SALVAMENTO_SEGURO.md`
+- **test:platform_controls** (7 connections) — `tests/platform_controls.gd`
 - **Persistência Atômica & Rollback (.tmp, .bak, SHA-256)** (6 connections) — `docs/SALVAMENTO_SEGURO.md`
+- **test:progression** (6 connections) — `tests/progression.gd`
 - **game_cursor.gd (scripts/core)** (5 connections) — `scripts/core/game_cursor.gd`
 - **menu_visuals.gd (scripts/ui)** (5 connections) — `scripts/ui/menu_visuals.gd`
 - **test:save_safety** (5 connections) — `tests/save_safety.gd`
@@ -27,15 +29,14 @@
 
 ## Relationships
 
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (18 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (10 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (8 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (6 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (3 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (3 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (15 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (14 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (9 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (6 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (5 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (4 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (3 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (2 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/ARENAS.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-ARENAS.md.md) (1 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,14 +56,15 @@
 - `scripts/ui/menu_visuals.gd`
 - `tests/interface_settings.gd`
 - `tests/performance_recorder.gd`
+- `tests/platform_controls.gd`
+- `tests/progression.gd`
 - `tests/save_safety.gd`
 - `tests/verify_p2_comfort.gd`
-- `tools/record_showcase.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 70 (91%)
-- INFERRED: 7 (9%)
+- EXTRACTED: 77 (91%)
+- INFERRED: 8 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

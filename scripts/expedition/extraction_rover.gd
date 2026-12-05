@@ -1,5 +1,4 @@
 extends Node2D
-const I18n = preload("res://scripts/core/i18n.gd")
 const Vehicles = preload("res://scripts/world/expedition_vehicles.gd")
 const Vfx = preload("res://scripts/combat/pixel_effects.gd")
 var game: Node2D
@@ -30,7 +29,7 @@ func _draw() -> void:
 
 	# Grande indicador visual flutuante acima do veículo mostrando [E] para terminar a fase
 	var key_hint: String = game.controls.hint("interact") if is_instance_valid(game.controls) else "E"
-	var prompt := I18n.tf("APERTE [%s] PARA TERMINAR A FASE", [key_hint]) if near else I18n.tf("%s · APERTE [%s] PARA ENCERRAR", [game.extraction_name(), key_hint])
+	var prompt := "APERTE [%s] PARA TERMINAR A FASE" % key_hint if near else "%s · APERTE [%s] PARA ENCERRAR" % [game.extraction_name(), key_hint]
 	var bob := sin(clock * 6.0) * 5.0
 	var title_font: Font = preload("res://fonts/interface_title.tres")
 	var width: float = title_font.get_string_size(prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
