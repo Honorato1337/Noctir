@@ -1,6 +1,6 @@
 # Cutscenes HQ e Arco Narrativo
 
-> 19 nodes · cohesion 0.38
+> 18 nodes · cohesion 0.41
 
 ## Key Concepts
 
@@ -17,7 +17,6 @@
 - **HQ CS05: O ECO DO PASSADO (ATO 2 — JÚPITER)** (7 connections) — `scripts/narrative/cutscene_catalog.gd`
 - **HQ CS06: OS PRIMITIVOS DO GELO (ATO 2 — PARTE 1 → PARTE 2)** (7 connections) — `scripts/narrative/cutscene_catalog.gd`
 - **HQ CS09: RUMO AO CONFRONTO FINAL (ATO 3 — NEXO)** (7 connections) — `scripts/narrative/cutscene_catalog.gd`
-- **Planeta 4: Nexo — Trono da Convergência (Arena 13 Final)** (7 connections) — `scripts/world/planets.gd`
 - **Habilidades: Eco Temporal (5s) & Berserk (Projeto Híbrido / CS07)** (6 connections) — `docs/LORE.md`
 - **HQ CS01: A MISSÃO E O CHAMADO (PRÓLOGO)** (6 connections) — `scripts/narrative/cutscene_catalog.gd`
 - **HQ CS02: A EMBOSCADA E O DESPERTAR (PRÓLOGO)** (6 connections) — `scripts/narrative/cutscene_catalog.gd`
@@ -26,17 +25,17 @@
 
 ## Relationships
 
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (12 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (7 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (5 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (5 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (13 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/ARENAS.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-ARENAS.md.md) (6 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (5 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (5 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (3 shared connections)
-- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (3 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/GUIA_DA_JAM.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-GUIA_DA_JAM.md.md) (2 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (5 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (5 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (3 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (3 shared connections)
+- [Cenas de Atores](Cenas_de_Atores.md) (2 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (2 shared connections)
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (2 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (1 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (1 shared connections)
 
 ## Source Files
 
@@ -50,7 +49,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 98 (85%)
+- EXTRACTED: 93 (85%)
 - INFERRED: 17 (15%)
 - AMBIGUOUS: 0 (0%)
 

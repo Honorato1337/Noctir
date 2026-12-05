@@ -220,7 +220,7 @@ func _shatter_prop(index: int, hostile: bool) -> void:
 		game.play_sfx("shield" if p.kind == "crystal" else "enemy_down", p.pos)
 		if not hostile:
 			game.fx.kick(1.4)
-		if game.state == "playing" and not game.practice_mode and is_instance_valid(game.loot) and game.rng.randf() < 0.20:
+		if game.state == "playing" and not game.practice_mode and not game.smoke_mode and is_instance_valid(game.loot) and game.rng.randf() < 0.20:
 			game.loot.drops.append({"pos": p.pos, "type": "coin", "value": 1, "age": 0.0, "boss": false})
 			game.loot.queue_redraw()
 	queue_redraw()

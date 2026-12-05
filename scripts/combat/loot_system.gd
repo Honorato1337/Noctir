@@ -207,16 +207,17 @@ func _physics_process(delta: float) -> void:
 				continue
 		var distance: float = drop.pos.distance_to(game.player.position)
 		var is_currency: bool = drop.type in ["coin", "material"]
-		var radius: float = (Economy.MAGNET_RADIUS if is_currency else 24.0) + game.player.pickup_bonus
+		var is_collectible_doc: bool = drop.type in ["diagram", "document"]
+		var radius: float = (Economy.MAGNET_RADIUS if is_currency else (135.0 if is_collectible_doc else 96.0)) + game.player.pickup_bonus
 		if is_currency and (game.experimental_mode or game.run_mode == "endless"):
-			radius += 65.0
+			radius += 80.0
 		if is_currency and game.state == "cleared":
-			radius = maxf(radius, 280.0)
-		var pull_speed: float = 540.0 if game.state == "cleared" and is_currency else 360.0
-		var available: bool = drop.type in ["coin","material","diagram","document"] or (game.deployables.inventory.is_empty() if game.deployables.DATA.has(drop.type) else slots.has(""))
+			radius = maxf(radius, 420.0)
+		var pull_speed: float = 680.0 if game.state == "cleared" and is_currency else 460.0
+		var available: bool = is_currency or is_collectible_doc or (game.deployables.inventory.is_empty() if game.deployables.DATA.has(drop.type) else slots.has(""))
 		if available and distance < radius:
 			drop.pos = drop.pos.move_toward(game.player.position, delta * pull_speed)
-		if distance < 24:
+		if distance < 36:
 			collect(index)
 	queue_redraw()
 
@@ -260,7 +261,7 @@ func _draw() -> void:
 
 func nearby_drop(device: bool = false) -> int:
 	if game.state not in ["cleared", "exit"]: return -1
-	var nearest := 52.0
+	var nearest := 84.0
 	var found := -1
 	for index in drops.size():
 		var drop: Dictionary = drops[index]

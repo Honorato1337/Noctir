@@ -1,5 +1,9 @@
 [gd_resource type="FontVariation" load_steps=2 format=3]
+
 [ext_resource type="FontFile" path="res://fonts/pixelify_sans/PixelifySans.ttf" id="pixel"]
+
 [resource]
 base_font = ExtResource("pixel")
-variation_opentype = {"wght":600.0}
+variation_opentype = {"wght":700.0}
+spacing_glyph = 2
+spacing_space = 2

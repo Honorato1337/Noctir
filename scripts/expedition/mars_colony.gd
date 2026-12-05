@@ -7,13 +7,13 @@ const Art = preload("res://scripts/world/pixel_art_import.gd")
 const ExpeditionScript = preload("res://scripts/expedition/open_expedition.gd")
 const DungeonsScript = preload("res://scripts/expedition/optional_dungeons.gd")
 const DEBRIS_TEX := preload("res://assets/environment/expedition/debris_props_48x48.png")
-const DARK = Art.OUTLINE
-const METAL = Color("6b74b2")
-const LIGHT = Color("909edd")
-const EDGE = Color("c1d9f2")
-const TEAL = Color("53a1ad")
-const RUST = Color("b23c40")
-const SAND = Color("ffaa6e")
+const DARK = Color("140f1c")
+const METAL = Color("4a3d4e")
+const LIGHT = Color("766275")
+const EDGE = Color("e6c8a2")
+const TEAL = Color("44cee3")
+const RUST = Color("a84434")
+const SAND = Color("e8a65c")
 const SITES = [
 	{"id":"pouso","name":"01 / CARGUEIRA ABANDONADA","pos":Vector2(1300,5920),"center":Vector2(1600,5880)},
 	{"id":"lavra","name":"02 / FRENTE DE LAVRA","pos":Vector2(1940,5150),"center":Vector2(1740,5150)},
@@ -125,11 +125,16 @@ func weathered(rect: Rect2) -> void:
 	draw_line(rect.position+Vector2(12,20),rect.position+Vector2(32,28),DARK,4)
 
 func plate(rect: Rect2, color: Color = METAL) -> void:
-	draw_rect(rect,DARK)
-	draw_rect(Rect2(rect.position+Vector2(4,4),rect.size-Vector2(8,8)),color)
-	draw_rect(Rect2(rect.position+Vector2(4,4),Vector2(rect.size.x-8,4)),LIGHT)
-	for offset in [Vector2(8,8),Vector2(rect.size.x-12,8),Vector2(8,rect.size.y-12),rect.size-Vector2(12,12)]:
-		draw_rect(Rect2(rect.position+offset,Vector2(4,4)),EDGE)
+	draw_rect(Rect2(rect.position + Vector2(0, 6), rect.size), Color(0.05, 0.03, 0.08, 0.55))
+	draw_rect(rect, DARK)
+	draw_rect(Rect2(rect.position + Vector2(4, 4), rect.size - Vector2(8, 8)), color)
+	draw_rect(Rect2(rect.position + Vector2(4, 4), Vector2(rect.size.x - 8, 4)), LIGHT)
+	draw_rect(Rect2(rect.position + Vector2(4, rect.size.y - 8), Vector2(rect.size.x - 8, 4)), color.darkened(0.32))
+	if rect.size.x >= 72 and rect.size.y >= 48:
+		draw_rect(Rect2(rect.position + Vector2(10, 10), rect.size - Vector2(20, 20)), Color(0, 0, 0, 0.0), false, 2.0)
+		draw_rect(Rect2(rect.position + Vector2(12, 12), Vector2(8, 4)), SAND)
+	for offset in [Vector2(8, 8), Vector2(rect.size.x - 12, 8), Vector2(8, rect.size.y - 12), rect.size - Vector2(12, 12)]:
+		draw_rect(Rect2(rect.position + offset, Vector2(4, 4)), EDGE)
 
 func lettering(at: Vector2, value: String, size: int = 16) -> void:
 	if show_labels and font != null: draw_string(font,at,value,HORIZONTAL_ALIGNMENT_LEFT,-1,size,EDGE)

@@ -4,7 +4,7 @@ extends RefCounted
 const COIN_CHANCE := 0.55
 const QUICK_WINDOW := 2.5
 const COIN_LIFETIME := 14.0
-const MAGNET_RADIUS := 80.0
+const MAGNET_RADIUS := 150.0
 const MODULE_PRICES := {"spread": 40, "rate": 38, "health": 36, "speed": 32, "damage": 44, "time": 30}
 
 static func coin_value(rng: RandomNumberGenerator) -> int:

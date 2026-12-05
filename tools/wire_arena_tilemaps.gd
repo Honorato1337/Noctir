@@ -296,44 +296,162 @@ func _populate_organic_arena(root: Node2D, path: String, planet: String, logic: 
 			break
 
 
-func _populate_mars_experimental(terreno: TileMapLayer, decor: TileMapLayer) -> void:
+func _populate_mars_experimental(root: Node2D, logic: TileMapLayer, dual: TileMapLayer, terreno: TileMapLayer, decor: TileMapLayer) -> void:
+	logic.clear()
+	dual.clear()
 	terreno.clear()
+	decor.clear()
+
+	# 1. Preenche toda a área navegável (3200x6400 -> 100x200 células de 32px) no Dual-Grid de Marte Clássico
+	for cy in range(0, 200):
+		for cx in range(0, 100):
+			var wp := Vector2(cx * 32.0 + 16.0, cy * 32.0 + 16.0)
+			if root.call("contains", wp):
+				logic.set_cell(Vector2i(cx, cy), 0, Vector2i(0, 0))
+	dual.call("rebuild_from_logic")
+
+	# 2. Placas coloniais/ruínas (TilesTerreno) na praça inicial, arena norte, estrada, bifurcações e sítios
 	var ruin_set := {}
-	_add_plaza_cells(ruin_set, {}, Vector2(1600, 5880), 4, 3)
-	_add_plaza_cells(ruin_set, {}, Vector2(1200, 4600), 3, 2)
-	_add_plaza_cells(ruin_set, {}, Vector2(2000, 3200), 3, 2)
-	_add_plaza_cells(ruin_set, {}, Vector2(1200, 1850), 3, 2)
-	_add_corridor_cells(ruin_set, {}, Vector2(1600, 5880), Vector2(1600, 5400), 1)
+	var _add_clipped_plaza := func(center: Vector2, rx: int, ry: int) -> void:
+		var cc := Vector2i((center / 32.0).floor())
+		for dy in range(-ry, ry + 1):
+			for dx in range(-rx, rx + 1):
+				var nx := float(dx) / maxf(1.0, float(rx))
+				var ny := float(dy) / maxf(1.0, float(ry))
+				if nx * nx + ny * ny <= 1.08:
+					var cell := cc + Vector2i(dx, dy)
+					var wp := Vector2(cell) * 32.0 + Vector2(16, 16)
+					if not root.call("terrain_blocked", wp, 36.0):
+						ruin_set[cell] = true
+	var _add_clipped_strip := func(from_pos: Vector2, to_pos: Vector2, half_w: int, weathered: bool) -> void:
+		var steps := maxi(4, int(from_pos.distance_to(to_pos) / 28.0))
+		for s in range(steps + 1):
+			if weathered and posmod(s, 9) in [5, 6]:
+				continue
+			var pt := from_pos.lerp(to_pos, float(s) / float(steps))
+			var cc := Vector2i((pt / 32.0).floor())
+			for dy in range(-half_w, half_w + 1):
+				for dx in range(-half_w, half_w + 1):
+					var cell := cc + Vector2i(dx, dy)
+					var wp := Vector2(cell) * 32.0 + Vector2(16, 16)
+					if not root.call("terrain_blocked", wp, 36.0):
+						ruin_set[cell] = true
+
+	_add_clipped_plaza.call(Vector2(1600, 5880), 8, 5)
+	_add_clipped_plaza.call(Vector2(1600, 520), 9, 6)
+	_add_clipped_strip.call(Vector2(1600, 5800), Vector2(1600, 620), 2, true)
+	_add_clipped_strip.call(Vector2(1340, 4600), Vector2(620, 4600), 1, true)
+	_add_clipped_strip.call(Vector2(1860, 3200), Vector2(2580, 3200), 1, true)
+	_add_clipped_strip.call(Vector2(1340, 1850), Vector2(620, 1850), 1, true)
+
+	var colony_script := preload("res://scripts/expedition/mars_colony.gd")
+	var exp_script := preload("res://scripts/expedition/open_expedition.gd")
+	var dung_script := preload("res://scripts/expedition/optional_dungeons.gd")
+	for st: Dictionary in colony_script.SITES:
+		_add_clipped_plaza.call(st.center, 4, 3)
+
 	var ruin_cells: Array[Vector2i] = []
 	for k: Vector2i in ruin_set.keys():
 		ruin_cells.append(k)
 	if not ruin_cells.is_empty():
 		terreno.set_cells_terrain_connect(ruin_cells, 0, 0, false)
 
-	decor.clear()
-	var samples := [
-		[Vector2i(43, 179), Vector2i(4, 1)],
-		[Vector2i(56, 179), Vector2i(4, 1)],
-		[Vector2i(42, 182), Vector2i(0, 1)],
-		[Vector2i(57, 183), Vector2i(2, 1)],
-		[Vector2i(44, 186), Vector2i(0, 0)],
-		[Vector2i(55, 187), Vector2i(2, 0)],
-		[Vector2i(45, 176), Vector2i(3, 2)],
-		[Vector2i(54, 176), Vector2i(1, 1)],
-		[Vector2i(47, 181), Vector2i(0, 3)],
-		[Vector2i(52, 181), Vector2i(0, 3)],
-		[Vector2i(36, 141), Vector2i(1, 3)],
-		[Vector2i(35, 145), Vector2i(3, 0)],
-		[Vector2i(33, 142), Vector2i(4, 2)],
-		[Vector2i(63, 98), Vector2i(1, 3)],
-		[Vector2i(64, 102), Vector2i(0, 1)],
-		[Vector2i(65, 99), Vector2i(1, 0)],
-		[Vector2i(36, 55), Vector2i(4, 1)],
-		[Vector2i(35, 59), Vector2i(3, 2)],
-		[Vector2i(34, 57), Vector2i(3, 1)],
+	# 3. Props destrutíveis & luminosos estilo Marte Clássico nas bordas, bifurcações e sítios
+	var colony_tmp: Node2D = colony_script.new()
+	var colony_rects: Array[Rect2] = colony_tmp.solid_rects()
+	colony_tmp.free()
+
+	var guard_pts: Array[Vector2] = [
+		Vector2(1600, 5880), Vector2(1600, 520), exp_script.EXIT, exp_script.CACHE,
+		Vector2(1600, 4600), Vector2(720, 4600), Vector2(2480, 3200), Vector2(720, 1850),
 	]
-	for entry: Array in samples:
-		decor.set_cell(entry[0], 1, entry[1])
+	for p: Vector2 in exp_script.REQUIRED + exp_script.OPTIONAL + exp_script.FORKS:
+		guard_pts.append(p)
+	for st: Dictionary in colony_script.SITES:
+		guard_pts.append(st.center)
+	var gates_node := root.get_node_or_null("SpawnGates")
+	if is_instance_valid(gates_node):
+		for ch in gates_node.get_children():
+			if ch is Node2D:
+				guard_pts.append(ch.position)
+
+	var ore_pts: Array = root.get("ore_positions") if root.get("ore_positions") != null else []
+	var gate_guard: Rect2 = exp_script.GATE.grow(96.0)
+	var solid_mars_props := [
+		Vector2i(0, 2), Vector2i(0, 3), Vector2i(4, 3), Vector2i(3, 1),
+		Vector2i(4, 1), Vector2i(1, 3), Vector2i(3, 2), Vector2i(1, 1),
+	]
+	var flat_mars_props := [Vector2i(0, 1), Vector2i(2, 3), Vector2i(0, 0), Vector2i(2, 0)]
+	var placed_pts: Array[Vector2] = []
+	var placed := 0
+	var seed_val := 90421
+
+	for cy in range(6, 194, 2):
+		for cx in range(6, 94):
+			var cell := Vector2i(cx, cy)
+			var wp := Vector2(cx * 32.0 + 16.0, cy * 32.0 + 16.0)
+			if root.call("terrain_blocked", wp, 48.0):
+				continue
+			# Mantém corredor central livre para combate e boss_navigation (clearance 46px)
+			if wp.y > 960.0 and wp.y < 5620.0 and absf(wp.x - 1600.0) < 185.0:
+				continue
+			if gate_guard.has_point(wp):
+				continue
+			var blocked_pt := false
+			for m_pt: Vector2 in [Vector2(1600, 5880), Vector2(1600, 520)]:
+				if wp.distance_to(m_pt) < 196.0:
+					blocked_pt = true
+					break
+			if blocked_pt:
+				continue
+			for g_pt: Vector2 in guard_pts:
+				if wp.distance_to(g_pt) < 120.0:
+					blocked_pt = true
+					break
+			if blocked_pt:
+				continue
+			for d_pt: Vector2 in dung_script.ENTRIES:
+				if wp.distance_to(d_pt) < 144.0:
+					blocked_pt = true
+					break
+			if blocked_pt:
+				continue
+			for o_pt: Vector2 in ore_pts:
+				if wp.distance_to(o_pt) < 72.0:
+					blocked_pt = true
+					break
+			if blocked_pt:
+				continue
+			for c_rect: Rect2 in colony_rects:
+				if c_rect.grow(64.0).has_point(wp):
+					blocked_pt = true
+					break
+			if blocked_pt:
+				continue
+			for prev: Vector2 in placed_pts:
+				if prev.distance_to(wp) < 124.0:
+					blocked_pt = true
+					break
+			if blocked_pt:
+				continue
+
+			# Preferir ombros da estrada, bordas de cânion e adjacências de placas coloniais
+			var near_wall := bool(root.call("terrain_blocked", wp, 148.0))
+			var on_ruin := ruin_set.has(cell)
+			var h: int = absi(hash(Vector2i(cx * 73856093 + seed_val, cy * 19349663))) % 100
+			if not near_wall and not on_ruin and h > 7:
+				continue
+			if (near_wall or on_ruin) and h > 22:
+				continue
+
+			var use_flat := (placed % 5 == 4)
+			var pool: Array = flat_mars_props if use_flat else solid_mars_props
+			var atlas: Vector2i = pool[posmod(cx * 7 + cy * 13 + placed, pool.size())]
+			decor.set_cell(cell, 1, atlas)
+			placed_pts.append(wp)
+			placed += 1
+			if placed >= 150:
+				return
 
 
 func run() -> void:
@@ -382,7 +500,7 @@ func run() -> void:
 
 		if path == "res://scenes/world/mars_experimental.tscn":
 			root.set("organic_perimeter", false)
-			_populate_mars_experimental(terreno, decor)
+			_populate_mars_experimental(root, logic, dual, terreno, decor)
 		else:
 			_populate_organic_arena(root, path, planet, logic, dual, terreno, decor)
 

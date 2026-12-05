@@ -1,5 +1,6 @@
 extends Node2D
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const GATE := Rect2(960,1020,1280,48)
 const NEST_POSITION := Vector2(1600,5200)
 const EXIT := Vector2(1600,520)
@@ -136,11 +137,11 @@ func respawn_allowed(point: Vector2) -> bool:
 	return gate_open or point.y > GATE.end.y+24
 
 func objective() -> String:
-	if in_dungeon(): return "DUNGEON / VOLTE AO ELEVADOR PARA RETORNAR" if dungeons.cleared else "DUNGEON / EXPLORE E ELIMINE O GUARDIÃO"
+	if in_dungeon(): return I18n.t("DUNGEON / VOLTE AO ELEVADOR PARA RETORNAR") if dungeons.cleared else I18n.t("DUNGEON / EXPLORE E ELIMINE O GUARDIÃO")
 	if boss_started:
-		return "DERROTE O BOSS FINAL" if is_instance_valid(final_boss) and not final_boss.is_queued_for_deletion() else "[E] CONCLUIR / MARCADOR FINAL"
-	if gate_open: return "SIGA AO NORTE / CONFRONTO FINAL"
-	return "NV %d (%d/%d XP) · NINHOS %d/7 · MINÉRIOS %s · [%s] RÁDIO" % [level,xp,xp_next,required_destroyed,"∞" if game.progression.developer_mode else str(minerals),game.controls.hint("radio")]
+		return I18n.t("DERROTE O BOSS FINAL") if is_instance_valid(final_boss) and not final_boss.is_queued_for_deletion() else I18n.t("[E] CONCLUIR / MARCADOR FINAL")
+	if gate_open: return I18n.t("SIGA AO NORTE / CONFRONTO FINAL")
+	return I18n.tf("NV %d (%d/%d XP) · NINHOS %d/7 · MINÉRIOS %s · [%s] RÁDIO", [level,xp,xp_next,required_destroyed,"∞" if game.progression.developer_mode else str(minerals),game.controls.hint("radio")])
 
 func local_enemies(at: Vector2, radius: float) -> int:
 	var count := 0
@@ -229,7 +230,7 @@ func open_level_choices() -> void:
 	box.add_theme_constant_override("separation", 16)
 	center.add_child(box)
 	var title := Label.new()
-	title.text = "NÍVEL %d ALCANÇADO — ESCOLHA UMA EVOLUÇÃO [1-3]" % level
+	title.text = I18n.tf("NÍVEL %d ALCANÇADO — ESCOLHA UMA EVOLUÇÃO [1-3]", [level])
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", Color("8cff9b"))
@@ -284,7 +285,7 @@ func open_level_choices() -> void:
 		var btn := Button.new()
 		btn.name = "LevelChoice%d" % index
 		btn.custom_minimum_size = Vector2(0, 40)
-		btn.text = "ESCOLHER [%d]" % (index + 1)
+		btn.text = I18n.tf("ESCOLHER [%d]", [index + 1])
 		btn.pressed.connect(choose_level_upgrade.bind(item.key))
 		col.add_child(btn)
 		if index == 0:

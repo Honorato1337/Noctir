@@ -19,6 +19,8 @@ var canyon_tips_completed := 0
 var shake_intensity := 1.0
 var show_damage_numbers := true
 var aim_assist := true
+var language := "pt"
+var language_chosen := false
 const RESOLUTIONS := [Vector2i(960, 600), Vector2i(1152, 720), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
 var muted := false
 var played_seconds := 0.0
@@ -77,12 +79,20 @@ func load_settings() -> Error:
 	show_damage_numbers = saved_dmg_nums if saved_dmg_nums is bool else true
 	var saved_aim_assist: Variant = config.get_value("comfort", "aim_assist", true)
 	aim_assist = saved_aim_assist if saved_aim_assist is bool else true
+	var saved_lang: Variant = config.get_value("language", "code", "pt")
+	language = str(saved_lang) if str(saved_lang) in ["pt", "en", "es", "fr"] else "pt"
+	var saved_lang_chosen: Variant = config.get_value("language", "chosen", false)
+	language_chosen = saved_lang_chosen if saved_lang_chosen is bool else false
 	if config.has_section("keys"):
 		for action: String in config.get_section_keys("keys"):
 			var code: Variant = config.get_value("keys", action)
 			if code is int and code >= 0 and code < (1 << 25):
 				keybinds[action] = code
 	return OK
+
+func apply_language() -> void:
+	language = preload("res://scripts/core/i18n.gd").set_language(language)
+
 
 func apply_audio() -> void:
 	for channel: String in ["Music", "SFX", "UI"]:
@@ -122,6 +132,8 @@ func save_settings() -> Error:
 	config.set_value("comfort", "shake_intensity", clampf(shake_intensity, 0.0, 1.0))
 	config.set_value("comfort", "show_damage_numbers", show_damage_numbers)
 	config.set_value("comfort", "aim_assist", aim_assist)
+	config.set_value("language", "code", language if language in ["pt", "en", "es", "fr"] else "pt")
+	config.set_value("language", "chosen", language_chosen)
 	for action: String in keybinds:
 		config.set_value("keys", action, keybinds[action])
 	var error := config.save(save_path + ".tmp")

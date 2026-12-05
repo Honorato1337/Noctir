@@ -1,10 +1,9 @@
 # Cenas de Arenas (Campanha)
 
-> 32 nodes · cohesion 0.29
+> 30 nodes · cohesion 0.29
 
 ## Key Concepts
 
-- **game.gd (scripts/core)** (68 connections) — `scripts/core/game.gd`
 - **arena_layout.gd (scripts/world)** (25 connections) — `scripts/world/arena_layout.gd`
 - **dual_grid_layer.gd (scripts/world)** (20 connections) — `scripts/world/dual_grid_layer.gd`
 - **pixel_cover.gd (scripts/world)** (18 connections) — `scripts/world/pixel_cover.gd`
@@ -29,22 +28,21 @@
 - **neptune_outpost.tscn (scenes/world)** (8 connections) — `scenes/world/neptune_outpost.tscn`
 - **neptune_storm_core.tscn (scenes/world)** (8 connections) — `scenes/world/neptune_storm_core.tscn`
 - **neptune_windways.tscn (scenes/world)** (8 connections) — `scenes/world/neptune_windways.tscn`
-- *... and 7 more nodes in this community*
+- **pluto_survival.tscn (scenes/world)** (8 connections) — `scenes/world/pluto_survival.tscn`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (18 shared connections)
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (15 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (11 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (10 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (9 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (9 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (7 shared connections)
-- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (7 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (6 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (5 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (2 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/GUIA_DA_JAM.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-GUIA_DA_JAM.md.md) (1 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (12 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (11 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (8 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/ARENAS.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-ARENAS.md.md) (6 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (5 shared connections)
+- [Cenas de Atores](Cenas_de_Atores.md) (4 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (1 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (1 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (1 shared connections)
 
 ## Source Files
 
@@ -71,8 +69,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 240 (99%)
-- INFERRED: 3 (1%)
+- EXTRACTED: 187 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

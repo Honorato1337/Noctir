@@ -248,19 +248,22 @@ func _ready() -> void:
 
 
 func build_draw_chunks() -> void:
-	var wall_parent := Node2D.new()
-	wall_parent.name = "WallChunks"
-	add_child(wall_parent)
+	var dual := get_node_or_null("TilesDualGrid") as TileMapLayer
+	var has_dual := is_instance_valid(dual) and not dual.get_used_cells().is_empty()
 	var walls := {}
-	for index in range(0, edges.size(), 2):
-		var key := Vector2i((((edges[index] + edges[index + 1]) * 0.5) / 512).floor())
-		if not walls.has(key):
-			var chunk := DrawChunk.new()
-			chunk.position = Vector2(key) * 512
-			wall_parent.add_child(chunk)
-			walls[key] = chunk
-		walls[key].segments.append(edges[index] - walls[key].position)
-		walls[key].segments.append(edges[index + 1] - walls[key].position)
+	if not has_dual:
+		var wall_parent := Node2D.new()
+		wall_parent.name = "WallChunks"
+		add_child(wall_parent)
+		for index in range(0, edges.size(), 2):
+			var key := Vector2i((((edges[index] + edges[index + 1]) * 0.5) / 512).floor())
+			if not walls.has(key):
+				var chunk := DrawChunk.new()
+				chunk.position = Vector2(key) * 512
+				wall_parent.add_child(chunk)
+				walls[key] = chunk
+			walls[key].segments.append(edges[index] - walls[key].position)
+			walls[key].segments.append(edges[index + 1] - walls[key].position)
 	var debris_parent := Node2D.new()
 	debris_parent.name = "RubbleChunks"
 	add_child(debris_parent)
@@ -277,6 +280,7 @@ func build_draw_chunks() -> void:
 		chunk.finalize()
 	var relic_parent := Node2D.new()
 	relic_parent.name = "MesaRemains"
+	relic_parent.modulate = Color(0.64, 0.52, 0.62, 0.88)
 	add_child(relic_parent)
 	for relic in mesa_relics:
 		var prop = preload("res://scripts/expedition/canyon_remnant.gd").new()
@@ -327,7 +331,27 @@ func nearest_open(point: Vector2, grid: AStarGrid2D) -> Vector2i:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(-1200, -1200, 5600, 8800), Color("1b101d"))
+	var dual := get_node_or_null("TilesDualGrid") as TileMapLayer
+	var has_dual := is_instance_valid(dual) and not dual.get_used_cells().is_empty()
+	var abyss := Color("130d18")
+	draw_rect(Rect2(-1200, -1200, 5600, 8800), abyss)
+	# Faixas geologicas e pedregulhos no abismo no mesmo estilo de Marte Classico (arena_decor.gd)
+	for band_y in range(-600, 7000, 260):
+		draw_rect(Rect2(-800, band_y, 4800, 14), Color(0.28, 0.10, 0.08, 0.22))
+	var pebble := abyss.lightened(0.08)
+	for gy in range(-4, 104):
+		for gx in range(-4, 54):
+			if ((gx * 73856093) ^ (gy * 19349663) ^ 42191) & 15 == 0:
+				var px := float(gx) * 64.0 + float((gx * 13 + gy * 7) % 24)
+				var py := float(gy) * 64.0 + float((gx * 5 + gy * 19) % 24)
+				draw_rect(Rect2(px, py, 16, 8), pebble)
+	if has_dual:
+		# Sombra de penhasco 2.5D sutil atras do piso Dual-Grid
+		draw_set_transform(Vector2(0, 14))
+		for polygon in areas:
+			draw_colored_polygon(polygon, Color("09050f"))
+		draw_set_transform(Vector2.ZERO)
+		return
 	for layer: Dictionary in strata_shelves:
 		for shelf: PackedVector2Array in layer.polygons:
 			draw_colored_polygon(shelf, layer.color)

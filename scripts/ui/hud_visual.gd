@@ -1,5 +1,6 @@
 extends Control
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const Weapons = preload("res://scripts/combat/weapon_catalog.gd")
 const PixelPreview = preload("res://scripts/ui/ui_pixel_preview.gd")
 const BLUE := Color("79cfff")
@@ -17,6 +18,8 @@ var weapon_name: Label
 var weapon_stats: Label
 var weapon_image: Control
 var swap_hint: Label
+var extract_banner: PanelContainer
+var extract_label: Label
 var weapon_buttons: Array[Button] = []
 var weapon_images: Array[Control] = []
 var weapon_keys: Array[String] = ["",""]
@@ -106,6 +109,15 @@ func _ready() -> void:
 	weapon_name.custom_minimum_size.x = 300
 	weapon_stats = label_for(box,"",17)
 	weapon_stats.custom_minimum_size.x = 300
+	extract_banner = PanelContainer.new()
+	extract_banner.name = "ExtractBanner"
+	extract_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	extract_banner.add_theme_stylebox_override("panel", panel_style(Color("71e4c5")))
+	extract_banner.hide()
+	add_child(extract_banner)
+	extract_label = label_for(extract_banner, "", 24)
+	extract_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	extract_label.add_theme_font_override("font", preload("res://fonts/interface_title.tres"))
 
 func mark_ui_input(event: InputEvent) -> void:
 	# Gameplay keyboard bindings retain priority over the HUD's focused buttons.
@@ -227,7 +239,7 @@ func update_game(current_game: Node2D) -> void:
 	dash.position = Vector2(184,view.y-88)-margin
 	dash.size = Vector2(176,48)
 	var dash_label: Label = hud.get_node("DashCard/DashStatus")
-	dash_label.text = "[%s] DASH" % game.controls.hint("dash")
+	dash_label.text = I18n.tf("[%s] DASH", [game.controls.hint("dash")])
 	dash_label.position = Vector2(10,5)
 	dash_label.size = Vector2(156,26)
 	dash_label.add_theme_font_size_override("font_size",17)
@@ -239,23 +251,23 @@ func update_game(current_game: Node2D) -> void:
 	info_panel.position = Vector2(view.x-352,80)
 	info_panel.size = Vector2(328,0)
 	if info_panel.visible:
-		info_text.text = "%s\nTempo  %s\n%s\n%s\nChances  %d / %d\n\n%s\n\n%s" % [game.planet().name,hud.get_node("Timer").text,hud.get_node("Score").text,hud.get_node("Coins").text,game.run_chances_left,game.RUN_CHANCES,game.contracts.details_text() if not game.contracts.kind.is_empty() else game.contracts.unavailable_text(),game.controls.tutorial()]
+		info_text.text = "%s\nTempo  %s\n%s\n%s\nChances  %d / %d\n\n%s\n\n%s" % [I18n.t(game.planet().name),hud.get_node("Timer").text,hud.get_node("Score").text,hud.get_node("Coins").text,game.run_chances_left,game.RUN_CHANCES,game.contracts.details_text() if not game.contracts.kind.is_empty() else game.contracts.unavailable_text(),game.controls.tutorial()]
 	objective.position = Vector2(maxf(290,view.x*.5-220),24)
 	objective.size = Vector2(440,36)
 	if is_instance_valid(game.training):
-		objective.text = "TREINO  %d / 6" % mini(6,game.training.step+1)
+		objective.text = I18n.tf("TREINO  %d / 6", [mini(6,game.training.step+1)])
 	elif game.experimental_mode and is_instance_valid(game.expedition):
-		objective.text = "NINHOS  %d / 7" % game.expedition.required_destroyed
-		if game.expedition.in_dungeon(): objective.text = "DUNGEON / GUARDIÃO"
-		elif not game.expedition.boss_started: objective.text += " / PRESSÃO %d" % game.expedition.director.pressure
-		if game.expedition.boss_started: objective.text = "BOSS FINAL"
-		elif game.expedition.gate_open: objective.text = "PASSAGEM LIBERADA"
-	elif game.run_mode == "endless": objective.text = "HORDA  %d" % game.survival.wave
-	else: objective.text = "HORDA  /  %d RESTANTES" % (game.pending+game.enemies.get_child_count())
+		objective.text = I18n.tf("NINHOS  %d / 7", [game.expedition.required_destroyed])
+		if game.expedition.in_dungeon(): objective.text = I18n.t("DUNGEON / GUARDIÃO")
+		elif not game.expedition.boss_started: objective.text += I18n.tf(" / PRESSÃO %d", [game.expedition.director.pressure])
+		if game.expedition.boss_started: objective.text = I18n.t("BOSS FINAL")
+		elif game.expedition.gate_open: objective.text = I18n.t("PASSAGEM LIBERADA")
+	elif game.run_mode == "endless": objective.text = I18n.tf("HORDA  %d", [game.survival.wave])
+	else: objective.text = I18n.tf("HORDA  /  %d RESTANTES", [game.pending+game.enemies.get_child_count()])
 	urgency.position = objective.position+Vector2(0,34)
 	urgency.size = Vector2(440,28)
 	urgency.visible = game.state == "playing" and not game.experimental_mode and not game.practice_mode and game.run_mode != "endless" and game.time_left < 15
-	urgency.text = "TEMPO  %02ds" % ceili(game.time_left)
+	urgency.text = I18n.tf("TEMPO  %02ds", [ceili(game.time_left)])
 	var message: Label = hud.get_node("Message")
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD
 	message.add_theme_font_size_override("font_size",20)
@@ -285,6 +297,25 @@ func update_game(current_game: Node2D) -> void:
 		else: weapon_images[index].texture = null
 	swap_hint.position = Vector2(view.x*.5-120,view.y-22)
 	swap_hint.size = Vector2(240,22)
-	swap_hint.text = "[%s] TROCAR" % game.controls.hint("switch_weapon")
+	swap_hint.text = I18n.tf("[%s] TROCAR", [game.controls.hint("switch_weapon")])
 	weapon_panel.size = Vector2(328,0)
 	weapon_panel.position = Vector2(clampf(view.x*.5-164,16,view.x-344),maxf(94,view.y-110-weapon_panel.get_combined_minimum_size().y))
+	var exp_exit: bool = game.experimental_mode and is_instance_valid(game.expedition) and game.expedition.boss_started and (not is_instance_valid(game.expedition.final_boss) or game.expedition.final_boss.is_queued_for_deletion())
+	var show_extract: bool = game.state in ["cleared", "exit"] or exp_exit
+	extract_banner.visible = show_extract
+	if show_extract:
+		var near_exit: bool = exp_exit or (is_instance_valid(game.player) and game.player.position.distance_to(game.portal) < game.EXTRACTION_RANGE)
+		var key_hint: String = game.controls.hint("interact")
+		var pulse_bright := int(Time.get_ticks_msec() / 220) % 2 == 0
+		if near_exit:
+			extract_label.text = I18n.tf("APERTE [%s] PARA TERMINAR A FASE!", [key_hint])
+			extract_label.add_theme_color_override("font_color", Color("ffe885") if pulse_bright else Color("ffffff"))
+			extract_banner.add_theme_stylebox_override("panel", panel_style(Color("ffe27a")))
+		else:
+			extract_label.text = I18n.tf("VÁ ATÉ O %s E APERTE [%s] PARA TERMINAR A FASE", [game.extraction_name(), key_hint])
+			extract_label.add_theme_color_override("font_color", Color("71e4c5"))
+			extract_banner.add_theme_stylebox_override("panel", panel_style(Color("71e4c5")))
+		var banner_w := clampf(view.x - 160.0, 420.0, 660.0)
+		extract_banner.custom_minimum_size = Vector2(banner_w, 52.0)
+		extract_banner.position = Vector2(view.x * 0.5 - banner_w * 0.5, 86.0)
+		extract_banner.size = Vector2(banner_w, 0.0)

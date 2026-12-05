@@ -1,5 +1,7 @@
 extends Control
 
+const I18n = preload("res://scripts/core/i18n.gd")
+
 var weapon_swap: Button
 var visual_hud: Control
 
@@ -52,20 +54,21 @@ func update_game(game: Node2D) -> void:
 	%Contract.text = game.contracts.status_text(true)
 	%Contract.tooltip_text = ""
 	visible = game.state in ["playing", "cleared", "exit", "paused", "shop", "ended"] and not (game.state == "paused" and game.paused_from == "station")
-	%Planet.text = game.planet().name + " %d/%d · %s" % [game.room + 1, game.total_rooms(), {"easy": "FÁC", "medium": "MÉD", "hard": "DIF"}[game.run_difficulty]]
-	%Timer.text = "TESTE" if game.practice_mode else "%02d:%02d" % [int(game.time_left) / 60, int(game.time_left) % 60]
+	var diff_tag := I18n.t({"easy": "FÁC", "medium": "MÉD", "hard": "DIF"}[game.run_difficulty])
+	%Planet.text = I18n.t(game.planet().name) + " %d/%d · %s" % [game.room + 1, game.total_rooms(), diff_tag]
+	%Timer.text = I18n.t("TESTE") if game.practice_mode else "%02d:%02d" % [int(game.time_left) / 60, int(game.time_left) % 60]
 	%Timer.modulate = Color("ff9d87") if game.time_left < 10 else Color.WHITE
 	if game.run_mode == "endless":
-		%Planet.text = "PLUTÃO · HORDA %d · %s" % [game.survival.wave, game.difficulty().name]
+		%Planet.text = I18n.tf("PLUTÃO · HORDA %d · %s", [game.survival.wave, I18n.t(game.difficulty().name)])
 		%Timer.text = "%02d:%02d" % [int(game.elapsed)/60, int(game.elapsed)%60]
 		%Timer.modulate = Color.WHITE
-	%Score.text = "PONTOS %05d" % game.score
-	%Coins.text = "MOEDAS " + ("∞" if game.developer_unlocked else str(game.loot.coins))
+	%Score.text = I18n.tf("PONTOS %05d", [game.score])
+	%Coins.text = I18n.t("MOEDAS ") + ("∞" if game.developer_unlocked else str(game.loot.coins))
 	%SlotOneIcon.texture = game.loot.ICONS.get(game.loot.slots[0], null)
 	%SlotTwoIcon.texture = game.loot.ICONS.get(game.loot.slots[1], null)
 	%SlotThreeIcon.texture = game.loot.ICONS.get(game.deployables.inventory, null)
 	%Message.text = game.message if game.message_time > 0 and game.state == "playing" else ""
-	%Counters.text = "%d INIM. (+%d)%s" % [game.enemies.get_child_count(),game.pending," + " + game.survival.upcoming_rank() if game.survival.boss_due else ""] if game.run_mode == "endless" else "%d INIM. (+%d)" % [game.enemies.get_child_count(), game.pending]
+	%Counters.text = I18n.tf("%d INIM. (+%d)%s", [game.enemies.get_child_count(),game.pending," + " + game.survival.upcoming_rank() if game.survival.boss_due else ""]) if game.run_mode == "endless" else I18n.tf("%d INIM. (+%d)", [game.enemies.get_child_count(), game.pending])
 	%BossBar.visible = game.state == "playing" and is_instance_valid(game.boss_ref) and not game.boss_ref.is_queued_for_deletion()
 	%BossTitle.visible = %BossBar.visible and game.message_time <= 0
 	%BossShield.visible = %BossBar.visible and game.boss_ref.shield > 0
@@ -78,20 +81,20 @@ func update_game(game: Node2D) -> void:
 	%Cleanup.visible = game.state == "cleared"
 	%Cleanup.position = Vector2(296,164) if touch else Vector2(296,446)
 	%CleanupShopButton.disabled = game.state != "cleared" or game.player.position.distance_to(game.portal) >= game.EXTRACTION_RANGE
-	%CleanupShopButton.text = ("EMBARCAR" if touch else "[%s] EMBARCAR" % game.controls.hint("interact")) if not %CleanupShopButton.disabled else "SIGA A SETA ATÉ O " + game.extraction_name()
-	$Cleanup/Box/Title.text = "EXTRAÇÃO / %02ds" % ceili(game.collection_left)
-	%CleanupHint.text = "ATRASO: PERDE ITENS E 1/3 DAS MOEDAS"
+	%CleanupShopButton.text = (I18n.t("EMBARCAR") if touch else I18n.tf("[%s] EMBARCAR", [game.controls.hint("interact")])) if not %CleanupShopButton.disabled else I18n.t("SIGA A SETA ATÉ O ") + game.extraction_name()
+	$Cleanup/Box/Title.text = I18n.tf("EXTRAÇÃO / %02ds", [ceili(game.collection_left)])
+	%CleanupHint.text = I18n.t("ATRASO: PERDE ITENS E 1/3 DAS MOEDAS")
 	if game.loot.nearby_drop() >= 0:
-		%CleanupHint.text = "[%s / %s] ESCOLHER SLOT DO ITEM" % ["1" if touch else game.controls.hint("slot_one"),"2" if touch else game.controls.hint("slot_two")]
+		%CleanupHint.text = I18n.tf("[%s / %s] ESCOLHER SLOT DO ITEM", ["1" if touch else game.controls.hint("slot_one"),"2" if touch else game.controls.hint("slot_two")])
 	elif game.loot.nearby_drop(true) >= 0:
-		%CleanupHint.text = "[%s] TROCAR EQUIPAMENTO" % ("3" if touch else game.controls.hint("slot_three"))
+		%CleanupHint.text = I18n.tf("[%s] TROCAR EQUIPAMENTO", ["3" if touch else game.controls.hint("slot_three")])
 	%Extract.visible = game.state == "exit"
 	%Extract.position = Vector2(296, 164) if touch else Vector2(296, 508)
 	if %Extract.visible:
 		var near_rover: bool = game.player.position.distance_to(game.portal) < game.EXTRACTION_RANGE
-		%ExtractHeader.text = game.extraction_name() + " PRONTO / EMBARQUE" if near_rover else "EXTRAÇÃO DISPONÍVEL"
-		var touch_hint := "TOQUE EM IR" if game.extraction_vehicle() == "rocket" else "TOQUE EM ROVER"
-		%ExtractHint.text = ((touch_hint if touch else "[%s] EMBARCAR" % game.controls.hint("interact")) + " / PRÓXIMO DESTINO") if near_rover else "SIGA A SETA ATÉ O " + game.extraction_name()
+		%ExtractHeader.text = game.extraction_name() + I18n.t(" PRONTO / EMBARQUE") if near_rover else I18n.t("EXTRAÇÃO DISPONÍVEL")
+		var touch_hint := I18n.t("TOQUE EM IR") if game.extraction_vehicle() == "rocket" else I18n.t("TOQUE EM ROVER")
+		%ExtractHint.text = I18n.tf("%s / PRÓXIMO DESTINO", [touch_hint if touch else I18n.tf("[%s] EMBARCAR", [game.controls.hint("interact")])]) if near_rover else I18n.t("SIGA A SETA ATÉ O ") + game.extraction_name()
 	if game.experimental_mode and is_instance_valid(game.expedition):
 		%MiniTutorial.visible = not touch and game.state == "playing" and game.elapsed < 12.0
 		$MiniTutorial/Instructions.text = "WASD Mover · Mouse Atirar · Espaço Dash · R Eco · Tab Rádio · E Entrar Dungeon"
@@ -107,13 +110,13 @@ func update_game(game: Node2D) -> void:
 	else:
 		%ScreenFlash.color = Color(0.3, 0.9, 0.9, minf(game.flash * 0.4, 0.25))
 	%Chances.visible = game.state in ["playing", "cleared", "exit", "paused"]
-	%Chances.text = "RUN / %d CHANCES" % game.run_chances_left
+	%Chances.text = I18n.tf("RUN / %d CHANCES", [game.run_chances_left])
 	%BerserkCard.position = Vector2(24,view_size.y-(124 if %MiniTutorial.visible else 88))-margin
 	%EchoCard.position = Vector2(104,view_size.y-(124 if %MiniTutorial.visible else 88))-margin
 	%Echo.position = %EchoCard.position + Vector2(-8,64)
 	%Echo.size = Vector2(80,24)
 	%Echo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	%Echo.text = "ECO"
+	%Echo.text = I18n.t("ECO")
 	%EchoCard.visible = game.state in ["playing", "paused"] and not touch
 	%Echo.visible = %EchoCard.visible
 	%BerserkCard.visible = game.state in ["playing", "paused"] and game.can_use_berserk() and not touch
@@ -127,18 +130,18 @@ func update_game(game: Node2D) -> void:
 		$BerserkCard/BerserkIcon.modulate = Color(1,1,1,0.35) if berserk_wait and not berserk_active else Color.WHITE
 		%BerserkCard.tooltip_text = ""
 		var remaining: float = maxf(0, game.player.dash_cd)
-		%DashStatus.text = "[%s] DASH PRONTO" % game.controls.hint("dash") if remaining <= 0 else "[%s] DASH %.1fs" % [game.controls.hint("dash"), remaining]
+		%DashStatus.text = I18n.tf("[%s] DASH PRONTO", [game.controls.hint("dash")]) if remaining <= 0 else I18n.tf("[%s] DASH %.1fs", [game.controls.hint("dash"), remaining])
 		%DashStatus.modulate = Color("71e4c5") if remaining <= 0 else Color("b6c4d6")
 		%DashCooldown.value = 1.0 - clampf(remaining / game.player.dash_recharge, 0, 1)
 		%Health.active = game.state == "playing"
 		%Health.set_health(game.player.health, game.player.max_health)
 		var echo_ready: bool = game.echo_cd <= 0 if game.run_mode == "endless" else game.player.rewind_ready
-		%EchoStatus.text = "" if echo_ready else ("%ds" % ceili(game.echo_cd) if game.run_mode == "endless" else "USADO")
+		%EchoStatus.text = "" if echo_ready else ("%ds" % ceili(game.echo_cd) if game.run_mode == "endless" else I18n.t("USADO"))
 		$EchoCard/Key.text = game.controls.hint("rewind")
 		$EchoCard/EchoIcon.modulate = Color.WHITE if echo_ready else Color(1,1,1,0.25)
 		%EchoCard.set_charge(1.0 if echo_ready else (1.0-game.echo_cd/game.ENDLESS_ECHO_COOLDOWN if game.run_mode == "endless" else 0.0))
 	if game.experimental_mode and is_instance_valid(game.expedition):
-		%Planet.text = "MARTE / EXPERIMENTAL"
+		%Planet.text = I18n.t("MARTE / EXPERIMENTAL")
 		%Timer.text = "%02d:%02d" % [int(game.elapsed)/60,int(game.elapsed)%60]
 		%Timer.modulate = Color.WHITE
 		%Contract.visible = game.state == "playing"

@@ -1,7 +1,10 @@
-[gd_resource type="FontVariation" load_steps=2 format=3]
+[gd_resource type="FontVariation" load_steps=3 format=3]
 
+[ext_resource type="FontFile" path="res://fonts/w95fa/W95F.otf" id="w95"]
 [ext_resource type="FontFile" path="res://fonts/pixelify_sans/PixelifySans.ttf" id="pixel"]
 
 [resource]
-base_font = ExtResource("pixel")
-variation_opentype = {"wght":400.0}
+base_font = ExtResource("w95")
+fallbacks = [ExtResource("pixel")]
+spacing_glyph = 1
+spacing_space = 2

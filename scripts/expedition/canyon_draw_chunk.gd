@@ -35,26 +35,23 @@ func take_mesh() -> ArrayMesh:
 	colors = PackedColorArray()
 	return mesh
 func finalize() -> void:
-	# Borda incandescente estilo lava/brasa do print de referencia em 4 camadas.
-	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("140a14"),40)
-	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("4a1c28"),26)
+	# Fallback de borda rochosa no tom de Marte Classico quando nao ha Dual-Grid.
+	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("130d18"),36)
+	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("2f1826"),22)
 	wall_mesh = take_mesh()
-	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("d9451e"),12)
-	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("ff9d2e"),4)
+	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("6b2b2c"),10)
+	for index in range(0,segments.size(),2): line(segments[index],segments[index+1],Color("b3523e"),4)
 	edge_mesh = take_mesh()
 	for item in debris:
 		var point: Vector2 = item.pos
 		var index: int = item.index
-		if index%3 == 0:
-			var palette: Array = Terrain.PixelArt.FLOOR_PALETTES[0]
-			var width := 16+posmod(index,3)*4
-			var polygon := PackedVector2Array([point,point+Vector2(4,-4),point+Vector2(width-4,-4),point+Vector2(width,0),point+Vector2(width-4,4),point+Vector2(4,4)])
-			var indices := Geometry2D.triangulate_polygon(polygon)
-			for vertex in range(0,indices.size(),3): triangle(polygon[indices[vertex]],polygon[indices[vertex+1]],polygon[indices[vertex+2]],palette[2])
-			line(point+Vector2(5,-3),point+Vector2(width-5,-3),palette[4],2)
-			rectangle(Rect2(point+Vector2(width+4,2),Vector2(4,2)),palette[2])
+		if index % 3 == 0:
+			var width := 12 + posmod(index, 3) * 4
+			rectangle(Rect2(point, Vector2(width, 4)), Color("42222c"))
+			rectangle(Rect2(point + Vector2(2, 0), Vector2(width - 4, 2)), Color("753b37"))
+			rectangle(Rect2(point + Vector2(width + 4, 2), Vector2(4, 2)), Color("572c32"))
 		else:
-			line(point,point+Vector2(24,12),Color("4b2535"),4)
-			rectangle(Rect2(point+Vector2(16,16),Vector2(8,4)),Color("b23c40"))
+			rectangle(Rect2(point, Vector2(8, 4)), Color("361c26"))
+			rectangle(Rect2(point + Vector2(10, 6), Vector2(4, 4)), Color("87453a"))
 	debris_mesh = take_mesh()
 	queue_redraw()

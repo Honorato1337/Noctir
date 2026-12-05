@@ -8,11 +8,11 @@
 
 ### belongs_to_domain
 - tool:bake_runtime_art.gd `EXTRACTED`
+- tool:wire_arena_tilemaps.gd `EXTRACTED`
 - tool:capture_gallery.gd `EXTRACTED`
 - tool:capture_loop.gd `EXTRACTED`
 - tool:capture_station.gd `EXTRACTED`
 - tool:record_showcase.gd `EXTRACTED`
-- tool:wire_arena_tilemaps.gd `EXTRACTED`
 - tool:capture_chaos.gd `EXTRACTED`
 - tool:capture_repository.gd `EXTRACTED`
 - tool:capture_mechanics.gd `EXTRACTED`

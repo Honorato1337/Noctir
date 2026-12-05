@@ -108,7 +108,7 @@ func setup(target_game: Node2D, arena_node: Node2D, sector_index: int) -> void:
 
 	var decor := arena_node.get_node_or_null("TilesDecoracao") as TileMapLayer
 	if is_instance_valid(decor):
-		var count := 0
+		var lit_entries: Array[Dictionary] = []
 		for cell: Vector2i in decor.get_used_cells():
 			if decor.get_cell_source_id(cell) != 1:
 				continue
@@ -116,10 +116,18 @@ func setup(target_game: Node2D, arena_node: Node2D, sector_index: int) -> void:
 			if LIT_DECOR_CELLS.has(atlas):
 				var spec: Dictionary = LIT_DECOR_CELLS[atlas]
 				var world_pos := decor.to_global(decor.map_to_local(cell))
-				_make_halo(world_pos, Color(spec.color, 0.68), float(spec.scale), float(count) * 0.85, 0.14)
-				count += 1
-				if count >= 48:
-					break
+				lit_entries.append({"pos": world_pos, "color": spec.color, "scale": float(spec.scale)})
+		var max_halos := 24 if OS.has_feature("web") else 48
+		if lit_entries.size() > max_halos:
+			lit_entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.pos.y < b.pos.y)
+			var sampled: Array[Dictionary] = []
+			for i in max_halos:
+				var sample_idx := mini(lit_entries.size() - 1, int(float(i) * float(lit_entries.size()) / float(max_halos)))
+				sampled.append(lit_entries[sample_idx])
+			lit_entries = sampled
+		for i in lit_entries.size():
+			var item: Dictionary = lit_entries[i]
+			_make_halo(item.pos, Color(item.color, 0.68), float(item.scale), float(i) * 0.85, 0.14)
 	_sync_visibility()
 
 

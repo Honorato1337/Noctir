@@ -1,8 +1,12 @@
 extends Node2D
 
 const Vfx = preload("res://scripts/combat/pixel_effects.gd")
-const MAX_PARTICLES := 600
+const MAX_PARTICLES := 420
+const MAX_PARTICLES_WEB := 160
+const FRAME_BUDGET_DESKTOP := 72
+const FRAME_BUDGET_WEB := 28
 var particles: Array[Dictionary] = []
+var _particle_pool: Array[Dictionary] = []
 var labels: Array[Dictionary] = []
 var shake := 0.0
 var hurt_flash := 0.0
@@ -15,10 +19,16 @@ var quality_clock := 0.0
 var emission_frame := -1
 var emitted := 0
 var emission_remainder := 0.0
+var _dirty_draw := false
+var _is_web := OS.has_feature("web")
 
 func clear_all() -> void:
+	for p: Dictionary in particles:
+		if _particle_pool.size() < MAX_PARTICLES:
+			_particle_pool.append(p)
 	particles.clear()
 	labels.clear()
+	_dirty_draw = true
 	shake = 0.0
 	hurt_flash = 0.0
 	emission_remainder = 0.0
@@ -66,17 +76,28 @@ func sparks(at: Vector2, color: Color, count: int = 10, power: float = 140.0, ki
 	if emission_frame != frame:
 		emission_frame = frame
 		emitted = 0
-	var budget := 96 if mobile else int(MAX_PARTICLES * quality)
-	var frame_budget := 16 if mobile else int(96 * quality)
+	var budget := 96 if mobile else (int(MAX_PARTICLES_WEB * quality) if _is_web else int(MAX_PARTICLES * quality))
+	var frame_budget := 16 if mobile else (int(FRAME_BUDGET_WEB * quality) if _is_web else int(FRAME_BUDGET_DESKTOP * quality))
 	if particles.size() >= budget or emitted >= frame_budget: return
-	emission_remainder += maxi(0, count) * (0.12 if mobile else 0.65) * quality
+	var emit_scale := 0.12 if mobile else (0.38 if _is_web else 0.60)
+	emission_remainder += maxi(0, count) * emit_scale * quality
 	var amount := mini(int(emission_remainder), mini(budget - particles.size(), frame_budget - emitted))
 	emission_remainder -= floorf(emission_remainder)
 	emitted += amount
 	for i in amount:
 		var angle: float = game.rng.randf() * TAU
-		var life: float = game.rng.randf_range(0.2, 0.65)
-		particles.append({"pos": at, "vel": Vector2.RIGHT.rotated(angle) * game.rng.randf_range(power * 0.3, power), "color": color, "life": life, "max": life, "size": game.rng.randi_range(2, 5), "kind": kind})
+		var life: float = game.rng.randf_range(0.18, 0.55)
+		var p: Dictionary = _particle_pool.pop_back() if not _particle_pool.is_empty() else {}
+		p["pos"] = at
+		p["vel"] = Vector2.RIGHT.rotated(angle) * game.rng.randf_range(power * 0.3, power)
+		p["color"] = color
+		p["life"] = life
+		p["max"] = life
+		p["size"] = game.rng.randi_range(2, 5)
+		p["kind"] = kind
+		particles.append(p)
+	if amount > 0:
+		_dirty_draw = true
 
 func explosion(at: Vector2, color: Color, count: int = 30) -> void:
 	sparks(at, color, count, 240, 3 if color.r >= color.b else 2)
@@ -104,15 +125,21 @@ func _process(delta: float) -> void:
 		hurt_flash = 0.0
 	else:
 		hurt_flash = maxf(0.0, hurt_flash - delta * 2.6)
-	# Adjust decorative density slowly; attacks and their warnings are independent.
-	frame_time = lerpf(frame_time, minf(delta, 0.1), 0.05)
+	# Adjust decorative density promptly on weak browsers/GPUs; combat logic stays independent.
+	frame_time = lerpf(frame_time, minf(delta, 0.1), 0.10)
 	quality_clock += delta
-	if quality_clock >= 1.5:
+	if quality_clock >= 0.5:
 		quality_clock = 0
-		if frame_time > 1.0 / 45.0:
-			quality = maxf(0.3, quality - 0.2)
+		if frame_time > 1.0 / 48.0:
+			quality = maxf(0.15, quality - 0.22)
 		elif frame_time < 1.0 / 57.0:
-			quality = minf(1.0, quality + 0.1)
+			quality = minf(1.0, quality + 0.08)
+		if frame_time > 1.0 / 32.0 and particles.size() > 48:
+			var keep_cap := maxi(32, int((MAX_PARTICLES_WEB if _is_web else MAX_PARTICLES) * quality * 0.5))
+			while particles.size() > keep_cap:
+				var trimmed: Dictionary = particles.pop_back()
+				if _particle_pool.size() < MAX_PARTICLES:
+					_particle_pool.append(trimmed)
 	var bounds := visible_bounds()
 	for index in range(particles.size() - 1, -1, -1):
 		var particle: Dictionary = particles[index]
@@ -120,25 +147,36 @@ func _process(delta: float) -> void:
 		particle.pos += particle.vel * delta
 		particle.vel *= maxf(0, 1.0 - delta * 3)
 		if particle.life <= 0 or not bounds.has_point(particle.pos):
+			if _particle_pool.size() < MAX_PARTICLES:
+				_particle_pool.append(particle)
 			particles[index] = particles.back()
 			particles.pop_back()
+			_dirty_draw = true
 	for index in range(labels.size() - 1, -1, -1):
 		labels[index].life -= delta
 		labels[index].pos.y -= delta * 35
+		_dirty_draw = true
 		if labels[index].life <= 0:
 			labels[index] = labels.back()
 			labels.pop_back()
 	shake = 0.0 if game.state == "station" else move_toward(shake, 0, delta * 14)
 	var shake_scale: float = game.preferences.shake_intensity if is_instance_valid(game.preferences) else 1.0
 	game.get_node("Camera2D").offset = Vector2.ZERO if (game.state == "station" or shake_scale <= 0.0) else Vector2(sin(Time.get_ticks_msec() * 0.07), cos(Time.get_ticks_msec() * 0.09)) * (shake * shake_scale)
-	queue_redraw()
+	if _dirty_draw or not particles.is_empty() or not labels.is_empty():
+		_dirty_draw = false
+		queue_redraw()
 
 func _draw() -> void:
+	var fast_rects: bool = _is_web or quality < 0.55
 	for particle in particles:
 		var color: Color = particle.color
-		color.a = minf(particle.life / particle.max * 1.7, 1)
-		var frame := clampi(int((1-particle.life/particle.max)*4), 0, 3)
-		Vfx.draw_particle(self, particle.pos, Vector2.ONE * (particle.size*3+10), int(particle.get("kind",0)), frame, color)
+		color.a = minf(particle.life / particle.max * 1.7, 1.0)
+		if fast_rects:
+			var sz: float = maxf(2.0, float(particle.size) * (particle.life / particle.max))
+			draw_rect(Rect2(particle.pos - Vector2(sz, sz) * 0.5, Vector2(sz * 2.0, sz * 2.0)), color)
+		else:
+			var frame := clampi(int((1 - particle.life / particle.max) * 4), 0, 3)
+			Vfx.draw_particle(self, particle.pos, Vector2.ONE * (particle.size * 3 + 10), int(particle.get("kind", 0)), frame, color)
 	if is_instance_valid(game):
 		for label in labels:
 			draw_string(game.font, label.pos, label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(label.color, minf(label.life * 3, 1)))

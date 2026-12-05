@@ -218,6 +218,7 @@ func _ready() -> void:
 	if not smoke_mode:
 		progression.load_profile()
 		preferences.load_settings()
+	preferences.apply_language()
 	preferences.apply_audio()
 	$MenuMusic.bus = &"Music"
 	$PlanetMusic.bus = &"Music"
@@ -255,6 +256,12 @@ func _ready() -> void:
 		best = int(save.get_value("score", "best", 0))
 	best = maxi(best,progression.best_record)
 	show_menu()
+	if not smoke_mode:
+		var boot_intro := preload("res://scripts/ui/boot_intro.gd").new()
+		boot_intro.game = self
+		add_child(boot_intro)
+	if not smoke_mode:
+		add_child(preload("res://scripts/ui/boot_intro.gd").new())
 	save_status = preload("res://scripts/core/save_status.gd").new()
 	save_status.game = self
 	add_child(save_status)
