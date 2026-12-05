@@ -1,6 +1,6 @@
 # Domínio: tests/ (Suíte Godot Headless)
 
-> God node · 86 connections · `tests/smoke.gd`
+> God node · 87 connections · `tests/smoke.gd`
 
 **Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
@@ -27,7 +27,7 @@
 - test:infinite_deployables `EXTRACTED`
 - test:loop_director `EXTRACTED`
 - test:save_safety `EXTRACTED`
-- *…and 66 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
+- *…and 67 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -17,10 +17,10 @@
 - **optional_dungeons.gd (scripts/expedition)** (9 connections) — `scripts/expedition/optional_dungeons.gd`
 - **Achado de Auditoria: Slots cheios no Rádio Dev (open_expedition) e Alvo 20 vs 24 (loop_director)** (7 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **canyon_director.gd (scripts/expedition)** (7 connections) — `scripts/expedition/canyon_director.gd`
+- **expedition_prop.gd (scripts/expedition)** (7 connections) — `scripts/expedition/expedition_prop.gd`
 - **test:platform_controls** (7 connections) — `tests/platform_controls.gd`
 - **docs/OTIMIZACAO_WINDOWS.md** (6 connections) — `docs/OTIMIZACAO_WINDOWS.md`
 - **Achado de Auditoria: Divergência de Fonte (ui_theme.tres usa PixelifySans vs. regra w95fa no AGENTS.md)** (6 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
-- **expedition_prop.gd (scripts/expedition)** (6 connections) — `scripts/expedition/expedition_prop.gd`
 - **mars_colony.gd (scripts/expedition)** (6 connections) — `scripts/expedition/mars_colony.gd`
 - **test:open_expedition** (6 connections) — `tests/open_expedition.gd`
 - **test:loop_director** (5 connections) — `tests/loop_director.gd`
@@ -39,12 +39,12 @@
 - [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (13 shared connections)
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (11 shared connections)
 - [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (10 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (7 shared connections)
 - [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (5 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (4 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (4 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/GUIA_DA_JAM.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-GUIA_DA_JAM.md.md) (3 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (3 shared connections)
 - [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (3 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_TASK-006.md) (2 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 163 (80%)
+- EXTRACTED: 164 (80%)
 - INFERRED: 41 (20%)
 - AMBIGUOUS: 0 (0%)
 

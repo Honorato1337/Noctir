@@ -24,12 +24,12 @@
 ## Relationships
 
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (10 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (10 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (9 shared connections)
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (9 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (9 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (4 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (3 shared connections)
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (2 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (2 shared connections)
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
 - [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (1 shared connections)
 - [Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_TASK-006.md) (1 shared connections)

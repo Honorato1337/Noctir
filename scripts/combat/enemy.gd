@@ -15,6 +15,7 @@ var attack_visual_time := 0.0
 var final_spin_time := 0.0
 var final_rotation := 0.0
 var final_dashing := false
+var is_dashing := false
 @onready var jupiter_visual: AnimatedSprite2D = $JupiterVisual
 @onready var jupiter_boss_visual: AnimatedSprite2D = $JupiterBossVisual
 @onready var jupiter_super_visual: AnimatedSprite2D = $JupiterSuperVisual
@@ -254,6 +255,7 @@ func _physics_process(delta: float) -> void:
 	elif not route_points.is_empty():
 		route_points.clear()
 	var motion := chase * speed
+	is_dashing = false
 	if kind == 1:
 		# Reposition around cover even when already within shooting range.
 		motion *= 1.0 if obstructed or distance > 240 else (-0.7 if distance < 150 else 0.0)
@@ -267,6 +269,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			motion = charge_dir * speed * 4.4
 			if not boss:
+				is_dashing = true
 				charge_trail_cd -= delta
 				if charge_trail_cd <= 0:
 					charge_trail_cd = .4
@@ -301,12 +304,16 @@ func _physics_process(delta: float) -> void:
 			for dep in dep_container.get_children():
 				if is_queued_for_deletion() or not is_instance_valid(dep) or dep.is_queued_for_deletion(): continue
 				if dep.kind != "ore" and dep.kind != "nest": continue
+				if dep.kind == "ore" and is_dashing: continue
 				var gap: Vector2 = position - dep.position
 				var reach: float = radius + dep.radius + 14.0
 				if gap.length_squared() < reach * reach:
 					var dir := Vector2.RIGHT if gap.is_zero_approx() else gap.normalized()
 					cached_separation += dir * 85.0 + dir.orthogonal() * 35.0
-	motion += cached_separation
+	if not is_dashing:
+		motion += cached_separation
+	if is_dashing:
+		smash_dash_obstacles(motion * delta)
 	game.move_actor(self, motion * delta, radius)
 	if distance < radius + 13:
 		game.player.hurt(game.enemy_damage())
@@ -392,6 +399,7 @@ func superboss_name() -> String:
 
 func boss_motion(chase: Vector2, direction: Vector2, distance: float, obstructed: bool) -> Vector2:
 	final_dashing = false
+	is_dashing = false
 	var period: float = 2.7 if god else [3.5, 4.0, 3.2][kind]
 	var phase := fmod(age, period)
 	var cycle := floori(age / period)
@@ -408,6 +416,7 @@ func boss_motion(chase: Vector2, direction: Vector2, distance: float, obstructed
 		return Vector2.ZERO
 	if phase >= dash_start:
 		final_dashing = god
+		is_dashing = true
 		return boss_locked_dir * (880 if god else (680 if kind == 1 else 760))
 	if obstructed:
 		return chase * speed
@@ -572,6 +581,34 @@ func _draw() -> void:
 			elif super_attack_index % 3 == 0:
 				for side in [-1, 1]:
 					draw_line(Vector2.ZERO, Vector2.RIGHT.rotated(super_gap_angle + side * 0.30) * 320, Color(0.45, 1, 0.8, 0.65), 2)
+
+func smash_dash_obstacles(step_vec: Vector2) -> void:
+	## Esmaga minérios e props destrutíveis de cenário ao longo do trajeto do dash inimigo.
+	var dest_pos := position + step_vec
+	var smash_reach := radius + 8.0
+	if game.has_node("Arena"):
+		var arena_node := game.get_node("Arena")
+		if arena_node.has_method("damage_props_along_segment"):
+			var hit_props: int = arena_node.damage_props_along_segment(position, dest_pos, smash_reach, 10.0 if boss else 4.0, true)
+			if hit_props > 0:
+				game.fx.kick(2.0 if boss else 1.1)
+	var dep_container: Node2D = game.active_deposit_container()
+	if is_instance_valid(dep_container):
+		for dep in dep_container.get_children():
+			if not is_instance_valid(dep) or dep.is_queued_for_deletion() or dep.kind != "ore":
+				continue
+			var closest := Geometry2D.get_closest_point_to_segment(dep.position, position, dest_pos)
+			var reach: float = smash_reach + float(dep.radius)
+			if closest.distance_squared_to(dep.position) <= reach * reach:
+				var dep_pos: Vector2 = dep.position
+				dep.hurt(12.0 if boss else 8.0)
+				if dep.is_queued_for_deletion():
+					game.fx.sparks(dep_pos, Color("ffd28a"), 10, 145)
+					game.play_sfx("enemy_down", dep_pos)
+					game.fx.kick(2.0 if boss else 1.2)
+					if is_instance_valid(game.loot):
+						game.loot.queue_redraw()
+
 
 func display_name() -> String:
 	return Names.name_for(kind, boss, superboss, god, jupiter_role)

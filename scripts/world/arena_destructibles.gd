@@ -167,6 +167,17 @@ func damage_in_radius(origin: Vector2, radius: float, amount: float) -> int:
 	return hit_count
 
 
+func damage_along_segment(from_pos: Vector2, to_pos: Vector2, radius: float, amount: float, hostile: bool = false) -> int:
+	var hit_count := 0
+	for index in range(props.size() - 1, -1, -1):
+		var p: Dictionary = props[index]
+		var closest := Geometry2D.get_closest_point_to_segment(p.pos, from_pos, to_pos)
+		if (p.rect as Rect2).grow(radius).has_point(closest):
+			_apply_damage(index, maxf(1.0, amount), hostile)
+			hit_count += 1
+	return hit_count
+
+
 func _apply_damage(index: int, dmg: float, hostile: bool) -> void:
 	var p: Dictionary = props[index]
 	p.hp = float(p.hp) - dmg

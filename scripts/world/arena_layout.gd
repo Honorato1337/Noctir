@@ -119,6 +119,10 @@ func damage_props_in_radius(origin: Vector2, radius: float, amount: float) -> in
 	var dest := get_node_or_null("Destructibles")
 	return dest.damage_in_radius(origin, radius, amount) if is_instance_valid(dest) else 0
 
+func damage_props_along_segment(from_pos: Vector2, to_pos: Vector2, radius: float, amount: float, hostile: bool = false) -> int:
+	var dest := get_node_or_null("Destructibles")
+	return dest.damage_along_segment(from_pos, to_pos, radius, amount, hostile) if is_instance_valid(dest) else 0
+
 func perimeter_blocked(point: Vector2, radius: float) -> bool:
 	if not organic_perimeter or organic_shape.is_empty():
 		return false

@@ -1,6 +1,6 @@
 # Governança, Lore e Auditoria de Entrega (17/12)
 
-> 23 nodes · cohesion 0.20
+> 24 nodes · cohesion 0.19
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **docs/CONTINUAR_EM_OUTRO_PC.md** (19 connections) — `docs/CONTINUAR_EM_OUTRO_PC.md`
 - **README.md** (18 connections) — `README.md`
 - **docs/ESTACAO.md** (13 connections) — `docs/ESTACAO.md`
+- **combat_fx.gd (scripts/combat)** (9 connections) — `scripts/combat/combat_fx.gd`
 - **test:performance_budget** (8 connections) — `tests/performance_budget.gd`
 - **tool:bake_runtime_art.gd** (8 connections) — `tools/bake_runtime_art.gd`
 - **Orçamento de Desempenho (600 PC / 96 Mobile Partículas & HUD 30Hz)** (7 connections) — `docs/PERFORMANCE.md`
@@ -31,16 +32,16 @@
 ## Relationships
 
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (19 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (docs/HISTORICO_IMPLEMENTACAO.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-HISTORICO_IMPLEMENTACAO.md.md) (17 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (17 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (13 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (13 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (13 shared connections)
 - [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (12 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (12 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (12 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (11 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (9 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (10 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (10 shared connections)
 - [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (9 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (8 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (docs/GUIA_DA_JAM.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_docs-GUIA_DA_JAM.md.md) (8 shared connections)
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (8 shared connections)
 
 ## Source Files
@@ -53,6 +54,7 @@
 - `docs/HANDOFF_AGENTES.md`
 - `docs/INCUBACAO_ROADMAP.md`
 - `docs/PERFORMANCE.md`
+- `scripts/combat/combat_fx.gd`
 - `scripts/combat/projectile.gd`
 - `tests/mobile_optimization.gd`
 - `tests/performance_budget.gd`
@@ -64,11 +66,10 @@
 - `tools/generate_32x32_pixel_art.py`
 - `tools/generate_gungeon_art.py`
 - `tools/generate_steampunk_art.py`
-- `tools/generate_travel_art.py`
 
 ## Audit Trail
 
-- EXTRACTED: 187 (92%)
+- EXTRACTED: 193 (92%)
 - INFERRED: 16 (8%)
 - AMBIGUOUS: 0 (0%)
 

@@ -46,8 +46,8 @@
 - mars_quarry.tscn (scenes/world) `EXTRACTED`
 - mars_reactor.tscn (scenes/world) `EXTRACTED`
 - pixel_effects.gd (scripts/combat) `EXTRACTED`
+- enemy.tscn (scenes/actors) `EXTRACTED`
 - neptune_frostfields.tscn (scenes/world) `EXTRACTED`
-- neptune_outpost.tscn (scenes/world) `EXTRACTED`
 - *…and 34 more `preloads` connection(s) not listed (lowest-degree first to go)*
 
 ### tracks_target
