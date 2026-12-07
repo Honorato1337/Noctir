@@ -24,21 +24,25 @@ func run() -> void:
 	game.start_run()
 	game.set_physics_process(false)
 	var player = game.player
-	# This test covers the front cycle. The directional suite covers upward
-	# aiming/back view; do not let a headless pointer at (0,0) choose that view.
+	# Avoid headless pointer position overriding idle facing.
 	game.controls.last_device = "joypad"
-	player.aim = Vector2.RIGHT
+	player.aim = Vector2.DOWN
 	await frames(2)
-	check(player.visual.animation == &"idle" and player.visual.frame == 0, "stationary right-facing player uses first idle frame")
+	check(player.visual.animation == &"idle" and player.visual.frame == 0 and not player.visual.flip_h, "stationary downward-facing player uses first idle frame")
 	check(player.visual.scale == Vector2(2, 2) and not player.use_placeholder_graphics, "user animation replaces astronaut at integer 2x scale")
-	Input.action_press("right")
+	Input.action_press("down")
 	await frames(18)
-	check(player.visual.animation == &"walk" and player.visual.frame > 0, "movement plays and advances the front walking cycle")
-	Input.action_release("right")
+	check(player.visual.animation == &"walk" and player.visual.frame > 0 and not player.visual.flip_h, "downward movement plays and advances the front walking cycle")
+	Input.action_release("down")
 	await frames(2)
-	check(player.visual.animation == &"idle" and player.visual.frame == 0, "releasing movement returns to first frame")
+	check(player.visual.animation == &"idle" and player.visual.frame == 0, "releasing downward movement returns to first idle frame")
+	Input.action_press("left")
+	await frames(6)
+	check(player.visual.animation == &"walk_side" and not player.visual.flip_h, "leftward movement plays side cycle without horizontal flip")
+	Input.action_release("left")
 	Input.action_press("right")
-	await frames(8)
+	await frames(10)
+	check(player.visual.animation == &"walk_side" and player.visual.flip_h, "rightward movement mirrors side cycle on X axis")
 	game.state = "paused"
 	await frames(2)
 	var paused_frame: int = player.visual.frame

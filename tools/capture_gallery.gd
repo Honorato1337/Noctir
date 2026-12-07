@@ -131,7 +131,7 @@ func run() -> void:
 	game.show_settings()
 	await shot("10-configuracoes","Configurações de áudio com volumes separados")
 	var file := FileAccess.open(DEST+"manifest.json",FileAccess.WRITE)
-	file.store_string(JSON.stringify({"source":"Godot, versão 0.3.3","staged":true,"note":"Cenários de demonstração no computador com inimigos posicionados por script; arte, HUD e efeitos renderizados pelo jogo.","screenshots":records},"\t"))
+	file.store_string(JSON.stringify({"source":"Godot, versão 0.4.5","staged":true,"note":"Cenários de demonstração no computador com inimigos posicionados por script; arte, HUD e efeitos renderizados pelo jogo.","screenshots":records},"\t"))
 	file.close()
 	game.queue_free()
 	await process_frame

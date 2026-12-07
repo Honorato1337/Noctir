@@ -5,8 +5,8 @@
 
 [ext_resource type="Script" path="res://scripts/ui/heart_meter.gd" id="3_hearts"]
 
-[ext_resource type="Texture2D" path="res://assets/icons/berserk.svg" id="4_berserk"]
-[ext_resource type="Texture2D" path="res://assets/icons/echo.svg" id="5_echo"]
+[ext_resource type="Texture2D" path="res://assets/items/berserk_32x32.png" id="4_berserk"]
+[ext_resource type="Texture2D" path="res://assets/items/echo_32x32.png" id="5_echo"]
 [ext_resource type="Script" path="res://scripts/ui/pixel_slot.gd" id="slot_frame"]
 
 [sub_resource type="StyleBoxFlat" id="DashFill"]

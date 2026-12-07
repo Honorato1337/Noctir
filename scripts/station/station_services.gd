@@ -18,7 +18,7 @@ const TALES := {
 		"Júpiter: carne e metal fundidos na tempestade por influência alienígena. Não luta contra tudo de frente: usa o vento e as paredes a seu favor.",
 		"Netuno: os arquivos do governo de Urano sobre aquelas feras do gelo nunca foram abertos ao público. Quando o chão congelar, sai no dash.",
 		"Nexo: o sinal de lá repete sempre a mesma nota... mas ontem captei um ruído distante diferente no rádio. Por um segundo, pareceu voz humana.",
-		"ANDR-É diz que seu traje aguenta impactos que quebrariam qualquer piloto comum. Eu só sirvo o copo e agradeço por você voltar."
+		"Andrezam diz que seu traje aguenta impactos que quebrariam qualquer piloto comum. Eu só sirvo o copo e agradeço por você voltar."
 	],
 	"toast":[
 		"Um brinde a quem volta. Sessenta anos de silêncio e ainda estamos aqui — sem pressa, lá fora já tem relógio demais.",
@@ -28,8 +28,10 @@ const TALES := {
 }
 const ANDRE_LINES := [
 	"Traje da Missão Horizonte. Peças antigas, mas a sua resistência continua fora de qualquer curva normal.",
-	"Sessenta anos de ferrugem orbital não apagam um bom chassi. Traga minério e mantenha o aço firme.",
-	"A solda aguenta Marte, Júpiter e o gelo de Netuno. O resto depende do piloto dentro do capacete."
+	"Sessenta anos de ferrugem orbital desde Urano não apagam um bom chassi. Traga minério e mantenha o aço firme.",
+	"A solda interna do seu peitoral não consta nos catálogos comuns — parece obra de um Projeto Híbrido selado antes da evacuação.",
+	"A solda aguenta Marte, Júpiter e o gelo de Netuno até o salto final ao Nexo. O resto depende do piloto dentro do capacete.",
+	"Eu, M8 e Zeka guardamos os registros no Acervo para o dia em que alguém acordasse da cápsula. Cada página recuperada conta."
 ]
 
 static func label(box: Node, text: String, size: int = 22, color: Color = Color("d5dce5")) -> Label:
@@ -133,7 +135,7 @@ static func character_card(parent: Node, kind: int, color: Color) -> VBoxContain
 	return words
 
 static func launch_modes(game: Node2D) -> void:
-	var content := screen(game,"launch_modes","DOCA / EMBARQUE","Escolha o modo da próxima run.",game.show_station)
+	var content := screen(game,"launch_modes","DOCA / EMBARQUE","Missão Horizonte (+60 anos) · Reative a rota Marte → Júpiter → Netuno → Nexo.",game.show_station)
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation",16)
@@ -148,7 +150,7 @@ static func launch_modes(game: Node2D) -> void:
 	button(experimental,"VER PLANETAS",game.choose_launch_mode.bind("experimental"),"ExperimentalMode")
 
 static func destinations(game: Node2D) -> void:
-	var content := screen(game,"destinations","EXPERIMENTAL / PLANETAS","Escolha o planeta da próxima expedição.",func(): launch_modes(game))
+	var content := screen(game,"destinations","EXPERIMENTAL / PLANETAS","Modo Experimental (Mundo Aberto em Marte). Para jogar todos os 4 planetas, escolha o modo CLÁSSICO.",func(): launch_modes(game))
 	game.panel.find_child("BackButton",true,false).text = "VOLTAR AOS MODOS"
 	var grid := GridContainer.new()
 	grid.columns = 2
@@ -177,16 +179,36 @@ static func destinations(game: Node2D) -> void:
 static func arsenal(game: Node2D, maintenance: bool = false) -> void:
 	var content := screen(game,"station_workshop" if maintenance else "station_arsenal","OFICINA / ARMAS" if maintenance else "ARSENAL","Selecione um slot para escolher o equipamento.",game.show_station)
 	if not maintenance:
-		button(content,"FALAR COM M-8",func(): armorer(game),"ArmorerTalkButton")
+		button(content,"FALAR COM M8",func(): armorer(game),"ArmorerTalkButton")
 	var board := preload("res://scripts/station/arsenal_panel.gd").new()
 	board.game = game
 	board.maintenance = maintenance
 	content.add_child(board)
 static func workshop(game: Node2D) -> void:
-	var content := screen(game,"station_workshop","BANCADA / OFICINA DE ANDR-É","Prepare a próxima expedição.",game.show_station)
+	if is_instance_valid(game.run_rewards): game.run_rewards.unseen_workbench = false
+	game.play_sfx("voice_andrezam")
+	var content := screen(game,"station_workshop","BANCADA / OFICINA DE ANDREZAM","Prepare a próxima expedição.",game.show_station)
 	var smith := card(content,Color("8bd7ca"))
-	label(smith,"ANDR-É",20,Color("8bd7ca"))
-	label(smith,ANDRE_LINES[posmod(int(game.elapsed)+game.progression.coins,ANDRE_LINES.size())],18)
+	var smith_row := HBoxContainer.new()
+	smith_row.add_theme_constant_override("separation",14)
+	smith.add_child(smith_row)
+	var portrait := Portrait.new()
+	portrait.kind = 0
+	portrait.custom_minimum_size = Vector2(96,84)
+	smith_row.add_child(portrait)
+	var smith_col := VBoxContainer.new()
+	smith_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	smith_col.add_theme_constant_override("separation",6)
+	smith_row.add_child(smith_col)
+	var line_idx: Array[int] = [posmod(int(game.elapsed)+game.progression.coins,ANDRE_LINES.size())]
+	label(smith_col,"ANDREZAM",20,Color("8bd7ca"))
+	var smith_line := label(smith_col,ANDRE_LINES[line_idx[0]],18)
+	smith_line.name = "AndrezamLine"
+	smith_line.autowrap_mode = TextServer.AUTOWRAP_WORD
+	button(smith_col,"CONVERSAR COM ANDREZAM",func():
+		game.play_sfx("voice_andrezam")
+		line_idx[0] = (line_idx[0] + 1) % ANDRE_LINES.size()
+		smith_line.text = ANDRE_LINES[line_idx[0]],"AndrezamTalkButton")
 	var rows := GridContainer.new()
 	rows.columns = 2
 	rows.add_theme_constant_override("h_separation",16)
@@ -222,7 +244,8 @@ static func conversation(game: Node2D, is_armorer: bool) -> void:
 	game.get_node("UI/ScreenHost").add_child(dialogue)
 
 static func archive(game: Node2D) -> void:
-	var content := screen(game,"station_archive","ACERVO","",game.show_station)
+	if is_instance_valid(game.run_rewards): game.run_rewards.unseen_archive = false
+	var content := screen(game,"station_archive","ACERVO","Recursos recuperados, Pergaminhos de Urano e páginas avulsas do Diário (em ordem de descoberta).",game.show_station)
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation",8)
 	content.add_child(tabs)
@@ -231,8 +254,8 @@ static func archive(game: Node2D) -> void:
 	content.add_child(catalog)
 	catalog.detail.name = "ArchiveDocument"
 	var group := ButtonGroup.new()
-	for section: String in ["RECURSOS", "DIAGRAMAS", "DIÁRIOS DO VIAJANTE"]:
-		var tab_name := "DiariosTab" if section == "DIÁRIOS DO VIAJANTE" else section.capitalize()+"Tab"
+	for section: String in ["RECURSOS", "DIAGRAMAS", "DIÁRIOS DO VIAJANTE", "DOCUMENTOS"]:
+		var tab_name := "DiariosTab" if section == "DIÁRIOS DO VIAJANTE" else ("DocumentosTab" if section == "DOCUMENTOS" else section.capitalize()+"Tab")
 		var tab := button(tabs,section,func(): load_archive_section(game,catalog,section),tab_name)
 		tab.toggle_mode = true
 		tab.button_group = group
@@ -271,7 +294,7 @@ static func load_archive_section(game: Node2D, catalog: Control, section: String
 					entries.append({
 						"key": id,
 						"title": diary_script.page_title(id),
-						"icon": Icons.icon("file"),
+						"icon": diary_script.DIARY_ICON,
 						"state": "COLETADA",
 						"summary": "PÁGINA %02d/%02d" % [page_num, diary_script.PAGES.size()],
 						"detail": diary_script.page_body(id),
@@ -280,9 +303,33 @@ static func load_archive_section(game: Node2D, catalog: Control, section: String
 					entries.append({
 						"key": id,
 						"title": "PÁGINA %02d — NÃO ENCONTRADA" % page_num,
-						"icon": Icons.icon("file"),
+						"icon": diary_script.DIARY_ICON,
 						"state": "BLOQUEADA",
 						"summary": "DROP DE INIMIGOS",
 						"detail": "Derrote inimigos durante as expedições para encontrar esta página dos Diários do Viajante.",
 					})
-	catalog.set_items(entries, "Derrote inimigos nas expedições para coletar páginas dos Diários do Viajante.")
+		"DOCUMENTOS":
+			var diary_script = preload("res://scripts/narrative/traveler_diary.gd")
+			for id: String in diary_script.all_document_ids():
+				var doc: Dictionary = diary_script.get_document(id)
+				var doc_num := int(doc.get("number", 1))
+				var unlocked: bool = id in game.progression.lore_documents or game.developer_unlocked
+				if unlocked:
+					entries.append({
+						"key": id,
+						"title": diary_script.entry_title(id),
+						"icon": diary_script.DOCUMENT_ICON,
+						"state": "COLETADO",
+						"summary": "%s  ·  DOC %02d/%02d" % [diary_script.entry_category(id).to_upper(), doc_num, diary_script.DOCUMENTS.size()],
+						"detail": diary_script.entry_body(id),
+					})
+				else:
+					entries.append({
+						"key": id,
+						"title": "DOCUMENTO %02d — NÃO ENCONTRADO" % doc_num,
+						"icon": diary_script.DOCUMENT_ICON,
+						"state": "BLOQUEADO",
+						"summary": "DROP DE INIMIGOS",
+						"detail": "Derrote inimigos durante as expedições para recuperar este pergaminho de Urano.",
+					})
+	catalog.set_items(entries, "Derrote inimigos nas expedições para coletar páginas dos Diários do Viajante e documentos.")

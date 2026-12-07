@@ -1,9 +1,9 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bn4nt4jmm28cu"]
 
-[ext_resource type="Texture2D" path="res://assets/environment/dual_grid/mars_dualgrid_32x32.png" id="1_m2mhg"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_hbq8t"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/mars_tiles.png" id="3_742tg"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/mars_terrain_32x32.png" id="4_yeu5a"]
+[ext_resource type="Texture2D" uid="uid://1a7xx3m2vb78" path="res://assets/environment/dual_grid/mars_dualgrid_32x32.png" id="1_m2mhg"]
+[ext_resource type="Texture2D" uid="uid://b7mbpnj6ackss" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_hbq8t"]
+[ext_resource type="Texture2D" uid="uid://drlm62lkis6lt" path="res://assets/environment/planet_tiles/mars_tiles.png" id="3_742tg"]
+[ext_resource type="Texture2D" uid="uid://ddlhscgpvbljb" path="res://assets/environment/planet_tiles/mars_terrain_32x32.png" id="4_yeu5a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k2ufv"]
 texture = ExtResource("1_m2mhg")

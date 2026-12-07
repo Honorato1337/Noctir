@@ -1,6 +1,7 @@
 extends Node2D
-const ARMORER = preload("res://assets/environment/station_m_8.svg")
-const BARTENDER = preload("res://assets/environment/station_ze_k.svg")
+const BLACKSMITH = preload("res://assets/station/andrezam_sheet.png")
+const ARMORER = preload("res://assets/station/m8_sheet.png")
+const BARTENDER = preload("res://assets/station/zeka_sheet.png")
 const FRAME_SIZE := Vector2(32,32)
 var kind := 1
 var game: Node2D
@@ -8,7 +9,10 @@ var clock := 0.0
 var tick := 0.0
 var sheet: Texture2D
 func _ready() -> void: sheet = texture(kind)
-static func texture(npc_kind: int) -> Texture2D: return BARTENDER if npc_kind == 2 else ARMORER
+static func texture(npc_kind: int) -> Texture2D:
+	if npc_kind == 2: return BARTENDER
+	if npc_kind == 0: return BLACKSMITH
+	return ARMORER
 static func frame_rect(frame: int) -> Rect2:
 	return Rect2(Vector2(frame%2,frame >> 1)*FRAME_SIZE,FRAME_SIZE)
 func _process(delta: float) -> void:

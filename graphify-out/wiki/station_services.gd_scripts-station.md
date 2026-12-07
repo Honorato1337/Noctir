@@ -36,8 +36,8 @@
 ### tests_target
 - test:verify_traveler_diary `EXTRACTED`
 - test:arsenal_visual `EXTRACTED`
-- test:arsenal_visual_stub `EXTRACTED`
 - test:verify_p1_polish `EXTRACTED`
+- test:arsenal_visual_stub `EXTRACTED`
 - test:verify_p0_ux `EXTRACTED`
 
 ### tracks_target

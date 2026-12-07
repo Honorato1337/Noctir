@@ -89,7 +89,7 @@ const DATA := {
 				"side": "FRENTE",
 				"path": "res://assets/cutscenes/cs03/p1.png",
 				"heading": "COLÔNIA FERRUGEM — REGISTROS BIOLÓGICOS",
-				"placeholder_text": "Os laboratórios de Mercúrio, Vênus e Marte não foram invadidos: os parasitas, vermes e decompositores nasceram de testes humanos."
+				"placeholder_text": "As colônias experimentais de Marte não foram invadidas: os parasitas, vermes e decompositores nasceram de testes humanos."
 			},
 			{
 				"page": 2,
@@ -116,7 +116,7 @@ const DATA := {
 				"side": "FRENTE",
 				"path": "res://assets/cutscenes/cs04/p1.png",
 				"heading": "DECOLAGEM PARA OS GIGANTES GASOSOS",
-				"placeholder_text": "Deixando a poeira vermelha para trás, o foguete aponta para as plataformas suspensas de Júpiter e Saturno."
+				"placeholder_text": "Deixando a poeira vermelha para trás, o foguete aponta para as plataformas suspensas de Júpiter."
 			},
 			{
 				"page": 2,

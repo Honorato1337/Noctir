@@ -44,7 +44,7 @@ func run() -> void:
 	check(player.weapon.z_index == 2, "gun stays layered in front when aiming downward")
 	player.aim = Vector2.UP
 	player.update_animation()
-	check(player.weapon.z_index == 2, "gun keeps consistent front layer without clipping behind the astronaut")
+	check(player.weapon.z_index == -1, "gun tucks behind the helmet when aiming upward")
 	player.immunity = 0.6
 	player.clock = 0
 	player.update_animation()

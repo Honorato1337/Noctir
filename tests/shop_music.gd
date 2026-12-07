@@ -27,6 +27,8 @@ func hover(control: Control) -> void:
 	await process_frame
 
 func run() -> void:
+	root.size = Vector2i(1152, 720)
+	await process_frame
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
 	root.add_child(game)
@@ -34,13 +36,14 @@ func run() -> void:
 	game.start_run()
 	game.player.set_physics_process(false)
 	var music: AudioStreamPlayer = game.get_node("PlanetMusic")
-	var identities: Array[AudioStreamWAV] = []
+	var identities: Array[AudioStream] = []
 	for sector in 3:
 		game.room = sector * 4
 		game.start_room()
 		identities.append(music.stream)
-		check(music.playing and music.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD, "sector %d starts looping melodic music" % sector)
-		var stream: AudioStreamWAV = music.stream
+		var loops: bool = (music.stream is AudioStreamOggVorbis and music.stream.loop) or (music.stream is AudioStreamWAV and music.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD)
+		check(music.playing and loops, "sector %d starts looping melodic music" % sector)
+		var stream: AudioStream = music.stream
 		var playback := stream.instantiate_playback()
 		playback.start()
 		var silent := false

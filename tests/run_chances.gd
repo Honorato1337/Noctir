@@ -59,9 +59,9 @@ func run() -> void:
  game.player.immunity = 0
  game.player.hurt(999)
  game.panel.find_child("MenuButton", true, false).pressed.emit()
- check(game.state == "menu" and not game.run_active and game.progression.coins == balance+150, "return from death ends run and settles hard-mode Coins once")
+ check(game.state == "menu" and not game.run_active and game.progression.coins == balance+75, "return from death ends run and settles half of hard-mode Coins once")
  game.show_menu()
- check(game.progression.coins == balance+150, "return cannot award twice")
+ check(game.progression.coins == balance+75, "return cannot award twice")
  game.queue_free()
  await process_frame
  print("RUN CHANCES RESULT: %d failures" % failures)

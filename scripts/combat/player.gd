@@ -25,6 +25,7 @@ func passive_notice(text: String) -> void:
 	game.fx.floating(position + Vector2(-45, -35), text, Color("8bd7ca"))
 var skin_id := "astronaut"
 var facing_left := false
+var last_move_dir := Vector2.DOWN
 var echo_flip_h := false
 var game: Node2D
 var health := 5
@@ -35,6 +36,7 @@ var health := 5
 @export var interval := 0.18
 @export_group("Visual")
 @export var use_placeholder_graphics := false
+@onready var ground_shadow: Sprite2D = $GroundShadow
 @onready var visual: AnimatedSprite2D = $Visual
 @onready var echo_visual: Sprite2D = $EchoVisual
 @onready var weapon: Node2D = $Weapon
@@ -93,6 +95,8 @@ var step_dust_cd := 0.0
 var dash_ghosts: Array[Dictionary] = []
 
 func _ready() -> void:
+	if is_instance_valid(ground_shadow):
+		ground_shadow.material = null
 	health = max_health
 	original_gun = AtlasTexture.new()
 	original_gun.atlas = ORIGINAL_GUN
@@ -121,6 +125,8 @@ func _ready() -> void:
 func set_skin(key: String) -> void:
 	skin_id = key if Skins.DATA.has(key) else "astronaut"
 	visual.sprite_frames = Skins.DATA[skin_id].frames
+	last_move_dir = Vector2.DOWN
+	facing_left = false
 	visual.play(&"idle")
 	visual.flip_h = false
 	update_animation()
@@ -130,6 +136,7 @@ func clear_visual_trails() -> void:
 	echo_frames.clear()
 	history.clear()
 	visual_squash = Vector2.ONE
+	last_move_dir = Vector2.DOWN
 	dash_time = 0.0
 	swing_time = 0.0
 	velocity = Vector2.ZERO
@@ -156,17 +163,26 @@ func _process(_delta: float) -> void:
 func update_animation() -> void:
 	if not is_instance_valid(visual) or not is_instance_valid(game):
 		return
-	var horizontal: float = game.controls.movement().x
-	if absf(horizontal) < 0.1: horizontal = aim.x
-	if absf(horizontal) >= 0.1: facing_left = horizontal < 0
-	visual.flip_h = bool(Skins.DATA[skin_id].get("mirror_walk",skin_id == "guanapo")) and facing_left
+	var move_input: Vector2 = game.controls.movement()
+	var moving: bool = move_input.length_squared() > 0.01 or dash_time > 0
+	var direction: Vector2 = dash_dir if dash_time > 0 else move_input
+	if direction.length_squared() < 0.01:
+		direction = last_move_dir if game.state == "station" else (aim if aim.length_squared() >= 0.01 else last_move_dir)
+	if absf(direction.x) >= 0.1:
+		facing_left = direction.x < 0
+	var has_back := visual.sprite_frames.has_animation(&"walk_back")
+	var has_side := visual.sprite_frames.has_animation(&"walk_side")
+	var side_faces_left := bool(Skins.DATA[skin_id].get("side_faces_left", false))
 	var active: bool = game.state in ["playing", "cleared", "exit", "station"]
 	var blink: bool = game.state == "playing" and immunity > 0 and immunity <= 1.2 and int(clock * 16) % 2 == 0
 	visual.visible = not use_placeholder_graphics and not blink
+	if is_instance_valid(ground_shadow):
+		ground_shadow.visible = not use_placeholder_graphics and not blink
+		ground_shadow.rotation = 0.0
 	weapon.visible = not use_placeholder_graphics and not blink and game.state != "station"
 	weapon.rotation = aim.angle()
 	weapon.position = orbit_offset(aim)-aim*(2 if weapon_animation > .4 else 0)
-	weapon.z_index = 2
+	weapon.z_index = -1 if aim.y < -absf(aim.x) else 2
 	weapon_sprite.flip_v = aim.x < 0
 	var draft_guns := Weapons.using_draft_icons()
 	weapon_sprite.texture = SHOTGUN_FRAMES[weapon_frame()] if weapon_id == "shotgun" and not draft_guns else weapon_icons.get(weapon_id,original_gun)
@@ -186,13 +202,22 @@ func update_animation() -> void:
 	elif is_instance_valid(player_flash_mat):
 		player_flash_mat.set_shader_parameter("flash_amount", 0.0)
 	if active:
-		var moving: bool = game.controls.movement().length_squared() > 0.01 or dash_time > 0
 		var animation: StringName = &"walk" if moving else &"idle"
-		var direction: Vector2 = dash_dir if dash_time > 0 else game.controls.movement()
-		if direction.length_squared() < .01: direction = aim
-		if direction.y < -absf(direction.x) and visual.sprite_frames.has_animation(&"walk_back"):
-			animation = &"walk_back" if moving else &"idle_back"
-			visual.flip_h = false
+		if has_side:
+			if has_back and direction.y < -absf(direction.x):
+				animation = &"walk_back" if moving else &"idle_back"
+				visual.flip_h = false
+			elif direction.y > absf(direction.x):
+				animation = &"walk" if moving else &"idle"
+				visual.flip_h = false
+			else:
+				animation = &"walk_side" if moving else &"idle_side"
+				visual.flip_h = (not facing_left) if side_faces_left else facing_left
+		else:
+			visual.flip_h = bool(Skins.DATA[skin_id].get("mirror_walk", skin_id == "guanapo")) and facing_left
+			if has_back and direction.y < -absf(direction.x):
+				animation = &"walk_back" if moving else &"idle_back"
+				visual.flip_h = false
 		visual.speed_scale = 1.8 if dash_time > 0 else 1.0
 		var base_scale: float = 1.5 if skin_id == "steampunk" else 2.0
 		visual.scale = Vector2(base_scale * visual_squash.x, base_scale * visual_squash.y)
@@ -201,8 +226,30 @@ func update_animation() -> void:
 			visual.play(animation)
 		elif moving and not visual.is_playing():
 			visual.play()
+		if is_instance_valid(ground_shadow):
+			var sh := {"offset": Vector2.ZERO, "alpha": 0.90, "scale_x": 1.0}
+			var lighting: Variant = game.get_meta("active_lighting") if game.has_meta("active_lighting") else null
+			if is_instance_valid(lighting) and lighting.visible and lighting.has_method("shadow_for"):
+				sh = lighting.shadow_for(position)
+			var target_pos: Vector2 = Vector2(0.0, 19.0) + sh.offset
+			ground_shadow.position = target_pos if game.smoke_mode else ground_shadow.position.lerp(target_pos, 0.25)
+			var sx := float(sh.scale_x)
+			var sa := float(sh.alpha)
+			if dash_time > 0:
+				ground_shadow.scale = Vector2(2.1 * sx, 1.6)
+				ground_shadow.modulate = Color(1, 1, 1, clampf(0.58 * sa, 0.0, 1.0))
+			elif moving and visual.frame in [0, 2]:
+				ground_shadow.scale = Vector2(1.9 * sx, 1.85)
+				ground_shadow.modulate = Color(1, 1, 1, clampf(0.88 * sa, 0.0, 1.0))
+			else:
+				ground_shadow.scale = Vector2(2.0 * sx, 2.0)
+				ground_shadow.modulate = Color(1, 1, 1, clampf(sa, 0.0, 1.0))
 	else:
 		visual.pause()
+		if is_instance_valid(ground_shadow):
+			ground_shadow.position = Vector2(0.0, 19.0)
+			ground_shadow.scale = Vector2(2.0, 2.0)
+			ground_shadow.modulate = Color(1, 1, 1, 0.90)
 	echo_visual.visible = not use_placeholder_graphics and not echo_frames.is_empty()
 	echo_visual.position = echo_pos - position + Vector2(0, -8)
 	var echo_state: StringName = echo_animation if visual.sprite_frames.has_animation(echo_animation) else &"walk"
@@ -211,7 +258,7 @@ func update_animation() -> void:
 	echo_weapon.visible = echo_visual.visible
 	echo_weapon.position = echo_pos-position+orbit_offset(echo_aim)
 	echo_weapon.rotation = echo_aim.angle()
-	echo_weapon.z_index = 2
+	echo_weapon.z_index = -1 if echo_aim.y < -absf(echo_aim.x) else 2
 	echo_weapon_sprite.flip_v = echo_aim.x < 0
 	echo_weapon_sprite.texture = SHOTGUN_FRAMES[clampi(echo_weapon_frame,0,9)] if echo_weapon_id == "shotgun" and not draft_guns else weapon_icons.get(echo_weapon_id,original_gun)
 	echo_weapon_sprite.flip_h = echo_weapon_id == "shotgun" and not draft_guns
@@ -249,6 +296,10 @@ func _physics_process(delta: float) -> void:
 		game.activate_berserk()
 	trail_cd -= delta
 	var move: Vector2 = game.controls.movement()
+	if dash_time > 0 and dash_dir.length_squared() > 0.01:
+		last_move_dir = dash_dir.normalized()
+	elif move.length_squared() > 0.01:
+		last_move_dir = move.normalized()
 	var keyboard_aim: Vector2 = game.controls.aiming()
 	if keyboard_aim != Vector2.ZERO:
 		aim = game.controls.assisted_aim(global_position, keyboard_aim)
@@ -470,7 +521,7 @@ func hurt(amount: int) -> void:
 	visual_squash = Vector2(1.22, 0.80)
 	game.fx.trigger_hurt_flash(0.65)
 	game.fx.explosion(position, Color("ff707d"), 28)
-	if health > 0 and not _echo_hint_shown and health <= 2 and rewind_ready and history.size() >= 60 and (game.run_mode != "endless" or game.echo_cd <= 0) and not game.smoke_mode:
+	if health > 0 and not _echo_hint_shown and (health <= 2 or (game.room == 0 and health < max_health)) and rewind_ready and history.size() >= 60 and (game.run_mode != "endless" or game.echo_cd <= 0) and not game.smoke_mode:
 		_echo_hint_shown = true
 		var hint_msg: String = "VIDA CRÍTICA • TOQUE EM ECO PARA VOLTAR 5s" if game.controls.touch_enabled() else "VIDA CRÍTICA • PRESSIONE [%s] PARA ATIVAR O ECO (-5s)" % game.controls.hint("rewind")
 		if game.message_time <= 0.5:

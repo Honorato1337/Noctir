@@ -208,7 +208,7 @@ func refresh_instruction() -> void:
 	elif step == 1: image.texture = Weapons.icon("original")
 	elif step == 3: image.texture = game.loot.ICONS.medkit
 	elif step == 4: image.texture = game.loot.ICONS.mine
-	else: image.texture = preload("res://assets/icons/echo.svg")
+	else: image.texture = preload("res://assets/items/echo_32x32.png")
 
 func tick(delta: float) -> void:
 	game.message_time = maxf(0,game.message_time-delta)

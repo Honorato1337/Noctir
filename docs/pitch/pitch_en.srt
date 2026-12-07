@@ -1,0 +1,115 @@
+1
+00:00:00,000 --> 00:00:05,200
+Imagine launching into deep orbit knowing every extra room could either double your fortune—or claim everything.
+
+2
+00:00:05,300 --> 00:00:10,500
+That razor-thin greed-versus-survival tension is the heartbeat of One More Orbit.
+
+3
+00:00:10,600 --> 00:00:15,800
+First-place winner at Game Jam+, now in incubation toward a December 17, 2026 commercial launch.
+
+4
+00:00:15,900 --> 00:00:21,500
+One More Orbit is a fast-paced sci-fi top-down pixel-art shooter with rogue-lite extraction across our Solar System.
+
+5
+00:00:21,600 --> 00:00:27,000
+You play as an orbital survivor aboard the Last Orbit Station after the Horizon mothership vanished beyond the outer belt.
+
+6
+00:00:27,100 --> 00:00:32,800
+Three distinct robotic crewmates anchor your progression between runs inside a Space Rig hub.
+
+7
+00:00:32,900 --> 00:00:38,500
+Andrezam runs the Workbench—turning salvaged ores into blueprints, weapon calibrations, and suit upgrades.
+
+8
+00:00:38,600 --> 00:00:44,200
+M8 serves as your tactical Armorer—unlocking shotguns, rifles, SMGs, blades, and heavy orbital firepower.
+
+9
+00:00:44,300 --> 00:00:49,800
+And Zeka tends the Last Shift bar—preserving memories, sector rumors, and pieces of the Horizon mystery.
+
+10
+00:00:49,900 --> 00:00:55,500
+From the docking bay, every expedition follows a four-act campaign arc across hand-crafted planetary biomes.
+
+11
+00:00:55,600 --> 00:01:01,500
+Act One opens on dusty Mars—home to biological horrors, canyon extraction runs, and hidden toxic sewer dungeons.
+
+12
+00:01:01,600 --> 00:01:07,200
+Act Two escalates to Jupiter's ion storms, where corrupted biomachines guard the gas-giant orbital platforms.
+
+13
+00:01:07,300 --> 00:01:13,000
+Next comes frozen Neptune—concealing Uranium-sealed hybrid labs and sub-zero frost predators.
+
+14
+00:01:13,100 --> 00:01:19,000
+And Act Three culminates inside the Nexus—facing multi-phase bosses and Argos, the Eye of Chaos.
+
+15
+00:01:19,100 --> 00:01:24,800
+Between firefights, combat stays sharp and readable: omnidirectional Dash with brief invulnerability...
+
+16
+00:01:24,900 --> 00:01:30,500
+...Echo, a kinetic rewind wave that bends tactical positioning, plus deployable mines, turrets, and Berserk overdrive.
+
+17
+00:01:30,600 --> 00:01:36,200
+When the sector clears, a high-pressure countdown triggers: snatch dropped Coins and SpaceCoins and reach extraction in time!
+
+18
+00:01:36,300 --> 00:01:42,000
+Every expedition also uncovers weathered Traveler Diary pages and Uranus Parchment Scrolls stored inside the Archive.
+
+19
+00:01:42,100 --> 00:01:48,000
+Our narrative unfolds both through action and visual storytelling—combining comic-panel cutscenes and environmental ruins.
+
+20
+00:01:48,100 --> 00:01:54,000
+Built natively in Godot 4.7.2 with crisp nearest-neighbor pixel art, cohesive palettes, and procedural robot and combat audio.
+
+21
+00:01:54,100 --> 00:02:00,200
+We engineered strict mobile and desktop performance budgets: spatial hashing, 30 Hz HUD throttling, and ergonomic touch controls.
+
+22
+00:02:00,300 --> 00:02:06,200
+That lets One More Orbit run smoothly across Web HTML5, Windows, Linux, macOS, and signed Android APKs from a single codebase.
+
+23
+00:02:06,300 --> 00:02:12,000
+Our target audience spans rogue-lite action fans who love Nuclear Throne, Enter the Gungeon, and Deep Rock Galactic hubs.
+
+24
+00:02:12,100 --> 00:02:18,000
+Commercially, we combine accessible web/mobile discovery with a fair premium PC & console release on Steam and itch.io.
+
+25
+00:02:18,100 --> 00:02:24,000
+Optional cosmetics and soundtrack DLC sustain post-launch updates with zero pay-to-win mechanics or predatory timers.
+
+26
+00:02:24,100 --> 00:02:30,000
+With over 35 automated headless test suites guarding every build, our roadmap to feature freeze on December 11 is crystal clear.
+
+27
+00:02:30,100 --> 00:02:36,000
+Final polish, comic art completion, and multi-store packaging conclude on December 17, 2026.
+
+28
+00:02:36,100 --> 00:02:42,500
+You can play our live build today in your browser or on Android and desktop—and experience that pull for yourself.
+
+29
+00:02:42,600 --> 00:02:50,000
+One More Orbit—because survival is just one more jump away. Thank you!

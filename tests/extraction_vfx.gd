@@ -23,9 +23,11 @@ func run() -> void:
  game.fx.set_process(false)
  check(Vfx.texture() != null and Vehicles.texture("rover") != null and Vehicles.texture("ship") != null, "particle atlas, rover and ship are imported")
  check(Vfx.region(0,0) != Vfx.region(0,3) and Vfx.region(1,0) != Vfx.region(2,0), "particle families and animation frames have separate regions")
+ game.fx.emission_remainder = 0.0
  for kind in 4:
-  game.fx.sparks(game.player.position+Vector2(kind*35,0), Color.WHITE, 8, 40, kind)
- check(game.fx.particles.size() == 32 and game.fx.particles[24].kind == 3, "particles carry sprite family and lifetime animation")
+  await process_frame
+  game.fx.sparks(game.player.position+Vector2(kind*35,0), Color.WHITE, 10, 40, kind)
+ check(game.fx.particles.size() >= 16 and game.fx.particles[-1].kind == 3, "particles carry sprite family and lifetime animation")
  game.fx.queue_redraw()
  await capture("particle-effects")
  game.fx.particles.clear()

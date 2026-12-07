@@ -22,6 +22,8 @@ func click(button: Button, double_click: bool = false) -> void:
 	await frames()
 func run() -> void:
 	create_timer(90).timeout.connect(func(): push_error("POINTER TEST TIMEOUT"); quit(1))
+	root.size = Vector2i(1152, 720)
+	await process_frame
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
 	root.add_child(game)

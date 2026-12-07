@@ -2,7 +2,7 @@
 
 > God node · 20 connections · `scripts/world/dual_grid_layer.gd`
 
-**Community:** [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md)
+**Community:** [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md)
 
 ## Connections by Relation
 

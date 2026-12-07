@@ -3,6 +3,8 @@ extends Node2D
 const Names = preload("res://scripts/combat/enemy_names.gd")
 const HIT_FLASH_SHADER := preload("res://scripts/combat/hit_flash.gdshader")
 var flash_mat: ShaderMaterial
+var _last_flash_amt := -1.0
+var _last_shield_tint := false
 
 var visual_tick := 0.0
 var mars_only := false
@@ -76,14 +78,22 @@ func _process(_delta: float) -> void:
 func _sync_hit_shader() -> void:
 	if not is_instance_valid(game) or game.smoke_mode or game.mobile_optimized():
 		return
+	var amt := 0.85 if hit_flash > 0 else 0.0
+	var shield_tint := shield > 0
 	if flash_mat == null:
+		if amt <= 0.0:
+			return
 		flash_mat = ShaderMaterial.new()
 		flash_mat.shader = HIT_FLASH_SHADER
 		for sprite: AnimatedSprite2D in [mars_visual, mars_boss_visual, mars_super_visual, neptune_visual, neptune_boss_visual, neptune_super_visual, jupiter_visual, jupiter_boss_visual, jupiter_super_visual, final_visual]:
 			if is_instance_valid(sprite):
 				sprite.material = flash_mat
-	flash_mat.set_shader_parameter("flash_amount", 0.85 if hit_flash > 0 else 0.0)
-	flash_mat.set_shader_parameter("flash_color", Color(0.55, 0.95, 1.0, 1.0) if shield > 0 else Color(1.0, 0.96, 0.9, 1.0))
+	if not is_equal_approx(amt, _last_flash_amt):
+		_last_flash_amt = amt
+		flash_mat.set_shader_parameter("flash_amount", amt)
+	if shield_tint != _last_shield_tint:
+		_last_shield_tint = shield_tint
+		flash_mat.set_shader_parameter("flash_color", Color(0.55, 0.95, 1.0, 1.0) if shield_tint else Color(1.0, 0.96, 0.9, 1.0))
 
 func update_visual() -> void:
 	_sync_hit_shader()
@@ -347,11 +357,11 @@ func hurt(amount: float) -> void:
 			game.play_sfx("shield", position)
 		if amount <= 0:
 			hit_flash = .1
-			game.play_sfx("hit", position)
+			game.play_sfx("hit", position, _biome_sfx_pitch())
 			queue_redraw()
 			return
 	health -= amount
-	game.play_sfx("hit", position)
+	game.play_sfx("hit", position, _biome_sfx_pitch())
 	hit_flash = 0.10
 	game.fx.sparks(position, Color("ffe5a0"), 5, 100)
 	if not is_instance_valid(game.preferences) or game.preferences.show_damage_numbers:
@@ -367,7 +377,7 @@ func hurt(amount: float) -> void:
 		game.kills += 1
 		game.phase_kills += 1
 		game.score += 1000 if superboss else (500 if boss else 50)
-		game.play_sfx("bomb" if boss else "enemy_down", position)
+		game.play_sfx("bomb" if boss else "enemy_down", position, 1.0 if boss else _biome_sfx_pitch())
 		game.burst(position, game.planet().enemy)
 		game.loot.enemy_died(position, boss, superboss)
 		game.fx.explosion(position, game.planet().enemy, 100 if boss else 22)
@@ -447,6 +457,9 @@ func tick_superboss(delta: float) -> void:
 				bullet.queue_free()
 		game.fx.explosion(position, game.planet().accent, 100)
 		game.play_sfx("boss_alert")
+		var hud_node := game.get_node_or_null("UI/HUD")
+		if is_instance_valid(hud_node) and is_instance_valid(hud_node.get("visual_hud")):
+			hud_node.visual_hud.show_boss_banner("%s — FASE %d" % [superboss_name(), super_phase + 1], "PADRÃO DE ATAQUE INTENSIFICADO", game.planet().accent, 2.4)
 	# Cosmetic corona and satellites are visually dense but never cause damage.
 	super_aura_timer -= delta
 	if super_aura_timer <= 0:
@@ -612,3 +625,8 @@ func smash_dash_obstacles(step_vec: Vector2) -> void:
 
 func display_name() -> String:
 	return Names.name_for(kind, boss, superboss, god, jupiter_role)
+
+func _biome_sfx_pitch() -> float:
+	if not is_instance_valid(game):
+		return 1.0
+	return [1.00, 0.86, 1.16, 0.94, 1.10][clampi(game.planet_index, 0, 4)]

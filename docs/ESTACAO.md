@@ -6,10 +6,11 @@ O menu apresenta o titulo sem o retrato do astronauta. O foguete da doca utiliza
 
 ## Salas e atendentes
 
-- Oficina, a noroeste: **ANDR-É**, ferreiro robótico de ombros largos, barba de cabos, avental e martelo. Falas aleatórias sobre trabalho, memória e a tripulação antiga. Atende personagem (atributos, habilidades, Prestígio e skins) e equipamentos (calibração de armas).
-- Arsenal, a nordeste: **M-8**, intendente preciso, de antena, roda e caixa de inventário. Compra e seleção de seis classes por SpaceCoin, com vantagens, limitações e passivas visíveis.
-- Bar, a sudoeste: **ZÉ-K**, robô hospitaleiro de chapéu, colete, copo e pandeiro. Conversar, ouvir rumores e brindar; sorteio sem repetição consecutiva na mesma categoria. Falas originais, sem letras de músicas. Nenhum custo ou bônus de combate obrigatório.
-- Doca, a sudeste: carta com quatro destinos ilustrados (**Marte, Júpiter, Netuno e Nexo**), seguida da dificuldade. Plutão permanece como opção separada de sobrevivência infinita.
+- Oficina, a noroeste: **Andrezam**, ferreiro robótico de ombros largos, barba de cabos, avental e martelo. Conversa interativa sobre trabalho, Missão Horizonte e o traje; atende personagem (atributos, habilidades, Prestígio e skins), fabricação e calibração de armas.
+- Arsenal, a noroeste/norte: **M8**, intendente preciso, de antena, visor e caixa de inventário. Compra e seleção de seis classes por SpaceCoin, relatórios táticos e passivas visíveis.
+- Bar, a leste: **Zeka**, robô hospitaleiro de chapéu, colete, copo e pandeiro. Conversar, ouvir rumores e brindar; sorteio sem repetição consecutiva na mesma categoria. Falas originais, sem letras de músicas. Nenhum custo ou bônus de combate obrigatório.
+- Anexo Acervo, a sudoeste: consulta a recursos minerais, diagramas, **9 páginas do Diário do Viajante** e **15 Documentos de Urano**.
+- Doca, ao norte: carta com quatro destinos ilustrados (**Marte, Júpiter, Netuno e Nexo**), modo Clássico ou Experimental, seguida da dificuldade. Plutão permanece como opção separada de sobrevivência infinita.
 
 Use os controles de movimento existentes e E (ou o botao de interacao configurado) perto de cada atendimento. O botao CONVERSAR/EMBARCAR permite a mesma acao pela interface. Dash funciona na estacao e na coleta/saida apos o combate. Tiros, Eco e Berserk continuam restritos ao combate. Pausa e controles por toque sao suportados; nao houve teste em aparelho Android.
 
@@ -46,7 +47,7 @@ Estrutura original em 2D inspirada na organização da referência fornecida: á
 
 Minigames e salas adicionais ficam para depois. A estação foca em preparação, progressão e narrativa. Não altera os cenários, pedras ou colisões dos planetas.
 
-O numero mostrado continua sendo 0.3.3, a versao atual do projeto. Esta etapa altera o codigo-fonte; nao cria uma nova release nem reexporta EXE ou APK. Referencia de continuidade: Windows 0.3.3; APK 0.3.0 conforme orientacao do autor.
+O numero mostrado no codigo-fonte atual e `0.4.5` (ultima release publicada `v0.4.4`). Referencia anterior de continuidade: Windows 0.3.3; APK 0.3.0.
 
 ## Verificacao
 

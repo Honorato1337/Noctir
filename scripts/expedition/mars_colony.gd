@@ -117,22 +117,23 @@ func ore_clear(point: Vector2) -> bool:
 
 func weathered(rect: Rect2) -> void:
 	for index in 3:
-		var x := rect.position.x+16+posmod(index*47+int(rect.position.x),int(rect.size.x)-36)
+		var x := rect.position.x+16+posmod(index*47+int(rect.position.x),maxi(12, int(rect.size.x)-36))
 		var y := rect.end.y-12-index%2*8
 		draw_rect(Rect2(x,y,16,4),RUST)
-		draw_rect(Rect2(x+4,y-4,8,4),RUST)
+		draw_rect(Rect2(x+4,y-4,8,4),SAND.darkened(0.2))
 		draw_rect(Rect2(x+12,y+4,4,4),DARK)
 	draw_line(rect.position+Vector2(12,20),rect.position+Vector2(32,28),DARK,4)
 
 func plate(rect: Rect2, color: Color = METAL) -> void:
-	draw_rect(Rect2(rect.position + Vector2(0, 6), rect.size), Color(0.05, 0.03, 0.08, 0.55))
+	draw_rect(Rect2(rect.position + Vector2(0, 6), rect.size), Color(0.05, 0.03, 0.08, 0.45))
 	draw_rect(rect, DARK)
 	draw_rect(Rect2(rect.position + Vector2(4, 4), rect.size - Vector2(8, 8)), color)
 	draw_rect(Rect2(rect.position + Vector2(4, 4), Vector2(rect.size.x - 8, 4)), LIGHT)
 	draw_rect(Rect2(rect.position + Vector2(4, rect.size.y - 8), Vector2(rect.size.x - 8, 4)), color.darkened(0.32))
 	if rect.size.x >= 72 and rect.size.y >= 48:
-		draw_rect(Rect2(rect.position + Vector2(10, 10), rect.size - Vector2(20, 20)), Color(0, 0, 0, 0.0), false, 2.0)
-		draw_rect(Rect2(rect.position + Vector2(12, 12), Vector2(8, 4)), SAND)
+		draw_rect(Rect2(rect.position + Vector2(10, 10), rect.size - Vector2(20, 20)), Color(1, 1, 1, 0.04), false, 2.0)
+		for hx in range(int(rect.position.x) + 12, int(rect.end.x) - 18, 12):
+			draw_rect(Rect2(hx, rect.end.y - 12, 6, 4), SAND if (hx / 12) % 2 == 0 else DARK)
 	for offset in [Vector2(8, 8), Vector2(rect.size.x - 12, 8), Vector2(8, rect.size.y - 12), rect.size - Vector2(12, 12)]:
 		draw_rect(Rect2(rect.position + offset, Vector2(4, 4)), EDGE)
 
@@ -141,6 +142,7 @@ func lettering(at: Vector2, value: String, size: int = 16) -> void:
 
 func crate(at: Vector2, color: Color = RUST) -> void:
 	plate(Rect2(at,Vector2(32,28)),color)
+	draw_rect(Rect2(at+Vector2(6,10),Vector2(20,4)),SAND)
 	draw_rect(Rect2(at+Vector2(12,4),Vector2(8,20)),DARK)
 
 func cables(points: PackedVector2Array) -> void:
@@ -259,14 +261,17 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func human_traces(kind: String) -> void:
-	# Flat environmental evidence: no invisible collision or extra simulation.
+	# Flat environmental evidence matching the pixel-art palette: no collision.
 	if kind in ["pouso","colonia","abrigo"]:
 		var at := Vector2(-128,140)
-		draw_rect(Rect2(at,Vector2(28,24)),DARK)
-		draw_rect(Rect2(at+Vector2(4,4),Vector2(20,12)),EDGE)
-		draw_rect(Rect2(at+Vector2(8,6),Vector2(14,8)),TEAL)
+		draw_rect(Rect2(at+Vector2(0,4),Vector2(28,22)),Color(0.05, 0.03, 0.08, 0.45))
+		draw_rect(Rect2(at,Vector2(28,22)),DARK)
+		draw_rect(Rect2(at+Vector2(3,3),Vector2(22,12)),EDGE)
+		draw_rect(Rect2(at+Vector2(7,5),Vector2(14,8)),TEAL)
 		for step in 5:
-			draw_rect(Rect2(at+Vector2(40+step*20,10+step%2*8),Vector2(8,4)),RUST)
+			var fp := at + Vector2(40 + step * 20, 10 + (step % 2) * 8)
+			draw_rect(Rect2(fp, Vector2(8, 5)), DARK)
+			draw_rect(Rect2(fp + Vector2(1, 1), Vector2(6, 3)), RUST)
 	if kind in ["lavra","mina","patio"]:
 		for index in 3:
 			var at := Vector2(104+index*16,-76+index%2*8)

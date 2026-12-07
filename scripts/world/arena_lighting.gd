@@ -48,6 +48,12 @@ var player_halo: Sprite2D
 var portal_halo: Sprite2D
 var boss_halo: Sprite2D
 var pulse_clock := 0.0
+var light_sources: Array[Vector2] = []
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(game) and game.has_meta("active_lighting") and game.get_meta("active_lighting") == self:
+		game.remove_meta("active_lighting")
 
 
 static func _shared_quad() -> Texture2D:
@@ -94,8 +100,10 @@ func _create_atmosphere(tint: Color, vignette: float, dust: float) -> void:
 func setup(target_game: Node2D, arena_node: Node2D, sector_index: int) -> void:
 	game = target_game
 	mode = "arena"
+	light_sources.clear()
 	if not is_instance_valid(game) or game.smoke_mode or game.mobile_optimized():
 		return
+	game.set_meta("active_lighting", self)
 	var idx := clampi(sector_index, 0, PLANET_TINTS.size() - 1)
 	canvas_mod = CanvasModulate.new()
 	canvas_mod.color = PLANET_TINTS[idx]
@@ -127,6 +135,7 @@ func setup(target_game: Node2D, arena_node: Node2D, sector_index: int) -> void:
 			lit_entries = sampled
 		for i in lit_entries.size():
 			var item: Dictionary = lit_entries[i]
+			light_sources.append(item.pos)
 			_make_halo(item.pos, Color(item.color, 0.68), float(item.scale), float(i) * 0.85, 0.14)
 	_sync_visibility()
 
@@ -134,8 +143,10 @@ func setup(target_game: Node2D, arena_node: Node2D, sector_index: int) -> void:
 func setup_dungeon(target_game: Node2D, dungeon_node: Node2D) -> void:
 	game = target_game
 	mode = "arena"
+	light_sources.clear()
 	if not is_instance_valid(game) or game.smoke_mode or game.mobile_optimized():
 		return
+	game.set_meta("active_lighting", self)
 	canvas_mod = CanvasModulate.new()
 	canvas_mod.color = Color(0.46, 0.52, 0.60, 1.0)
 	add_child(canvas_mod)
@@ -148,6 +159,7 @@ func setup_dungeon(target_game: Node2D, dungeon_node: Node2D) -> void:
 		var pts: Array = dungeon_node.light_points()
 		for i in pts.size():
 			var item: Dictionary = pts[i]
+			light_sources.append(item.pos)
 			_make_halo(item.pos, item.color, float(item.scale), float(i) * 0.9, 0.22)
 	_sync_visibility()
 
@@ -155,8 +167,10 @@ func setup_dungeon(target_game: Node2D, dungeon_node: Node2D) -> void:
 func setup_station(target_game: Node2D, _station_node: Node2D) -> void:
 	game = target_game
 	mode = "station"
+	light_sources.clear()
 	if not is_instance_valid(game) or game.smoke_mode or game.mobile_optimized():
 		return
+	game.set_meta("active_lighting", self)
 	canvas_mod = CanvasModulate.new()
 	canvas_mod.color = Color(0.85, 0.89, 0.98, 1.0)
 	add_child(canvas_mod)
@@ -166,20 +180,52 @@ func setup_station(target_game: Node2D, _station_node: Node2D) -> void:
 		player_halo = _make_halo(game.player.position, Color(0.45, 0.92, 1.0, 0.45), 3.2, 0.2, 0.06)
 
 	var station_lights := [
-		{"at": Vector2(176, 336), "color": Color("44cee3"), "scale": 4.2}, # Bancada ANDR-É
-		{"at": Vector2(320, 344), "color": Color("9b8ce6"), "scale": 4.0}, # Armeiro M-8
-		{"at": Vector2(920, 412), "color": Color("ffb566"), "scale": 5.0}, # Bar Último Turno ZÉ-K
+		{"at": Vector2(176, 336), "color": Color("44cee3"), "scale": 4.2}, # Bancada Andrezam
+		{"at": Vector2(320, 344), "color": Color("9b8ce6"), "scale": 4.0}, # Armeiro M8
+		{"at": Vector2(920, 412), "color": Color("ffb566"), "scale": 5.0}, # Bar Último Turno Zeka
 		{"at": Vector2(576, 200), "color": Color("7ef2ff"), "scale": 5.2}, # Doca / Foguete
 		{"at": Vector2(176, 568), "color": Color("74b8d4"), "scale": 3.8}, # Acervo
 	]
 	for i in station_lights.size():
 		var item: Dictionary = station_lights[i]
+		light_sources.append(item.at)
 		_make_halo(item.at, Color(item.color, 0.56), float(item.scale), float(i) * 1.1, 0.10)
 	_sync_visibility()
 
 
+func shadow_for(world_pos: Vector2) -> Dictionary:
+	var best_pos := Vector2.ZERO
+	var best_dist_sq := 320.0 * 320.0
+	var found := false
+	for pt: Vector2 in light_sources:
+		var d_sq := world_pos.distance_squared_to(pt)
+		if d_sq < best_dist_sq and d_sq > 1.0:
+			best_dist_sq = d_sq
+			best_pos = pt
+			found = true
+	if is_instance_valid(portal_halo) and portal_halo.visible:
+		var pd_sq := world_pos.distance_squared_to(portal_halo.position)
+		if pd_sq < best_dist_sq and pd_sq > 1.0:
+			best_dist_sq = pd_sq
+			best_pos = portal_halo.position
+			found = true
+	if not found:
+		return {"offset": Vector2.ZERO, "alpha": 0.90, "scale_x": 1.0}
+	var dist := sqrt(best_dist_sq)
+	var weight := clampf(1.0 - dist / 320.0, 0.0, 1.0)
+	var dir := (world_pos - best_pos) / dist
+	return {
+		"offset": Vector2(dir.x * 5.0, dir.y * 2.5) * weight,
+		"alpha": lerpf(0.88, 1.12, weight),
+		"scale_x": lerpf(1.0, 1.10, weight),
+	}
+
+
 func extinguish_at(world_pos: Vector2, radius: float = 30.0) -> void:
 	var r_sq := radius * radius
+	for i in range(light_sources.size() - 1, -1, -1):
+		if (light_sources[i] - world_pos).length_squared() <= r_sq:
+			light_sources.remove_at(i)
 	for child in get_children():
 		if not (child is Sprite2D):
 			continue

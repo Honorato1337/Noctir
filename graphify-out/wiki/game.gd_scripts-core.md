@@ -1,6 +1,6 @@
 # game.gd (scripts/core)
 
-> God node · 69 connections · `scripts/core/game.gd`
+> God node · 70 connections · `scripts/core/game.gd`
 
 **Community:** [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md)
 
@@ -48,7 +48,7 @@
 - pixel_effects.gd (scripts/combat) `EXTRACTED`
 - enemy.tscn (scenes/actors) `EXTRACTED`
 - neptune_frostfields.tscn (scenes/world) `EXTRACTED`
-- *…and 35 more `preloads` connection(s) not listed (lowest-degree first to go)*
+- *…and 36 more `preloads` connection(s) not listed (lowest-degree first to go)*
 
 ### tracks_target
 - Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades) `INFERRED`

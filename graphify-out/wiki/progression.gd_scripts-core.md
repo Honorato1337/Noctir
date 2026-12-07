@@ -1,6 +1,6 @@
 # progression.gd (scripts/core)
 
-> God node · 44 connections · `scripts/core/progression.gd`
+> God node · 45 connections · `scripts/core/progression.gd`
 
 **Community:** [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md)
 
@@ -35,6 +35,7 @@
 - weapon_catalog.gd (scripts/combat) `EXTRACTED`
 - skin_catalog.gd (scripts/core) `EXTRACTED`
 - tool:capture_gallery.gd `EXTRACTED`
+- tool:capture_v045_media.gd `EXTRACTED`
 - tool:record_showcase.gd `EXTRACTED`
 - permanent_catalogs.gd (scripts/core) `EXTRACTED`
 - profile_store.gd (scripts/core) `EXTRACTED`

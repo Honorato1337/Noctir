@@ -1,9 +1,9 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://cx6fn65u7wbt"]
 
-[ext_resource type="Texture2D" path="res://assets/environment/dual_grid/nexo_dualgrid_32x32.png" id="1_7cngk"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_seare"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/nexo_tiles.png" id="3_qqhif"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/nexo_terrain_32x32.png" id="4_nv32l"]
+[ext_resource type="Texture2D" uid="uid://87ko841av6un" path="res://assets/environment/dual_grid/nexo_dualgrid_32x32.png" id="1_7cngk"]
+[ext_resource type="Texture2D" uid="uid://b7mbpnj6ackss" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_seare"]
+[ext_resource type="Texture2D" uid="uid://cfsxjnlpary2q" path="res://assets/environment/planet_tiles/nexo_tiles.png" id="3_qqhif"]
+[ext_resource type="Texture2D" uid="uid://br0pb23qc08de" path="res://assets/environment/planet_tiles/nexo_terrain_32x32.png" id="4_nv32l"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yvaec"]
 texture = ExtResource("1_7cngk")

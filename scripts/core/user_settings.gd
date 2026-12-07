@@ -16,6 +16,7 @@ var touch_custom_offsets: Dictionary = {}
 var tutorial_offer_seen := false
 var tutorial_completed := false
 var canyon_tips_completed := 0
+var prologue_seen := false
 var shake_intensity := 1.0
 var show_damage_numbers := true
 var aim_assist := true
@@ -70,6 +71,8 @@ func load_settings() -> Error:
 	tutorial_offer_seen = seen if seen is bool else false
 	tutorial_completed = completed if completed is bool else false
 	canyon_tips_completed = clampi(tips,0,7) if tips is int else 0
+	var saved_prologue: Variant = config.get_value("narrative", "prologue_seen", false)
+	prologue_seen = saved_prologue if saved_prologue is bool else false
 	var saved_shake: Variant = config.get_value("comfort", "shake_intensity", 1.0)
 	if (saved_shake is float or saved_shake is int) and is_finite(float(saved_shake)):
 		shake_intensity = clampf(float(saved_shake), 0.0, 1.0)
@@ -120,6 +123,7 @@ func save_settings() -> Error:
 	config.set_value("tutorial","offer_seen",tutorial_offer_seen)
 	config.set_value("tutorial","completed",tutorial_completed)
 	config.set_value("tutorial","canyon_tips",canyon_tips_completed)
+	config.set_value("narrative","prologue_seen",prologue_seen)
 	config.set_value("comfort", "shake_intensity", clampf(shake_intensity, 0.0, 1.0))
 	config.set_value("comfort", "show_damage_numbers", show_damage_numbers)
 	config.set_value("comfort", "aim_assist", aim_assist)

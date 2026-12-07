@@ -259,8 +259,6 @@ func _ready() -> void:
 		var boot_intro := preload("res://scripts/ui/boot_intro.gd").new()
 		boot_intro.game = self
 		add_child(boot_intro)
-	if not smoke_mode:
-		add_child(preload("res://scripts/ui/boot_intro.gd").new())
 	save_status = preload("res://scripts/core/save_status.gd").new()
 	save_status.game = self
 	add_child(save_status)
@@ -754,6 +752,9 @@ func begin_boss() -> void:
 		message_time = 4
 	play_sfx("boss_alert")
 	fx.explosion(boss_ref.position, planet().accent, 90)
+	var hud_node := get_node_or_null("UI/HUD")
+	if is_instance_valid(hud_node) and is_instance_valid(hud_node.get("visual_hud")):
+		hud_node.visual_hud.show_boss_banner(boss_ref.display_name(), "CHEFE DO SETOR  •  %s" % planet().name.to_upper(), planet().accent, 2.8)
 
 func choose_upgrade() -> void:
 	# Compatibility entry point for scene previews.
@@ -1017,6 +1018,7 @@ func finish(won: bool, reason: String, result_sound: bool = true) -> void:
 	panel.find_child("RewardValue", true, false).text += " / COINS %s×" % str(difficulty().reward)
 	panel.find_child("RewardValue", true, false).set_meta("contract_reward_base", panel.find_child("RewardValue", true, false).text)
 	refresh_contract_result()
+	preload("res://scripts/narrative/story_panels.gd").attach_victory_extras(self, won)
 	bind_button("RestartButton", restart_current_run)
 	bind_button("MenuButton", show_station if station_expedition else show_menu)
 	if station_expedition: panel.find_child("MenuButton",true,false).text = "VOLTAR À ESTAÇÃO"
@@ -1060,6 +1062,8 @@ func refresh_contract_result() -> void:
 	if progression.pending_score_points > 0: label.text += "\nPontos aguardando gravação: %d" % progression.pending_score_points
 	label.tooltip_text = contracts.status_text()
 	panel.find_child("BestValue",true,false).text = "%05d" % best
+	if bool(run_rewards.last_receipt.get("starter_bonus", false)):
+		label.text += "\nBÔNUS DE 1ª EXPEDIÇÃO: +30 COINS • +1 SPACECOIN • DIAGRAMA ESPINGARDA"
 	if progression.last_save_error != OK:
 		label.text += "\nFalha ao salvar. Verifique o armazenamento antes de sair."
 
@@ -1196,6 +1200,7 @@ func show_station() -> void:
 	$Camera2D.zoom = Vector2.ONE
 	configure_camera()
 	queue_redraw()
+	preload("res://scripts/narrative/story_panels.gd").maybe_show_prologue(self)
 
 func station_back_button() -> void:
 	var button: Button = panel.find_child("BackButton", true, false)
@@ -1254,7 +1259,7 @@ func bartender_story(kind: String) -> void:
 	if next >= previous and previous >= 0: next += 1
 	bar_stories[kind] = next
 	panel.find_child("BarStory",true,false).text = tales[next]
-	play_sfx("ui_click")
+	play_sfx("voice_zeka")
 
 func choose_launch_mode(mode: String) -> void:
 	if state != "launch_modes": return
@@ -1590,12 +1595,12 @@ func bind_button(node_name: String, action: Callable) -> void:
 	button.pressed.connect(action)
 	button.pressed.connect(func(): play_sfx("ui_click"))
 
-func play_sfx(event: String, at: Vector2 = Vector2.INF) -> bool:
-	return $GameAudio.play_event(event, at)
+func play_sfx(event: String, at: Vector2 = Vector2.INF, pitch_scale: float = 1.0) -> bool:
+	return $GameAudio.play_event(event, at, pitch_scale)
 
 func on_menu_music_finished() -> void:
 	menu_intro_completed = true
-	if state in ["menu", "settings", "permanent", "testing", "difficulty", "station", "station_bar", "launch_modes", "destinations", "station_workshop", "station_arsenal"]:
+	if state in ["menu", "controls", "settings", "permanent", "testing", "difficulty", "training_offer", "station", "station_bar", "launch_modes", "destinations", "station_workshop", "station_arsenal", "station_archive"]:
 		$MenuMusic.stream = menu_loop_stream
 		$GameAudio.fade_in_music($MenuMusic, -12.0, 0.35)
 		$MenuMusic.play()
@@ -1614,7 +1619,8 @@ func configure_camera() -> void:
 func _process(delta: float) -> void:
 	$PlanetMusic.pitch_scale = planet_music_rate()
 	$PlanetMusic.volume_db = -80.0 if smoke_mode else (-23.0 if state in ["shop", "paused", "death", "cleared", "travel"] else -16.0)
-	if state in ["menu", "settings", "permanent", "testing", "difficulty", "station", "station_bar", "launch_modes", "destinations", "station_workshop", "station_arsenal"] and not $MenuMusic.playing:
+	$MenuMusic.pitch_scale = 0.94 if state.begins_with("station") or state in ["launch_modes", "destinations"] else 1.0
+	if state in ["menu", "controls", "settings", "permanent", "testing", "difficulty", "training_offer", "station", "station_bar", "launch_modes", "destinations", "station_workshop", "station_arsenal", "station_archive"] and not $MenuMusic.playing:
 		on_menu_music_finished()
 	if state in ["playing", "cleared", "exit", "station"]:
 		$Camera2D.position = player.position

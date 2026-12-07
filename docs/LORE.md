@@ -1,7 +1,7 @@
 # Bíblia Narrativa e Lore Oficial — One More Orbit
 
 > **Roteiro oficial:** Ana Souza e Jackeline Jansen (Rio Branco, Acre, 2026).  
-> Este documento consolida o cânone narrativo de **One More Orbit** para manter código, bestiário, diálogos da Estação Última Órbita (`ANDR-É`, `M-8`, `ZÉ-K`), cutscenes em HQ e material de pitch da incubação 100% alinhados.  
+> Este documento consolida o cânone narrativo de **One More Orbit** para manter código, bestiário, diálogos da Estação Última Órbita (`Andrezam`, `M8`, `Zeka`), 9 Diários + 15 Documentos de Urano, cutscenes em HQ e material de pitch da incubação 100% alinhados.  
 > *Nota:* quando o arquivo completo `Roteiro_das_Cutscenes.md` for adicionado ao repositório, ele ficará em `docs/ROTEIRO_CUTSCENES.md` como referência cena a cena.
 
 ---
@@ -33,7 +33,7 @@ No lugar de uma era dourada, o Sistema Solar tornou-se um cemitério de experime
 | Ato | Planeta / Local | Subtítulo no jogo | Origem narrativa da ameaça | Bestiário no jogo |
 | :--- | :--- | :--- | :--- | :--- |
 | **Ato 1** | **Marte** *(arenas 1–4)* | Colônia Ferrugem | **Testes biológicos humanos fora de controle** (Mercúrio / Vênus / Marte): parasitas, vermes e insetos decompositores que consumiram as colônias rochosas. | Gosma Rubra · Devorador de Sucata (miniboss) · **Mandíbula Ferrugem** (boss) |
-| **Ato 2 — Parte 1** | **Júpiter** *(arenas 5–8)* | Plataforma Olho da Tempestade | **Fusão carne + metal corrompida** nos gigantes gasosos (Júpiter / Saturno): projetos cibernéticos humanos fracassaram sob manipulação alienígena, gerando andróides e autômatos biomecânicos hostis. | Cubo Investidor, Cubo Artilheiro, Cubo Gravitacional · Núcleo da Tormenta (miniboss) · **Titã de Íons** (boss) |
+| **Ato 2 — Parte 1** | **Júpiter** *(arenas 5–8)* | Plataforma Olho da Tempestade | **Fusão carne + metal corrompida** no gigante gasoso (Júpiter): projetos cibernéticos humanos fracassaram sob manipulação alienígena, gerando andróides e autômatos biomecânicos hostis. | Cubo Investidor, Cubo Artilheiro, Cubo Gravitacional · Núcleo da Tormenta (miniboss) · **Titã de Íons** (boss) |
 | **Ato 2 — Parte 2** | **Netuno** *(arenas 9–12)* | Plataforma Boreal | **Hibridização genética autorizada pelo governo de Urano** nos planetas frios: mutações com DNA alienígena criaram predadores primitivos e animalescos adaptados ao gelo extremo. | Espinho Boreal · Lanceiro Boreal (miniboss) · **Cervo Abissal** (boss) |
 | **Ato 3 (Final)** | **Nexo** *(arena 13)* | Trono da Convergência | Ponto de convergência onde a inteligência alienígena reúne forças de todos os setores sob o comando do vilão final. | Espécies dos três planetas · **Argos, o Olho do Caos** (confronto final) |
 | **Extra (Sobrevivência)** | **Plutão** *(modo infinito)* | Fronteira Gelada | Zona periférica fora da rota principal da campanha, usada para incursões de resistência infinita contra hordas mistas. | Inimigos dos três planetas em ondas crescentes |
@@ -71,13 +71,13 @@ Cada cutscene possui **2 páginas (Frente e Verso)** produzidas pelo time de des
 
 A Estação Última Órbita é o refúgio entre expedições. Os três atendentes robóticos sobreviveram às décadas de silêncio e ajudam a ancorar o tom emocional sem quebrar o ritmo de ação:
 
-- **ANDR-É (Oficina — Noroeste):** ferreiro robótico veterano, ombros largos, barba de cabos, avental e martelo.
+- **Andrezam (Oficina — Noroeste):** ferreiro robótico veterano, ombros largos, barba de cabos, avental e martelo.
   - *Tom:* seco, respeitoso, técnico, com nostalgia contida da tripulação antiga.
   - *Gancho de lore:* comenta cicatrizes no traje do protagonista, peças antigas da Missão Horizonte e a resiliência incomum do piloto (prenunciando sutilmente o Projeto Híbrido sem dar spoiler antes da `cs07`).
-- **M-8 (Arsenal — Nordeste):** intendente preciso, antena, roda e caixa de inventário.
+- **M8 (Arsenal — Noroeste/Norte):** intendente preciso, antena, visor e caixa de inventário.
   - *Tom:* analítico, objetivo, orientado a protocolo e estatística.
   - *Gancho de lore:* cita relatórios corrompidos de Marte (contaminação biológica), Júpiter (falha cibernética) e Netuno (arquivos classificados pelo governo de Urano).
-- **ZÉ-K (Bar — Sudoeste):** antigo robô de refeitório, hospitaleiro, de chapéu, colete, copo e pandeiro.
+- **Zeka (Bar — Leste):** antigo robô de refeitório, hospitaleiro, de chapéu, colete, copo e pandeiro.
   - *Tom:* caloroso, bem-humorado, filosófico sem ser meloso; **sem letras de músicas existentes**.
   - *Gancho de lore:* guarda a mesa da tripulação antiga há décadas, conta rumores úteis sobre os perigos de **Marte → Júpiter → Netuno → Nexo** e menciona interferências estranhas no rádio — um sinal repetitivo vindo do Nexo e, vez ou outra, um ruído distante que parece voz humana (ecoando a esperança da Terra).
 

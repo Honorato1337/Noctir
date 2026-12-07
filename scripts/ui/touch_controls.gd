@@ -1,6 +1,6 @@
 extends Control
 
-const ABILITY_ICONS = {"berserk": preload("res://assets/icons/berserk.svg"), "rewind": preload("res://assets/icons/echo.svg")}
+const ABILITY_ICONS = {"berserk": preload("res://assets/items/berserk_32x32.png"), "rewind": preload("res://assets/items/echo_32x32.png")}
 const SlotFrame = preload("res://scripts/ui/pixel_slot.gd")
 const CONTROL_ORDER := ["left_stick", "right_stick", "dash", "rewind", "berserk", "interact", "radio", "pause", "slot_one", "slot_two", "slot_three"]
 const CONTROL_LABELS := {

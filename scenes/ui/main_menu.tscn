@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3]
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2"]
-[ext_resource type="FontVariation" path="res://fonts/interface_title.tres" id="3"]
-[ext_resource type="Script" path="res://scripts/ui/main_menu_visual.gd" id="visual"]
+[gd_scene format=3 uid="uid://c6us772r8tcd2"]
 
-[node name="MainMenu" type="Control"]
-script = ExtResource("visual")
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
+[ext_resource type="FontVariation" path="res://fonts/interface_title.tres" id="3"]
+[ext_resource type="Script" uid="uid://ccllf0rgo742x" path="res://scripts/ui/main_menu_visual.gd" id="visual"]
+
+[node name="MainMenu" type="Control" unique_id=477946585]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
@@ -14,60 +14,67 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1")
+script = ExtResource("visual")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1213925320]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 color = Color(0.008, 0.016, 0.03, 1)
 script = ExtResource("2")
 accent = Color(0.48, 0.7, 0.72, 1)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=448525111]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = -1
+anchor_right = 0.52
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Box" type="VBoxContainer" parent="Center"]
+[node name="Box" type="VBoxContainer" parent="Center" unique_id=271689857]
 custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Title" type="Label" parent="Center/Box"]
+[node name="Title" type="Label" parent="Center/Box" unique_id=549876908]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.83, 0.9, 1)
 theme_override_fonts/font = ExtResource("3")
 theme_override_font_sizes/font_size = 56
-theme_override_colors/font_color = Color(0.7, 0.83, 0.9, 1)
-text = "ONE MORE\nORBIT"
+text = "ONE MORE
+ORBIT"
 horizontal_alignment = 1
 
-[node name="StartButton" type="Button" parent="Center/Box"]
+[node name="StartButton" type="Button" parent="Center/Box" unique_id=1807488261]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "ENTRAR NA ESTAÇÃO"
 
-[node name="TrainingButton" type="Button" parent="Center/Box"]
+[node name="TrainingButton" type="Button" parent="Center/Box" unique_id=351234729]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 text = "TREINAMENTO"
 
-[node name="SettingsButton" type="Button" parent="Center/Box"]
+[node name="SettingsButton" type="Button" parent="Center/Box" unique_id=795643686]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 text = "CONFIGURAÇÕES"
 
-[node name="QuitButton" type="Button" parent="Center/Box"]
+[node name="QuitButton" type="Button" parent="Center/Box" unique_id=548301888]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 text = "SAIR"
 
-[node name="Version" type="Label" parent="Center/Box"]
+[node name="Version" type="Label" parent="Center/Box" unique_id=1373725642]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.6, 0.69, 1)
 theme_override_font_sizes/font_size = 20
-text = "v0.3.3"
+text = "v0.4.5"
 horizontal_alignment = 1

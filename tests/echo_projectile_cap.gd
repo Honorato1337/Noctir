@@ -39,7 +39,7 @@ func run() -> void:
  player._physics_process(1.0/60)
  check(game.bullets.get_child_count() == 0, "Echo cannot recreate rejected shots")
  player.echo_frames.clear()
- check(player.fire(player.position, Vector2.RIGHT, false).size() == 3, "uncapped shotgun retains three pellets")
+ check(player.fire(player.position, Vector2.RIGHT, false).size() == 5, "uncapped shotgun retains five pellets")
  check(player.fire_berserk().size() == 18, "uncapped Berserk retains eighteen directions")
  game.queue_free()
  await process_frame

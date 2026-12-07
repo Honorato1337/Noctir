@@ -10,9 +10,9 @@
 
 ---
 
-> **Versões distribuídas vs. Código-fonte atual:**
-> - **Versão atual publicada (`v0.4.2`):** disponível na [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.2) para **Windows**, **Linux**, **macOS**, **Android APK assinado** (`versionCode 25`) e **Web** ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
-> - **Novidades recentes (`P0 + P1 + P2 + Ogg + Diários do Viajante`):** áudio dinâmico por classe de arma, micro-hitstop + tremor escalável (`0%–100%`), música dedicada no Nexo (`nexo.ogg`) + fade musical, trilhas comprimidas em Ogg Vorbis (`-29%` a `-34%` no Web), radar tático em Marte Experimental, **páginas dos Diários do Viajante dropadas por inimigos** no `ACERVO` (sem cutscenes interrompendo a ação), números de dano opcionais e mira assistida para toque/controle. Confira [EXPORTACAO.md](docs/EXPORTACAO.md).
+> **Versão atual no código-fonte (`v0.4.5`) · Última release publicada (`v0.4.4`):**
+> - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
+> - **Novidades na `v0.4.5`:** Estação Última Órbita remodelada no estilo *Space Rig* octagonal (com **Andrezam**, **M8** e **Zeka**), astronauta em 4 direções (12 frames) com sombra alpha dinâmica, **9 Diários do Viajante (folha amarelada) + 15 Documentos de Urano (pergaminho)** no `ACERVO`, HUD tática PC com status de tempo/moedas/chances, áudio otimizado (`morte1.mp3` trimado) e abismos planetários em pixel art. Confira [EXPORTACAO.md](docs/EXPORTACAO.md) e [PITCH_INCUBACAO.md](docs/PITCH_INCUBACAO.md).
 
 ![Confronto no Nexo contra Argos](docs/media/gallery/06-nexo-argos.png)
 
@@ -23,11 +23,11 @@
 Em um futuro no limite do colapso, as cúpulas submersas de **Urano** sufocam em escassez e repressão. Você embarca às pressas na **Missão Horizonte**, buscando escapar da órbita congelada — mas uma anomalia lança sua nave em suspensão criogênica por **mais de 60 anos**.
 
 Ao despertar na **Estação Última Órbita**, o silêncio da humanidade é quebrado apenas por três sobreviventes sintéticos que mantiveram o posto operante:
-- **ANDR-É** *(Bancada / Oficina)* — engenharia de campo e fabricação a partir de diagramas e minérios coletados.
-- **M-8** *(Armeiro)* — arsenal tático de 6 classes com passivas únicas e relatórios de ameaça planetária.
-- **ZÉ-K** *(Bar Último Turno)* — guardião das memórias da órbita, rumores antigos e sinais distantes da Terra.
+- **Andrezam** *(Bancada / Oficina)* — engenharia de campo e fabricação a partir de diagramas e minérios coletados.
+- **M8** *(Armeiro)* — arsenal tático de 6 classes com passivas únicas e relatórios de ameaça planetária.
+- **Zeka** *(Bar Último Turno)* — guardião das memórias da órbita, rumores antigos e sinais distantes da Terra.
 
-A campanha segue a sequência planetária oficial (**sem cutscenes automáticas** — a história é desbloqueada em campo por meio de **páginas dos Diários do Viajante** dropadas por inimigos e lidas em `Estação → Acervo → Diários do Viajante`):
+A campanha segue a sequência planetária oficial (**sem cutscenes automáticas** — a história é desbloqueada em campo por meio de **9 páginas dos Diários do Viajante e 15 Documentos de Urano** dropados por inimigos e lidos em `Estação → Acervo`):
 1. **Ato 1 — Marte (Arenas 1–4):** colônia ferrugem tomada por enxames orgânicos (*Gosma Rubra*, *Devorador de Sucata*, *Mandíbula Ferrugem*).
 2. **Ato 2, Parte 1 — Júpiter (Arenas 5–8):** plataformas de tempestade e autômatos biomecânicos (*Cubos da Tormenta*, *Núcleo da Tormenta*, *Titã de Íons*).
 3. **Ato 2, Parte 2 — Netuno (Arenas 9–12):** selamento glacial antigo e predadores abissais (*Espinho Boreal*, *Lanceiro Boreal*, *Cervo Abissal*).
@@ -39,7 +39,7 @@ A campanha segue a sequência planetária oficial (**sem cutscenes automáticas*
 
 | Modo | Mapas & Características |
 | :--- | :--- |
-| **Estação Última Órbita** | Hub jogável com Bancada de Fabricação, Armeiro (`M-8`), Bar (`ZÉ-K`), Acervo de Expedição e Doca de Lançamento com iluminação atmosférica global. |
+| **Estação Última Órbita** | Hub jogável estilo *Space Rig* com Bancada de Fabricação (**Andrezam**), Armeiro (**M8**), Bar (**Zeka**), Acervo de Expedição e Doca de Lançamento com iluminação atmosférica global. |
 | **Campanha Clássica (13 Arenas)** | Arenas remodeladas em **circunferência orgânica natural** (sem quadradões), combinando **Grade Dupla (Dual-Grid 4×4)**, **Godot 4 Terrains nativos** (`TilesTerreno`), coberturas 2.5D estilo *Enter the Gungeon* e iluminação/shaders leves. |
 | **Marte Experimental *(Estrada das Bifurcações)*** | Corredor Sul → Norte contínuo (`3200×6400`) com bordas incandescentes, silos e refinarias externas, 20 ninhos, minérios cristalinos, **Comunicador tático com 5s de câmera lenta**, escolhas de evolução por XP e **3 Dungeons de Esgoto** longas e escuras com itens espalhados e emboscadas. |
 | **Sobrevivência Infinita (Plutão)** | Arena dupla (`2048×1344`) com eventos ambientais telegráficos (nitrogênio líquido, meteoros, fendas gravitacionais e nevasca), ondas infinitas e recarga contínua de Eco/Fúria. |
@@ -128,7 +128,8 @@ Consulte o guia completo em [docs/EXPORTACAO.md](docs/EXPORTACAO.md).
 | Documento | Assunto |
 | :--- | :--- |
 | [docs/LORE.md](docs/LORE.md) | Bíblia narrativa oficial, ordem dos planetas e mapa das 9 cutscenes |
-| [docs/ESTACAO.md](docs/ESTACAO.md) | Estação Última Órbita, ANDR-É, M-8, ZÉ-K e destinos |
+| [docs/ESTACAO.md](docs/ESTACAO.md) | Estação Última Órbita, Andrezam, M8, Zeka e destinos |
+| [docs/PITCH_INCUBACAO.md](docs/PITCH_INCUBACAO.md) | Roteiro de pitch bilíngue (PT/EN), design visual, storytelling e plano de negócios |
 | [docs/ARENAS.md](docs/ARENAS.md) | Geometria das arenas clássicas, Marte Experimental e Dungeons |
 | [docs/EDITAR_MAPAS_E_ASEPRITE.md](docs/EDITAR_MAPAS_E_ASEPRITE.md) | Como usar Dual-Grid, Godot Terrains, shaders e paleta Aseprite |
 | [docs/BESTIARIO.md](docs/BESTIARIO.md) | Inimigos, minibosses e bosses de cada planeta |

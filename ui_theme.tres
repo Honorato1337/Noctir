@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://srhhp5dd0das"]
 
 [ext_resource type="FontVariation" path="res://fonts/interface_readable.tres" id="1_font"]
-[ext_resource type="Texture2D" uid="uid://bxgol24bwwcy7" path="res://assets/icons/slider_handle.svg" id="2_slider"]
+[ext_resource type="Texture2D" uid="uid://rniftw8jid02" path="res://assets/ui/slider_handle_16x16.png" id="2_slider"]
 
 [sub_resource type="StyleBoxFlat" id="Disabled"]
 content_margin_left = 16.0
@@ -160,7 +160,7 @@ bg_color = Color(0.015, 0.025, 0.04, 1)
 [resource]
 default_font = ExtResource("1_font")
 default_font_size = 24
-Button/colors/font_color = Color(0.95, 0.98, 1.0, 1)
+Button/colors/font_color = Color(0.95, 0.98, 1, 1)
 Button/colors/font_disabled_color = Color(0.48, 0.58, 0.62, 1)
 Button/colors/font_outline_color = Color(0.03, 0.04, 0.08, 0.92)
 Button/constants/outline_size = 2
@@ -175,7 +175,7 @@ HSlider/styles/focus = SubResource("Focus")
 HSlider/styles/grabber_area = SubResource("SliderFill")
 HSlider/styles/grabber_area_highlight = SubResource("SliderFill")
 HSlider/styles/slider = SubResource("SliderTrack")
-Label/colors/font_color = Color(0.95, 0.98, 1.0, 1)
+Label/colors/font_color = Color(0.95, 0.98, 1, 1)
 Label/colors/font_outline_color = Color(0.03, 0.04, 0.08, 0.95)
 Label/constants/outline_size = 3
 PanelContainer/styles/panel = SubResource("Card")

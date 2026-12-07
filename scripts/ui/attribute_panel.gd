@@ -1,7 +1,7 @@
 extends HBoxContainer
 
 const Progression = preload("res://scripts/core/progression.gd")
-const ICONS = preload("res://assets/environment/attribute_icons.svg")
+const ICONS = preload("res://assets/ui/attribute_icons_16x16.png")
 
 var game: Node2D
 var selected := 0

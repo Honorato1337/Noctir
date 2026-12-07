@@ -95,9 +95,9 @@ func update_game(game: Node2D) -> void:
 		%ExtractHint.text = "%s / PRÓXIMO DESTINO" % (touch_hint if touch else "[%s] EMBARCAR" % game.controls.hint("interact")) if near_rover else "SIGA A SETA ATÉ O " + game.extraction_name()
 	if game.experimental_mode and is_instance_valid(game.expedition):
 		%MiniTutorial.visible = not touch and game.state == "playing" and game.elapsed < 12.0
-		$MiniTutorial/Instructions.text = "WASD Mover · Mouse Atirar · Espaço Dash · R Eco · Tab Rádio · E Entrar Dungeon"
+		$MiniTutorial/Instructions.text = "[%s %s %s %s] Mover · Mouse Atirar · [%s] Dash · [%s] Eco · [%s] Rádio · [%s] Dungeon" % [game.controls.key_text("up"), game.controls.key_text("left"), game.controls.key_text("down"), game.controls.key_text("right"), game.controls.hint("dash"), game.controls.hint("rewind"), game.controls.hint("radio"), game.controls.hint("interact")]
 	else:
-		%MiniTutorial.visible = game.room == 0 and game.state in ["playing", "exit"] and not touch and (game.run_mode != "endless" or game.elapsed < 10)
+		%MiniTutorial.visible = game.room == 0 and game.state == "playing" and game.elapsed < 12.0 and not touch
 		$MiniTutorial/Instructions.text = game.controls.tutorial()
 	var hurt_fx: float = game.fx.hurt_flash if is_instance_valid(game.fx) else 0.0
 	%ScreenFlash.visible = (game.state == "playing" and (game.flash > 0 or hurt_fx > 0)) or game.state == "cleared"
@@ -135,6 +135,7 @@ func update_game(game: Node2D) -> void:
 		%Health.set_health(game.player.health, game.player.max_health)
 		var echo_ready: bool = game.echo_cd <= 0 if game.run_mode == "endless" else game.player.rewind_ready
 		%EchoStatus.text = "" if echo_ready else ("%ds" % ceili(game.echo_cd) if game.run_mode == "endless" else "USADO")
+		%Echo.text = "ECO" if %EchoStatus.text.is_empty() else "ECO " + %EchoStatus.text
 		$EchoCard/Key.text = game.controls.hint("rewind")
 		$EchoCard/EchoIcon.modulate = Color.WHITE if echo_ready else Color(1,1,1,0.25)
 		%EchoCard.set_charge(1.0 if echo_ready else (1.0-game.echo_cd/game.ENDLESS_ECHO_COOLDOWN if game.run_mode == "endless" else 0.0))

@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-const HELMET = preload("res://assets/environment/save_helmet.svg")
+const HELMET = preload("res://assets/ui/save_helmet_32x32.png")
 const INDICATOR_TIME := 0.85
 
 var game: Node2D
@@ -11,17 +11,13 @@ var exit_dialog: ConfirmationDialog
 var retry_clock := 0.0
 var resume_after_exit := false
 var indicator: TextureRect
-var helmet_frame: AtlasTexture
 var indicator_time := 0.0
 
 func _ready() -> void:
 	layer = 20
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	helmet_frame = AtlasTexture.new()
-	helmet_frame.atlas = HELMET
-	helmet_frame.region = Rect2(0,0,16,16)
 	indicator = TextureRect.new()
-	indicator.texture = helmet_frame
+	indicator.texture = HELMET
 	indicator.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	indicator.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	indicator.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -83,8 +79,7 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(game): return
 	if indicator_time > 0.0:
 		indicator_time = maxf(0.0,indicator_time-delta)
-		var step := clampi(int((1.0-indicator_time/INDICATOR_TIME)*5.0),0,4)
-		helmet_frame.region = Rect2((step%4)*16,0,16,16)
+		indicator.modulate.a = 0.65 + 0.35 * sin(indicator_time * 18.0)
 		if indicator_time == 0.0: indicator.hide()
 	status.text = message()
 	var active: bool = game.state in ["playing", "cleared", "exit", "station"]
@@ -109,7 +104,7 @@ func add_pause_status(box: Node) -> void:
 
 func show_save_indicator() -> void:
 	indicator_time = INDICATOR_TIME
-	helmet_frame.region = Rect2(0,0,16,16)
+	indicator.modulate.a = 1.0
 	indicator.show()
 
 func resume_game() -> void:

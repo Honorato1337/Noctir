@@ -1,6 +1,6 @@
 extends RefCounted
 
-const ATLAS = preload("res://assets/environment/menu_icons.svg")
+const ATLAS = preload("res://assets/ui/menu_icons_16x16.png")
 const NAMES := ["play","back","wrench","settings","exit","scope","bolt","magnet","file","clock","restart","trophy","shield","bag"]
 const ACTION_ICONS := {
 	"StartButton":"play","ResumeButton":"play","ContinueButton":"play","LeaveButton":"play",

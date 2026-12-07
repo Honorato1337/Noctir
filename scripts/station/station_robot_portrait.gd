@@ -30,8 +30,10 @@ func _draw() -> void:
 	var counter_scale := maxi(1,mini(floori(size.x/counter_size.x),floori(height*.30/counter_size.y)))
 	var prop_scale := maxi(2,mini(6,floori(size.x/58.0)))
 	if counter_scene:
-		draw_rect(Rect2(Vector2.ZERO,size),Color("372632") if warm else Color("253047"))
-		draw_rect(Rect2(0,height*.43,size.x,4),Color("815b58") if warm else Color("49597b"))
+		draw_rect(Rect2(Vector2.ZERO,size),Color("33212c") if warm else Color("1e273d"))
+		draw_rect(Rect2(0,height*.43,size.x,5),Color("9c633b") if warm else Color("4b557c"))
+		for sx in range(0, int(size.x), 24):
+			draw_rect(Rect2(sx, height * .43 + 5, 12, 4), Color("e89a42") if warm else Color("ffe58a"))
 		Dressing.prop(self,"shelf" if warm else "rack",Vector2(size.x*.5,height*.13),prop_scale)
 	var frame := NPC.frame_rect(int(clock*2.5)%4)
 	var box := size

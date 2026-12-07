@@ -18,6 +18,8 @@ func key(code: Key, pressed: bool) -> void:
 	Input.parse_input_event(event)
 
 func run() -> void:
+	root.size = Vector2i(1152, 720)
+	await process_frame
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
 	root.add_child(game)
@@ -40,7 +42,24 @@ func run() -> void:
 		Input.parse_input_event(click)
 		Input.flush_buffered_events()
 		await process_frame
-	check(game.state == "difficulty", "mouse click on start opens difficulty selection")
+	check(game.state == "station", "mouse click on start enters station")
+	if game.state != "station":
+		game.queue_free()
+		quit(1)
+		return
+	game.open_station_service("launch")
+	await process_frame
+	point = game.panel.find_child("ClassicMode", true, false).get_global_rect().get_center()
+	for pressed in [true, false]:
+		var click_mode := InputEventMouseButton.new()
+		click_mode.position = point
+		click_mode.global_position = point
+		click_mode.button_index = MOUSE_BUTTON_LEFT
+		click_mode.pressed = pressed
+		Input.parse_input_event(click_mode)
+		Input.flush_buffered_events()
+		await process_frame
+	check(game.state == "difficulty", "classic mode opens difficulty selection")
 	if game.state != "difficulty":
 		game.queue_free()
 		quit(1)

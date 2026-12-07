@@ -1,5 +1,7 @@
 extends Node2D
 
+const ATLAS_TEX: Texture2D = preload("res://assets/effects/projectiles_16x16.png")
+
 var velocity := Vector2.ZERO
 var damage := 1.0
 var hostile := false
@@ -54,6 +56,14 @@ func _draw() -> void:
 	var color := Color("ff707d") if hostile else (Color("71eadb") if echo else Color("ffe5a0"))
 	if frost:
 		color = Color("78dfff")
+	if velocity.length_squared() > 1.0:
+		draw_line(-velocity.normalized() * 10, Vector2.ZERO, Color(color, 0.55), maxf(1.5, radius * 1.1))
+	if ATLAS_TEX:
+		var frame := 2 if frost else (1 if hostile else (3 if echo else 0))
+		var src := Rect2(frame * 16, 0, 16, 16)
+		var draw_size := clampf(radius * 3.5, 14.0, 32.0)
+		draw_texture_rect_region(ATLAS_TEX, Rect2(-draw_size * 0.5, -draw_size * 0.5, draw_size, draw_size), src)
+		return
 	draw_circle(Vector2.ZERO, radius + 3, Color(color, 0.15))
 	if hostile:
 		draw_line(-velocity.normalized() * 10, Vector2.ZERO, Color("12173d"), radius * 1.9 + 2.0)

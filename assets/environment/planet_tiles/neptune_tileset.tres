@@ -1,9 +1,9 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://bq7yn6i1ud1ny"]
 
-[ext_resource type="Texture2D" path="res://assets/environment/dual_grid/neptune_dualgrid_32x32.png" id="1_endic"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_ggbyj"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/neptune_tiles.png" id="3_ny2e8"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/neptune_terrain_32x32.png" id="4_yy0gc"]
+[ext_resource type="Texture2D" uid="uid://c77ld76p1gn63" path="res://assets/environment/dual_grid/neptune_dualgrid_32x32.png" id="1_endic"]
+[ext_resource type="Texture2D" uid="uid://b7mbpnj6ackss" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_ggbyj"]
+[ext_resource type="Texture2D" uid="uid://68ol4m8ijifp" path="res://assets/environment/planet_tiles/neptune_tiles.png" id="3_ny2e8"]
+[ext_resource type="Texture2D" uid="uid://cxe0hu1v25p0w" path="res://assets/environment/planet_tiles/neptune_terrain_32x32.png" id="4_yy0gc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ko8c7"]
 texture = ExtResource("1_endic")

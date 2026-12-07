@@ -11,20 +11,16 @@ config_version=5
 [application]
 
 config/name="One More Orbit"
-config/version="0.4.4"
+config/version="0.4.5"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="res://assets/branding/boot_symbol.png"
 config/icon="res://icon.svg"
 config/windows_native_icon="res://assets/branding/one-more-orbit.ico"
 config/use_custom_user_dir.windows=true
 config/custom_user_dir_name.windows="Godot/app_userdata/NOCTIR- One More Orbit"
-boot_splash/bg_color=Color(0, 0, 0, 1)
-boot_splash/image="res://assets/branding/boot_symbol.png"
-boot_splash/fullsize=false
-
-[audio]
-
-buses/default_bus_layout="res://default_bus_layout.tres"
 
 [display]
 
@@ -34,6 +30,10 @@ window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=6
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/StyleboxFancy/plugin.cfg", "res://addons/at-icons/plugin.cfg")
 
 [rendering]
 

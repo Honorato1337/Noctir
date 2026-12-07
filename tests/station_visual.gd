@@ -44,10 +44,10 @@ func run() -> void:
 	game.player.position = station.SERVICES[1].at
 	station.interact()
 	var equipment: Button = game.panel.find_child("OpenEquipmentButton",true,false)
-	check(equipment != null and game.panel.find_child("ArmorerLine",true,false) != null,"interacting with M-8 opens the illustrated conversation")
+	check(equipment != null and game.panel.find_child("ArmorerLine",true,false) != null,"interacting with M8 opens the illustrated conversation")
 	if equipment != null:
 		equipment.pressed.emit()
-		check(game.panel.find_child("ArsenalPanel",true,false) != null,"M-8 opens the existing equipment screen")
+		check(game.panel.find_child("ArsenalPanel",true,false) != null,"M8 opens the existing equipment screen")
 	game.show_station()
 	if DisplayServer.get_name() != "headless":
 		game.player.position = station.SPAWN

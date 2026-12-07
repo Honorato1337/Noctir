@@ -1,6 +1,6 @@
 # main.tscn (scenes)
 
-> God node · 114 connections · `scenes/main.tscn`
+> God node · 115 connections · `scenes/main.tscn`
 
 **Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
@@ -35,6 +35,7 @@
 - tool:capture_gallery.gd `EXTRACTED`
 - tool:capture_loop.gd `EXTRACTED`
 - tool:capture_station.gd `EXTRACTED`
+- tool:capture_v045_media.gd `EXTRACTED`
 - tool:record_showcase.gd `EXTRACTED`
 - tool:capture_chaos.gd `EXTRACTED`
 - tool:capture_repository.gd `EXTRACTED`

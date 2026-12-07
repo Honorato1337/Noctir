@@ -1,6 +1,6 @@
 extends RefCounted
 
-const ATLAS = preload("res://assets/environment/station_furniture.svg")
+const ATLAS = preload("res://assets/station/station_furniture.png")
 const Vehicles = preload("res://scripts/world/expedition_vehicles.gd")
 const PARTS := {
 	"bench": Rect2(0,0,48,24),
@@ -22,24 +22,26 @@ static func prop(canvas: CanvasItem, id: String, top_center: Vector2, scale_px: 
 	canvas.draw_texture_rect_region(ATLAS,Rect2(at.floor(),extent),source,Color.WHITE,false,true)
 
 static func wall(canvas: CanvasItem, at: Vector2, width: int, warm: bool = false) -> void:
-	var high := Color("aa7465") if warm else Color("6b74b2")
-	var face := Color("563b46") if warm else Color("3d4a70")
+	var high := Color("c88456") if warm else Color("7c8ab8")
+	var face := Color("56333c") if warm else Color("343d5c")
+	var beam := Color("241720") if warm else Color("1d243b")
 	canvas.draw_rect(Rect2(at+Vector2(0,4),Vector2(width,30)),Color("12173d"))
 	canvas.draw_rect(Rect2(at,Vector2(width,24)),face)
 	canvas.draw_rect(Rect2(at,Vector2(width,4)),high)
-	for x in range(20,width-14,48):
-		canvas.draw_rect(Rect2(at+Vector2(x,4),Vector2(4,16)),face.darkened(.38))
-		canvas.draw_rect(Rect2(at+Vector2(x+6,16),Vector2(4,2)),high)
+	canvas.draw_rect(Rect2(at+Vector2(0,20),Vector2(width,4)),beam)
+	for x in range(16,width-12,48):
+		canvas.draw_rect(Rect2(at+Vector2(x,4),Vector2(6,16)),beam)
+		canvas.draw_rect(Rect2(at+Vector2(x+8,16),Vector2(6,3)),Color("ffe58a") if warm else Color("44cee3"))
 
 static func partition(canvas: CanvasItem, rect: Rect2) -> void:
-	canvas.draw_rect(rect.grow(4),Color("151a31"))
-	canvas.draw_rect(rect,Color("3d4a70"))
-	canvas.draw_rect(Rect2(rect.position,Vector2(4,rect.size.y)),Color("6b74b2"))
-	for y in range(int(rect.position.y)+14,int(rect.end.y)-10,32):
-		canvas.draw_rect(Rect2(rect.position.x+8,y,4,2),Color("909edd"))
+	canvas.draw_rect(rect.grow(4),Color("12173d"))
+	canvas.draw_rect(rect,Color("343d5c"))
+	canvas.draw_rect(Rect2(rect.position,Vector2(4,rect.size.y)),Color("7c8ab8"))
+	for y in range(int(rect.position.y)+12,int(rect.end.y)-10,24):
+		canvas.draw_rect(Rect2(rect.position.x+5,y,6,5),Color("e89a42") if ((y / 24) % 2 == 0) else Color("12173d"))
 
 static func world(canvas: CanvasItem) -> void:
-	# Industrial bay, records annex, departure bay, lounge.
+	# Space Rig bays: Forge & Armory (NW), Archive Annex (SW), Drop-Pod Bay (N), Abyss Bar (E).
 	wall(canvas,Vector2(88,240),328)
 	wall(canvas,Vector2(88,504),172)
 	wall(canvas,Vector2(440,96),272)
@@ -52,9 +54,18 @@ static func world(canvas: CanvasItem) -> void:
 	prop(canvas,"lamp",Vector2(1018,355))
 	prop(canvas,"window",Vector2(1018,303))
 	prop(canvas,"seat",Vector2(1006,531))
-	# Parked ship uses the game's regular hull frame with its exhaust out of view.
+	# Industrial Space Rig conduits & dock clamps around parked Drop Ship.
+	for sx in [474, 666]:
+		canvas.draw_rect(Rect2(sx, 118, 12, 92), Color("12173d"))
+		canvas.draw_rect(Rect2(sx + 2, 120, 8, 88), Color("4b557c"))
+		canvas.draw_rect(Rect2(sx + 2, 156, 8, 6), Color("ffe58a"))
 	var rocket := Vehicles.region("rocket",0)
 	rocket.size.y = 24
 	canvas.draw_texture_rect_region(Vehicles.texture("rocket"),Rect2(512,110,128,96),rocket)
-	for x in range(512,632,16):
-		canvas.draw_rect(Rect2(x,232,8,4),Color("a17d57"))
+	# Hazard-striped boarding sill under the ship.
+	for x in range(496,656,16):
+		canvas.draw_rect(Rect2(x,226,10,6),Color("ffe58a") if (x / 16) % 2 == 0 else Color("12173d"))
+	# Decorative floor crates at non-blocking corner pockets of the Abyss Bar.
+	canvas.draw_rect(Rect2(782, 558, 22, 18), Color("12173d"))
+	canvas.draw_rect(Rect2(784, 560, 18, 14), Color("9c633b"))
+	canvas.draw_rect(Rect2(786, 562, 14, 3), Color("d69d66"))

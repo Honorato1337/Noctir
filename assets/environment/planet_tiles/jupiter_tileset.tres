@@ -1,9 +1,9 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://d1ede3x8dkw4g"]
 
-[ext_resource type="Texture2D" path="res://assets/environment/dual_grid/jupiter_dualgrid_32x32.png" id="1_j7pr3"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_dhk4d"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/jupiter_tiles.png" id="3_4onnu"]
-[ext_resource type="Texture2D" path="res://assets/environment/planet_tiles/jupiter_terrain_32x32.png" id="4_0mq2h"]
+[ext_resource type="Texture2D" uid="uid://dvupw5w0627fx" path="res://assets/environment/dual_grid/jupiter_dualgrid_32x32.png" id="1_j7pr3"]
+[ext_resource type="Texture2D" uid="uid://b7mbpnj6ackss" path="res://assets/environment/planet_tiles/decor_props_32x32.png" id="2_dhk4d"]
+[ext_resource type="Texture2D" uid="uid://bk0n50f2d15mx" path="res://assets/environment/planet_tiles/jupiter_tiles.png" id="3_4onnu"]
+[ext_resource type="Texture2D" uid="uid://dr2t10hnwa6ml" path="res://assets/environment/planet_tiles/jupiter_terrain_32x32.png" id="4_0mq2h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_alxq0"]
 texture = ExtResource("1_j7pr3")

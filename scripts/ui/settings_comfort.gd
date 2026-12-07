@@ -89,3 +89,4 @@ static func attach(game: Node2D) -> void:
 		var scroll := controls_tab.get_node_or_null("Scroll") as ScrollContainer
 		if is_instance_valid(scroll):
 			scroll.custom_minimum_size.y = 205
+	preload("res://scripts/narrative/story_panels.gd").attach_credits_tab(game)

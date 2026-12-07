@@ -1,10 +1,12 @@
 @tool
 extends Control
 const Skins = preload("res://scripts/core/skin_catalog.gd")
+const BACKDROP_TEX: Texture2D = preload("res://assets/ui/main_menu_backdrop.png")
 var clock := 0.0
 var redraw_clock := 0.0
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	$Backdrop.hide()
 	resized.connect(arrange)
 	arrange()
@@ -26,22 +28,19 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO,size),Color("101521"))
-	for i in 60:
-		var point := Vector2(fmod(i*173.0+24,size.x),fmod(i*97.0+16,size.y)).snapped(Vector2(4,4))
-		draw_rect(Rect2(point,Vector2(2,2) if i%3 else Vector2(4,4)),Color("6b74b2") if i%4 else Color("c1d9f2"))
-	var center := Vector2(size.x*.8,size.y*.38).snapped(Vector2(4,4))
-	var radius := minf(size.y*.3,240)
-	for y in range(-int(radius),int(radius),4):
-		var span := floorf(sqrt(maxf(0,radius*radius-y*y))/4)*4
-		var colors := [Color("1b2238"),Color("242d48"),Color("303b58"),Color("3c4865")]
-		draw_rect(Rect2(center+Vector2(-span,y),Vector2(span*2,4)),colors[clampi((y+int(radius))*4/(int(radius)*2),0,3)])
-	for i in 3:
-		var point := center+Vector2(-100+i*72,24+i*16)
-		draw_rect(Rect2(point,Vector2(36,4)),Color("536181"))
+	draw_rect(Rect2(Vector2.ZERO,size),Color("080b18"))
+	if BACKDROP_TEX:
+		draw_texture_rect(BACKDROP_TEX,Rect2(Vector2.ZERO,size),false)
+	for i in 28:
+		var twinkle := 0.45 + 0.55 * sin(clock * 2.2 + float(i) * 1.37)
+		var point := Vector2(fmod(i*173.0+24,size.x),fmod(i*97.0+16,size.y * 0.72)).snapped(Vector2(4,4))
+		var star_col := Color("6b74b2") if i%4 else Color("c1d9f2")
+		draw_rect(Rect2(point,Vector2(2,2) if i%3 else Vector2(4,4)),Color(star_col,twinkle))
 	if size.x < 920:
-		draw_rect(Rect2(Vector2.ZERO,size),Color(0.04,.06,.1,.65))
+		draw_rect(Rect2(Vector2.ZERO,size),Color(0.04,.06,.1,.45))
 		return
+	for step in [[0.38, 0.24], [0.46, 0.14], [0.54, 0.08]]:
+		draw_rect(Rect2(Vector2.ZERO,Vector2(size.x*float(step[0]),size.y)),Color(0.03,0.05,0.1,float(step[1])))
 	var platform := Vector2(size.x*.7,size.y*.84).snapped(Vector2(4,4))
 	draw_rect(Rect2(platform+Vector2(-136,0),Vector2(340,28)),Color("12173d"))
 	draw_rect(Rect2(platform+Vector2(-136,0),Vector2(340,8)),Color("6b74b2"))

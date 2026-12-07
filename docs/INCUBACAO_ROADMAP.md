@@ -11,7 +11,7 @@
 | Semana | Datas | Foco principal | Entregáveis-chave |
 | :--- | :--- | :--- | :--- |
 | **Semana 1** | 26/11 – 03/12 | Fundação narrativa, `CutscenePlayer` e ordem dos planetas | `AGENTS.md`, `LORE.md`, `cutscene_catalog.gd`, `CutscenePlayer` + `seen_cutscenes`, campanha reordenada (**Marte → Júpiter → Netuno → Nexo**) |
-| **Semana 2** | 04/12 – 11/12 | Integração de HQs, diálogos da estação, balanceamento e **Feature Freeze** | Páginas de HQ (`cs01`–`cs09`), falas de ANDR-É/M-8/ZÉ-K atualizadas, balanceamento pós-reordenação, congelamento de features em **11/12** |
+| **Semana 2** | 04/12 – 11/12 | Integração de HQs, diálogos da estação, balanceamento e **Feature Freeze** | Páginas de HQ (`cs01`–`cs09`), falas de Andrezam/M8/Zeka atualizadas, balanceamento pós-reordenação, congelamento de features em **11/12** |
 | **Semana 3** | 12/12 – 17/12 | QA completo, polimento, builds finais e entrega | Suíte headless 100% verde, playtest completo, builds **EXE / AppImage / APK**, mídia/pitch atualizados, entrega em **17/12** |
 
 ---
@@ -41,7 +41,7 @@
 ## Semana 2 (04/12 – 11/12): Integração de Arte, Diálogos & Feature Freeze
 
 ### 04/12 – 07/12 · Estação e Narrativa Viva (`TASK-003`)
-- [ ] Revisar e expandir falas de **ANDR-É**, **M-8** e **ZÉ-K** em `scripts/station/station_services.gd` para conectar a Estação Última Órbita à lore oficial (Urano, Missão Horizonte, +60 anos, projeto híbrido, rumores coerentes com Marte → Júpiter → Netuno → Nexo).
+- [x] Revisar e expandir falas de **Andrezam**, **M8** e **Zeka** em `scripts/station/station_services.gd` e `station_dialogue.gd` para conectar a Estação Última Órbita à lore oficial (Urano, Missão Horizonte, +60 anos, projeto híbrido, rumores coerentes com Marte → Júpiter → Netuno → Nexo) + 9 Diários e 15 Documentos de Urano no Acervo.
 - [ ] Adicionar opção (opcional na estação/bar ou menu, se couber antes do freeze) de rever cutscenes já desbloqueadas em `seen_cutscenes`.
 
 ### 07/12 – 10/12 · Integração das 18 páginas de HQ (`TASK-004`)

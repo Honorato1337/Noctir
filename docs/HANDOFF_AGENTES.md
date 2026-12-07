@@ -47,6 +47,16 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## CONCLUÍDO
 
+### `RELEASE-0.4.5` — Polimento Visual, Narrativa, Vozes, Kit de Pitch e Release Multi-Plataforma `v0.4.5`
+- **Agente:** Antigravity · **Data:** 07/12/2026 · **Branch:** `main`
+- **Resumo do que foi feito:**
+  - **Arte Pixel Art (`tools/generate_polish_art.py`, `main_menu_visual.gd`, `projectile.gd`, `expedition_marker_art.gd`):** novo backdrop espacial `main_menu_backdrop.png` (`384×240`), atlas `projectiles_16x16.png` (`64×16`) e marcadores do cânion `canyon_markers_48x48.png` (`144×48`).
+  - **Painéis Narrativos & Badges (`scripts/narrative/story_panels.gd`, `user_settings.gd`, `settings_comfort.gd`, `station.gd`, `station_services.gd`, `run_rewards.gd`):** Prólogo interativo em chegada inédita à Estação (`prologue_seen`), Epílogo + botão de Créditos na vitória, aba `"Créditos"` no índice `4` mantendo `"Desenvolvedor"` no índice `3`, e badges piscantes `"! NOVO"` em `BANCADA` e `ACERVO`.
+  - **Áudio & Game Feel (`tools/generate_robot_voices.py`, `game_audio.gd`, `station_dialogue.gd`, `enemy.gd`, `hud_visual.gd`, `game.gd`):** vozes sintéticas únicas (`voice_andrezam`, `voice_m8`, `voice_zeka`), pitch de combate por bioma, `VisualHUD.show_boss_banner()` no início e nas mudanças de fase do superboss, e bônus de 1ª expedição real (`+30 Coins`, `+1 SpaceCoin`, diagrama `weapon_shotgun`).
+  - **Mídia & Pitch (`tools/capture_v045_media.gd`, `docs/media/gallery/`, `docs/pitch/pitch_en.srt`, `docs/pitch/deck_one_more_orbit.html`):** 12 capturas `1920×1080` atualizadas (`v0.4.5`), legendas completas em inglês e deck interativo 16:9 pronto para PDF.
+  - **Empacotamento (`tools/polish_web_shell.py`, `builds/v0.4.5/`):** Web HTML5 polido (`23M`), Windows (`49M`), Linux (`40M`), macOS (`70M`) e Android APK assinado (`68M`) com `SHA256SUMS.txt`.
+- **Validação:** `38/38` suítes `godot --headless` aprovadas com `0` falhas (incluindo `verify_p1_polish.gd` expandido) + `tools/update_graphify.py` (`366` nós, `1342` conexões).
+
 ### `DESTRUCTIBLES-MAPS-TRAVEL` — Cenário Quebrável, Mapas Clássicos Maiores/Únicos, HUD sem Hover & Nova Transição
 - **Agente:** Antigravity · **Data:** 04/12/2026 · **Branch:** `main`
 - **Resumo do que foi feito:**

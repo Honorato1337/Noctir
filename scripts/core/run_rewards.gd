@@ -8,6 +8,8 @@ var diagrams: Array[String] = []
 var documents: Array[String] = []
 var pending: Dictionary = {}
 var last_receipt: Dictionary = {}
+var unseen_archive := false
+var unseen_workbench := false
 func begin() -> void:
 	active = game.run_active and not game.practice_mode and not game.developer_run
 	materials.clear(); diagrams.clear(); documents.clear()
@@ -31,6 +33,13 @@ func finish(outcome: String) -> void:
 	pending = {"coins":earned if outcome == "victory" else earned/2,"remainder":total%game.Progression.POINTS_PER_COIN,"space_coins":game.run_space_reward,"materials":materials.duplicate(true),"diagrams":diagrams.duplicate(),"documents":documents.duplicate(),"outcome":outcome,"record":maxi(game.best,game.score),"mission":{"kind":game.contracts.kind,"progress":game.contracts.progress,"target":game.contracts.target,"completed":game.contracts.completed,"reward":game.contracts.reward}}
 	if game.contracts.kind.is_empty(): pending.mission = game.progression.mission_progress.duplicate(true)
 	if game.experimental_mode: pending.record = game.best
+	var first_real_run: bool = DisplayServer.get_name() != "headless" and game.progression.save_path == "user://progression.cfg" and not game.smoke_mode and not game.practice_mode and not game.developer_run and not game.progression.store.temporary and game.progression.best_record == 0 and game.progression.coins == 0 and game.progression.space_coins == 0 and game.progression.blueprints.is_empty()
+	if first_real_run:
+		pending.coins = int(pending.coins) + 30
+		pending.space_coins = int(pending.space_coins) + 1
+		if "weapon_shotgun" not in pending.diagrams:
+			pending.diagrams.append("weapon_shotgun")
+		pending["starter_bonus"] = true
 	retry()
 func retry() -> bool:
 	if pending.is_empty(): return true
@@ -55,6 +64,10 @@ func retry() -> bool:
 		return false
 	game.run_reward = pending.coins
 	game.best = profile.best_record
+	if not pending.documents.is_empty() or not pending.diagrams.is_empty():
+		unseen_archive = true
+	if not pending.diagrams.is_empty() or int(pending.space_coins) > 0 or int(pending.coins) >= 20:
+		unseen_workbench = true
 	last_receipt = pending.duplicate(true)
 	pending.clear()
 	return true

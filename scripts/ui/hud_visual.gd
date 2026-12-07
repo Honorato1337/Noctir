@@ -11,6 +11,7 @@ var info_button: Button
 var info_panel: PanelContainer
 var info_text: Label
 var objective: Label
+var status_line: Label
 var urgency: Label
 var weapon_panel: PanelContainer
 var weapon_name: Label
@@ -19,6 +20,10 @@ var weapon_image: Control
 var swap_hint: Label
 var extract_banner: PanelContainer
 var extract_label: Label
+var boss_banner: PanelContainer
+var boss_banner_title: Label
+var boss_banner_sub: Label
+var boss_banner_timer := 0.0
 var weapon_buttons: Array[Button] = []
 var weapon_images: Array[Control] = []
 var weapon_keys: Array[String] = ["",""]
@@ -74,6 +79,9 @@ func _ready() -> void:
 	objective = label_for(self,"",22)
 	objective.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	objective.add_theme_color_override("font_color",Color("dbeaf3"))
+	status_line = label_for(self, "", 16)
+	status_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status_line.add_theme_color_override("font_color", Color("9bb4c9"))
 	urgency = label_for(self,"",20)
 	urgency.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	urgency.add_theme_color_override("font_color",Color("ffaa6e"))
@@ -117,6 +125,22 @@ func _ready() -> void:
 	extract_label = label_for(extract_banner, "", 24)
 	extract_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	extract_label.add_theme_font_override("font", preload("res://fonts/interface_title.tres"))
+	boss_banner = PanelContainer.new()
+	boss_banner.name = "BossBanner"
+	boss_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	boss_banner.add_theme_stylebox_override("panel", panel_style(Color("ff786e")))
+	boss_banner.hide()
+	add_child(boss_banner)
+	var boss_box := VBoxContainer.new()
+	boss_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	boss_box.add_theme_constant_override("separation", 2)
+	boss_banner.add_child(boss_box)
+	boss_banner_title = label_for(boss_box, "", 26)
+	boss_banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boss_banner_title.add_theme_font_override("font", preload("res://fonts/interface_title.tres"))
+	boss_banner_sub = label_for(boss_box, "", 16)
+	boss_banner_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boss_banner_sub.add_theme_color_override("font_color", Color("dce8f5"))
 
 func mark_ui_input(event: InputEvent) -> void:
 	# Gameplay keyboard bindings retain priority over the HUD's focused buttons.
@@ -215,10 +239,12 @@ func update_game(current_game: Node2D) -> void:
 		info_panel.hide()
 		weapon_panel.hide()
 		return
-	for node_name in ["TopBar","Planet","Timer","Coins","Score","Counters","Contract","Chances","MiniTutorial"]:
+	for node_name in ["TopBar","Planet","Timer","Coins","Score","Counters","Contract","Chances"]:
 		hud.get_node(node_name).hide()
-	hud.weapon_swap.hide()
 	var margin := hud.position
+	var mini_tut: Control = hud.get_node("MiniTutorial")
+	mini_tut.position = Vector2(view.x * 0.5 - 512.0, 80.0) - margin
+	hud.weapon_swap.hide()
 	var health: Control = hud.get_node("Health")
 	health.position = Vector2(24,16)-margin
 	health.size = Vector2(260,52)
@@ -236,14 +262,13 @@ func update_game(current_game: Node2D) -> void:
 	hud.get_node("BerserkCard").position = Vector2(104,view.y-88)-margin
 	var dash: Control = hud.get_node("DashCard")
 	dash.position = Vector2(184,view.y-88)-margin
-	dash.size = Vector2(176,48)
+	dash.size = Vector2(204,48)
 	var dash_label: Label = hud.get_node("DashCard/DashStatus")
-	dash_label.text = "[%s] DASH" % game.controls.hint("dash")
 	dash_label.position = Vector2(10,5)
-	dash_label.size = Vector2(156,26)
-	dash_label.add_theme_font_size_override("font_size",17)
+	dash_label.size = Vector2(184,26)
+	dash_label.add_theme_font_size_override("font_size",15)
 	hud.get_node("DashCard/DashCooldown").position = Vector2(10,36)
-	hud.get_node("DashCard/DashCooldown").size = Vector2(156,4)
+	hud.get_node("DashCard/DashCooldown").size = Vector2(184,4)
 	info_button.position = Vector2(view.x-68,22)
 	info_button.tooltip_text = ""
 	info_button.size = Vector2(44,44)
@@ -263,7 +288,10 @@ func update_game(current_game: Node2D) -> void:
 		elif game.expedition.gate_open: objective.text = "PASSAGEM LIBERADA"
 	elif game.run_mode == "endless": objective.text = "HORDA  %d" % game.survival.wave
 	else: objective.text = "HORDA  /  %d RESTANTES" % (game.pending+game.enemies.get_child_count())
-	urgency.position = objective.position+Vector2(0,34)
+	status_line.position = objective.position + Vector2(-90, 28)
+	status_line.size = Vector2(620, 22)
+	status_line.text = "%s  ·  TEMPO %s  ·  MOEDAS %s  ·  %d CHANCES" % [hud.get_node("Planet").text, hud.get_node("Timer").text, ("∞" if game.developer_unlocked else str(game.loot.coins)), game.run_chances_left]
+	urgency.position = objective.position+Vector2(0,48)
 	urgency.size = Vector2(440,28)
 	urgency.visible = game.state == "playing" and not game.experimental_mode and not game.practice_mode and game.run_mode != "endless" and game.time_left < 15
 	urgency.text = "TEMPO  %02ds" % ceili(game.time_left)
@@ -318,3 +346,37 @@ func update_game(current_game: Node2D) -> void:
 		extract_banner.custom_minimum_size = Vector2(banner_w, 52.0)
 		extract_banner.position = Vector2(view.x * 0.5 - banner_w * 0.5, 86.0)
 		extract_banner.size = Vector2(banner_w, 0.0)
+
+func _process(delta: float) -> void:
+	if boss_banner_timer <= 0.0 or not is_instance_valid(boss_banner):
+		return
+	if is_instance_valid(game) and game.state != "playing":
+		boss_banner_timer = 0.0
+		boss_banner.hide()
+		return
+	boss_banner_timer = maxf(0.0, boss_banner_timer - delta)
+	if boss_banner_timer <= 0.0:
+		boss_banner.hide()
+		return
+	var view := get_viewport_rect().size
+	var w := clampf(view.x - 220.0, 380.0, 640.0)
+	boss_banner.custom_minimum_size = Vector2(w, 0.0)
+	boss_banner.position = Vector2(view.x * 0.5 - w * 0.5, 148.0)
+	boss_banner.size = Vector2(w, 0.0)
+	boss_banner.modulate.a = clampf(boss_banner_timer * 2.0, 0.0, 1.0)
+
+func show_boss_banner(title_text: String, subtitle_text: String = "", accent: Color = Color("ff786e"), duration: float = 2.6) -> void:
+	if not is_instance_valid(boss_banner):
+		return
+	boss_banner_title.text = title_text
+	boss_banner_title.add_theme_color_override("font_color", accent)
+	boss_banner_sub.text = subtitle_text
+	boss_banner_sub.visible = not subtitle_text.is_empty()
+	boss_banner.add_theme_stylebox_override("panel", panel_style(accent))
+	boss_banner_timer = duration
+	boss_banner.modulate.a = 1.0
+	var view := get_viewport_rect().size
+	var w := clampf(view.x - 220.0, 380.0, 640.0)
+	boss_banner.custom_minimum_size = Vector2(w, 0.0)
+	boss_banner.position = Vector2(view.x * 0.5 - w * 0.5, 148.0)
+	boss_banner.show()

@@ -3,6 +3,7 @@ extends Node2D
 
 const Terrain = preload("res://scripts/world/planet_terrain.gd")
 const MESA_BUILDINGS_TEX := preload("res://assets/environment/expedition/mesa_buildings_96x96.png")
+const SECTOR_ABYSS_TEX := preload("res://assets/environment/expedition/sector_abyss_props_64x64.png")
 const ABYSS_TINTS := [
 	Color("130d18"), # Marte
 	Color("0d1122"), # Júpiter
@@ -70,9 +71,7 @@ func _draw_planet_abyss_theme(bounds: Rect2, sector: int, scene_seed: int) -> vo
 			draw_rect(Rect2(bounds.position.x - 200.0, y, bounds.size.x + 400.0, 26.0), Color(0.18, 0.24, 0.42, 0.20 if band % 2 == 0 else 0.12))
 		for i in outer_spots.size():
 			var p: Vector2 = outer_spots[i]
-			draw_rect(Rect2(p - Vector2(44, 22), Vector2(88, 44)), Color("19233d"))
-			draw_rect(Rect2(p - Vector2(40, 18), Vector2(80, 36)), Color("28385c"))
-			draw_rect(Rect2(p - Vector2(10, 10), Vector2(20, 20)), Color("7ef2ff" if i % 2 == 0 else "e8b86d"))
+			draw_texture_rect_region(SECTOR_ABYSS_TEX, Rect2(p - Vector2(48, 48), Vector2(96, 96)), Rect2(0, 0, 64, 64), Color(0.84, 0.90, 1.0, 0.90))
 	elif sector == 2 or sector == 4:
 		# Netuno / Plutão: plataformas glaciais submersas e aglomerados de gelo no vazio
 		for i in 8:
@@ -80,8 +79,7 @@ func _draw_planet_abyss_theme(bounds: Rect2, sector: int, scene_seed: int) -> vo
 			var dist_x := bounds.size.x * 0.54
 			var dist_y := bounds.size.y * 0.56
 			var pt := center + Vector2(cos(angle) * dist_x, sin(angle) * dist_y)
-			draw_rect(Rect2(pt - Vector2(42, 24), Vector2(84, 48)), Color(0.11, 0.24, 0.38, 0.45))
-			draw_rect(Rect2(pt - Vector2(34, 18), Vector2(68, 36)), Color(0.24, 0.48, 0.66, 0.35))
+			draw_texture_rect_region(SECTOR_ABYSS_TEX, Rect2(pt - Vector2(44, 44), Vector2(88, 88)), Rect2(64, 0, 64, 64), Color(0.80, 0.95, 1.0, 0.85))
 	else:
 		# Nexo: anéis cósmicos concêntricos, estrelas e monolitos alienígenas
 		for ring_i in 3:
@@ -89,6 +87,4 @@ func _draw_planet_abyss_theme(bounds: Rect2, sector: int, scene_seed: int) -> vo
 			draw_arc(center, r, 0.0, TAU, 72, Color(0.45, 0.32, 0.78, 0.20 - float(ring_i) * 0.04), 3.0)
 		for i in outer_spots.size():
 			var m: Vector2 = outer_spots[i]
-			draw_rect(Rect2(m - Vector2(22, 46), Vector2(44, 92)), Color("1a1430"))
-			draw_rect(Rect2(m - Vector2(14, 38), Vector2(28, 76)), Color("36275e"))
-			draw_rect(Rect2(m - Vector2(4, 24), Vector2(8, 34)), Color("7ef2ff" if i % 2 == 0 else "f284c4"))
+			draw_texture_rect_region(SECTOR_ABYSS_TEX, Rect2(m - Vector2(48, 48), Vector2(96, 96)), Rect2(128, 0, 64, 64), Color(0.92, 0.86, 1.0, 0.92))

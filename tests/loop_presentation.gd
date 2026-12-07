@@ -13,7 +13,8 @@ func run() -> void:
 	game.start_run(); game.player.set_physics_process(false); game.player.equip_weapon("shotgun")
 	for direction in [Vector2.RIGHT,Vector2.UP,Vector2.LEFT,Vector2.DOWN]:
 		game.player.aim = direction; game.player.weapon_animation = .5; game.player.update_animation()
-		check(not game.player.weapon_body.visible and game.player.weapon_sprite.visible and game.player.weapon.z_index > game.player.visual.z_index,"a firing shotgun uses exactly one body and is never cut by the astronaut: "+str(direction))
+		var expected_layer: bool = game.player.weapon.z_index < game.player.visual.z_index if direction == Vector2.UP else game.player.weapon.z_index > game.player.visual.z_index
+		check(not game.player.weapon_body.visible and game.player.weapon_sprite.visible and expected_layer,"a firing shotgun uses exactly one body and respects directional layer: "+str(direction))
 	check(absf(game.player.orbit_offset(Vector2.RIGHT).x) > absf(game.player.orbit_offset(Vector2.UP).y-4),"weapon orbit is a horizontal ellipse")
 	game.player.echo_frames.assign([{"t":1000.0}]); game.player.echo_weapon_id = "shotgun"; game.player.echo_weapon_frame = 1; game.player.update_animation()
 	check(game.player.echo_weapon.visible and not game.player.echo_weapon_body.visible and game.player.echo_weapon_sprite.visible and game.player.echo_muzzle.lit,"Echo uses the same single shotgun body and separate flash")
@@ -34,7 +35,11 @@ func run() -> void:
 		game.player.position = service.at; game.station._process(.1)
 		check(not game.station.blocked(service.at,13) and not game.blocked(service.at,13) and game.station.nearest_service() >= 0,"service approach is on clear walkable floor: "+service.id)
 	game.open_station_service("upgrades")
-	check(game.panel.find_child("FabricationButton",true,false) != null and game.panel.find_children("*","Control",true,false).all(func(node): return node.get_script() != load("res://scripts/station/station_robot_portrait.gd")),"workshop is a workbench without a robot portrait")
+	var andrezam_talk: Button = game.panel.find_child("AndrezamTalkButton",true,false)
+	var andrezam_line: Label = game.panel.find_child("AndrezamLine",true,false)
+	var prev_smith: String = andrezam_line.text if andrezam_line != null else ""
+	if andrezam_talk != null: andrezam_talk.pressed.emit()
+	check(game.panel.find_child("FabricationButton",true,false) != null and andrezam_talk != null and andrezam_line != null and andrezam_line.text != prev_smith and game.panel.find_children("*","Control",true,false).any(func(node): return node.get_script() == load("res://scripts/station/station_robot_portrait.gd")),"workshop features Andrezam portrait, dialogue and fabrication bench")
 	game.show_station(); game.open_station_service("bar")
 	var story: String = game.panel.find_child("BarStory",true,false).text
 	game.panel.find_child("TalkButton",true,false).pressed.emit()

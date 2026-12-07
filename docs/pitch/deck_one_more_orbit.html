@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>One More Orbit — Pitch Deck de Incubação (v0.4.5)</title>
+<style>
+  @font-face {
+    font-family: "AfterBurner";
+    src: url("../../fonts/after_burner_neue/After Burner Neue.ttf") format("truetype");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "W95FA";
+    src: url("../../fonts/w95fa/w95f.woff2") format("woff2"),
+         url("../../fonts/w95fa/W95F.otf") format("opentype");
+    font-display: swap;
+  }
+  :root {
+    --bg: #080b18;
+    --panel: #10172b;
+    --panel2: #16203a;
+    --cyan: #78fae6;
+    --gold: #ffe58a;
+    --coral: #ff695a;
+    --violet: #b7a5dc;
+    --text: #dce8f5;
+    --muted: #8ea7c4;
+    --border: #2c4068;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #04060e;
+    color: var(--text);
+    font-family: "W95FA", monospace, sans-serif;
+    overflow: hidden;
+  }
+  .stage {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .deck-frame {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    position: relative;
+    background: radial-gradient(circle at 78% 18%, rgba(120,250,230,0.08), transparent 45%),
+                radial-gradient(circle at 18% 84%, rgba(255,105,90,0.08), transparent 45%),
+                var(--bg);
+    border: 2px solid var(--border);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.75);
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 42px 54px 58px;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .slide.active { display: flex; }
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .kicker {
+    color: var(--cyan);
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .slide-num {
+    color: var(--gold);
+    font-size: 15px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+  }
+  h1, h2 {
+    font-family: "AfterBurner", "W95FA", sans-serif;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+  h1 { font-size: clamp(32px, 4.2vw, 54px); }
+  h2 { font-size: clamp(22px, 2.7vw, 34px); margin-top: 8px; }
+  .subtitle {
+    color: var(--text);
+    font-size: clamp(15px, 1.5vw, 20px);
+    line-height: 1.45;
+    max-width: 92%;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: center;
+    flex: 1;
+    margin: 14px 0;
+  }
+  .grid-2-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    flex: 1;
+    margin: 14px 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    flex: 1;
+    margin: 14px 0;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .card {
+    background: rgba(16, 23, 43, 0.92);
+    border: 2px solid var(--border);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+  }
+  .card.cyan { border-color: var(--cyan); }
+  .card.gold { border-color: var(--gold); }
+  .card.coral { border-color: var(--coral); }
+  .card.violet { border-color: var(--violet); }
+  .card h3 {
+    font-size: 18px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .card.gold h3 { color: var(--gold); }
+  .card.coral h3 { color: var(--coral); }
+  .card.violet h3 { color: var(--violet); }
+  .card p, .card li {
+    font-size: clamp(13px, 1.25vw, 16px);
+    line-height: 1.42;
+    color: var(--text);
+  }
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  ul.clean li::before { content: "▸ "; color: var(--cyan); }
+  .shot-box {
+    background: #060914;
+    border: 2px solid var(--cyan);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .shot-box img {
+    width: 100%;
+    height: auto;
+    max-height: 290px;
+    object-fit: cover;
+    image-rendering: pixelated;
+    display: block;
+  }
+  .shot-caption {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .pill {
+    background: var(--panel2);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+  .pill.gold { border-color: var(--gold); color: var(--gold); }
+  .pill.coral { border-color: var(--coral); color: var(--coral); }
+  .sprite-strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .sprite-strip img {
+    image-rendering: pixelated;
+    height: 44px;
+    width: auto;
+  }
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .controls {
+    position: fixed;
+    bottom: 12px;
+    right: 16px;
+    display: flex;
+    gap: 8px;
+    z-index: 20;
+    opacity: 0.88;
+  }
+  .controls button {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--cyan);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 11px;
+    cursor: pointer;
+  }
+  .controls button:hover { background: #1f2e52; color: var(--gold); }
+  .progress-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cyan), var(--gold));
+    transition: width 0.2s ease;
+  }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: var(--bg); overflow: visible; height: auto; }
+    .stage { display: block; width: auto; height: auto; }
+    .deck-frame { width: 1280px; height: auto; border: none; box-shadow: none; }
+    .slide {
+      display: flex !important;
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      page-break-after: always;
+      break-after: page;
+    }
+    .controls, .progress-line { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="deck-frame" id="deck">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide active">
+      <div class="header-row">
+        <span class="kicker">GAME JAM+ INCUBAÇÃO 2026  //  HONORATO1337 • NOCTIR</span>
+        <span class="slide-num">01 / 10</span>
+      </div>
+      <div class="grid-2">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <h1>ONE MORE ORBIT</h1>
+          <p class="subtitle">Twin-stick sci-fi em pixel art com <strong>extração rogue-lite</strong>: cada arena conquistada pode dobrar seu lucro — ou custar tudo no sistema solar.</p>
+          <div class="badge-row">
+            <span class="pill gold">1º LUGAR GAME JAM+</span>
+            <span class="pill">BUILD LIVE v0.4.5</span>
+            <span class="pill coral">WEB • PC • ANDROID • MAC</span>
+          </div>
+          <div class="sprite-strip">
+            <img src="../../assets/actors/astronauta/walk_down_0.png" alt="Astronauta" />
+            <img src="../../assets/effects/projectiles_16x16.png" alt="Projéteis" style="height:28px;" />
+            <span style="font-size:13px;color:var(--text);">Godot 4.7.2 Standard • Entrega Final: 17/12/2026</span>
+          </div>
+        </div>
+        <div class="shot-box">
+          <img src="../media/gallery/01-menu.png" alt="Menu One More Orbit v0.4.5" />
+          <div class="shot-caption">Menu Principal (v0.4.5) — Cenário orbital em pixel art autoral</div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>One More Orbit • Pitch Oficial de Incubação</span>
+        <span>Use ← → ou Espaço para navegar • Pressione F para tela cheia</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: O PROBLEMA & A FANTASIA -->
+    <section class="slide">
+      <div class="header-row">
+        <span class="kicker">02 // PROPOSTA DE VALOR</span>
+        <span class="slide-num">02 / 10</span>
+      </div>
+      <h2>A TENSÃO DE "SÓ MAIS UMA ÓRBITA"</h2>
+      <div class="grid-2">
+        <div class="card coral">
+          <h3>O PROBLEMA NOS TWIN-STICKS CLÁSSICOS</h3>
+          <ul class="clean">
+            <li>Loops longos e repetitivos antes de qualquer recompensa tangível.</li>
+            <li>Derrota tardia muitas vezes apaga 30–40 minutos de esforço sem retorno claro.</li>
+            <li>Falta de conexão emocional entre combate frenético e preparação na base.</li>
+          </ul>
+          <h3 style="margin-top:8px;color:var(--gold);">A SOLUÇÃO NOCTIR</h3>
+          <ul class="clean">
+            <li><strong>Sessões de 5–12 minutos</strong> com risco progressivo arena a arena.</li>
+            <li><strong>Relógio de extração sob pressão:</strong> limpe a sala, colete Coins/SpaceCoins e embarque antes do alarme zerar.</li>
+            <li><strong>Estação Space Rig viva:</strong> Andrezam, M8 e Zeka transformam cada retorno em progresso real.</li>
+          </ul>
+        </div>
+        <div class="shot-box">
+          <img src="../media/gallery/03-marte.png" alt="Combate em Marte" />
+          <div class="shot-caption">Ato I em Marte — Ação imediata, leitura clara de projéteis e risco real</div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Ganância vs. Sobrevivência a cada salto orbital</span>
+        <span>02 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: CORE LOOP & MECANICAS -->
+    <section class="slide">
+      <div class="header-row">
+        <span class="kicker">03 // GAME DESIGN & CORE LOOP</span>
+        <span class="slide-num">03 / 10</span>
+      </div>
+      <h2>COMBAT LOOP PRECISO E EXTRAÇÃO TÁTICA</h2>
+      <div class="grid-3">
+        <div class="card cyan">
+          <h3>1. PREPARAR NA ESTAÇÃO</h3>
+          <p>Forje diagramas na Bancada, calibre armas secundárias/primárias e escolha o setor ou contrato ativo.</p>
+          <div class="shot-box" style="margin-top:auto;">
+            <img src="../media/gallery/08-dungeon-esgoto.png" alt="Dungeon" style="max-height:145px;" />
+          </div>
+        </div>
+        <div class="card gold">
+          <h3>2. COMBATE & HABILIDADES</h3>
+          <p><strong>Dash</strong> com invulnerabilidade, <strong>Eco</strong> (rebobina posição), <strong>Berserk</strong>, bombas, escudos, torretas e minas táticas.</p>
+          <div class="shot-box" style="margin-top:auto;">
+            <img src="../media/gallery/06-nexo-argos.png" alt="Nexo Argos" style="max-height:145px;" />
+          </div>
+        </div>
+        <div class="card coral">
+          <h3>3. EXTRAIR OU ARRISCAR</h3>
+          <p>Após limpar a horda, corra pelos drops sob alarme regressivo. Em Marte Experimental, explore bifurcações no cânion e extraia pelo Rover.</p>
+          <div class="shot-box" style="margin-top:auto;">
+            <img src="../media/gallery/07-marte-experimental.png" alt="Marte Experimental" style="max-height:145px;" />
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Curva justa: Bônus da 1ª Expedição (+30 Coins, +1 SC, Diagrama Espingarda) acelera a entrada</span>
+        <span>03 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ESTACAO ULTIMA ORBITA -->
+    <section class="slide">
+      <div class="header-row">
+        <span class="kicker">04 // HUB HUB-AND-SPOKE & METAPROGRESSÃO</span>
+        <span class="slide-num">04 / 10</span>
+      </div>
+      <h2>ESTAÇÃO ÚLTIMA ÓRBITA (INSPIRED BY SPACE RIG)</h2>
+      <div class="grid-2">
+        <div class="shot-box">
+          <img src="../media/gallery/02-estacao.png" alt="Estação Última Órbita" />
+          <div class="shot-caption">Layout octogonal chanfrado com badges "! NOVO", Doca e tripulação robótica</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card cyan">
+            <h3>ANDREZAM — BANCADA & OFICINA</h3>
+            <p>Transforma minérios raros (Aço, Titânio, Plasma, Éter) em módulos, armaduras e melhorias de traje. Voz grave metálica + fala dinâmica.</p>
+          </div>
+          <div class="card violet">
+            <h3>M8 — ARMEIRO TÁTICO</h3>
+            <p>Arsenal completo: Espingarda, Fuzil, SMG, Metralhadora Giratória, Lâmina Orbital e Relatórios Táticos por planeta.</p>
+          </div>
+          <div class="card gold">
+            <h3>ZEKA — BAR ÚLTIMO TURNO & ACERVO</h3>
+            <p>Preserva rumores da Missão Horizonte e cataloga Diários do Viajante + Documentos de Urano dropados em combate.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Conexão emocional entre runs via vozes sintéticas e progressão permanente</span>
+        <span>04 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: UNIVERSO & NARRATIVA -->
+    <section class="slide">
+      <div class="header-row">
+        <span class="kicker">05 // NARRATIVA & WORLD-BUILDING</span>
+        <span class="slide-num">05 / 10</span>
+      </div>
+      <h2>CAMPANHA EM 3 ATOS + LORE COLECIONÁVEL</h2>
+      <div class="grid-4">
+        <div class="card coral">
+          <h3>ATO I • MARTE</h3>
+          <p>Colônias soterradas por parasitas biológicos. Ruínas civis, cânion com esgotos e primeiros vestígios da Horizonte.</p>
+        </div>
+        <div class="card gold">
+          <h3>ATO II • JÚPITER</h3>
+          <p>Tempestades iônicas e plataformas gasosas onde carne e metal se fundem sob o Titã de Íons.</p>
+        </div>
+        <div class="card cyan">
+          <h3>ATO II • NETUNO</h3>
+          <p>Laboratórios sub-zero selados pelo governo de Urano com predadores abissais híbridos.</p>
+        </div>
+        <div class="card violet">
+          <h3>ATO III • NEXO</h3>
+          <p>Convergência de todas as frotas e embate multifase contra Argos, o Olho do Caos + Epílogo jogável.</p>
+        </div>
+      </div>
+      <div class="grid-2-eq" style="margin-top:4px;">
+        <div class="shot-box">
+          <img src="../media/gallery/12-prologo.png" alt="Prólogo" style="max-height:175px;" />
+          <div class="shot-caption">Prólogo interativo na chegada à Estação + Epílogo & Créditos pós-vitória</div>
+        </div>
+        <div class="shot-box">
+          <img src="../media/gallery/11-acervo-diario.png" alt="Acervo Diário" style="max-height:175px;" />
+          <div class="shot-caption">Acervo com Pergaminhos de Urano e páginas amareladas do Diário do Viajante</div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>9 cutscenes em estilo HQ programadas + storytelling ambiental em todo bioma</span>
+        <span>05 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: ARTE & AUDIO -->
+    <section class="slide">
+      <div class="header-row">
+        <span class="kicker">06 // DIREÇÃO DE ARTE & ÁUDIO</span>
+        <span class="slide-num">06 / 10</span>
+      </div>
+      <h2>COESÃO VISUAL PIXEL ART & FEEDBACK SONORO</h2>
+      <div class="grid-2-eq">
+        <div class="card cyan">
+          <h3>ESTÉTICA AUTORAL CONSISTENTE</h3>
+          <ul class="clean">
+            <li><strong>Filtro Nearest 100%:</strong> zero serrilhado ou mistura de estilos vetoriais.</li>
+            <li><strong>Tipografia travada:</strong> After Burner Neue nos títulos, W95FA na leitura de interface.</li>
+            <li><strong>Banners & Sinais:</strong> alertas de Chefe de Setor, badges "! NOVO" e atlas de projéteis (Aliado, Hostil, Gelo, Eco).</li>
+          </ul>
+          <div class="shot-box" style="margin-top:auto;">
+            <img src="../media/gallery/04-jupiter.png" alt="Júpiter" style="max-height:165px;" />
+          </div>
+        </div>
+        <div class="card gold">
+          <h3>ÁUDIO REATIVO AO GAMEPLAY</h3>
+          <ul class="clean">
+            <li><strong>Trilha adaptativa por setor</strong> + watchdog contínuo na Estação.</li>
+            <li><strong>Pitch por bioma:</strong> impactos e baixas modulam do grave de Júpiter (0.86×) ao cristalino de Netuno (1.16×).</li>
+            <li><strong>Vozes sintéticas únicas</strong> para Andrezam, M8 e Zeka + mixagem por canal (Master / Música / SFX / UI).</li>
+          </ul>
+          <div class="shot-box" style="margin-top:auto;">
+            <img src="../media/gallery/05-netuno.png" alt="Netuno" style="max-height:165px;" />
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Busses de áudio independentes garantem clareza mesmo em hordas densas</span>
+        <span>06 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: TECNOLOGIA & MULTIPLATAFORMA -->
+    <section class="slide">
+      <div class="header-row">
+        <span class="kicker">07 // ENGENHARIA & PERFORMANCE</span>
+        <span class="slide-num">07 / 10</span>
+      </div>
+      <h2>UMA BASE DE CÓDIGO, 5 PLATAFORMAS A 60 FPS</h2>
+      <div class="grid-2">
+        <div class="card cyan">
+          <h3>ARQUITETURA EM GODOT 4.7.2 (GL_COMPATIBILITY)</h3>
+          <ul class="clean">
+            <li><strong>Orçamento rígido de performance:</strong> grade espacial O(1), HUD throttled a 30 Hz, tetos de partículas e perfil mobile (24 inimigos / 120 projéteis).</li>
+            <li><strong>Persistência atômica:</strong> gravação `.tmp` + rename + rollback seguro em `RunRewards` e `Progression`.</li>
+            <li><strong>Garantia de qualidade:</strong> +35 suítes headless automatizadas validam boot, economia, save, HUD e orçamento a cada release.</li>
+            <li><strong>Acessibilidade:</strong> mira assistida opcional, ajuste de shake, dano flutuante e editor de HUD touch.</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="shot-box">
+            <img src="../media/gallery/10-mobile-touch.png" alt="Controles Touch Mobile" style="max-height:210px;" />
+            <div class="shot-caption">HUD Mobile Touch personalizável com 4 presets e escala/opacidade ajustáveis</div>
+          </div>
+          <div class="shot-box">
+            <img src="../media/gallery/09-sobrevivencia-plutao.png" alt="Sobrevivência Plutão" style="max-height:145px;" />
+            <div class="shot-caption">Web HTML5 • Windows EXE • Linux • macOS • Android APK assinado</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Zero dependências pesadas — roda direto no navegador via GitHub Pages</span>
+        <span>07 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: MERCADO & DIFERENCIAIS -->
+    <section class="slide">
+      <div class="header-row">
+        <span class="kicker">08 // MERCADO & POSICIONAMENTO</span>
+        <span class="slide-num">08 / 10</span>
+      </div>
+      <h2>PÚBLICO-ALVO E VANTAGEM COMPETITIVA</h2>
+      <div class="grid-2-eq">
+        <div class="card gold">
+          <h3>PÚBLICO-ALVO & REFERÊNCIAS</h3>
+          <ul class="clean">
+            <li><strong>Núcleo (16–34 anos):</strong> fãs de action rogue-lites de sessão rápida (<em>Nuclear Throne</em>, <em>Enter the Gungeon</em>, <em>Vampire Survivors</em>) e hubs cooperativos/industriais (<em>Deep Rock Galactic</em>).</li>
+            <li><strong>Ponte Mobile/Web → PC:</strong> descoberta gratuita no browser e celular convertendo para edição completa no PC.</li>
+            <li><strong>Comunidade PT-BR + Global:</strong> humor seco sci-fi brasileiro acessível com localização integral planejada para EN/ES.</li>
+          </ul>
+        </div>
+        <div class="card cyan">
+          <h3>POR QUE ONE MORE ORBIT SE DESTACA?</h3>
+          <ul class="clean">
+            <li><strong>Extração sob contagem regressiva</strong> em arenas 2D rápidas — cada segundo pós-batalha importa.</li>
+            <li><strong>Base física caminhável (Space Rig)</strong> com 3 autômatos carismáticos em vez de menus frios.</li>
+            <li><strong>Modo Expedição (Marte Experimental):</strong> cânion com bifurcações, mineração, rover e dungeons verticais.</li>
+            <li><strong>Cross-platform real desde o dia 1</strong> com APK, PC e Web jogáveis hoje.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Posicionamento Indie Premium Acessível (US$ 6.99–9.99 / R$ 19,90–29,90 no lançamento)</span>
+        <span>08 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: MODELO DE NEGOCIOS & VIABILIDADE -->
+    <section class="slide">
+      <div class="header-row">
+        <span class="kicker">09 // PLANO DE NEGÓCIOS & VIABILIDADE</span>
+        <span class="slide-num">09 / 10</span>
+      </div>
+      <h2>SUSTENTABILIDADE COMERCIAL ÉTICA E ESCALÁVEL</h2>
+      <div class="grid-3">
+        <div class="card gold">
+          <h3>FUNIL DE AQUISIÇÃO</h3>
+          <ul class="clean">
+            <li><strong>Web Demo (itch.io & GitHub Pages):</strong> acesso em 1 clique sem download para eventos, streamers e festivais Steam.</li>
+            <li><strong>Android Versão Base:</strong> entrada acessível com progressão justa e zero pay-to-win.</li>
+          </ul>
+        </div>
+        <div class="card cyan">
+          <h3>MONETIZAÇÃO PRINCIPAL</h3>
+          <ul class="clean">
+            <li><strong>Steam / itch.io Premium (PC/Mac/Linux):</strong> campanha completa, modos Infinito/Expedição e conquistas.</li>
+            <li><strong>Pacotes Supporter:</strong> trilha sonora original + visuais cosméticos de traje/estação.</li>
+          </ul>
+        </div>
+        <div class="card violet">
+          <h3>VIABILIDADE & ESCOPO ENXUTO</h3>
+          <ul class="clean">
+            <li>Motor gratuito e isento de royalties (<strong>Godot MIT</strong>).</li>
+            <li>Pipeline procedural de variantes + testes automatizados reduzem custo de QA multiplataforma.</li>
+            <li>Base pronta em v0.4.5 garante foco total em conteúdo final e marketing até dez/2026.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Meta pós-incubação: Steam Next Fest + submissão a editais e publishers indie LATAM/Global</span>
+        <span>09 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ROADMAP, TRACAO & CONTATO -->
+    <section class="slide">
+      <div class="header-row">
+        <span class="kicker">10 // TRAÇÃO, ROADMAP & PRÓXIMOS PASSOS</span>
+        <span class="slide-num">10 / 10</span>
+      </div>
+      <h2>RUMO À ENTREGA FINAL DE INCUBAÇÃO (17/12/2026)</h2>
+      <div class="grid-2">
+        <div class="card gold">
+          <h3>MARCOS DE ENTREGA</h3>
+          <ul class="clean">
+            <li><strong>CONCLUÍDO (v0.4.5):</strong> Space Rig, 3 robôs com voz, Prólogo/Epílogo/Créditos, Marte Exp., Dungeons, Nexo Argos, Kit Pitch e 5 builds.</li>
+            <li><strong>ATÉ 11/12/2026 (FEATURE FREEZE):</strong> Ilustrações finais das 9 cutscenes HQ + tradução EN-US in-game + ajuste fino de balanceamento.</li>
+            <li><strong>17/12/2026 (ENTREGA FINAL):</strong> Build Gold multiplataforma, trailer legendado e pacote final Game Jam+.</li>
+          </ul>
+        </div>
+        <div class="card cyan" style="justify-content:space-between;">
+          <div>
+            <h3>JOGUE & ACOMPANHE AGORA</h3>
+            <p style="margin-top:8px;">Build <strong>v0.4.5</strong> publicada no GitHub Releases e jogável direto no navegador:</p>
+            <p style="margin-top:10px;color:var(--gold);word-break:break-all;">https://honorato1337.github.io/Noctir/</p>
+            <p style="margin-top:6px;color:var(--cyan);word-break:break-all;">https://github.com/Honorato1337/Noctir/releases/tag/v0.4.5</p>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:12px;">
+            <strong style="color:var(--gold);font-size:18px;">ONE MORE ORBIT</strong><br/>
+            <span style="font-size:14px;color:var(--muted);">Obrigado, júri e mentores da Game Jam+!</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span>Para exportar em PDF: Ctrl+P → Destino "Salvar como PDF" → Layout Paisagem → Margens Nenhuma</span>
+        <span>10 / 10</span>
+      </div>
+    </section>
+
+    <div class="progress-line" id="progress"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button type="button" id="prevBtn">◀ Anterior</button>
+  <button type="button" id="nextBtn">Próximo ▶</button>
+  <button type="button" id="fsBtn">⛶ Tela Cheia</button>
+  <button type="button" id="printBtn">⎙ PDF</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  let index = 0;
+
+  function show(next) {
+    index = Math.max(0, Math.min(slides.length - 1, next));
+    slides.forEach((el, i) => el.classList.toggle('active', i === index));
+    progress.style.width = (((index + 1) / slides.length) * 100) + '%';
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => show(index - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => show(index + 1));
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+  document.getElementById('fsBtn').addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  });
+
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowRight' || ev.key === ' ' || ev.key === 'PageDown') {
+      ev.preventDefault();
+      show(index + 1);
+    } else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') {
+      ev.preventDefault();
+      show(index - 1);
+    } else if (ev.key === 'Home') {
+      show(0);
+    } else if (ev.key === 'End') {
+      show(slides.length - 1);
+    } else if (ev.key.toLowerCase() === 'f') {
+      document.getElementById('fsBtn').click();
+    } else if (/^[1-9]$/.test(ev.key)) {
+      show(parseInt(ev.key, 10) - 1);
+    } else if (ev.key === '0') {
+      show(9);
+    }
+  });
+
+  show(0);
+</script>
+</body>
+</html>

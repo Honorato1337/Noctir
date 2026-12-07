@@ -13,7 +13,7 @@ Não são necessários plugins para executar o projeto. A pasta `.godot` é recr
 
 ## Estado do jogo e das versões
 
-Atualização da estação em 02/11/2026: base compacta com átrio, quatro alas, escadarias e atalhos F1–F4; destinos Marte/Netuno/Júpiter/Nexo antes da dificuldade e retorno ao terminar a rota; arsenal com seis classes, passivas e dois espaços de arma (Tab/R3/botão HUD); oficina com personagem e calibração; ANDR-É, M-8 e ZÉ-K com identidade própria. Leia [ESTACAO.md](ESTACAO.md) para balanceamento, limites e testes. Somente código-fonte, sem novo EXE/APK. Windows 0.3.3; último APK 0.3.0 conforme indicação do autor.
+Atualização consolidada (Estação Última Órbita *Space Rig* + `0.4.5`): hub octagonal com áreas de **Andrezam**, **M8**, **Zeka**, Acervo (**9 Diários do Viajante + 15 Documentos de Urano**) e Doca; destinos na ordem canônica **Marte → Júpiter → Netuno → Nexo** antes da dificuldade; arsenal com seis classes, passivas e dois espaços de arma (`Tab`/`R3`/botão HUD); oficina com personagem, fabricação e calibração. Leia [ESTACAO.md](ESTACAO.md) e [PITCH_INCUBACAO.md](PITCH_INCUBACAO.md).
 
 Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Configurações, Sair e versão; estação explorável com três robôs (oficina, suprimentos e bar) e foguete; dash corrigido durante coleta e extração. Esta etapa não gerou novos EXE/APK. Leia [ESTACAO.md](ESTACAO.md) antes de continuar esse fluxo. A campanha e a loja entre arenas continuam existentes.
 
@@ -23,7 +23,7 @@ Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Conf
 - Eco, dash, Berserk, contratos, melhorias permanentes, Prestígio e skins.
 - Quinze segundos para coletar e extrair; perder o prazo remove os itens e um terço das moedas. Loja da campanha com vinte segundos; sobrevivência com dez.
 - Minibosses de Júpiter usam as artes `mob_jupiter2` e `mob_jupiter3`. O menu tem Sair e as descrições de equipamento aparecem em caixas.
-- Pacotes publicados atuais (**`v0.4.2`** em [GitHub Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.2)): Windows (`OneMoreOrbit-Windows-0.4.2.zip`), Linux (`OneMoreOrbit-Linux-0.4.2.tar.gz`), macOS (`OneMoreOrbit-macOS-0.4.2.zip`), Android APK assinado (`OneMoreOrbit-Android-0.4.2.apk`, `versionCode=25`) e Web (publicado ao vivo em `gh-pages`), com zero cutscenes, páginas dos **Diários do Viajante**, Ogg Vorbis e P0+P1+P2 integrados.
+- Versão atual no código-fonte: **`0.4.5`** (`project.godot` e `export_presets.cfg`). Última release publicada no GitHub (`v0.4.4`): Windows, Linux, macOS, Android APK assinado (`versionCode=27`) e Web (`gh-pages`). A `0.4.5` inclui o rework *Space Rig*, **Andrezam/M8/Zeka**, **9 Diários + 15 Documentos de Urano**, astronauta 4 direções + sombra alpha dinâmica, HUD tática PC e áudio otimizado (`morte1.mp3` trimado).
 - Backup de assinatura: preserve a pasta local `.export-signing/` (ignorada pelo Git) em local privado para assinar futuras atualizações do APK Android sem obrigar o usuário a desinstalar versões anteriores.
 - A página do itch.io foi trabalhada como rascunho, conforme pedido. Verifique o painel da conta antes de qualquer publicação; o estado do site não faz parte do Git.
 
@@ -74,4 +74,4 @@ Há uma transcrição privada desta conversa preparada em `builds/transferencia/
 
 ## Mensagem pronta para um novo chat
 
-> Este é o projeto One More Orbit, repositório Honorato1337/Noctir (`v0.4.2`). Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md, docs/LORE.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. Continue a partir desse estado e aguarde minha próxima solicitação.
+> Este é o projeto One More Orbit, repositório Honorato1337/Noctir (`0.4.5`). Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md, docs/LORE.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. Continue a partir desse estado e aguarde minha próxima solicitação.

@@ -17,12 +17,23 @@ func run() -> void:
 	create_timer(120).timeout.connect(func(): push_error("TIMEOUT"); quit(1))
 	DirAccess.make_dir_recursive_absolute("res://tmp")
 
-	# 1. Catalog has 9 ordered slots and zero fabricated story strings
-	var ids := Diary.all_ids()
-	check(ids.size() == 9 and ids[0] == "diary_01" and ids[8] == "diary_09", "Traveler's Diary defines 9 ordered collectible pages")
-	check(Diary.page_body("diary_01") == Diary.DEFAULT_EMPTY_BODY, "unfilled diary pages use neutral placeholder instead of fabricated lore")
+	# 1. Catalogo com 9 páginas (folha amarelada) + 15 documentos (pergaminho) e textos carregados
+	var diary_ids := Diary.all_ids()
+	var doc_ids := Diary.all_document_ids()
+	var all_ids := Diary.all_collectible_ids()
+	check(diary_ids.size() == 9 and diary_ids[0] == "diary_01" and diary_ids[8] == "diary_09", "Traveler's Diary defines 9 ordered collectible pages")
+	check(doc_ids.size() == 15 and doc_ids[0] == "doc_01" and doc_ids[14] == "doc_15", "Uranus Documents define 15 ordered collectibles")
+	check(all_ids.size() == 24, "Combined lore pool contains 24 collectibles")
+	check("Dia 40" in Diary.page_body("diary_01") and Diary.page_body("diary_01") != Diary.DEFAULT_EMPTY_BODY, "diary_01 loads Ana's official Dia 40 entry")
+	check("Contaminados" in Diary.entry_body("doc_01") and "seringais" in Diary.entry_body("doc_15"), "Documents load Jackie's official Uranus texts")
 
-	# 2. Boot game, check cutscenes never open, drop & collect diary pages
+	var diary_img := Diary.DIARY_ICON.get_image()
+	var scroll_img := Diary.DOCUMENT_ICON.get_image()
+	check(diary_img != null and diary_img.get_size() == Vector2i(32, 32) and diary_img.get_pixel(0, 0).a == 0.0, "diary_page_32x32.png loads as clean 32x32 pixel sprite")
+	check(scroll_img != null and scroll_img.get_size() == Vector2i(32, 32) and scroll_img.get_pixel(0, 0).a == 0.0, "document_scroll_32x32.png loads as clean 32x32 pixel sprite")
+	check(diary_img.save_png_to_buffer() != scroll_img.save_png_to_buffer(), "diary page and document scroll sprites are visually distinct")
+
+	# 2. Boot game, drop & collect all 24 collectibles without duplicates
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
 	root.add_child(game)
@@ -35,54 +46,69 @@ func run() -> void:
 	game.player.set_physics_process(false)
 	check(not game.get_node("CutscenePlayer").visible and not paused, "starting campaign keeps CutscenePlayer closed and tree unpaused")
 
-	# Drop 9 unique pages with chance 1.0 and verify no duplicates on 10th roll
 	game.loot.drops.clear()
 	game.run_rewards.documents.clear()
 	var dropped_keys: Array[String] = []
-	for i in 9:
-		check(game.loot.roll_document(game.player.position, 1.0), "roll_document drops unseen diary page %d" % (i + 1))
+	for i in 24:
+		check(game.loot.roll_document(game.player.position, 1.0), "roll_document drops unseen lore collectible %d" % (i + 1))
 		var key: String = str(game.loot.drops.back().key)
-		check(Diary.has_page(key) and key not in dropped_keys, "dropped key %s is unique and valid" % key)
+		check(Diary.has_entry(key) and key not in dropped_keys, "dropped key %s is unique and valid" % key)
 		dropped_keys.append(key)
 		game.fx.labels.clear()
-		check(game.loot.collect(game.loot.drops.size() - 1), "loot.collect picks up diary page %s" % key)
-		var saw_diary_label := false
+		check(game.loot.collect(game.loot.drops.size() - 1), "loot.collect picks up lore collectible %s" % key)
+		var saw_feedback := false
 		for lbl in game.fx.labels:
-			if "DIÁRIO DO VIAJANTE" in str(lbl.text):
-				saw_diary_label = true
-		check(saw_diary_label, "collecting diary page spawns floating DIÁRIO DO VIAJANTE feedback")
-	check(not game.loot.roll_document(game.player.position, 1.0), "roll_document stops once all 9 diary pages are obtained")
-	check(game.run_rewards.documents.size() == 9, "all 9 collected diary pages stage in run_rewards")
+			var txt := str(lbl.text)
+			if "DIÁRIO DO VIAJANTE" in txt or "DOCUMENTO" in txt:
+				saw_feedback = true
+		check(saw_feedback, "collecting lore collectible spawns floating feedback")
+	check(not game.loot.roll_document(game.player.position, 1.0), "roll_document stops once all 24 lore items are obtained")
+	check(game.run_rewards.documents.size() == 24, "all 24 collected items stage in run_rewards")
 
-	# Keep only diary_01 in saved profile for Archive test
-	game.run_rewards.documents.assign(["diary_01"])
+	# Keep diary_01 + doc_01 in saved profile for Archive test
+	game.run_rewards.documents.assign(["diary_01", "doc_01"])
 	game.smoke_mode = false
 	game.run_active = false
 	game.run_rewards.finish("victory")
 	game.smoke_mode = true
 	var reloaded = load("res://scripts/core/progression.gd").new()
 	reloaded.save_path = TEST_PROFILE
-	check(reloaded.load_profile() == OK and reloaded.lore_documents == ["diary_01"], "collected diary page persists atomically in progression.cfg")
+	check(reloaded.load_profile() == OK and reloaded.lore_documents == ["diary_01", "doc_01"], "collected diary and document persist atomically in progression.cfg")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_PROFILE))
 
-	# 3. Station Archive -> DIÁRIOS DO VIAJANTE tab
+	# 3. Station Archive -> DIÁRIOS DO VIAJANTE and DOCUMENTOS tabs
 	game.show_station()
 	Services.archive(game)
 	var diaries_tab: Button = game.panel.find_child("DiariosTab", true, false)
-	check(diaries_tab != null and game.panel.find_child("MemoriasTab", true, false) == null, "Station Archive replaces Memórias with Diários do Viajante")
+	var docs_tab: Button = game.panel.find_child("DocumentosTab", true, false)
+	check(diaries_tab != null and docs_tab != null and game.panel.find_child("MemoriasTab", true, false) == null, "Station Archive exposes DiariosTab and DocumentosTab")
+
 	diaries_tab.pressed.emit()
 	var catalog: Control = game.panel.find_child("ArchiveCatalog", true, false)
-	var count_buttons := 0
-	var collected := 0
-	var locked := 0
+	var d_count := 0
+	var d_unlocked := 0
+	var d_locked := 0
 	for ch in catalog.options.get_children():
 		if ch is Button:
-			count_buttons += 1
+			d_count += 1
 			if "COLETADA" in ch.text:
-				collected += 1
+				d_unlocked += 1
 			elif "BLOQUEADA" in ch.text:
-				locked += 1
-	check(count_buttons == 9 and collected == 1 and locked == 8, "Diários do Viajante tab lists all 9 pages with 1 collected and 8 locked")
+				d_locked += 1
+	check(d_count == 9 and d_unlocked == 1 and d_locked == 8, "Diários tab lists 9 pages (1 collected, 8 locked)")
+
+	docs_tab.pressed.emit()
+	var doc_count := 0
+	var doc_unlocked := 0
+	var doc_locked := 0
+	for ch in catalog.options.get_children():
+		if ch is Button:
+			doc_count += 1
+			if "COLETADO" in ch.text:
+				doc_unlocked += 1
+			elif "BLOQUEADO" in ch.text:
+				doc_locked += 1
+	check(doc_count == 15 and doc_unlocked == 1 and doc_locked == 14, "Documentos tab lists 15 scrolls (1 collected, 14 locked)")
 
 	game.queue_free()
 	await process_frame

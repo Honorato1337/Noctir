@@ -89,6 +89,42 @@ func run() -> void:
 	await process_frame
 	check(game.state == "playing" and exp.level_layer == null, "choosing an upgrade restores playing state cleanly")
 
+	# 4. Polimento v0.4.5: StoryPanels, aba Creditos no indice 4, vozes dos robos, BossBanner e badges
+	var StoryPanels = preload("res://scripts/narrative/story_panels.gd")
+	var prologue_layer := StoryPanels.show_prologue(game, false)
+	check(prologue_layer != null and prologue_layer.find_child("StartExpeditionButton", true, false) != null, "StoryPanels renders Prologue overlay with StartExpeditionButton")
+	var start_btn := prologue_layer.find_child("StartExpeditionButton", true, false) as Button
+	start_btn.pressed.emit()
+	await process_frame
+	check(game.preferences.prologue_seen and not is_instance_valid(prologue_layer), "dismissing Prologue persists prologue_seen and frees overlay")
+
+	var credits_layer := StoryPanels.show_credits(game)
+	check(credits_layer != null and credits_layer.find_child("CloseCreditsButton", true, false) != null, "StoryPanels renders Credits overlay with CloseCreditsButton")
+	(credits_layer.find_child("CloseCreditsButton", true, false) as Button).pressed.emit()
+	await process_frame
+
+	game.show_menu()
+	game.show_settings()
+	var tabs := game.panel.find_child("Tabs", true, false) as TabContainer
+	check(tabs != null and tabs.get_tab_count() == 5 and tabs.get_tab_title(3) == "Desenvolvedor" and tabs.get_tab_title(4) == "Créditos", "SettingsMenu preserves Desenvolvedor at tab index 3 and appends Créditos at index 4")
+
+	for v_key: String in ["voice_andrezam", "voice_m8", "voice_zeka"]:
+		check(v_key in audio.VOICE_NAMES and audio.voice_streams.get(v_key) != null, "robot voice asset loaded: " + v_key)
+
+	var hud_node: Node = game.get_node_or_null("UI/HUD")
+	hud_node.visual_hud.show_boss_banner("TESTE DE CHEFE", "MARTE", Color("ffaa66"), 2.0)
+	check(hud_node.visual_hud.boss_banner.visible and hud_node.visual_hud.boss_banner_title.text == "TESTE DE CHEFE", "VisualHUD.show_boss_banner displays active boss banner")
+	hud_node.visual_hud.boss_banner_timer = 0.0
+	hud_node.visual_hud.boss_banner.hide()
+
+	game.show_station()
+	game.run_rewards.unseen_archive = true
+	game.run_rewards.unseen_workbench = true
+	Services.workshop(game)
+	check(not game.run_rewards.unseen_workbench and game.run_rewards.unseen_archive, "opening workshop clears unseen_workbench badge only")
+	Services.archive(game)
+	check(not game.run_rewards.unseen_archive, "opening archive clears unseen_archive badge")
+
 	game.queue_free()
 	await process_frame
 	print("P1 POLISH VERIFY RESULT: %d failures" % failures)

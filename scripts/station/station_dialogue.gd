@@ -16,6 +16,8 @@ func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	resized.connect(queue_redraw)
+	if is_instance_valid(game):
+		game.play_sfx("voice_m8" if is_armorer else "voice_zeka")
 	var accent := Color("9fced0") if is_armorer else Color("e6b577")
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -25,7 +27,7 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation",12)
 	margin.add_child(box)
-	game.StationServices.label(box,"M-8 / ARMEIRO" if is_armorer else "ZÉ-K / ÚLTIMO TURNO",26,accent)
+	game.StationServices.label(box,"M8 / ARMEIRO" if is_armorer else "ZEKA / ÚLTIMO TURNO",26,accent)
 	var scene := HBoxContainer.new()
 	scene.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scene.add_theme_constant_override("separation",28)
@@ -47,13 +49,14 @@ func _ready() -> void:
 		game.StationServices.button(actions,"ABRIR EQUIPAMENTOS",func(): game.StationServices.arsenal(game),"OpenEquipmentButton").grab_focus()
 		game.StationServices.button(actions,"IR À BANCADA",func(): game.StationServices.workshop(game),"OpenWorkbenchButton")
 		game.StationServices.button(actions,"RELATÓRIO TÁTICO",func():
+			game.play_sfx("voice_m8")
 			report_index = (report_index + 1) % M8_REPORTS.size()
 			story.text = M8_REPORTS[report_index],"TacticalReportButton")
 	else:
 		for spec in [["PUXAR CONVERSA","talk"],["OUVIR UM RUMOR","rumor"],["FAZER UM BRINDE","toast"]]:
 			game.StationServices.button(actions,spec[0],game.bartender_story.bind(spec[1]),spec[1].capitalize()+"Button")
 	var card: VBoxContainer = game.StationServices.card(box,accent)
-	game.StationServices.label(card,"M-8" if is_armorer else "ZÉ-K",18,accent)
+	game.StationServices.label(card,"M8" if is_armorer else "ZEKA",18,accent)
 	var line := "Põe a arma no balcão. O que voltou inteiro ainda dá serviço." if is_armorer else "Você voltou. Eu guardei seu copo — direto dos estoques antigos da Missão Horizonte."
 	story = game.StationServices.label(card,line,22)
 	story.name = "ArmorerLine" if is_armorer else "BarStory"

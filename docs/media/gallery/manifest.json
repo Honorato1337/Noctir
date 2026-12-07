@@ -1,67 +1,79 @@
 {
-	"note": "Cenários de demonstração no computador com inimigos posicionados por script; arte, HUD e efeitos renderizados pelo jogo.",
+	"note": "Capturas oficiais da build 0.4.5 geradas via script no runtime gráfico gl_compatibility.",
 	"screenshots": [
 		{
-			"caption": "Menu principal e astronauta",
+			"caption": "Menu principal com cenário espacial pixel-art e astronauta",
 			"file": "01-menu.png",
 			"height": 1080,
 			"width": 1920
 		},
 		{
-			"caption": "Marte: Mandíbula Ferrugem e Gosmas Rubras",
-			"file": "02-marte.png",
+			"caption": "Estação Última Órbita (Space Rig) com Andrezam, M8 e Zeka",
+			"file": "02-estacao.png",
 			"height": 1080,
 			"width": 1920
 		},
 		{
-			"caption": "Netuno: Cervo Abissal e Espinhos Boreais",
-			"file": "03-netuno.png",
+			"caption": "Marte (Ato I) — projéteis pixel-art, arena orgânica e HUD de combate",
+			"file": "03-marte.png",
 			"height": 1080,
 			"width": 1920
 		},
 		{
-			"caption": "Júpiter: Cubos da Tormenta e Titã de Íons",
+			"caption": "Júpiter (Ato II, pt. 1) — Titã de Íons e tempestade energética",
 			"file": "04-jupiter.png",
 			"height": 1080,
 			"width": 1920
 		},
 		{
-			"caption": "Horda 9 em Plutão com inimigos de todos os planetas",
-			"file": "05-sobrevivencia.png",
+			"caption": "Netuno (Ato II, pt. 2) — arena abissal glacial e Cervo Abissal",
+			"file": "05-netuno.png",
 			"height": 1080,
 			"width": 1920
 		},
 		{
-			"caption": "Argos em combate denso: mobs, rajadas, meteoros e Berserk",
-			"file": "06-caos-argos.png",
+			"caption": "Nexo (Ato III) — confronto final contra Argos com banner de chefe",
+			"file": "06-nexo-argos.png",
 			"height": 1080,
 			"width": 1920
 		},
 		{
-			"caption": "Três segundos para embarcar: itens e moedas em risco",
-			"file": "07-extracao.png",
+			"caption": "Marte Experimental — cânion das bifurcações, minérios e marcadores pixel-art",
+			"file": "07-marte-experimental.png",
 			"height": 1080,
 			"width": 1920
 		},
 		{
-			"caption": "Loja com prazo de 20 segundos e penalidade por atraso",
-			"file": "08-loja.png",
+			"caption": "Dungeon de Esgoto Subterrâneo — lanterna focada e canais tóxicos",
+			"file": "08-dungeon-esgoto.png",
 			"height": 1080,
 			"width": 1920
 		},
 		{
-			"caption": "Molduras pixeladas, consumíveis, equipamento de chão e Eco usado",
-			"file": "09-eco-e-slots.png",
+			"caption": "Plutão — modo sobrevivência infinita na arena orgânica",
+			"file": "09-sobrevivencia-plutao.png",
 			"height": 1080,
 			"width": 1920
 		},
 		{
-			"caption": "Configurações de áudio com volumes separados",
-			"file": "10-configuracoes.png",
+			"caption": "HUD Mobile com controles touch ergonômicos personalizáveis",
+			"file": "10-mobile-touch.png",
+			"height": 1080,
+			"width": 1920
+		},
+		{
+			"caption": "Acervo da Expedição com Diários do Viajante e Documentos de Urano",
+			"file": "11-acervo-diario.png",
+			"height": 1080,
+			"width": 1920
+		},
+		{
+			"caption": "Prólogo Narrativo — Transmissão Orbital da Missão Horizonte",
+			"file": "12-prologo.png",
 			"height": 1080,
 			"width": 1920
 		}
 	],
-	"source": "Godot, versão 0.3.3",
+	"source": "Godot, versão 0.4.5",
 	"staged": true
 }
