@@ -528,7 +528,7 @@ func tick_superboss(delta: float) -> void:
 		game.play_sfx("boss_alert")
 		var hud_node := game.get_node_or_null("UI/HUD")
 		if is_instance_valid(hud_node) and is_instance_valid(hud_node.get("visual_hud")):
-			hud_node.visual_hud.show_boss_banner("%s — FASE %d" % [superboss_name(), super_phase + 1], "PADRÃO DE ATAQUE INTENSIFICADO", game.planet().accent, 2.4)
+			hud_node.visual_hud.show_boss_banner("%s — FASE %d" % [superboss_name(), super_phase], "PADRÃO DE ATAQUE INTENSIFICADO", game.planet().accent, 2.4)
 	# Cosmetic corona and satellites are visually dense but never cause damage.
 	super_aura_timer -= delta
 	if super_aura_timer <= 0:

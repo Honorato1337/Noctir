@@ -4,7 +4,7 @@ Estado registrado em 18/10/2026. Repositório: https://github.com/Honorato1337/N
 
 ## Começar no novo PC
 
-1. Instale Git e Godot **4.7.2 Standard**, com GDScript e renderizador Compatibility.
+1. Instale Git e Godot **4.8 Standard**, com GDScript e renderizador Compatibility.
 2. Execute `git clone https://github.com/Honorato1337/Noctir.git`. Se já tiver uma cópia limpa, atualize com `git pull --ff-only`.
 3. Importe o `project.godot` da raiz no Godot. Aguarde a importação de recursos e pressione F5.
 4. Abra essa pasta como projeto no Codex. Os caminhos do computador antigo não precisam ser reproduzidos.
@@ -13,7 +13,7 @@ Não são necessários plugins para executar o projeto. A pasta `.godot` é recr
 
 ## Estado do jogo e das versões
 
-Atualização consolidada (Estação Última Órbita *Space Rig* + `0.4.5`): hub octagonal com áreas de **Andrezam**, **M8**, **Zeka**, Acervo (**9 Diários do Viajante + 15 Documentos de Urano**) e Doca; destinos na ordem canônica **Marte → Júpiter → Netuno → Nexo** antes da dificuldade; arsenal com seis classes, passivas e dois espaços de arma (`Tab`/`R3`/botão HUD); oficina com personagem, fabricação e calibração. Leia [ESTACAO.md](ESTACAO.md) e [PITCH_INCUBACAO.md](PITCH_INCUBACAO.md).
+Atualização consolidada (`0.4.7` — Revisão Cruzada + Galeria + Vídeo Argos + Localização PT/EN/ES): hub orgânico com bancada dupla dos irmãos **Andrezam** e **M8**, **Zeka** autoral, foguete clássico na doca, Acervo (**10 Diários do Viajante + 20 Documentos de Urano e Mercúrio** em PT/EN/ES); destinos na ordem canônica **Marte → Júpiter → Netuno → Nexo**; arsenal com 5 armas autorais adicionais (`chainsaw`, `laser`, `minigun`, `redesigned`, `sheriff`), torreta 14 quadros, **Piranha** e **12 novos sprites de minérios** com spawn aleatório. Leia [ESTACAO.md](ESTACAO.md) e [PITCH_INCUBACAO.md](PITCH_INCUBACAO.md).
 
 Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Configurações, Sair e versão; estação explorável com três robôs (oficina, suprimentos e bar) e foguete; dash corrigido durante coleta e extração. Esta etapa não gerou novos EXE/APK. Leia [ESTACAO.md](ESTACAO.md) antes de continuar esse fluxo. A campanha e a loja entre arenas continuam existentes.
 
@@ -23,7 +23,7 @@ Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Conf
 - Eco, dash, Berserk, contratos, melhorias permanentes, Prestígio e skins.
 - Quinze segundos para coletar e extrair; perder o prazo remove os itens e um terço das moedas. Loja da campanha com vinte segundos; sobrevivência com dez.
 - Minibosses de Júpiter usam as artes `mob_jupiter2` e `mob_jupiter3`. O menu tem Sair e as descrições de equipamento aparecem em caixas.
-- Versão atual no código-fonte: **`0.4.5`** (`project.godot` e `export_presets.cfg`). Última release publicada no GitHub (`v0.4.4`): Windows, Linux, macOS, Android APK assinado (`versionCode=27`) e Web (`gh-pages`). A `0.4.5` inclui o rework *Space Rig*, **Andrezam/M8/Zeka**, **9 Diários + 15 Documentos de Urano**, astronauta 4 direções + sombra alpha dinâmica, HUD tática PC e áudio otimizado (`morte1.mp3` trimado).
+- Versão atual no código-fonte e na release (`v0.4.7` / Godot `4.8.stable`): **`0.4.7`** (`project.godot` e `export_presets.cfg`, Windows, Linux, macOS, Android APK assinado `versionCode=29` e Web `gh-pages`), além do vídeo `docs/media/gameplay-boss-final-argos.mp4` e das 12 capturas atualizadas em `docs/media/gallery/`. *(Referência anterior preservada para continuidade: Windows `0.3.3` e Android `0.3.0`.)*
 - Backup de assinatura: preserve a pasta local `.export-signing/` (ignorada pelo Git) em local privado para assinar futuras atualizações do APK Android sem obrigar o usuário a desinstalar versões anteriores.
 - A página do itch.io foi trabalhada como rascunho, conforme pedido. Verifique o painel da conta antes de qualquer publicação; o estado do site não faz parte do Git.
 
@@ -74,4 +74,4 @@ Há uma transcrição privada desta conversa preparada em `builds/transferencia/
 
 ## Mensagem pronta para um novo chat
 
-> Este é o projeto One More Orbit, repositório Honorato1337/Noctir (`0.4.5`). Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md, docs/LORE.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. Continue a partir desse estado e aguarde minha próxima solicitação.
+> Este é o projeto One More Orbit, repositório Honorato1337/Noctir (`0.4.7`, Godot 4.8 Standard). Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md, docs/LORE.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. Continue a partir desse estado e aguarde minha próxima solicitação.

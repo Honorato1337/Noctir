@@ -184,7 +184,7 @@ func _draw() -> void:
 		var alpha: float = beam.life / 0.10
 		var glow := Color("50e3ff") if beam.piercing else Color("ff2ba8")
 		draw_line(beam.start, beam.end, Color(glow, alpha * 0.72), 10.0 if beam.piercing else 8.0, true)
-		draw_line(beam.start, beam.end, Color(1.0, 0.87, 0.96, alpha), 2.0, true)
+		draw_line(beam.start, beam.end, Color(1.0, 0.87, 0.96, alpha), 3.5 if beam.piercing else 2.0, true)
 	var fast_rects: bool = _is_web or quality < 0.55
 	for particle in particles:
 		var color: Color = particle.color

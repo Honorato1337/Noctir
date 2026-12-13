@@ -24,9 +24,9 @@
 - docs/EDITAR_MAPAS_E_ASEPRITE.md `EXTRACTED`
 - docs/EXPANSAO_INFINITA.md `EXTRACTED`
 - docs/BESTIARIO.md `EXTRACTED`
-- docs/EXPORTACAO.md `EXTRACTED`
 - docs/SALVAMENTO_SEGURO.md `EXTRACTED`
 - docs/ANIMACAO_ASTRONAUTA.md `EXTRACTED`
+- docs/EXPORTACAO.md `EXTRACTED`
 - *…and 15 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 
 ---

@@ -111,7 +111,7 @@ func _spawn_dungeon_ores(layout: Node2D) -> void:
 		prop.game = game
 		prop.kind = "ore"
 		prop.dungeon_ore = true
-		prop.resource_key = preload("res://scripts/expedition/resource_catalog.gd").ore_for(game.planet_index, rng.randi())
+		prop.resource_key = preload("res://scripts/expedition/resource_catalog.gd").ore_for(game.planet().kind, rng.randi())
 		prop.position = candidates[resource_index]
 		targets.add_child(prop)
 

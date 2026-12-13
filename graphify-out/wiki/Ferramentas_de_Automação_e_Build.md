@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- **docs/HANDOFF_AGENTES.md** (83 connections) — `docs/HANDOFF_AGENTES.md`
-- **Domínio: tools/ (Automação, Captura & Exportação)** (52 connections) — `tools/export_game.py`
+- **docs/HANDOFF_AGENTES.md** (87 connections) — `docs/HANDOFF_AGENTES.md`
+- **Domínio: tools/ (Automação, Captura & Exportação)** (53 connections) — `tools/export_game.py`
 - **tool:build_tilesets.gd** (2 connections) — `tools/build_tilesets.gd`
 - **tool:capture_item_shop.gd** (2 connections) — `tools/capture_item_shop.gd`
 - **tool:capture_neptune_super.gd** (2 connections) — `tools/capture_neptune_super.gd`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (11 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (10 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (10 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (12 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (11 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (11 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (9 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (8 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (8 shared connections)
 - [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (8 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (7 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (7 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (7 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (6 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (6 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (7 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (6 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (6 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (5 shared connections)
-- [Cenas de Atores](Cenas_de_Atores.md) (5 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (4 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (3 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 135 (97%)
+- EXTRACTED: 140 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

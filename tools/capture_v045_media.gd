@@ -12,11 +12,11 @@ func _initialize() -> void:
 func shot(file: String, caption: String) -> void:
 	if game.state in ["playing", "station"]:
 		game.fx._process(0.12)
-	for _i in 6:
+	for _i in 4:
 		await process_frame
-	await RenderingServer.frame_post_draw
+	RenderingServer.force_draw(false)
 	var img := root.get_texture().get_image()
-	var err := img.save_png(DEST + file + ".png")
+	var err := img.save_png(ProjectSettings.globalize_path(DEST + file + ".png"))
 	assert(err == OK)
 	records.append({"file": file + ".png", "caption": caption, "width": img.get_width(), "height": img.get_height()})
 	print("CAPTURED ", file, " (", img.get_width(), "x", img.get_height(), ")")
@@ -97,26 +97,34 @@ func fire_demo(radial: bool = false) -> void:
 func run() -> void:
 	create_timer(85.0).timeout.connect(func(): push_error("CAPTURE TIMEOUT"); quit(1))
 	DirAccess.make_dir_recursive_absolute(DEST)
+	DirAccess.make_dir_recursive_absolute("res://tmp")
 	game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
 	game.developer_unlocked = true
+	game.preferences.save_path = "res://tmp/cap-settings.cfg"
+	game.progression.save_path = "res://tmp/cap-profile.cfg"
+	game.preferences.language = "pt"
+	game.preferences.language_chosen = true
+	game.preferences.apply_language()
 	game.preferences.tutorial_offer_seen = true
 	game.preferences.tutorial_completed = true
 	game.preferences.prologue_seen = true
 	root.add_child(game)
 	game.smoke_mode = false
 	root.size = Vector2i(1920, 1080)
-	game.rng.seed = 20261207
+	game.rng.seed = 20261213
 
 	# 01 - Menu Principal com novo backdrop pixel-art
 	game.preferences.touch_mode = 2
 	game.progression = load("res://scripts/core/progression.gd").new()
+	game.progression.save_path = "res://tmp/cap-profile.cfg"
 	for i in range(1, 10):
 		game.progression.seen_cutscenes.append("cs0%d" % i)
-	game.progression.lore_documents.assign(["diary_01", "uranus_01"])
+	game.progression.lore_documents.assign(["diary_01", "doc_01"])
 	game.progression.abilities.berserk = 1
-	game.progression.selected_skin = "steampunk"
-	await shot("01-menu", "Menu principal com cenário espacial pixel-art e astronauta")
+	game.progression.selected_skin = "default"
+	game.show_menu()
+	await shot("01-menu", "Menu principal orgânico v0.4.7 com cenário espacial pixel-art e astronauta autoral")
 
 	# 02 - Estação Última Órbita (Space Rig + badges ! NOVO)
 	game.show_station()
@@ -133,12 +141,16 @@ func run() -> void:
 	game.run_rewards.unseen_workbench = false
 	game.run_rewards.unseen_archive = false
 
-	# 03 - Marte (Ato I)
+	# 03 - Marte (Ato I) com Laser ciano 4o feixe, Torreta 14 frames e novos minérios
 	await prepare_classic(3, false, false, 2)
+	game.player.equip_weapon("laser")
+	game.player.shot_number = 3
+	game.deployables.inventory = "turret"
+	game.deployables.place()
 	populate(18)
 	boss_at()
 	fire_demo(false)
-	await shot("03-marte", "Marte (Ato I) — projéteis pixel-art, arena orgânica e HUD de combate")
+	await shot("03-marte", "Marte (Ato I) — 4º feixe ciano do Laser, torreta animada, novos minérios e PropsManuais")
 
 	# 04 - Júpiter (Ato II, pt. 1)
 	await prepare_classic(7, false, false, 2)
@@ -220,9 +232,9 @@ func run() -> void:
 
 	var manifest_file := FileAccess.open(DEST + "manifest.json", FileAccess.WRITE)
 	manifest_file.store_string(JSON.stringify({
-		"source": "Godot, versão 0.4.5",
+		"source": "Godot 4.8 Standard, versão 0.4.7",
 		"staged": true,
-		"note": "Capturas oficiais da build 0.4.5 geradas via script no runtime gráfico gl_compatibility.",
+		"note": "Capturas oficiais da build 0.4.7 geradas via script no runtime gráfico gl_compatibility.",
 		"screenshots": records
 	}, "\t"))
 	manifest_file.close()

@@ -1,6 +1,6 @@
 # main.tscn (scenes)
 
-> God node · 116 connections · `scenes/main.tscn`
+> God node · 117 connections · `scenes/main.tscn`
 
 **Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
@@ -32,6 +32,7 @@
 - cutscene_player.tscn (scenes/ui) `EXTRACTED`
 
 ### preloads
+- tool:record_argos_boss_gameplay.gd `EXTRACTED`
 - tool:capture_gallery.gd `EXTRACTED`
 - tool:capture_loop.gd `EXTRACTED`
 - tool:capture_v045_media.gd `EXTRACTED`

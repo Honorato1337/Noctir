@@ -1,6 +1,6 @@
 # Domínio: tools/ (Automação, Captura & Exportação)
 
-> God node · 52 connections · `tools/export_game.py`
+> God node · 53 connections · `tools/export_game.py`
 
 **Community:** [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md)
 
@@ -9,6 +9,7 @@
 ### belongs_to_domain
 - tool:bake_runtime_art.gd `EXTRACTED`
 - tool:wire_arena_tilemaps.gd `EXTRACTED`
+- tool:record_argos_boss_gameplay.gd `EXTRACTED`
 - tool:capture_gallery.gd `EXTRACTED`
 - tool:capture_loop.gd `EXTRACTED`
 - tool:capture_v045_media.gd `EXTRACTED`
@@ -26,8 +27,7 @@
 - tool:export_game.py `EXTRACTED`
 - tool:generate_32x32_pixel_art.py `EXTRACTED`
 - tool:generate_gungeon_art.py `EXTRACTED`
-- tool:generate_polish_art.py `EXTRACTED`
-- *…and 32 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
+- *…and 33 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

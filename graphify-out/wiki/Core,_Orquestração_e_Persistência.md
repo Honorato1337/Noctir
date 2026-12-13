@@ -1,6 +1,6 @@
 # Core, Orquestração e Persistência
 
-> 23 nodes · cohesion 0.11
+> 24 nodes · cohesion 0.11
 
 ## Key Concepts
 
@@ -8,8 +8,9 @@
 - **user_settings.gd (scripts/core)** (11 connections) — `scripts/core/user_settings.gd`
 - **docs/SALVAMENTO_SEGURO.md** (7 connections) — `docs/SALVAMENTO_SEGURO.md`
 - **Persistência Atômica & Rollback (.tmp, .bak, SHA-256)** (6 connections) — `docs/SALVAMENTO_SEGURO.md`
+- **game_cursor.gd (scripts/core)** (6 connections) — `scripts/core/game_cursor.gd`
 - **test:progression** (6 connections) — `tests/progression.gd`
-- **game_cursor.gd (scripts/core)** (5 connections) — `scripts/core/game_cursor.gd`
+- **tool:record_argos_boss_gameplay.gd** (6 connections) — `tools/record_argos_boss_gameplay.gd`
 - **permanent_catalogs.gd (scripts/core)** (5 connections) — `scripts/core/permanent_catalogs.gd`
 - **profile_store.gd (scripts/core)** (5 connections) — `scripts/core/profile_store.gd`
 - **save_status.gd (scripts/core)** (5 connections) — `scripts/core/save_status.gd`
@@ -18,26 +19,26 @@
 - **tool:record_showcase.gd** (5 connections) — `tools/record_showcase.gd`
 - **game_controls.gd (scripts/core)** (4 connections) — `scripts/core/game_controls.gd`
 - **performance_recorder.gd (scripts/core)** (4 connections) — `scripts/core/performance_recorder.gd`
+- **cursor_invert.gdshader (scripts/ui)** (4 connections) — `scripts/ui/cursor_invert.gdshader`
 - **test:interface_settings** (4 connections) — `tests/interface_settings.gd`
 - **test:verify_p2_comfort** (4 connections) — `tests/verify_p2_comfort.gd`
 - **game_audio.gd (scripts/core)** (3 connections) — `scripts/core/game_audio.gd`
+- **i18n_data_ui.gd (scripts/core)** (3 connections) — `scripts/core/i18n_data_ui.gd`
+- **i18n_data_world.gd (scripts/core)** (3 connections) — `scripts/core/i18n_data_world.gd`
 - **run_contracts.gd (scripts/core)** (3 connections) — `scripts/core/run_contracts.gd`
 - **run_rewards.gd (scripts/core)** (3 connections) — `scripts/core/run_rewards.gd`
-- **cursor_invert.gdshader (scripts/ui)** (3 connections) — `scripts/ui/cursor_invert.gdshader`
 - **test:performance_recorder** (3 connections) — `tests/performance_recorder.gd`
-- **i18n_data_ui.gd (scripts/core)** (2 connections) — `scripts/core/i18n_data_ui.gd`
-- **i18n_data_world.gd (scripts/core)** (2 connections) — `scripts/core/i18n_data_world.gd`
 
 ## Relationships
 
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (24 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (12 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (9 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (6 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (4 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (25 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (15 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (10 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (9 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (3 shared connections)
-- [Cenas de Atores](Cenas_de_Atores.md) (2 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (3 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (2 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (1 shared connections)
 
 ## Source Files
 
@@ -64,8 +65,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 83 (92%)
-- INFERRED: 7 (8%)
+- EXTRACTED: 91 (93%)
+- INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

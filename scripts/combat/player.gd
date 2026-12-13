@@ -500,14 +500,14 @@ func shot_damage() -> float:
 	if Weapons.archetype(weapon_id) == "original" and precision_ready: multiplier *= 1.6
 	if Weapons.archetype(weapon_id) == "rifle" and shot_number > 0 and shot_number % 4 == 0: multiplier *= 1.6
 	multiplier *= 1.25 if berserk_time > 0 else 1.0
-	if game.practice_mode:
+	if game.practice_mode and not is_instance_valid(game.training):
 		multiplier *= 1000.0
 	return damage * multiplier
 
 func fire_berserk() -> Array[Vector2]:
 	# Berserk keeps its own damage independent of pellet/melee class multipliers.
 	last_shot_damage = damage * 1.25 * (1.5 if overdrive_time > 0 else 1.0) * (1.0+int(weapon_levels.get(weapon_id,0))*0.06)
-	if game.practice_mode: last_shot_damage *= 1000
+	if game.practice_mode and not is_instance_valid(game.training): last_shot_damage *= 1000
 	var directions: Array[Vector2] = []
 	for index in 18:
 		var direction := Vector2.RIGHT.rotated(index * TAU / 18 + clock * .8)

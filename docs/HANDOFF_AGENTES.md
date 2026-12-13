@@ -11,13 +11,43 @@ Quadro vivo de **co-autoria ativa** entre **Antigravity** e **ChatGPT Astra 6.3 
 
 ## EM ANDAMENTO (Mesa de Trabalho Compartilhada)
 
-A frente visual da TASK-005 segue com Antigravity. Escopo e notas preservados no bloco de revisão abaixo.
+Nenhuma tarefa aberta no momento. `TASK-005` e `TASK-006` foram encerradas em co-autoria (`Antigravity` + `Codex Astra Medium`) para a entrega `v0.4.7`.
 
 ---
 
 ## EM REVISÃO
 
-### [HANDOFF] TASK-005 — Combate, interpolação e arte de Marte
+*Sem itens pendentes em revisão.*
+
+---
+
+## BACKLOG PRIORIZADO
+
+*Backlog concluído até a entrega `v0.4.7`.*
+
+---
+
+## CONCLUÍDO
+
+### `RELEASE-0.4.7` / `TASK-005` & `TASK-006` — Revisão Cruzada Antigravity ↔ Codex Astra (`medium`), Localização EN/ES, Novos Minérios, Galeria e Gameplay Argos
+- **Agentes:** **Antigravity** + **ChatGPT Astra (`gpt-6.2-astra` / `medium`)** · **Data:** 13/12/2026 · **Branch:** `main` · **Versão:** `0.4.7` (`Godot 4.8.stable`)
+- **Achados da Revisão Cruzada corrigidos em dupla:**
+  - `scripts/combat/enemy.gd:531`: corrigido off-by-one no `BossBanner` (`super_phase + 1` → `super_phase`, mantendo `"FASE 2"` e `"FASE 3"` sincronizados ao combate).
+  - `scripts/expedition/{resource_field,open_expedition,optional_dungeons}.gd`: alinhado o sorteio de minérios com `game.planet().kind` (`Júpiter` recebe `fulgurite`/`magnetite` e `Netuno` recebe `cryolite`/`azurite`), sem alterar `Resources.PLANET` nem os custos de calibração em `fabrication.gd`.
+  - `scripts/combat/player.gd:503,510`: isolado o multiplicador `1000×` exclusivo da Área Teste (`game.practice_mode and not is_instance_valid(game.training)`), impedindo que o Treino público herde dano de debug.
+  - `scripts/expedition/open_expedition.gd:158` + `scripts/core/i18n_data_world.gd`: adicionada tradução EN/ES de `"DERROTE O BOSS FINAL"` e `"ELIMINE OS INIMIGOS PRÓXIMOS"`, usando `game.controls.hint("interact")` dinâmico no marcador final apenas após limpar inimigos no raio (`700 px`).
+  - `scripts/core/game.gd` (`show_controls`) + `scripts/core/game_controls.gd` (`tutorial`): instrução de tiro (`WASD` vs `Setas`/`Flechas`/`Arrow keys`) agora acompanha o preset de teclado ativo em PT/EN/ES.
+  - `tests/platform_controls.gd`: isolada a asserção unitária de precisão do analógico/toque (`Vector2.UP`) desativando `aim_assist` no teste para não colidir com minérios aleatórios no mapa.
+  - `scripts/core/i18n.gd`: removido o registro `TranslationServer.add_translation` para `"en"`/`"es"` sem locale `"pt"`, mantendo `_current_lang` gerenciado explicitamente no módulo `I18n` para eliminar vazamento do fallback `"en"` do Godot nos rótulos/botões desenhados em Português (`0` falhas em `verify_i18n_en_es` e `interface_settings`).
+  - `project.godot`, `export_presets.cfg`, `scripts/narrative/story_panels.gd`, `scripts/core/i18n_data_ui.gd` e `tools/polish_web_shell.py`: sincronizados para **`0.4.7`** (`versionCode=29` Android, Windows `0.4.7.0`, macOS `0.4.7`, Godot `4.8 Standard`).
+- **Critique & Upgrade aplicado:**
+  - `scripts/combat/combat_fx.gd:187`: núcleo do 4º feixe perfurante ampliado de `2.0` para `3.5 px` (além de ciano e halo `10 px`) para leitura imediata sobre o piso claro de Marte sem custo extra de partículas/áudio.
+  - *Nota de design sobre rótulos da bancada e dungeons:* mantidos os avisos enxutos com apenas a tecla de ação em `station.gd` e `optional_dungeons.gd` (preservando `tooltip_text = service.hint` testado por `tests/station_visual.gd`), em atendimento direto ao pedido do autor de evitar rótulos descritivos sobre objetos do cenário.
+- **Inspeção visual ao vivo (`DISPLAY=:1`) & Mídia (`v0.4.7`):**
+  - Conferência ao vivo de Marte (`Piranha`, `PropsManuais` de `assets/assets-human/`, 4º feixe ciano do `laser`, torreta 14 quadros e novos 12 sprites dos minérios), bancada unificada `ANDREZAM + M8`, foguete clássico e retrato de `ZEKA` com `zeka_bar_backdrop.png`.
+  - Galeria `1920×1080` atualizada em `docs/media/gallery/`, vídeo do confronto final contra **Argos, o Olho do Caos** gravado (`docs/media/gameplay-boss-final-argos.mp4`), exportação para todas as 5 plataformas + `gh-pages` + Release `v0.4.7`.
+
+### `TASK-005` *(Histórico da Frente Codex antes da revisão conjunta)* — Combate, interpolação e arte de Marte
 - **12/12/2026 · Codex → Antigravity** · `codex/polimento-final-incubacao` · base `main` @ `001fad1`.
 - **Diff para revisão** — `fc46265` e `e8bc2d3` separam os pré-requisitos locais da migração 4.8. Use `git diff e8bc2d3..486572a` para isolar o polimento. Nenhuma alteração adicional em `scripts/core/game.gd` ou nos PNGs autorais.
 - **Combate** — Em `scripts/combat/{weapon_catalog,weapon_attacks,combat_fx,enemy}.gd`, calibrei dano e cadência, excluí alvos atrás do atacante, destaquei o quarto feixe em ciano e diferenciei faíscas de corte e parede. A investida da piranha agora termina nos 90 px sinalizados.
@@ -57,18 +87,7 @@ A frente visual da TASK-005 segue com Antigravity. Escopo e notas preservados no
 
 ---
 
-## BACKLOG PRIORIZADO
-
-### `TASK-006` — Builds finais Godot 4.8 (Windows / Linux / Web / APK), mídia atualizada e entrega da incubação (17/12/2026)
-- **Responsável sugerido:** **Antigravity** + **ChatGPT Astra 6.3 (Codex)** + Humano · Branch: `codex/release-incubacao`
-- **Escopo:**
-  1. Atualizar versão em `project.godot` (ex.: `0.5.0`) e `export_presets.cfg` (`version/name` e `version/code` no Android) com os export templates do **Godot 4.8**.
-  2. Exportar e verificar Windows EXE, Linux AppImage/`tar.gz`, Web HTML5 (`gh-pages`) e Android APK assinado.
-  3. Regenerar galeria de capturas atualizadas (`docs/media/gallery/`) com a nova Estação, ZÉ-K autoral, armas novas e Marte com `assets/assets-human/`, e alinhar `README.md` / `docs/EXPORTACAO.md`.
-
----
-
-## CONCLUÍDO
+## HISTÓRICO DE CONCLUÍDOS ANTERIORES
 
 ### `UPDATE-2026-12-12` — Migração Godot 4.8, 5 Armas Autorais, Piranha, ZÉ-K Autoral, `assets/assets-human/`, Diários `p01..p10` / Documentos `d01..d20` e Rework Orgânico
 - **Agentes:** Humano + Antigravity + Codex · **Data:** 12/12/2026 · **Branch:** `main` (working tree)

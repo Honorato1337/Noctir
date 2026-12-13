@@ -4,7 +4,7 @@ func _ready() -> void:
 	var random := RandomNumberGenerator.new()
 	random.randomize()
 	var catalog := preload("res://scripts/expedition/resource_catalog.gd")
-	var planet_slot: int = 4 if game.run_mode == "endless" else game.planet_index
+	var planet_slot: int = 4 if game.run_mode == "endless" else game.planet().kind
 	var total := random.randi_range(10, 14)
 	for index in total:
 		for attempt in 40:

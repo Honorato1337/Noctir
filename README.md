@@ -1,6 +1,6 @@
 # One More Orbit (`Honorato1337/Noctir`)
 
-> **1º Lugar na Game Jam+** · Em fase de incubação oficial (entrega: **17/12/2026**) · Feito em **Godot 4.7.2 Standard** (`GDScript` / `gl_compatibility`)
+> **1º Lugar na Game Jam+** · Em fase de incubação oficial (entrega: **17/12/2026**) · Feito em **Godot 4.8 Standard** (`GDScript` / `gl_compatibility` / `physics_interpolation=true`)
 
 **Um traje. Treze arenas. Cinco segundos para mudar tudo.**
 
@@ -10,11 +10,13 @@
 
 ---
 
-> **Versão atual no código-fonte (`v0.4.5`) · Última release publicada (`v0.4.4`):**
-> - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
-> - **Novidades na `v0.4.5`:** Estação Última Órbita remodelada no estilo *Space Rig* octagonal (com **Andrezam**, **M8** e **Zeka**), astronauta em 4 direções (12 frames) com sombra alpha dinâmica, **10 páginas dos Diários do Viajante (folha amarelada) + 20 Documentos de Urano e Mercúrio (pergaminho)** no `ACERVO`, HUD tática PC com status de tempo/moedas/chances, áudio otimizado (`morte1.mp3` trimado) e abismos planetários em pixel art. Confira [EXPORTACAO.md](docs/EXPORTACAO.md) e [PITCH_INCUBACAO.md](docs/PITCH_INCUBACAO.md).
+> **Versão atual no código-fonte e na release (`v0.4.7`):**
+> - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.7) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
+> - **Novidades na `v0.4.6` / `v0.4.7`:** migração para **Godot 4.8 Standard** com `physics_interpolation=true`, localização completa **Português / English / Español** (incluindo os 60 textos narrativos das **10 páginas do Diário do Viajante** e **20 Documentos de Urano e Mercúrio**), Estação Última Órbita orgânica com bancada unificada dos irmãos **Andrezam + M8**, **Zeka** autoral (`zeka_bar_backdrop.png`) e foguete clássico na doca, **5 novas armas autorais** (`chainsaw`, `laser` com 4º feixe ciano perfurante, `minigun`, `redesigned`, `sheriff`), **torreta de 14 quadros**, **Piranha** em Marte, `PropsManuais` (`assets/assets-human/`), **12 novos sprites autorais de minérios** com spawn aleatório no mapa, além da **revisão cruzada completa Antigravity ↔ Codex Astra (`medium`)**, novas capturas `1920×1080` e vídeo do boss final. Confira [EXPORTACAO.md](docs/EXPORTACAO.md) e [PITCH_INCUBACAO.md](docs/PITCH_INCUBACAO.md).
 
 ![Confronto no Nexo contra Argos](docs/media/gallery/06-nexo-argos.png)
+
+[🎬 Assistir Gameplay — Confronto Final contra Argos no Nexo (MP4)](docs/media/gameplay-boss-final-argos.mp4) · [Galeria completa (`v0.4.7`)](docs/media/README.md)
 
 ---
 
@@ -61,7 +63,7 @@ A campanha segue a sequência planetária oficial (**sem cutscenes automáticas*
 | **Plutão · Sobrevivência Infinita** | **Adaptação Mobile · HUD Touch Ergonômico** |
 | ![Plutão Sobrevivência](docs/media/gallery/09-sobrevivencia-plutao.png) | ![HUD Mobile Ergonômico](docs/media/gallery/10-mobile-touch.png) |
 
-[Ver galeria completa com legendas](docs/media/README.md) · [Ver GIFs de mecânicas](docs/media/gifs/README.md) · [Bestiário ilustrado](docs/BESTIARIO.md)
+[Ver galeria completa com legendas (`12` Full HD)](docs/media/README.md) · [Assistir Boss Final Argos (MP4)](docs/media/gameplay-boss-final-argos.mp4) · [Ver GIFs de mecânicas](docs/media/gifs/README.md) · [Bestiário ilustrado](docs/BESTIARIO.md)
 
 ---
 
@@ -100,7 +102,7 @@ O projeto possui presets nativos configurados em [`export_presets.cfg`](export_p
 | **Android** | `Android` *(arm64-v8a + armeabi-v7a)* | `builds/android/OneMoreOrbit.apk` |
 | **Web (HTML5)** | `Web` *(single-threaded, ideal para GitHub Pages / itch.io)* | `builds/web/index.html` |
 
-Exportação automatizada via CLI (após baixar os Export Templates 4.7.2 no Godot):
+Exportação automatizada via CLI (com Export Templates **Godot 4.8 Standard**):
 ```bash
 python3 tools/export_all.py --targets all
 ```
@@ -110,7 +112,7 @@ Consulte o guia completo em [docs/EXPORTACAO.md](docs/EXPORTACAO.md).
 
 ## 🛠️ Abrir o Projeto, Testes & Arquitetura
 
-1. Instale o **Godot 4.7.2 Standard** (zero plugins externos obrigatórios).
+1. Instale o **Godot 4.8 Standard** (zero plugins externos obrigatórios).
 2. Clone o repositório e importe [`project.godot`](project.godot):
    ```bash
    git clone https://github.com/Honorato1337/Noctir.git

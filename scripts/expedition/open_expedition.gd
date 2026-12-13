@@ -135,7 +135,7 @@ func create_prop(point: Vector2, kind: String, required: bool) -> Node2D:
 	prop.expedition = self
 	prop.kind = kind
 	prop.required = required
-	prop.resource_key = preload("res://scripts/expedition/resource_catalog.gd").ore_for(game.planet_index, randi())
+	prop.resource_key = preload("res://scripts/expedition/resource_catalog.gd").ore_for(game.planet().kind, randi())
 	if game.blocked(point,32):
 		var layout = game.get_node("Arena")
 		point = layout.navigation.get_point_position(layout.nearest_open(point,layout.navigation))
@@ -156,7 +156,11 @@ func respawn_allowed(point: Vector2) -> bool:
 func objective() -> String:
 	if in_dungeon(): return I18n.t("DUNGEON / VOLTE AO ELEVADOR PARA RETORNAR" if dungeons.cleared else "DUNGEON / EXPLORE E ELIMINE O GUARDIÃO")
 	if boss_started:
-		return I18n.t("DERROTE O BOSS FINAL") if is_instance_valid(final_boss) and not final_boss.is_queued_for_deletion() else I18n.t("[E] CONCLUIR / MARCADOR FINAL")
+		if is_instance_valid(final_boss) and not final_boss.is_queued_for_deletion():
+			return I18n.t("DERROTE O BOSS FINAL")
+		if local_enemies(EXIT, 700) > 0:
+			return I18n.t("ELIMINE OS INIMIGOS PRÓXIMOS")
+		return I18n.tf("[%s] CONCLUIR / MARCADOR FINAL", [game.controls.hint("interact")])
 	if gate_open: return I18n.t("SIGA AO NORTE / CONFRONTO FINAL")
 	return I18n.tf("NV %d (%d/%d XP) · NINHOS %d/7 · MINÉRIOS %s · [%s] RÁDIO", [level,xp,xp_next,required_destroyed,"∞" if game.progression.developer_mode else str(minerals),game.controls.hint("radio")])
 

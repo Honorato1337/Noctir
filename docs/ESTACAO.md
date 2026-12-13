@@ -6,9 +6,8 @@ O menu apresenta o titulo sem o retrato do astronauta. O foguete da doca utiliza
 
 ## Salas e atendentes
 
-- Oficina, a noroeste: **Andrezam**, ferreiro robótico de ombros largos, barba de cabos, avental e martelo. Conversa interativa sobre trabalho, Missão Horizonte e o traje; atende personagem (atributos, habilidades, Prestígio e skins), fabricação e calibração de armas.
-- Arsenal, a noroeste/norte: **M8**, intendente preciso, de antena, visor e caixa de inventário. Compra e seleção de seis classes por SpaceCoin, relatórios táticos e passivas visíveis.
-- Bar, a leste: **Zeka**, robô hospitaleiro de chapéu, colete, copo e pandeiro. Conversar, ouvir rumores e brindar; sorteio sem repetição consecutiva na mesma categoria. Falas originais, sem letras de músicas. Nenhum custo ou bônus de combate obrigatório.
+- Oficina + Arsenal integrados (bancada dupla dos irmãos **Andrezam** e **M8**), a noroeste: **Andrezam**, ferreiro robótico de ombros largos, barba de cabos, avental e martelo; conversa interativa sobre trabalho, Missão Horizonte e o traje; atende personagem (atributos, habilidades, Prestígio e skins), fabricação e calibração de armas. Ao lado no mesmo balcão, **M8**, intendente preciso, de antena, visor e caixa de inventário; compra e seleção das armas autorais por SpaceCoin, relatórios táticos e passivas visíveis.
+- Bar, a leste: **Zeka**, robô hospitaleiro de chapéu, colete, copo e pandeiro, retratado sobre seu cenário autoral (`zeka_bar_backdrop.png`). Conversar, ouvir rumores e brindar; sorteio sem repetição consecutiva na mesma categoria. Falas originais, sem letras de músicas. Localização completa em PT/EN/ES (`i18n.gd`). Nenhum custo ou bônus de combate obrigatório.
 - Anexo Acervo, a sudoeste: consulta a recursos minerais, diagramas, **10 páginas do Diário do Viajante** e **20 Documentos de Urano e Mercúrio**.
 - Doca, ao norte: carta com quatro destinos ilustrados (**Marte, Júpiter, Netuno e Nexo**), modo Clássico ou Experimental, seguida da dificuldade. Plutão permanece como opção separada de sobrevivência infinita.
 
@@ -22,7 +21,7 @@ As rotas usam os mapas atuais: Marte (arenas 1–4), Júpiter (5–8), Netuno (9
 
 ## Arsenal e calibração
 
-Dois espaços de arma, independentes dos três slots de itens: reserva aceita pistola ou corpo a corpo; principal aceita as demais classes. **Tab**, **R3** ou o botão da HUD alternam as armas no combate. A arma inicial gratuita continua usando o sprite autoral; a escopeta mantém seus dez quadros autorais. Os outros equipamentos usam pequenos desenhos pixelados próprios, gerados pelo código.
+Dois espaços de arma, independentes dos três slots de itens: reserva aceita pistola/revólver ou corpo a corpo; principal aceita as demais classes. **Tab**, **R3** ou o botão da HUD alternam as armas no combate. Além das classes originais (`original`, `melee`, `shotgun`, `rifle`, `smg`, `machinegun`), o arsenal conta com as 5 armas autorais integradas (`chainsaw`, `laser`, `minigun`, `redesigned` e `sheriff`) em `assets/weapons/author/`, localização PT/EN/ES e 12 novos sprites autorais de minérios em `assets/items/resources/` com spawn aleatório nos mapas.
 
 | Classe | Compra em SC | Intervalo base | Dano base | Passiva e limite |
 | --- | --- | --- | --- | --- |
@@ -47,7 +46,7 @@ Estrutura original em 2D inspirada na organização da referência fornecida: á
 
 Minigames e salas adicionais ficam para depois. A estação foca em preparação, progressão e narrativa. Não altera os cenários, pedras ou colisões dos planetas.
 
-O numero mostrado no codigo-fonte atual e `0.4.5` (ultima release publicada `v0.4.4`). Referencia anterior de continuidade: Windows 0.3.3; APK 0.3.0.
+O numero mostrado no codigo-fonte atual e `0.4.7` (Godot `4.8 Standard`, mesma versão da release multiplataforma `v0.4.7`). Referencia anterior de continuidade: Windows 0.3.3; APK 0.3.0.
 
 ## Verificacao
 

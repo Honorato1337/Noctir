@@ -1,8 +1,8 @@
 {
-	"note": "Capturas oficiais da build 0.4.5 geradas via script no runtime gráfico gl_compatibility.",
+	"note": "Capturas oficiais da build 0.4.7 geradas via script no runtime gráfico gl_compatibility.",
 	"screenshots": [
 		{
-			"caption": "Menu principal com cenário espacial pixel-art e astronauta",
+			"caption": "Menu principal orgânico v0.4.7 com cenário espacial pixel-art e astronauta autoral",
 			"file": "01-menu.png",
 			"height": 1080,
 			"width": 1920
@@ -14,7 +14,7 @@
 			"width": 1920
 		},
 		{
-			"caption": "Marte (Ato I) — projéteis pixel-art, arena orgânica e HUD de combate",
+			"caption": "Marte (Ato I) — 4º feixe ciano do Laser, torreta animada, novos minérios e PropsManuais",
 			"file": "03-marte.png",
 			"height": 1080,
 			"width": 1920
@@ -74,6 +74,6 @@
 			"width": 1920
 		}
 	],
-	"source": "Godot, versão 0.4.5",
+	"source": "Godot 4.8 Standard, versão 0.4.7",
 	"staged": true
 }

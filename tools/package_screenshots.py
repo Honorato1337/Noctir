@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 GALLERY = ROOT / "docs/media/gallery"
 manifest = json.loads((GALLERY / "manifest.json").read_text(encoding="utf-8"))
 shots = manifest["screenshots"]
-assert len(shots) == 10 and len({s["file"] for s in shots}) == 10
-captions = ["One More Orbit — capturas da branch main", "", "10 PNGs em 1920×1080, renderizados no Godot.", "Cenários de demonstração montados por script; sem montagem externa dos PNGs.", ""]
+assert len(shots) == 12 and len({s["file"] for s in shots}) == 12
+captions = ["One More Orbit — capturas da branch main", "", "12 PNGs em 1920×1080, renderizados no Godot 4.8 Standard (v0.4.7).", "Cenários de demonstração montados por script; sem montagem externa dos PNGs.", ""]
 checksums = []
 for shot in shots:
     path = GALLERY / shot["file"]
@@ -27,5 +27,5 @@ with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
     archive.write(GALLERY / "manifest.json", "one-more-orbit-prints/manifest.json")
 with zipfile.ZipFile(target) as archive:
     assert archive.testzip() is None
-    assert len(archive.namelist()) == 13
+    assert len(archive.namelist()) == 15
 print(f"Verified {len(shots)} Full HD PNGs; ZIP: {target} ({target.stat().st_size:,} bytes)")

@@ -1574,10 +1574,10 @@ func show_controls() -> void:
 	show_screen("controls")
 	var movement: Label = panel.get_node("Center/Card/Box/Instructions/Movement/Keys")
 	var mov_tpl: String = {
-		"en": "[%s %s %s %s] Move\n[Mouse / arrow keys] Shoot\n[%s] Dash / [%s] Berserk\n[%s] Pause\n\nController: dual analog sticks\nMobile: dual touch sticks",
-		"es": "[%s %s %s %s] Mover\n[Ratón / flechas] Disparar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nMando: dos sticks analógicos\nMóvil: dos controles táctiles",
-	}.get(I18n.current(), "[%s %s %s %s] Mover\n[Mouse / teclas de tiro] Atirar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nJoystick: dois analógicos\nCelular: dois direcionais de toque")
-	movement.text = mov_tpl % [controls.key_text("up"), controls.key_text("left"), controls.key_text("down"), controls.key_text("right"), controls.hint("dash"), controls.hint("berserk"), controls.hint("pause")]
+		"en": "[%s %s %s %s] Move\n[%s / %s] Shoot\n[%s] Dash / [%s] Berserk\n[%s] Pause\n\nController: dual analog sticks\nMobile: dual touch sticks",
+		"es": "[%s %s %s %s] Mover\n[%s / %s] Disparar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nMando: dos sticks analógicos\nMóvil: dos controles táctiles",
+	}.get(I18n.current(), "[%s %s %s %s] Mover\n[%s / %s] Atirar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nJoystick: dois analógicos\nCelular: dois direcionais de toque")
+	movement.text = mov_tpl % [controls.key_text("up"), controls.key_text("left"), controls.key_text("down"), controls.key_text("right"), controls.key_text("fire"), controls.shoot_keys_text(), controls.hint("dash"), controls.hint("berserk"), controls.hint("pause")]
 	var eq_tpl: String = {
 		"en": "[%s] Echo: rewind 5s\n[%s / %s] Consumables\n[%s] Ground gear\n[%s] Board rover\n\nEcho: one charge per arena.\n3 chances per full run.",
 		"es": "[%s] Eco: retrocede 5s\n[%s / %s] Consumibles\n[%s] Equipo en suelo\n[%s] Subir al rover\n\nEco: una carga por arena.\n3 oportunidades por run.",

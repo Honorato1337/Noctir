@@ -758,7 +758,10 @@ const CATALOG: Dictionary = {
 		"en": "DUNGEON / EXPLORE & DEFEAT GUARDIAN",
 		"es": "MAZMORRA / EXPLORA Y ELIMINA AL GUARDIÁN",
 	},
+	"DERROTE O BOSS FINAL": {"en": "DEFEAT THE FINAL BOSS", "es": "DERROTA AL JEFE FINAL"},
+	"ELIMINE OS INIMIGOS PRÓXIMOS": {"en": "CLEAR NEARBY ENEMIES", "es": "ELIMINA A LOS ENEMIGOS CERCANOS"},
 	"[E] CONCLUIR / MARCADOR FINAL": {"en": "[E] FINISH / FINAL BEACON", "es": "[E] TERMINAR / BALIZA FINAL"},
+	"[%s] CONCLUIR / MARCADOR FINAL": {"en": "[%s] FINISH / FINAL BEACON", "es": "[%s] TERMINAR / BALIZA FINAL"},
 	"SIGA AO NORTE / CONFRONTO FINAL": {"en": "HEAD NORTH / FINAL CLASH", "es": "VE AL NORTE / DUELO FINAL"},
 	"NV %d (%d/%d XP) · NINHOS %d/7 · MINÉRIOS %s · [%s] RÁDIO": {
 		"en": "LV %d (%d/%d XP) · NESTS %d/7 · ORES %s · [%s] RADIO",
@@ -1216,4 +1219,5 @@ const PATTERNS: Array[Dictionary] = [
 	{"re": "^Mina \\((\\d+)\\)$", "en": "Mine ($1)", "es": "Mina ($1)"},
 	{"re": "^Torreta \\((\\d+)\\)$", "en": "Turret ($1)", "es": "Torreta ($1)"},
 	{"re": "^Baliza \\((\\d+)\\)$", "en": "Beacon ($1)", "es": "Baliza ($1)"},
+	{"re": "^\\[([^\\]]+)\\] CONCLUIR / MARCADOR FINAL$", "en": "[$1] FINISH / FINAL BEACON", "es": "[$1] TERMINAR / BALIZA FINAL"},
 ]

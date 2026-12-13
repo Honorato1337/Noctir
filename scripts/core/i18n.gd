@@ -11,6 +11,7 @@ const LOCALE_NAMES := {
 }
 
 static var _installed := false
+static var _current_lang := "pt"
 static var _catalog: Dictionary = {}
 static var _patterns: Array[Dictionary] = []
 static var _placeholder_re: RegEx
@@ -30,14 +31,6 @@ static func install() -> void:
 		var rx := RegEx.new()
 		if rx.compile(str(spec.re)) == OK:
 			_patterns.append({"rx": rx, "en": str(spec.en), "es": str(spec.es)})
-	for locale: String in ["en", "es"]:
-		var tr := Translation.new()
-		tr.locale = locale
-		for pt_key: String in _catalog:
-			var entry: Dictionary = _catalog[pt_key]
-			if entry.has(locale):
-				tr.add_message(pt_key, str(entry[locale]))
-		TranslationServer.add_translation(tr)
 
 
 static func normalize(lang: String) -> String:
@@ -50,14 +43,13 @@ static func normalize(lang: String) -> String:
 
 static func set_language(lang: String) -> String:
 	install()
-	var norm := normalize(lang)
-	TranslationServer.set_locale(norm)
-	return norm
+	_current_lang = normalize(lang)
+	return _current_lang
 
 
 static func current() -> String:
 	install()
-	return normalize(TranslationServer.get_locale())
+	return _current_lang
 
 
 static func _translate_capture(token: String, lang: String, depth: int) -> String:

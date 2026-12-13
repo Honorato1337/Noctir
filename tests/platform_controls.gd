@@ -120,6 +120,7 @@ func run() -> void:
   check(DisplayServer.window_get_size() == Vector2i(1152,720), "desktop resolution can be restored")
  game.start_run()
  game.player.set_physics_process(false)
+ game.preferences.aim_assist = false
  for frame in 2: await process_frame
  game.player.immunity = 1000
  var before: Vector2 = game.player.position
@@ -150,6 +151,7 @@ func run() -> void:
   # Keep reporting independent touch checks after the failed pause prerequisite.
   game.start_run()
   game.player.set_physics_process(false)
+  game.preferences.aim_assist = false
  for frame in 2: await process_frame
  game.preferences.touch_mode = 1
  game.touch_controls._process(0)
