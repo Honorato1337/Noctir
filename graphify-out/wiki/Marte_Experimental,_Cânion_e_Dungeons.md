@@ -10,9 +10,9 @@
 - **docs/MARTE_EXPERIMENTAL.md** (15 connections) — `docs/MARTE_EXPERIMENTAL.md`
 - **canyon_routes.gd (scripts/expedition)** (13 connections) — `scripts/expedition/canyon_routes.gd`
 - **field_radio.gd (scripts/expedition)** (13 connections) — `scripts/expedition/field_radio.gd`
+- **optional_dungeons.gd (scripts/expedition)** (11 connections) — `scripts/expedition/optional_dungeons.gd`
 - **TASK-005 (até 11/12 Freeze): Corrigir Testes Pendentes, Decidir Fonte e QA Ponta a Ponta** (11 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **Marte Experimental & Cânion das Bifurcações (20 Ninhos + 3 Dungeons)** (10 connections) — `docs/MARTE_EXPERIMENTAL.md`
-- **optional_dungeons.gd (scripts/expedition)** (10 connections) — `scripts/expedition/optional_dungeons.gd`
 - **Marco Final Incubação (Freeze 11/12 · Entrega 17/12/2026)** (9 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **test:platform_controls** (8 connections) — `tests/platform_controls.gd`
 - **Achado de Auditoria: Slots cheios no Rádio Dev (open_expedition) e Alvo 20 vs 24 (loop_director)** (7 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
@@ -28,7 +28,7 @@
 - **dungeon_layout.gd (scripts/expedition)** (4 connections) — `scripts/expedition/dungeon_layout.gd`
 - **mars_colony.gd (scripts/expedition)** (4 connections) — `scripts/expedition/mars_colony.gd`
 - **resource_field.gd (scripts/expedition)** (4 connections) — `scripts/expedition/resource_field.gd`
-- **test:mars_colony** (4 connections) — `tests/mars_colony.gd`
+- **developer_session.gd (scripts/core)** (3 connections) — `scripts/core/developer_session.gd`
 - *... and 12 more nodes in this community*
 
 ## Relationships
@@ -44,7 +44,7 @@
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (4 shared connections)
 - [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (3 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (2 shared connections)
-- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (2 shared connections)
+- [Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)](Core,_Orquestração_e_Persistência_docs-COMBATE_E_LOJA.md.md) (2 shared connections)
 
 ## Source Files
 

@@ -26,6 +26,10 @@ const BOMB_BASE_DAMAGE := 12.0
 var bomb_pulses: Array[Dictionary] = []
 
 const ITEM_DROP_CHANCE := 0.025
+const LORE_DROP_FIRST_MOB := 0.35
+const LORE_DROP_MOB := 0.14
+const LORE_DROP_BOSS := 0.85
+const LORE_DROP_DUNGEON := 0.65
 const ICONS = {
 	"medkit": preload("res://assets/items/medkit_32x32.png"),
 	"bomb": preload("res://assets/items/bomb_32x32.png"),
@@ -69,7 +73,8 @@ func enemy_died(at: Vector2, boss: bool, superboss: bool = false) -> void:
 			drops.append({"pos":at+Vector2(0,14),"type":"material","key":material,"value":(4 if boss else 1)*(2 if in_dungeon else 1),"age":0.0})
 		if boss: roll_diagram(at,.01 if superboss else .005)
 		var first_lore_pending: bool = game.progression.lore_documents.is_empty() and game.run_rewards.documents.is_empty()
-		roll_document(at, (1.0 if boss else 0.18) if first_lore_pending else (0.35 if boss else 0.04))
+		var doc_chance := (1.0 if boss else LORE_DROP_FIRST_MOB) if first_lore_pending else ((1.0 if superboss else LORE_DROP_BOSS) if boss else LORE_DROP_MOB)
+		roll_document(at, doc_chance)
 	if boss or game.rng.randf() < Economy.COIN_CHANCE:
 		var value: int = 12 + game.room if boss else Economy.coin_value(game.rng)
 		if boss and (game.room + 1) % game.ARENAS_PER_PLANET == 0:

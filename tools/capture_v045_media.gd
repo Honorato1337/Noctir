@@ -232,9 +232,9 @@ func run() -> void:
 
 	var manifest_file := FileAccess.open(DEST + "manifest.json", FileAccess.WRITE)
 	manifest_file.store_string(JSON.stringify({
-		"source": "Godot 4.8 Standard, versão 0.4.10",
+		"source": "Godot 4.8 Standard, versão 0.4.11",
 		"staged": true,
-		"note": "Capturas oficiais da build 0.4.10 geradas via script no runtime gráfico gl_compatibility.",
+		"note": "Capturas oficiais da build 0.4.11 geradas via script no runtime gráfico gl_compatibility.",
 		"screenshots": records
 	}, "\t"))
 	manifest_file.close()

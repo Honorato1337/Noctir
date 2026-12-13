@@ -119,6 +119,17 @@ func run() -> void:
 				doc_locked += 1
 	check(doc_count == 20 and doc_unlocked == 2 and doc_locked == 18, "Documentos tab lists 20 scrolls (2 collected, 18 locked)")
 
+	# 4. Boosted narrative drop rates and guaranteed superboss lore drop
+	check(game.loot.LORE_DROP_MOB >= 0.12 and game.loot.LORE_DROP_BOSS >= 0.80 and game.loot.LORE_DROP_DUNGEON >= 0.50, "Boosted lore drop rates apply across mobs, bosses, and dungeons")
+	game.start_run(false, 0, "medium", "campaign", -1, false)
+	game.player.set_physics_process(false)
+	game.progression.lore_documents.assign(["diary_01"])
+	game.run_rewards.documents.clear()
+	game.loot.drops.clear()
+	game.loot.enemy_died(game.player.position, true, true)
+	var superboss_doc_dropped: bool = game.loot.drops.any(func(d: Dictionary) -> bool: return str(d.get("type", "")) == "document")
+	check(superboss_doc_dropped, "Superboss guarantees an unseen narrative drop while pool has remaining items")
+
 	game.queue_free()
 	await process_frame
 	print("TRAVELER DIARY VERIFY RESULT: %d failures" % failures)

@@ -310,7 +310,7 @@ func tick(delta: float) -> void:
 		for material in ["scrap", "biomass"]:
 			game.loot.drops.append({"pos": game.player.position + Vector2(24 if material == "scrap" else -24, 0), "type": "material", "key": material, "value": supplies, "age": 0.0})
 		game.loot.roll_diagram(game.player.position, .04)
-		game.loot.roll_document(game.player.position, .12)
+		game.loot.roll_document(game.player.position, game.loot.LORE_DROP_DUNGEON)
 		game.loot.coins += 45
 		game.message = "ESGOTO CONCLUÍDO / SUPRIMENTOS RECUPERADOS"
 		game.message_time = 4

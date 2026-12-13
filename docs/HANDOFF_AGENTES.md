@@ -17,24 +17,7 @@ Nenhuma implementação em andamento.
 
 ## EM REVISÃO
 
-### [HANDOFF] Tiro manual, loja e composição de Marte Experimental · 13/12/2026
-
-- Codex · `codex/polimento-urgencia` · código-fonte após a v0.4.10, sem exportação.
-- O disparo por aproximação exige escolha em Acessibilidade, inclusive com uma mão. Configurações antigas passam ao manual porque a versão anterior salvava o automático como padrão. A nova escolha persiste. O editor destaca sobreposições e as posições dos botões acompanham a escala.
-- A loja mostra a cadência e o dano da arma equipada. Na sobrevivência, o Estabilizador só cura e fica indisponível com vida cheia. Mantidos os prazos de extração de 15 s e de loja de 20 s na campanha e 10 s na sobrevivência.
-- Marte Experimental mantém 40 sprites autorais, 15 destroços sólidos e 11 decorativos sobre o piso. Os 119 depósitos formam 34 jazidas fixas com recursos variáveis. As rotas centrais e a arena do chefe ficam livres de minério.
-- Arquivos em `scripts/core`, `scripts/combat`, `scripts/ui`, `scripts/expedition`, `scenes/world/mars_experimental.tscn`, `tools/fix_mars_decorations.gd`, guias de controles e Marte. Regressões em `tests/accessibility.gd`, `tests/economy.gd` e `tests/mars_colony.gd`.
-- Godot 4.8 headless · 27 suítes aprovadas, incluindo a suíte mínima, urgência, sobrevivência, economia, acessibilidade, controles, HUD, campanha experimental, colisão e navegação. Persistem mensagens anteriores de imagem vazia e recursos em uso ao encerrar.
-- Revisão em aparelho pendente. Conferir o alcance dos dois direcionais com uma mão, a leitura de Dash e Eco a 145% e a distinção visual entre sucata decorativa e obstáculos na área de pouso.
-
-### [HANDOFF] Polimento de acessibilidade e urgência · 13/12/2026
-
-- Codex · `codex/polimento-urgencia` · alterações no código-fonte após a v0.4.10.
-- Treino de mira manual e aproximação assistida, prática opcional de extração e loja com saldo temporário. O treino usa as mesmas regras de tempo, perda e compra da campanha.
-- Posições independentes por mão no editor e no jogo. Avisos de perigo têm prioridade sobre a apresentação de chefes. O HUD indica Eco ativo, dano recebido, distância até o embarque e perdas em risco. A loja mostra comparações, saldo faltante e efeitos dos suprimentos no toque.
-- Arquivos em `scripts/combat`, `scripts/core`, `scripts/ui`, `scripts/world`, `tests` e guia de controles. Tradução PT, EN e ES.
-- Godot 4.8 headless · 24 suítes aprovadas, incluindo a suíte mínima, treino, controles, acessibilidade, HUD, loja, economia, sobrevivência, áudio, planetas e extração. Sem erros de script. Persistem mensagens de imagem vazia e recursos em uso no encerramento. Conferidas as dimensões da loja em 1152 × 720 nos três idiomas com texto a 200%.
-- Revisão visual em aparelho pendente. Conferir o alcance da pausa com cada polegar e a leitura do indicador de dano durante bombardeio com o Eco ativo. A sessão de desenvolvimento não conseguiu conectar o display nem iniciar o ADB.
+*Sem itens pendentes em revisão.*
 
 ---
 
@@ -45,6 +28,11 @@ Nenhuma implementação em andamento.
 ---
 
 ## CONCLUÍDO
+
+### `RELEASE-0.4.11` — Revisão `codex/polimento-urgencia`, Aumento do Drop Narrativo e Limpeza de Créditos
+- **Agentes:** **Codex (`codex/polimento-urgencia`)** + **Antigravity** · **Data:** 13/12/2026 · **Branch:** `main` · **Versão:** `0.4.11` (`Godot 4.8.stable`, Android `versionCode=33`)
+- **Resumo:** Consolidada na `main` a frente `codex/polimento-urgencia` (tiro manual por padrão com chave `auto_attack_opt_in`, offsets independentes por mão `touch_left`/`touch_right`, separação proporcional a `145%`, loja mostrando cadência/dano da arma equipada e travando cura sem efeito, treino revisado, indicador de dano direcional e agrupamento de jazidas laterais em Marte Experimental); aumentadas as chances de drop de itens narrativos (Diários do Viajante e Documentos de Urano/Mercúrio) em `scripts/combat/loot_system.gd` (`LORE_DROP_FIRST_MOB=0.35`, `LORE_DROP_MOB=0.14`, `LORE_DROP_BOSS=0.85`, `LORE_DROP_DUNGEON=0.65`, `1.0` no primeiro boss e em superchefes) e `scripts/expedition/optional_dungeons.gd`; e removidas menções a `Honorato1337` e `1º lugar na Game Jam+` em `scripts/narrative/story_panels.gd`, `scripts/core/i18n_data_ui.gd` e `tools/polish_web_shell.py`.
+- **Validação:** Suíte headless completa aprovada + `tests/verify_traveler_diary.gd` expandido + galeria `1920×1080` regerada + exportação e release nas 5 plataformas (`v0.4.11`).
 
 ### `RELEASE-0.4.10` — Correções Touch Android, Acessibilidade Ativa por Padrão e Colisão/Reorganização em Marte
 - **Agente:** **Antigravity** · **Data:** 13/12/2026 · **Branch:** `main` · **Versão:** `0.4.10` (`Godot 4.8.stable`, Android `versionCode=32`)

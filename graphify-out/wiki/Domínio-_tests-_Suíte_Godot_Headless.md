@@ -12,9 +12,9 @@
 - test:station_expansion `EXTRACTED`
 - test:performance_budget `EXTRACTED`
 - test:platform_controls `EXTRACTED`
-- test:economy `EXTRACTED`
 - test:verify_i18n_en_es `EXTRACTED`
 - test:accessibility `EXTRACTED`
+- test:economy `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:jupiter_boss_art `EXTRACTED`
 - test:neptune `EXTRACTED`

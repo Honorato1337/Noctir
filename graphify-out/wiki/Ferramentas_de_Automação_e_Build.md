@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **docs/HANDOFF_AGENTES.md** (96 connections) — `docs/HANDOFF_AGENTES.md`
+- **docs/HANDOFF_AGENTES.md** (95 connections) — `docs/HANDOFF_AGENTES.md`
 - **Domínio: tools/ (Automação, Captura & Exportação)** (54 connections) — `tools/export_game.py`
 - **tool:build_tilesets.gd** (2 connections) — `tools/build_tilesets.gd`
 - **tool:capture_item_shop.gd** (2 connections) — `tools/capture_item_shop.gd`
@@ -39,12 +39,12 @@
 - [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (10 shared connections)
 - [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (9 shared connections)
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (9 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (8 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (8 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (6 shared connections)
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (6 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (5 shared connections)
 - [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (5 shared connections)
-- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (4 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_TASK-006.md) (3 shared connections)
 
 ## Source Files
 
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 150 (97%)
+- EXTRACTED: 149 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

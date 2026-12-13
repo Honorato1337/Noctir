@@ -1,15 +1,15 @@
 # Graph Report - Noctir-main  (2026-12-13)
 
 ## Corpus Check
-- Large corpus: 4715 files · ~660,457 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
+- Large corpus: 4715 files · ~660,252 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
 
 ## Summary
-- 381 nodes · 1440 edges · 14 communities (13 shown, 1 thin omitted)
+- 381 nodes · 1439 edges · 14 communities (13 shown, 1 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 99 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6fa3d4f`
+- Built from commit: `858d364`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,13 +20,13 @@
 - Cenas de Arenas (Campanha)
 - Marte Experimental, Cânion e Dungeons
 - Suíte de Testes Headless
+- Governança, Lore e Auditoria de Entrega (17/12)
 - Core, Orquestração e Persistência
 - Cutscenes HQ e Arco Narrativo
-- Governança, Lore e Auditoria de Entrega (17/12)
 - Combate, Jogador, Inimigos e Armas
 - Planetas, Arenas e Terrenos
-- Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)
 - Core, Orquestração e Persistência (progression)
+- Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)
 - Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)
 
 ## God Nodes (most connected - your core abstractions)
@@ -82,17 +82,17 @@ Nodes (31): Marte Experimental & Cânion das Bifurcações (20 Ninhos + 3 Dungeo
 Cohesion: 0.11
 Nodes (36): Domínio: tests/ (Suíte Godot Headless), enemy.tscn (scenes/actors), main.tscn (scenes), test:abilities_chances, test:ability_cooldowns, test:arena_weather, test:astronaut_animation, test:bomb_falloff (+28 more)
 
-### Community 6 - "Core, Orquestração e Persistência"
+### Community 6 - "Governança, Lore e Auditoria de Entrega (17/12)"
+Cohesion: 0.12
+Nodes (12): Orçamento de Desempenho (600 PC / 96 Mobile Partículas & HUD 30Hz), Domínio: docs/ (Arquitetura, Performance & Lore), Domínio: scenes/actors (Cenas de Atores), projectile.tscn (scenes/actors), combat_fx.gd (scripts/combat), projectile.gd (scripts/combat), test:jupiter_boss_art, test:mobile_optimization (+4 more)
+
+### Community 7 - "Core, Orquestração e Persistência"
 Cohesion: 0.10
 Nodes (24): Persistência Atômica & Rollback (.tmp, .bak, SHA-256), Domínio: scripts/core (Orquestração & Saves), game_audio.gd (scripts/core), game_controls.gd (scripts/core), game_cursor.gd (scripts/core), i18n_data_ui.gd (scripts/core), i18n_data_world.gd (scripts/core), performance_recorder.gd (scripts/core) (+16 more)
 
-### Community 7 - "Cutscenes HQ e Arco Narrativo"
+### Community 8 - "Cutscenes HQ e Arco Narrativo"
 Cohesion: 0.32
 Nodes (19): Habilidades: Eco Temporal (5s) & Berserk (Projeto Híbrido / CS07), HQ CS01: A MISSÃO E O CHAMADO (PRÓLOGO), HQ CS02: A EMBOSCADA E O DESPERTAR (PRÓLOGO), HQ CS03: O PESADELO DE CARNE E INSETOS (ATO 1 — MARTE), HQ CS04: A CORRUPÇÃO DE METAL E GÁS (ATO 1 → ATO 2), HQ CS05: O ECO DO PASSADO (ATO 2 — JÚPITER), HQ CS06: OS PRIMITIVOS DO GELO (ATO 2 — PARTE 1 → PARTE 2), HQ CS07: O MONSTRO QUE CRIARAM (ATO 2 — NETUNO) (+11 more)
-
-### Community 8 - "Governança, Lore e Auditoria de Entrega (17/12)"
-Cohesion: 0.17
-Nodes (6): Domínio: docs/ (Arquitetura, Performance & Lore), test:jupiter_boss_art, test:performance_budget, test:safe_collection, test:station, tool:bake_runtime_art.gd
 
 ### Community 9 - "Combate, Jogador, Inimigos e Armas"
 Cohesion: 0.18
@@ -102,13 +102,13 @@ Nodes (19): Vilão Final (Nexo): Argos, o Olho do Caos, Boss Netuno: Cervo Abiss
 Cohesion: 0.13
 Nodes (19): Extra: Plutão — Fronteira Gelada (Sobrevivência Infinita), pixel_effects.gd (scripts/combat), survival.gd (scripts/combat), extraction_rover.gd (scripts/expedition), station_visuals.gd (scripts/station), arena_weather.gd (scripts/world), expedition_vehicles.gd (scripts/world), pixel_art_import.gd (scripts/world) (+11 more)
 
-### Community 11 - "Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)"
-Cohesion: 0.18
-Nodes (11): Orçamento de Desempenho (600 PC / 96 Mobile Partículas & HUD 30Hz), Domínio: scenes/actors (Cenas de Atores), projectile.tscn (scenes/actors), combat_fx.gd (scripts/combat), projectile.gd (scripts/combat), economy.gd (scripts/core), planet_encounters.gd (scripts/world), test:economy (+3 more)
-
-### Community 12 - "Core, Orquestração e Persistência (progression)"
+### Community 11 - "Core, Orquestração e Persistência (progression)"
 Cohesion: 0.27
 Nodes (9): progression.gd (scripts/core), signal progression.profile_saved, test:density, test:infinite_deployables, test:menu_preview, test:smoke, test:spacecoin_prestige, tool:capture_mechanics.gd (+1 more)
+
+### Community 12 - "Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)"
+Cohesion: 0.40
+Nodes (5): economy.gd (scripts/core), planet_encounters.gd (scripts/world), test:economy, test:neptune, test:route_contracts
 
 ## Knowledge Gaps
 - **28 isolated node(s):** `station_robot_art.gd (scripts/station)`, `tool:check_pixel_font.gd`, `tool:prepare_alarm_audio.gd`, `tool:prepare_brand_icons.gd`, `tool:prepare_menu_audio.gd` (+23 more)
@@ -118,17 +118,17 @@ Nodes (9): progression.gd (scripts/core), signal progression.profile_saved, test
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `main.tscn (scenes)` connect `Suíte de Testes Headless` to `HUD, Menus e Interfaces`, `Ferramentas de Automação e Build`, `Estação Última Órbita, Robôs e Fabricação`, `Cenas de Arenas (Campanha)`, `Marte Experimental, Cânion e Dungeons`, `Core, Orquestração e Persistência`, `Cutscenes HQ e Arco Narrativo`, `Governança, Lore e Auditoria de Entrega (17/12)`, `Combate, Jogador, Inimigos e Armas`, `Planetas, Arenas e Terrenos`, `Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)`, `Core, Orquestração e Persistência (progression)`, `Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)`?**
-  _High betweenness centrality (0.265) - this node is a cross-community bridge._
+- **Why does `main.tscn (scenes)` connect `Suíte de Testes Headless` to `HUD, Menus e Interfaces`, `Ferramentas de Automação e Build`, `Estação Última Órbita, Robôs e Fabricação`, `Cenas de Arenas (Campanha)`, `Marte Experimental, Cânion e Dungeons`, `Governança, Lore e Auditoria de Entrega (17/12)`, `Core, Orquestração e Persistência`, `Cutscenes HQ e Arco Narrativo`, `Combate, Jogador, Inimigos e Armas`, `Planetas, Arenas e Terrenos`, `Core, Orquestração e Persistência (progression)`, `Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)`, `Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)`?**
+  _High betweenness centrality (0.267) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `game.gd (scripts/core)` (e.g. with `Habilidades: Eco Temporal (5s) & Berserk (Projeto Híbrido / CS07)` and `Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades)`) actually correct?**
   _`game.gd (scripts/core)` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `station_robot_art.gd (scripts/station)`, `tool:check_pixel_font.gd`, `tool:prepare_alarm_audio.gd` to the rest of the system?**
   _28 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `HUD, Menus e Interfaces` be split into smaller, more focused modules?**
   _Cohesion score 0.12367149758454106 - nodes in this community are weakly interconnected._
-- **Why does `game.gd (scripts/core)` connect `HUD, Menus e Interfaces` to `Ferramentas de Automação e Build`, `Estação Última Órbita, Robôs e Fabricação`, `Cenas de Arenas (Campanha)`, `Marte Experimental, Cânion e Dungeons`, `Suíte de Testes Headless`, `Core, Orquestração e Persistência`, `Cutscenes HQ e Arco Narrativo`, `Governança, Lore e Auditoria de Entrega (17/12)`, `Combate, Jogador, Inimigos e Armas`, `Planetas, Arenas e Terrenos`, `Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)`, `Core, Orquestração e Persistência (progression)`?**
-  _High betweenness centrality (0.159) - this node is a cross-community bridge._
+- **Why does `game.gd (scripts/core)` connect `HUD, Menus e Interfaces` to `Ferramentas de Automação e Build`, `Estação Última Órbita, Robôs e Fabricação`, `Cenas de Arenas (Campanha)`, `Marte Experimental, Cânion e Dungeons`, `Suíte de Testes Headless`, `Governança, Lore e Auditoria de Entrega (17/12)`, `Core, Orquestração e Persistência`, `Cutscenes HQ e Arco Narrativo`, `Combate, Jogador, Inimigos e Armas`, `Planetas, Arenas e Terrenos`, `Core, Orquestração e Persistência (progression)`, `Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)`?**
+  _High betweenness centrality (0.160) - this node is a cross-community bridge._
 - **Should `Ferramentas de Automação e Build` be split into smaller, more focused modules?**
   _Cohesion score 0.05807200929152149 - nodes in this community are weakly interconnected._
-- **Why does `Domínio: tools/ (Automação, Captura & Exportação)` connect `Ferramentas de Automação e Build` to `HUD, Menus e Interfaces`, `Estação Última Órbita, Robôs e Fabricação`, `Cenas de Arenas (Campanha)`, `Core, Orquestração e Persistência`, `Governança, Lore e Auditoria de Entrega (17/12)`, `Planetas, Arenas e Terrenos`, `Core, Orquestração e Persistência (progression)`, `Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)`?**
+- **Why does `Domínio: tools/ (Automação, Captura & Exportação)` connect `Ferramentas de Automação e Build` to `HUD, Menus e Interfaces`, `Estação Última Órbita, Robôs e Fabricação`, `Cenas de Arenas (Campanha)`, `Governança, Lore e Auditoria de Entrega (17/12)`, `Core, Orquestração e Persistência`, `Planetas, Arenas e Terrenos`, `Core, Orquestração e Persistência (progression)`, `Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)`?**
   _High betweenness centrality (0.140) - this node is a cross-community bridge._

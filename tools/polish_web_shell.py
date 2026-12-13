@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pós-processa builds/web/index.html com tema espacial v0.4.10, OpenGraph, tela cheia e dica de áudio."""
+"""Pós-processa builds/web/index.html com tema espacial v0.4.11, OpenGraph, tela cheia e dica de áudio."""
 
 import os
 import re
@@ -7,8 +7,8 @@ import sys
 
 HEAD_SNIPPET = """
 <!-- omo-web-polish-head -->
-<meta name="description" content="One More Orbit (v0.4.10) — Twin-stick sci-fi em pixel art com extração rogue-lite. 1º lugar Game Jam+." />
-<meta property="og:title" content="One More Orbit — Jogue Agora (v0.4.10)" />
+<meta name="description" content="One More Orbit (v0.4.11) — Twin-stick sci-fi em pixel art com extração rogue-lite." />
+<meta property="og:title" content="One More Orbit — Jogue Agora (v0.4.11)" />
 <meta property="og:description" content="Explore Marte, Júpiter, Netuno e o Nexo de Argos direto no navegador. Sobreviva à órbita e volte à Estação Última Órbita." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#080b18" />
@@ -113,7 +113,7 @@ def polish_html(path: str) -> None:
         print("OK (já polido):", path)
         return
 
-    html = re.sub(r"<title>.*?</title>", "<title>One More Orbit — Jogue Agora (v0.4.10)</title>", html, count=1, flags=re.S)
+    html = re.sub(r"<title>.*?</title>", "<title>One More Orbit — Jogue Agora (v0.4.11)</title>", html, count=1, flags=re.S)
     if "</head>" in html:
         html = html.replace("</head>", HEAD_SNIPPET + "\n</head>", 1)
     if "</body>" in html:
