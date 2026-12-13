@@ -1,15 +1,15 @@
 # Graph Report - Noctir-main  (2026-12-13)
 
 ## Corpus Check
-- Large corpus: 4715 files · ~657,243 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
+- Large corpus: 4715 files · ~659,615 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
 
 ## Summary
-- 381 nodes · 1439 edges · 12 communities
+- 381 nodes · 1440 edges · 12 communities
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 99 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4cd5b55`
+- Built from commit: `8dccee3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

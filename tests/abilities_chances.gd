@@ -73,7 +73,8 @@ func run() -> void:
  game.player.rewind_ready = false
  for death in 2:
   game.player.immunity = 0
-  game.player.hurt(999)
+  game.player.hurt(999, "Geada", game.player.position + Vector2.RIGHT * 10)
+  check(game.player.damage_direction == Vector2.RIGHT and game.panel.find_child("Tag", true, false).text.contains("Geada"), "damage records source and direction")
   check(game.state == "death", "fatal hit opens continuation screen")
   game.panel.find_child("ContinueButton", true, false).pressed.emit()
   check(game.state == "playing" and game.run_chances_left == 2-death and game.player.health == game.player.max_health and game.player.immunity == 3, "protected respawn %d" % death)

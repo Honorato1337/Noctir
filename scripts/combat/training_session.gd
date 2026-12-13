@@ -26,6 +26,19 @@ var leave_button: Button
 var complete_button: Button
 var device := ""
 var help_shown := false
+var auto_lesson := false
+var approach_distance := 0.0
+var drill_button: Button
+
+func waiting_for_approach() -> bool:
+	return step == 1 and is_instance_valid(target) and game.player.position.distance_to(target.position) > approach_distance
+
+func practice_departure() -> void:
+	if not completed or game.state != "playing": return
+	game.loot.coins = 120
+	game.loot.slots.assign(["medkit", ""])
+	game.finish_arena()
+	card.hide()
 
 static func words(parent: Node,text: String,size: int = 20) -> Label:
 	var label := Label.new()
@@ -149,13 +162,21 @@ func build_ui() -> void:
 	complete_button.pressed.connect(leave.bind(true))
 	complete_button.hide()
 	rows.add_child(complete_button)
+	drill_button = Button.new()
+	drill_button.name = "PracticeDeparture"
+	drill_button.text = I18n.t("PRATICAR EXTRAÇÃO E LOJA")
+	drill_button.custom_minimum_size.y = 52
+	drill_button.pressed.connect(practice_departure)
+	drill_button.hide()
+	rows.add_child(drill_button)
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(card): return
 	card.visible = game.state == "playing"
 	card.position = Vector2((get_viewport_rect().size.x-500)*.5,84)
 	card.size.x = 500
-	if device != game.controls.last_device:
+	if device != game.controls.last_device or auto_lesson != game.controls.auto_attack_enabled():
+		auto_lesson = game.controls.auto_attack_enabled()
 		device = game.controls.last_device
 		refresh_instruction()
 
@@ -175,6 +196,7 @@ func enter_step(value: int) -> void:
 			game.spawn_enemy(false,at)
 			target = game.enemies.get_child(-1)
 			target.set_physics_process(false)
+			approach_distance = game.player.position.distance_to(at) - 45.0
 			target.health = 2
 			target.max_health = 2
 		2:
@@ -207,6 +229,16 @@ func refresh_instruction() -> void:
 		I18n.tf("[%s] Coloque a mina em uma área livre.", [controls.hint("slot_three")]),
 		I18n.tf("Mova-se por um instante. [%s] Crie o Eco do seu passado.", [controls.hint("rewind")]),
 	]
+	var touch: bool = controls.touch_enabled() and controls.last_device != "joypad"
+	if touch:
+		messages[0] = I18n.t("Use o direcional para chegar à marca.")
+		messages[1] = I18n.t("Arraste o controle de mira em direção ao alvo.")
+		messages[2] = I18n.t("Toque em DASH para avançar rapidamente.")
+		messages[3] = I18n.t("Toque no slot 1 para recuperar vida.")
+		messages[4] = I18n.t("Toque no slot 3 em uma área livre.")
+		messages[5] = I18n.t("Mova-se por um instante e toque em ECO.")
+	if controls.auto_attack_enabled():
+		messages[1] = I18n.t("Aproxime-se do alvo para disparar automaticamente.")
 	instruction.text = messages[step]
 	if help_shown:
 		var help := [
@@ -218,6 +250,11 @@ func refresh_instruction() -> void:
 			I18n.t("Ande por um segundo antes de usar o Eco."),
 		]
 		if controls.last_device == "joypad": help[1] = I18n.t("Aponte com o analógico direito e segure o gatilho direito.")
+		if touch:
+			help[1] = I18n.t("Mantenha o direcional de mira apontado para o alvo.")
+			help[3] = I18n.t("Use o kit azul no primeiro slot.")
+		if controls.auto_attack_enabled():
+			help[1] = I18n.t("Ande na direção do alvo até o disparo começar.")
 		instruction.text += "\n"+help[step]
 	if step in [0,2]: image.texture = game.player.visual.sprite_frames.get_frame_texture(&"walk",0)
 	elif step == 1: image.texture = Weapons.icon("original")
@@ -247,9 +284,10 @@ func finish_training() -> void:
 	completed = true
 	counter.text = I18n.t("TREINO  6 / 6")
 	heading.text = I18n.t("PRONTO PARA A EXPEDIÇÃO")
-	instruction.text = I18n.t("Explore o canyon. As próximas dicas aparecem perto das descobertas.")
+	instruction.text = I18n.t("Treino opcional com 15 s para embarcar e 20 s para comprar.")
 	image.texture = game.player.visual.sprite_frames.get_frame_texture(&"walk",0)
 	leave_button.hide()
+	drill_button.show()
 	complete_button.show()
 	complete_button.grab_focus()
 	var previous: bool = game.preferences.tutorial_completed

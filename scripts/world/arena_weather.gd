@@ -131,7 +131,7 @@ func _physics_process(delta: float) -> void:
 			if next.y < bounds.position.y or next.y > bounds.end.y: vortex.velocity.y *= -1
 			vortex.pos = (vortex.pos + vortex.velocity * delta).clamp(bounds.position, bounds.end)
 			if game.player.position.distance_to(vortex.pos) < vortex.core:
-				game.player.hurt(game.enemy_damage())
+				game.player.hurt(game.enemy_damage(), "Vórtice", vortex.pos)
 				if game.state != "playing": return
 		pulse -= delta
 		if pulse <= 0:
@@ -164,7 +164,7 @@ func _physics_process(delta: float) -> void:
 				game.play_sfx("bomb" if strike.kind == "meteor" else "shield", strike.pos)
 				sound_cd = 0.18
 		if game.player.position.distance_to(strike.pos) < strike.radius:
-			game.player.hurt(game.enemy_damage())
+			game.player.hurt(game.enemy_damage(), "Impacto orbital" if strike.kind in ["meteor", "comet"] else "Tempestade", strike.pos)
 			if game.state != "playing": return
 	queue_redraw()
 

@@ -17,7 +17,14 @@ Nenhuma implementação em andamento.
 
 ## EM REVISÃO
 
-*Sem itens pendentes em revisão.*
+### [HANDOFF] Polimento de acessibilidade e urgência · 13/12/2026
+
+- Codex · `codex/polimento-urgencia` · alterações no código-fonte após a v0.4.10.
+- Treino de mira manual e aproximação assistida, prática opcional de extração e loja com saldo temporário. O treino usa as mesmas regras de tempo, perda e compra da campanha.
+- Posições independentes por mão no editor e no jogo. Avisos de perigo têm prioridade sobre a apresentação de chefes. O HUD indica Eco ativo, dano recebido, distância até o embarque e perdas em risco. A loja mostra comparações, saldo faltante e efeitos dos suprimentos no toque.
+- Arquivos em `scripts/combat`, `scripts/core`, `scripts/ui`, `scripts/world`, `tests` e guia de controles. Tradução PT, EN e ES.
+- Godot 4.8 headless · 24 suítes aprovadas, incluindo a suíte mínima, treino, controles, acessibilidade, HUD, loja, economia, sobrevivência, áudio, planetas e extração. Sem erros de script. Persistem mensagens de imagem vazia e recursos em uso no encerramento. Conferidas as dimensões da loja em 1152 × 720 nos três idiomas com texto a 200%.
+- Revisão visual em aparelho pendente. Conferir o alcance da pausa com cada polegar e a leitura do indicador de dano durante bombardeio com o Eco ativo. A sessão de desenvolvimento não conseguiu conectar o display nem iniciar o ADB.
 
 ---
 

@@ -456,7 +456,7 @@ func start_room() -> void:
 
 func _physics_process(delta: float) -> void:
 	if state == "shop":
-		shop_left = maxf(0,shop_left-delta)
+		shop_left = advance_countdown(shop_left, delta)
 		update_shop_clock()
 		if shop_left <= 0:
 			extraction_boarded = true
@@ -530,7 +530,7 @@ func _physics_process(delta: float) -> void:
 			if frost_active():
 				for hazard in hazards:
 					if player.position.distance_to(hazard) < 54:
-						player.hurt(1)
+						player.hurt(1, "Geada", hazard)
 			if state == "playing" and time_left <= 0:
 				finish(false, "A janela de extração fechou. Priorize os alvos distantes.")
 			if state == "playing" and boss_spawned and pending == 0 and enemies.get_child_count() == 0:
@@ -540,7 +540,7 @@ func _physics_process(delta: float) -> void:
 			if state == "cleared": board_after_clear()
 			elif player.position.distance_to(portal) < EXTRACTION_RANGE: start_transfer()
 		if state == "cleared":
-			collection_left = maxf(0, collection_left-delta)
+			collection_left = advance_countdown(collection_left, delta)
 			if collection_left <= 0: board_after_clear(true)
 	elif state == "station" and Input.is_action_just_pressed("interact"):
 		station.interact()
@@ -777,6 +777,7 @@ func open_shop() -> void:
 	player.echo_frames.clear()
 	lost_loot = {"coins":0,"items":0} if run_mode == "endless" else loot.discard_remaining()
 	show_screen("shop")
+	panel.configure(self)
 	shop_stock.clear()
 	shop_purchased = [false, false, false]
 	shop_supplies.clear()
@@ -874,10 +875,12 @@ func refresh_shop() -> void:
 		var stock: Dictionary = shop_stock[i]
 		var button: Button = panel.find_child("Choice%d" % (i + 1), true, false)
 		panel.find_child("ModuleTitle%d" % (i + 1), true, false).text = stock.name
-		panel.find_child("ModuleDesc%d" % (i + 1), true, false).text = stock.desc
+		panel.find_child("ModuleDesc%d" % (i + 1), true, false).text = panel.summary_for(self, i)
 		var price: Label = panel.find_child("ModuleCost%d" % (i + 1), true, false)
 		price.text = "INSTALADO" if shop_purchased[i] else ("OFERTA! %d MOEDAS >" if stock.bargain else "%d MOEDAS  >") % stock.cost
-		price.modulate = Color("71e4c5") if shop_purchased[i] else (Color.WHITE if loot.coins >= int(stock.cost) else Color("b37777"))
+		if not shop_purchased[i] and loot.coins < int(stock.cost):
+			price.text = I18n.tf("Faltam %d • %d", [int(stock.cost) - loot.coins, stock.cost])
+		price.modulate = Color("71e4c5") if shop_purchased[i] else (Color.WHITE if loot.coins >= int(stock.cost) else Color("ffb79e"))
 		button.disabled = shop_purchased[i]
 		button.tooltip_text = "%s\n%s\n\n%s" % [stock.name, stock.desc, "Instalado nesta expedição." if shop_purchased[i] else "Custa %d moedas. Módulos repetidos ficam mais caros." % stock.cost]
 		button.tooltip_text += "\n" + upgrade_comparison(stock.key)
@@ -906,6 +909,7 @@ func refresh_shop() -> void:
 	reroll.tooltip_text = "Troca apenas os módulos não comprados. Até duas trocas pagas; o desconto depende da sorte."
 	panel.find_child("LeaveButton", true, false).text = ("VIAJAR DE " if extraction_boarded else "SEGUIR PARA O ") + extraction_name()
 	I18n.translate_node(panel)
+	panel.show_touch_effects(self)
 	panel.refresh_details()
 
 func slot_name(index: int) -> String:
@@ -955,6 +959,9 @@ func leave_shop() -> void:
 	if state != "shop":
 		return
 	close_panel()
+	if is_instance_valid(training):
+		training.leave(true)
+		return
 	if run_mode == "endless":
 		room_cleared = false
 		state = "playing"
@@ -1829,11 +1836,15 @@ func handle_player_death() -> void:
 	run_chances_left = maxi(0, run_chances_left - 1)
 	player.berserk_time = 0
 	if run_chances_left == 0:
-		finish(false, "Todas as chances desta expedição acabaram.", false)
+		var reason := I18n.t("Todas as chances desta expedição acabaram.")
+		if not player.last_damage.is_empty(): reason += "\n" + player.last_damage
+		finish(false, reason, false)
 		return
 	state = "death"
 	player.velocity = Vector2.ZERO
 	show_screen("death")
+	if not player.last_damage.is_empty():
+		panel.find_child("Tag", true, false).text = player.last_damage
 	panel.find_child("Chances", true, false).text = I18n.t("%d CHANCES RESTANTES NA RUN" % run_chances_left)
 	bind_button("ContinueButton", continue_after_death)
 	bind_button("MenuButton", show_station if experimental_mode else show_menu)
@@ -2079,11 +2090,21 @@ func finish_arena() -> void:
 	play_sfx("stage_clear")
 	$GameAudio.sync_state()
 
+func advance_countdown(remaining: float, delta: float) -> float:
+	var next := maxf(0.0, remaining - delta)
+	var seconds := ceili(next)
+	if seconds > 0 and seconds <= 5 and seconds != ceili(remaining):
+		play_sfx("ui_click", Vector2.INF, 1.6 - 0.1 * seconds)
+	return next
+
+func extraction_cost() -> int:
+	return ceili(loot.coins / 3.0)
+
 func board_after_clear(automatic: bool = false) -> bool:
 	if state != "cleared": return false
 	if not automatic and player.position.distance_to(portal) >= EXTRACTION_RANGE: return false
 	if automatic:
-		extraction_penalty = ceili(loot.coins / 3.0)
+		extraction_penalty = extraction_cost()
 		loot.coins -= extraction_penalty
 		loot.slots.assign(["", ""])
 		deployables.inventory = ""

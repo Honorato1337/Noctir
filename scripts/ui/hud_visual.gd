@@ -279,7 +279,9 @@ func update_game(current_game: Node2D) -> void:
 		info_text.text = "%s\n%s  %s\n%s\n%s\n%s  %d / %d\n\n%s\n\n%s" % [I18n.t(game.planet().name), I18n.t("TEMPO").capitalize(), hud.get_node("Timer").text, hud.get_node("Score").text, hud.get_node("Coins").text, I18n.t("Chances"), game.run_chances_left, game.RUN_CHANCES, game.contracts.details_text() if not game.contracts.kind.is_empty() else game.contracts.unavailable_text(), game.controls.tutorial()]
 	objective.position = Vector2(maxf(290,view.x*.5-220),24)
 	objective.size = Vector2(440,36)
-	if is_instance_valid(game.training):
+	if game.state == "cleared":
+		objective.text = I18n.t("EXTRAÇÃO / %02ds" % ceili(game.collection_left))
+	elif is_instance_valid(game.training):
 		objective.text = I18n.t("TREINO  %d / 6" % mini(6,game.training.step+1))
 	elif game.experimental_mode and is_instance_valid(game.expedition):
 		objective.text = I18n.t("NINHOS  %d / 7" % game.expedition.required_destroyed)
@@ -334,7 +336,7 @@ func update_game(current_game: Node2D) -> void:
 	if show_extract:
 		var near_exit: bool = exp_exit or (is_instance_valid(game.player) and game.player.position.distance_to(game.portal) < game.EXTRACTION_RANGE)
 		var key_hint: String = game.controls.hint("interact")
-		var pulse_bright := int(Time.get_ticks_msec() / 220) % 2 == 0
+		var pulse_bright: bool = not game.preferences.access.reduce_flashes and int(Time.get_ticks_msec() / 220) % 2 == 0
 		if near_exit:
 			extract_label.text = I18n.t("APERTE [%s] PARA TERMINAR A FASE!" % key_hint)
 			extract_label.add_theme_color_override("font_color", Color("ffe885") if pulse_bright else Color("ffffff"))
@@ -355,6 +357,9 @@ func _process(delta: float) -> void:
 		boss_banner_timer = 0.0
 		boss_banner.hide()
 		return
+	# Give time-critical warnings precedence over the introduction.
+	var message: Label = hud.get_node("Message")
+	boss_banner.visible = message.text.is_empty()
 	boss_banner_timer = maxf(0.0, boss_banner_timer - delta)
 	if boss_banner_timer <= 0.0:
 		boss_banner.hide()
@@ -374,10 +379,10 @@ func show_boss_banner(title_text: String, subtitle_text: String = "", accent: Co
 	boss_banner_sub.text = I18n.t(subtitle_text)
 	boss_banner_sub.visible = not subtitle_text.is_empty()
 	boss_banner.add_theme_stylebox_override("panel", panel_style(accent))
-	boss_banner_timer = duration
+	boss_banner_timer = minf(duration, 1.8)
 	boss_banner.modulate.a = 1.0
 	var view := get_viewport_rect().size
 	var w := clampf(view.x - 220.0, 380.0, 640.0)
 	boss_banner.custom_minimum_size = Vector2(w, 0.0)
 	boss_banner.position = Vector2(view.x * 0.5 - w * 0.5, 148.0)
-	boss_banner.show()
+	boss_banner.visible = hud.get_node("Message").text.is_empty() or game.state != "playing"

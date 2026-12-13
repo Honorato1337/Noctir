@@ -13,6 +13,7 @@
 - test:performance_budget `EXTRACTED`
 - test:platform_controls `EXTRACTED`
 - test:verify_i18n_en_es `EXTRACTED`
+- test:accessibility `EXTRACTED`
 - test:economy `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:jupiter_boss_art `EXTRACTED`
@@ -24,7 +25,6 @@
 - test:station `EXTRACTED`
 - test:verify_traveler_diary `EXTRACTED`
 - test:verify_ux_boot_perf `EXTRACTED`
-- test:accessibility `EXTRACTED`
 - test:arsenal_visual `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
 - *…and 70 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*

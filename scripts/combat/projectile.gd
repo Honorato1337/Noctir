@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if hostile:
 		if position.distance_squared_to(game.player.position) < (radius + 13) * (radius + 13):
-			game.player.hurt(maxi(1, ceili(damage)))
+			game.player.hurt(maxi(1, ceili(damage)), "Estilhaço de gelo" if frost else "Disparo inimigo", game.player.position - velocity)
 			queue_free()
 	else:
 		for enemy in game.projectile_targets(position):

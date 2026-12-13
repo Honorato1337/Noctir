@@ -75,6 +75,9 @@ var velocity := Vector2.ZERO
 var history: Array[Dictionary] = []
 var echo_frames: Array[Dictionary] = []
 var echo_pos := Vector2.ZERO
+var damage_direction := Vector2.ZERO
+var damage_marker_left := 0.0
+var last_damage := ""
 var echo_clock := 0.0
 var clock := 0.0
 var rewind_ready := true
@@ -111,6 +114,8 @@ func teleport_to(destination: Vector2) -> void:
 
 
 func clear_visual_trails() -> void:
+	damage_marker_left = 0.0
+	last_damage = ""
 	minigun_spin_time = 0.0
 	minigun_frame_position = 0.0
 	dash_ghosts.clear()
@@ -259,6 +264,7 @@ func _physics_process(delta: float) -> void:
 	if can_fire: cooldown -= delta
 	if combat_active:
 		immunity -= delta
+		damage_marker_left = maxf(0.0, damage_marker_left - delta)
 		swing_time = maxf(0,swing_time-delta)
 		idle_fire += delta
 		passive_notice_cd = maxf(0, passive_notice_cd - delta)
@@ -325,7 +331,7 @@ func _physics_process(delta: float) -> void:
 	var attack_allowed: bool = game.combat_input_allowed("fire")
 	var attack_held: bool = attack_allowed and (game.controls.wants_fire() or keyboard_aim != Vector2.ZERO)
 	var berserk_firing := combat_active and berserk_time > 0 and attack_allowed
-	if combat_active and attack_allowed and not attack_held and not berserk_firing and game.controls.auto_attack_enabled():
+	if combat_active and attack_allowed and not attack_held and not berserk_firing and game.controls.auto_attack_enabled() and not (is_instance_valid(game.training) and game.training.waiting_for_approach()):
 		var reach := minf(Weapons.reach(weapon_id), game.controls.AIM_ASSIST_RANGE)
 		var target: Node2D = game.controls.auto_target(position, reach, delta)
 		if is_instance_valid(target):
@@ -551,9 +557,12 @@ func rewind() -> void:
 	game.message = "ECO ATIVO • seu passado luta com você"
 	game.message_time = 3.0
 
-func hurt(amount: int) -> void:
+func hurt(amount: int, cause: String = "", origin := Vector2.INF) -> void:
 	if immunity > 0 or game.state != "playing" or (game.practice_mode and game.practice_invincible):
 		return
+	last_damage = I18n.tf("Último golpe • %s", [I18n.t(cause)]) if not cause.is_empty() else ""
+	damage_direction = position.direction_to(origin) if origin.is_finite() else Vector2.ZERO
+	damage_marker_left = 0.5
 	game.contracts.record("hurt")
 	health -= amount
 	game.play_sfx("player_hurt")
@@ -585,6 +594,18 @@ func _draw() -> void:
 			draw_texture_rect(gtex, rect, false, Color(0.45, 0.92, 1.0, clampf(ghost.life / 0.22, 0.0, 1.0) * 0.45))
 	if swing_time > 0 and game.state == "playing":
 		draw_arc(Vector2.ZERO,78,aim.angle()-1.1,aim.angle()+1.1,12,Color("ebbd83"),5)
+	if game.state == "playing" and damage_marker_left > 0 and damage_direction != Vector2.ZERO:
+		var tip := damage_direction * 52
+		var base := damage_direction * 38
+		var side := damage_direction.orthogonal() * 9
+		var points := PackedVector2Array([base - side, tip, base + side, base - side])
+		draw_colored_polygon(PackedVector2Array([base - side, tip, base + side]), Color("ff796b"))
+		draw_polyline(points, Color("180f20"), 2.0)
+	if not echo_frames.is_empty() and game.state == "playing":
+		var center := echo_pos - position
+		for index in 4:
+			var start := index * PI * 0.5
+			draw_arc(center, 25, start, start + 1.1, 8, Color("79ebff"), 3)
 	if use_placeholder_graphics and not echo_frames.is_empty():
 		draw_astro(echo_pos - position, Color("63dbd3"), true)
 	if game.preferences.access.contrast:

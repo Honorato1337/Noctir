@@ -6,10 +6,10 @@
 
 - **Domínio: scripts/core (Orquestração & Saves)** (18 connections) — `scripts/core/game.gd`
 - **user_settings.gd (scripts/core)** (12 connections) — `scripts/core/user_settings.gd`
+- **test:accessibility** (6 connections) — `tests/accessibility.gd`
 - **permanent_catalogs.gd (scripts/core)** (5 connections) — `scripts/core/permanent_catalogs.gd`
 - **save_status.gd (scripts/core)** (5 connections) — `scripts/core/save_status.gd`
 - **menu_visuals.gd (scripts/ui)** (5 connections) — `scripts/ui/menu_visuals.gd`
-- **test:accessibility** (5 connections) — `tests/accessibility.gd`
 - **game_controls.gd (scripts/core)** (4 connections) — `scripts/core/game_controls.gd`
 - **performance_recorder.gd (scripts/core)** (4 connections) — `scripts/core/performance_recorder.gd`
 - **test:interface_settings** (4 connections) — `tests/interface_settings.gd`
@@ -24,7 +24,7 @@
 ## Relationships
 
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (21 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (19 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (20 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (5 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (3 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (2 shared connections)
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 66 (97%)
+- EXTRACTED: 67 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

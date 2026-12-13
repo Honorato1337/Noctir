@@ -68,7 +68,7 @@ func run() -> void:
 	game.open_shop()
 	var shop: Control = game.panel
 	await process_frame
-	check(not shop.find_child("ModuleDesc1").visible and not shop.find_child("InventoryHint").visible and not shop.details.visible, "idle store hides specifications and long explanations")
+	check(shop.find_child("ModuleDesc1").visible and not shop.find_child("ModuleDesc1").text.is_empty() and not shop.find_child("InventoryHint").visible and not shop.details.visible, "idle store shows a short comparison and hides the detailed popup")
 	await capture("shop")
 	var choice: Button = shop.find_child("Choice2")
 	await hover(choice)

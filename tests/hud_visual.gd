@@ -72,6 +72,14 @@ func run() -> void:
 	check(visual.info_panel.visible and visual.info_button.has_focus(),"keyboard inspection shortcut provides a deliberate focus entry point")
 	visual._input(inspect_key)
 	check(not visual.info_panel.visible and not visual.info_button.has_focus(),"inspection shortcut closes details and returns gameplay focus")
+	visual.show_boss_banner("ARGOS")
+	game.message = "BOMBARDEIO"
+	game.message_time = 1
+	hud.update_game(game)
+	check(not visual.boss_banner.visible and hud.get_node("Message").text == "BOMBARDEIO", "Combat warning takes priority over boss introduction")
+	game.message_time = 0
+	hud.update_game(game)
+	check(visual.boss_banner.visible, "Boss intro can return after the warning")
 	game.pause_run()
 	hud.update_game(game)
 	check(not visual.visible and not visual.weapon_panel.visible,"pause removes combat-only controls and inspection")

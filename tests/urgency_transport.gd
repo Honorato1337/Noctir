@@ -49,6 +49,8 @@ func run() -> void:
 	game.loot.drops.append({"type":"coin","value":50,"pos":game.arena.position+Vector2(50,50)})
 	game.loot.drop_item(game.arena.position+Vector2(90,50),"shield")
 	game.get_node("UI/HUD").update_game(game)
+	var risk := game.get_node("UI/HUD/Cleanup/Box/CleanupHint") as Label
+	check(risk.text.contains("9") and risk.text.contains("2"), "Risk summary includes equipment and actual coin penalty")
 	await capture("urgent-extraction")
 	game._physics_process(5.1)
 	check(game.state == "shop" and game.shop_left == 20,"collection timeout opens shop with a fresh 20-second deadline")

@@ -17,6 +17,7 @@ func layout_ready(tag: String) -> void:
 		root.get_texture().get_image().save_png("/tmp/orbit-" + tag + ".png")
 
 func run() -> void:
+	root.size = Vector2i(1152, 720)
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
 	root.add_child(game)
@@ -62,6 +63,28 @@ func run() -> void:
 	dummy.free()
 	prefs.access.one_hand = 1
 	check(touch.left_center().x < touch.size.x / 2, "Left hand layout mirrors movement")
+	var editor = preload("res://scripts/ui/touch_hud_editor.gd").open(game)
+	await layout_ready("editor")
+	var vs: Vector2 = editor.canvas.size
+	check(touch.buttons().pause.x < vs.x / 2, "Pause is within the selected hand's side")
+	prefs.touch_preset = 3
+	prefs.touch_custom_offsets.dash = Vector2(0.7, 0.6)
+	var press := InputEventScreenTouch.new()
+	press.pressed = true
+	press.position = editor.positions.dash
+	editor._on_canvas_input(press)
+	var drag := InputEventScreenDrag.new()
+	drag.position = vs * Vector2(0.2, 0.4)
+	editor._on_canvas_input(drag)
+	editor.save_and_close()
+	check(touch.buttons().dash.is_equal_approx(drag.position), "Edited one-hand position is used in combat")
+	prefs.access.one_hand = 2
+	check(touch.buttons().pause.x > vs.x / 2 and touch.buttons().dash.x > vs.x / 2, "Right-hand controls remain independent")
+	prefs.access.one_hand = 0
+	check(touch.buttons().dash.is_equal_approx(vs * Vector2(0.7, 0.6)), "Two-hand layout preserved")
+	prefs.access.one_hand = 1
+	check(prefs.save_settings() == OK and loaded.load_settings() == OK and loaded.hand_offsets == prefs.hand_offsets and not loaded.hand_offsets[1].is_empty(), "Custom hand layouts survive restart")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(prefs.save_path))
 	touch.left_id = 4
 	touch.update_stick(4, touch.left_center() + Vector2(50, 6))
 	check(game.controls.touch_move.is_equal_approx(Vector2.RIGHT), "Eight-direction stick snaps")
@@ -84,6 +107,13 @@ func run() -> void:
 	check(game.controls.touch_move.x > 0, "Keep moving into timed collection")
 	game.open_shop()
 	check(game.controls.touch_move == Vector2.ZERO, "Shop releases movement")
+	await layout_ready("shop")
+	var card := game.panel.get_node("Center/Card") as Control
+	check(game.panel.get_global_rect().encloses(card.get_global_rect()), "Large-text shop fits the viewport")
+	for index in range(1, 4):
+		var choice := game.panel.find_child("Choice%d" % index) as Button
+		var price := game.panel.find_child("ModuleCost%d" % index) as Label
+		check(choice.get_global_rect().encloses(price.get_global_rect()), "Price fits card %d" % index)
 	game._physics_process(15)
 	check(game.shop_left == 5 and game.panel.find_child("ShopTimer", true, false).text == "05s" and Engine.time_scale == 1.0, "Campaign clock counts down at normal speed with assistance")
 	game._physics_process(5)

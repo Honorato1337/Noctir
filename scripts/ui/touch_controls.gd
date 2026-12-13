@@ -126,7 +126,7 @@ func resolved_layout(view_size: Vector2 = Vector2.ZERO) -> Dictionary:
 			"slot_three": Vector2(376.0, vs.y - 162.0),
 			"switch_weapon": Vector2(376.0, vs.y - 264.0),
 			"radio": Vector2(468.0, vs.y - 60.0),
-			"pause": Vector2(vs.x - 56.0, 128.0),
+			"pause": Vector2(70.0, vs.y - 368.0),
 		}
 		if game.preferences.access.one_hand == 2:
 			for key in points:
@@ -135,12 +135,11 @@ func resolved_layout(view_size: Vector2 = Vector2.ZERO) -> Dictionary:
 	else:
 		var preset := hud_preset()
 		result_layout = default_layout_for(0 if preset == 3 else preset, vs)
-		if preset == 3 and is_instance_valid(game) and is_instance_valid(game.preferences):
-			var customs: Dictionary = game.preferences.touch_custom_offsets
-			for k: String in customs:
-				if result_layout.has(k) and customs[k] is Vector2:
-					var norm: Vector2 = customs[k]
-					result_layout[k] = Vector2(clampf(norm.x, 0.03, 0.97) * vs.x, clampf(norm.y, 0.08, 0.94) * vs.y)
+	if is_instance_valid(game) and (game.preferences.access.one_hand or hud_preset() == 3):
+		var offsets: Dictionary = game.preferences.active_offsets()
+		for key in offsets:
+			if result_layout.has(key) and offsets[key] is Vector2:
+				result_layout[key] = offsets[key] * vs
 	if vs.x >= 320.0 and vs.y >= 240.0:
 		for key: String in result_layout:
 			var pad := (sr + 8.0) if key in ["left_stick", "right_stick"] else (br + 8.0)
@@ -341,6 +340,8 @@ func _draw() -> void:
 				var icon_sz := 32.0 * sc
 				draw_texture_rect(game.loot.ICONS[kind], Rect2(point - Vector2(icon_sz * 0.5, icon_sz * 0.8), Vector2.ONE * icon_sz), false, Color(1, 1, 1, op))
 			point.y += 18.0 * sc
+		if action == "rewind" and not game.player.echo_frames.is_empty():
+			text = I18n.t("ATIVO")
 		var is_slot := action in ["slot_one", "slot_two", "slot_three", "rewind"]
 		var max_w := (64.0 * sc * 0.88) if is_slot else (br * 1.68)
 		var draw_font_sz := font_sz

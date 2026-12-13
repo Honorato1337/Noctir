@@ -22,6 +22,21 @@ func _ready() -> void:
 func blocks_combat_action(action: String) -> bool:
 	return is_instance_valid(visual_hud) and visual_hud.blocks_action(action)
 
+func update_extraction(game: Node2D) -> void:
+	var title := $Cleanup/Box/Title as Label
+	var urgent: bool = game.collection_left <= 5
+	title.text = I18n.t("EXTRAÇÃO / %02ds" % ceili(game.collection_left))
+	title.modulate = Color("ff937e") if urgent else Color.WHITE
+	var font_size := 34 if urgent else 28
+	if title.get_theme_font_size("font_size") != font_size:
+		title.add_theme_font_size_override("font_size", font_size)
+	var items: int = game.loot.slots.size() - game.loot.slots.count("")
+	if not game.deployables.inventory.is_empty(): items += 1
+	%CleanupHint.text = I18n.tf("Em risco • Moedas %d • Itens %d", [game.extraction_cost(), items])
+	if %CleanupShopButton.disabled:
+		var distance := ceili(game.player.position.distance_to(game.portal))
+		%CleanupShopButton.text += "  ·  %d px" % distance
+
 func update_game(game: Node2D) -> void:
 	# Keep the authored HUD centered while the world expands to fill the window.
 	var view_size := get_viewport_rect().size
@@ -49,7 +64,7 @@ func update_game(game: Node2D) -> void:
 	%Contract.position = Vector2(230, 595) if touch else Vector2(208, 626)
 	for pair: Array in [["SlotOne", "slot_one"], ["SlotTwo", "slot_two"], ["SlotThree", "slot_three"]]:
 		get_node(pair[0] + "/Key").text = game.controls.hint(pair[1])
-	%Contract.visible = not game.smoke_mode and game.state == "playing"
+	%Contract.visible = not game.smoke_mode and game.state == "playing" and not game.contracts.kind.is_empty()
 	%Contract.text = game.contracts.status_text(true)
 	%Contract.tooltip_text = ""
 	visible = game.state in ["playing", "cleared", "exit", "paused", "shop", "ended"] and not (game.state == "paused" and game.paused_from == "station")
@@ -67,6 +82,10 @@ func update_game(game: Node2D) -> void:
 	%SlotTwoIcon.texture = game.loot.ICONS.get(game.loot.slots[1], null)
 	%SlotThreeIcon.texture = game.loot.ICONS.get(game.deployables.inventory, null)
 	%Message.text = I18n.t(game.message) if game.message_time > 0 and game.state == "playing" else ""
+	if visual_hud.boss_banner_timer > 0 and not touch and game.state == "playing":
+		if game.message.begins_with("BOSS • ") or game.message.begins_with("MINIBOSS • "):
+			%Message.text = ""
+		visual_hud.boss_banner.visible = %Message.text.is_empty()
 	%Counters.text = I18n.t("%d INIM. (+%d)%s" % [game.enemies.get_child_count(),game.pending," + " + game.survival.upcoming_rank() if game.survival.boss_due else ""]) if game.run_mode == "endless" else I18n.t("%d INIM. (+%d)" % [game.enemies.get_child_count(), game.pending])
 	%BossBar.visible = game.state == "playing" and is_instance_valid(game.boss_ref) and not game.boss_ref.is_queued_for_deletion()
 	%BossTitle.visible = %BossBar.visible and game.message_time <= 0
@@ -83,12 +102,12 @@ func update_game(game: Node2D) -> void:
 	%Cleanup.position = Vector2(296,164) if touch else Vector2(296,446)
 	%CleanupShopButton.disabled = game.state != "cleared" or game.player.position.distance_to(game.portal) >= game.EXTRACTION_RANGE
 	%CleanupShopButton.text = (I18n.t("EMBARCAR") if touch else I18n.t("[%s] EMBARCAR" % game.controls.hint("interact"))) if not %CleanupShopButton.disabled else I18n.t("SIGA A SETA ATÉ O " + game.extraction_name())
-	$Cleanup/Box/Title.text = I18n.t("EXTRAÇÃO / %02ds" % ceili(game.collection_left))
-	%CleanupHint.text = I18n.t("ATRASO: PERDE ITENS E 1/3 DAS MOEDAS")
-	if game.loot.nearby_drop() >= 0:
-		%CleanupHint.text = "[%s / %s] %s" % ["1" if touch else game.controls.hint("slot_one"), "2" if touch else game.controls.hint("slot_two"), I18n.t("ESCOLHER SLOT DO ITEM")]
-	elif game.loot.nearby_drop(true) >= 0:
-		%CleanupHint.text = "[%s] %s" % [("3" if touch else game.controls.hint("slot_three")), I18n.t("TROCAR EQUIPAMENTO")]
+	if %Cleanup.visible:
+		update_extraction(game)
+	if %Cleanup.visible and game.loot.nearby_drop() >= 0:
+		%CleanupHint.text += "\n[%s / %s] %s" % ["1" if touch else game.controls.hint("slot_one"), "2" if touch else game.controls.hint("slot_two"), I18n.t("ESCOLHER SLOT DO ITEM")]
+	elif %Cleanup.visible and game.loot.nearby_drop(true) >= 0:
+		%CleanupHint.text += "\n[%s] %s" % [("3" if touch else game.controls.hint("slot_three")), I18n.t("TROCAR EQUIPAMENTO")]
 	%Extract.visible = game.state == "exit"
 	%Extract.position = Vector2(296, 164) if touch else Vector2(296, 508)
 	if %Extract.visible:
@@ -138,6 +157,8 @@ func update_game(game: Node2D) -> void:
 		%Health.set_health(game.player.health, game.player.max_health)
 		var echo_ready: bool = game.echo_cd <= 0 if game.run_mode == "endless" else game.player.rewind_ready
 		%EchoStatus.text = "" if echo_ready else ("%ds" % ceili(game.echo_cd) if game.run_mode == "endless" else I18n.t("USADO"))
+		if not game.player.echo_frames.is_empty():
+			%EchoStatus.text = I18n.t("ATIVO")
 		%Echo.text = I18n.t("ECO") if %EchoStatus.text.is_empty() else I18n.t("ECO") + " " + %EchoStatus.text
 		$EchoCard/Key.text = game.controls.hint("rewind")
 		$EchoCard/EchoIcon.modulate = Color.WHITE if echo_ready else Color(1,1,1,0.25)

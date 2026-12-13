@@ -36,6 +36,18 @@ func run() -> void:
 	game.player.position = session.goal
 	session.tick(.25)
 	check(session.step == 1 and is_instance_valid(session.target),"reaching the marker creates the combat target")
+	game.preferences.access.auto_attack = 1
+	for frame in 90:
+		game.player._physics_process(1.0 / 60.0)
+	check(game.bullets.get_child_count() == 0 and session.waiting_for_approach(), "Auto attack waits for deliberate approach")
+	game.player.position = game.player.position.move_toward(session.target.position, 60)
+	game.player._physics_process(0.016)
+	check(game.bullets.get_child_count() > 0, "Approaching the target enables assisted fire")
+	game.clear_container(game.bullets)
+	game.preferences.access.auto_attack = 0
+	game.player.cooldown = 0
+	game.player._physics_process(0.016)
+	check(game.bullets.get_child_count() == 0, "Manual lesson waits for the trigger")
 	var target = session.target
 	var origin: Vector2 = target.position-Vector2(50,0)
 	var shot = game.shoot(origin,Vector2.RIGHT,3,false)
@@ -72,6 +84,16 @@ func run() -> void:
 	check(game.state == "station" and not is_instance_valid(game.training) and game.progression == profile,"returning to the station restores the original profile")
 	check([profile.coins,profile.space_coins,profile.prestige] == balances,"training cannot change real wallet balances")
 	check((FileAccess.get_sha256(path) if FileAccess.file_exists(path) else "absent") == digest,"training leaves the original profile file unchanged")
+	game.start_training()
+	game.training.enter_step(6)
+	game.training.drill_button.pressed.emit()
+	check(game.state == "cleared" and game.collection_left == 15 and game.loot.coins == 120, "Training uses the live extraction deadline with practice coins")
+	game._physics_process(15)
+	check(game.state == "shop" and game.shop_left == 20 and game.loot.coins == 80, "Training applies the real missed boarding penalty")
+	check(game.buy_supply("shield") and game.shop_left == 20, "Practice purchase keeps the deadline")
+	game._physics_process(20)
+	check(game.state == "station" and game.progression == profile and not is_instance_valid(game.training), "Timed practice restores the station and profile")
+	check([profile.coins,profile.space_coins,profile.prestige] == balances, "Practice shop cannot spend persistent funds")
 	game.contracts.enabled = true
 	game.contracts.kind = "bosses"
 	game.contracts.progress = 1

@@ -9,7 +9,7 @@ class PreviewCanvas extends Control:
 		if not is_instance_valid(editor) or not is_instance_valid(editor.game):
 			return
 		var vs := size
-		var sc: float = editor.game.preferences.touch_scale
+		var sc: float = editor.game.touch_controls.hud_scale()
 		var op: float = editor.game.preferences.touch_opacity
 		var font: Font = editor.game.font
 		# Grade sutil de alinhamento para ajudar a posicionar os botoes
@@ -97,14 +97,17 @@ func _ready() -> void:
 	preset_select.select(clampi(game.preferences.touch_preset, 0, 3))
 	preset_select.item_selected.connect(_on_preset_selected)
 	row.add_child(preset_select)
+	if game.preferences.access.one_hand:
+		preset_select.hide()
+		title.text = I18n.t("Esquerda" if game.preferences.access.one_hand == 1 else "Direita").to_upper()
 
 	scale_value = Label.new()
-	scale_value.text = I18n.t("TAM %d%%" % roundi(game.preferences.touch_scale * 100.0))
+	scale_value.text = I18n.t("TAM %d%%" % roundi(game.touch_controls.hud_scale() * 100.0))
 	row.add_child(scale_value)
 	scale_slider = HSlider.new()
 	scale_slider.custom_minimum_size = Vector2(110, 28)
 	scale_slider.min_value = 0.75
-	scale_slider.max_value = 1.45
+	scale_slider.max_value = 1.1 if game.preferences.access.one_hand else 1.45
 	scale_slider.step = 0.05
 	scale_slider.value = game.preferences.touch_scale
 	scale_slider.value_changed.connect(_on_scale_changed)
@@ -144,13 +147,13 @@ func _load_positions() -> void:
 func _on_preset_selected(index: int) -> void:
 	game.preferences.touch_preset = clampi(index, 0, 3)
 	if index < 3:
-		game.preferences.touch_custom_offsets.clear()
+		game.preferences.active_offsets().clear()
 	_load_positions()
 
 
 func _on_scale_changed(value: float) -> void:
 	game.preferences.touch_scale = clampf(value, 0.75, 1.45)
-	scale_value.text = I18n.t("TAM %d%%" % roundi(game.preferences.touch_scale * 100.0))
+	scale_value.text = I18n.t("TAM %d%%" % roundi(game.touch_controls.hud_scale() * 100.0))
 	canvas.queue_redraw()
 
 
@@ -161,10 +164,11 @@ func _on_opacity_changed(value: float) -> void:
 
 
 func _on_reset() -> void:
-	game.preferences.touch_preset = 0
+	if not game.preferences.access.one_hand:
+		game.preferences.touch_preset = 0
 	game.preferences.touch_scale = 1.0
 	game.preferences.touch_opacity = 0.85
-	game.preferences.touch_custom_offsets.clear()
+	game.preferences.active_offsets().clear()
 	preset_select.select(0)
 	scale_slider.value = 1.0
 	opacity_slider.value = 0.85
@@ -173,7 +177,7 @@ func _on_reset() -> void:
 
 func save_and_close() -> void:
 	var vs := canvas.size if canvas.size.x > 10.0 else get_viewport().get_visible_rect().size
-	if game.preferences.touch_preset == 3 and vs.x > 0 and vs.y > 0:
+	if not game.preferences.access.one_hand and game.preferences.touch_preset == 3 and vs.x > 0 and vs.y > 0:
 		for key: String in TouchControls.CONTROL_ORDER:
 			if positions.has(key):
 				var pt: Vector2 = positions[key]
@@ -184,7 +188,7 @@ func save_and_close() -> void:
 
 
 func _pick_control(point: Vector2) -> String:
-	var sc: float = game.preferences.touch_scale
+	var sc: float = game.touch_controls.hud_scale()
 	var best_key := ""
 	var best_dist := INF
 	for key: String in TouchControls.CONTROL_ORDER:
@@ -233,7 +237,11 @@ func _on_canvas_input(event: InputEvent) -> void:
 	elif dragging and not dragging_key.is_empty():
 		var next := (pos + drag_offset).clamp(Vector2(36, 84), vs - Vector2(36, 40))
 		positions[dragging_key] = next
-		game.preferences.touch_preset = 3
-		preset_select.select(3)
-		game.preferences.touch_custom_offsets[dragging_key] = Vector2(next.x / maxf(1.0, vs.x), next.y / maxf(1.0, vs.y))
-		canvas.queue_redraw()
+		if not game.preferences.access.one_hand:
+			if game.preferences.touch_preset != 3:
+				for key in positions:
+					game.preferences.touch_custom_offsets[key] = positions[key] / vs
+			game.preferences.touch_preset = 3
+			preset_select.select(3)
+		game.preferences.active_offsets()[dragging_key] = next / vs
+		_load_positions()

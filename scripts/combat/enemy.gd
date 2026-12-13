@@ -353,7 +353,7 @@ func _physics_process(delta: float) -> void:
 		smash_dash_obstacles(motion * delta)
 	game.move_actor(self, motion * delta, radius)
 	if not mars_piranha and distance < radius + 13:
-		game.player.hurt(game.enemy_damage())
+		game.player.hurt(game.enemy_damage(), display_name(), position)
 	if superboss:
 		tick_superboss(delta)
 	if not superboss and (kind == 1 or boss) and shot_cd <= 0:
@@ -395,7 +395,7 @@ func _tick_piranha_bite(delta: float, direction: Vector2, distance: float) -> bo
 				piranha_bite = PiranhaBite.RECOVERY
 				piranha_bite_time = PIRANHA_RECOVERY
 			if hit:
-				game.player.hurt(game.enemy_damage())
+				game.player.hurt(game.enemy_damage(), display_name(), position)
 		PiranhaBite.RECOVERY:
 			piranha_bite_time -= delta
 			if piranha_bite_time <= 0.0:

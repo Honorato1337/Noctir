@@ -1,5 +1,7 @@
 extends Node2D
 
+const DAMAGE_LABELS := {"cage": "Barreira", "gravity": "Gravidade", "blast": "Bombardeio", "storm": "Tempestade", "frost": "Geada"}
+
 const I18n = preload("res://scripts/core/i18n.gd")
 const MAX_FIELDS := 96
 const MAX_MOB_FIELDS := 24
@@ -143,12 +145,12 @@ func _physics_process(delta: float) -> void:
 		var distance: float = game.player.position.distance_to(field.pos)
 		if field.kind == "cage":
 			if absf(distance - field.radius) < 14 and absf(angle_difference((game.player.position - field.pos).angle(), field.gap)) > .48:
-				game.player.hurt(game.enemy_damage())
+				game.player.hurt(game.enemy_damage(), DAMAGE_LABELS.get(field.kind, "Área de perigo"), field.pos)
 		elif field.kind == "gravity":
 			if distance < 29:
-				game.player.hurt(game.enemy_damage())
+				game.player.hurt(game.enemy_damage(), DAMAGE_LABELS.get(field.kind, "Área de perigo"), field.pos)
 		elif distance < field.radius:
-			game.player.hurt(game.enemy_damage())
+			game.player.hurt(game.enemy_damage(), DAMAGE_LABELS.get(field.kind, "Área de perigo"), field.pos)
 	queue_redraw()
 
 func field_color(kind: String) -> Color:

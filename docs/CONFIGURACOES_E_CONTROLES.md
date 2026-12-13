@@ -9,6 +9,16 @@ Abra **Acessibilidade** no menu inicial ou na pausa. Toque em cada opção para 
 - O ataque automático também pode ser ligado separadamente em qualquer dispositivo. A assistência de coleta dobra o alcance de atração de recursos e documentos.
 - O ritmo da partida continua o mesmo. A loja fecha em 20 segundos na campanha e em 10 na sobrevivência. Compras e trocas de ofertas mantêm o prazo original.
 
+### Controle com uma mão
+
+Escolha a mão em **Acessibilidade** e abra **Configurações → Controles → Personalizar HUD**. Arraste os controles e selecione **Salvar e fechar**. As posições são independentes para mão esquerda, mão direita e uso com duas mãos. Tamanho e opacidade são compartilhados. O modo de uma mão limita o tamanho a 110%.
+
+### Treino e embarque
+
+Com ataque automático, aproxime-se do alvo para começar a disparar. Com ataque manual, mire e dispare. Depois da etapa do Eco, escolha **Praticar extração e loja** para treinar com 120 moedas temporárias. Há 15 segundos para embarcar. O atraso custa o inventário e um terço das moedas, arredondado para cima. A loja de treino dura 20 segundos. As compras valem apenas para a simulação.
+
+Na partida, a seta junto ao personagem indica de onde veio o dano. O círculo segmentado identifica o Eco. A extração mostra a distância em pixels até o veículo e o total de moedas e itens em risco. Nos cinco segundos finais da extração e da loja, o aviso sonoro acompanha o volume da interface.
+
 ## Áudio
 
 Configurações > Áudio tem volume geral, músicas (menu e planetas), efeitos (arma, combate, clima e habilidades) e interface (cliques, compras e erros). Cada canal é independente e recebe o volume geral. Mudo silencia tudo. Testar efeitos usa o canal de efeitos.

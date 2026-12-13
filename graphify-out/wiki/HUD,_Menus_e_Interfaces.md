@@ -19,9 +19,9 @@
 - **hud.tscn (scenes/ui)** (8 connections) — `scenes/ui/hud.tscn`
 - **touch_controls.gd (scripts/ui)** (8 connections) — `scripts/ui/touch_controls.gd`
 - **shop_screen.tscn (scenes/ui)** (7 connections) — `scenes/ui/shop_screen.tscn`
+- **touch_hud_editor.gd (scripts/ui)** (7 connections) — `scripts/ui/touch_hud_editor.gd`
 - **Achado de Auditoria: Divergência de Fonte (ui_theme.tres usa PixelifySans vs. regra w95fa no AGENTS.md)** (6 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **boot_intro.gd (scripts/ui)** (6 connections) — `scripts/ui/boot_intro.gd`
-- **touch_hud_editor.gd (scripts/ui)** (6 connections) — `scripts/ui/touch_hud_editor.gd`
 - **travel_screen.gd (scripts/ui)** (6 connections) — `scripts/ui/travel_screen.gd`
 - **test:verify_ux_boot_perf** (6 connections) — `tests/verify_ux_boot_perf.gd`
 - **fonts/interface_readable.tres** (5 connections) — `fonts/interface_readable.tres`
@@ -35,7 +35,7 @@
 
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (40 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (21 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (19 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (20 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (19 shared connections)
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (17 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (15 shared connections)
@@ -70,7 +70,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 265 (96%)
+- EXTRACTED: 266 (96%)
 - INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 

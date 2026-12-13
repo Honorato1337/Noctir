@@ -13,6 +13,13 @@ var touch_preset := 0
 var touch_scale := 1.0
 var touch_opacity := 0.85
 var touch_custom_offsets: Dictionary = {}
+var hand_offsets := {1: {}, 2: {}}
+
+func active_offsets() -> Dictionary:
+	return hand_offsets[access.one_hand] if access.one_hand else touch_custom_offsets
+
+func _offset_sections() -> Dictionary:
+	return {"touch_hud_offsets": touch_custom_offsets, "touch_left": hand_offsets[1], "touch_right": hand_offsets[2]}
 var tutorial_offer_seen := false
 var tutorial_completed := false
 var canyon_tips_completed := 0
@@ -87,12 +94,15 @@ func load_settings() -> Error:
 	var t_opacity: Variant = config.get_value("touch_hud", "opacity", 0.85)
 	if (t_opacity is float or t_opacity is int) and is_finite(float(t_opacity)):
 		touch_opacity = clampf(float(t_opacity), 0.30, 1.0)
-	touch_custom_offsets.clear()
-	if config.has_section("touch_hud_offsets"):
-		for key: String in config.get_section_keys("touch_hud_offsets"):
-			var val: Variant = config.get_value("touch_hud_offsets", key)
+	var sections := _offset_sections()
+	for section in sections:
+		var offsets: Dictionary = sections[section]
+		offsets.clear()
+		if not config.has_section(section): continue
+		for key: String in config.get_section_keys(section):
+			var val: Variant = config.get_value(section, key)
 			if val is Vector2 and is_finite(val.x) and is_finite(val.y):
-				touch_custom_offsets[key] = Vector2(clampf(val.x, 0.03, 0.97), clampf(val.y, 0.08, 0.94))
+				offsets[key] = Vector2(clampf(val.x, 0.03, 0.97), clampf(val.y, 0.08, 0.94))
 	keybinds.clear()
 	var seen: Variant = config.get_value("tutorial","offer_seen",false)
 	var completed: Variant = config.get_value("tutorial","completed",false)
@@ -156,10 +166,12 @@ func save_settings() -> Error:
 	config.set_value("touch_hud", "preset", touch_preset)
 	config.set_value("touch_hud", "scale", touch_scale)
 	config.set_value("touch_hud", "opacity", touch_opacity)
-	for key: String in touch_custom_offsets:
-		var pt: Variant = touch_custom_offsets[key]
-		if pt is Vector2:
-			config.set_value("touch_hud_offsets", key, pt)
+	var sections := _offset_sections()
+	for section in sections:
+		var offsets: Dictionary = sections[section]
+		for key in offsets:
+			if offsets[key] is Vector2:
+				config.set_value(section, key, offsets[key])
 	config.set_value("tutorial","offer_seen",tutorial_offer_seen)
 	config.set_value("tutorial","completed",tutorial_completed)
 	config.set_value("tutorial","canyon_tips",canyon_tips_completed)
