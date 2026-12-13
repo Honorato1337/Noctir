@@ -110,10 +110,10 @@ func floating(at: Vector2, text: String, color: Color) -> void:
 	if labels.size() < (8 if game.mobile_optimized() else 32):
 		labels.append({"pos": at, "text": text, "color": color, "life": 0.65})
 
-func laser_beam(start: Vector2, end: Vector2) -> void:
+func laser_beam(start: Vector2, end: Vector2, piercing: bool) -> void:
 	if laser_beams.size() >= 24:
 		laser_beams.pop_front()
-	laser_beams.append({"start":start, "end":end, "life":0.10})
+	laser_beams.append({"start":start, "end":end, "life":0.10, "piercing":piercing})
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -182,7 +182,8 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	for beam in laser_beams:
 		var alpha: float = beam.life / 0.10
-		draw_line(beam.start, beam.end, Color(1.0, 0.17, 0.66, alpha * 0.72), 8.0, true)
+		var glow := Color("50e3ff") if beam.piercing else Color("ff2ba8")
+		draw_line(beam.start, beam.end, Color(glow, alpha * 0.72), 10.0 if beam.piercing else 8.0, true)
 		draw_line(beam.start, beam.end, Color(1.0, 0.87, 0.96, alpha), 2.0, true)
 	var fast_rects: bool = _is_web or quality < 0.55
 	for particle in particles:

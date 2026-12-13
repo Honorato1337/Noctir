@@ -29,11 +29,13 @@ func check_new_attacks(game: Node2D, origin: Vector2) -> void:
 	var miss := stationary_target(game, origin + Vector2(105, 32))
 	player.fire(origin, Vector2.RIGHT, false)
 	check(first.health < 100 and second.health == 100 and miss.health == 100
-		and game.bullets.get_child_count() == 0 and not game.fx.laser_beams.is_empty(),
+		and game.bullets.get_child_count() == 0 and not game.fx.laser_beams.is_empty()
+		and not game.fx.laser_beams.back().piercing,
 		"laser draws a beam and hits only the first aligned target immediately")
 	player.shot_number = 3
 	player.fire(origin, Vector2.RIGHT, false)
-	check(second.health < 100 and miss.health == 100, "fourth laser shot pierces the first target")
+	check(second.health < 100 and miss.health == 100 and game.fx.laser_beams.back().piercing,
+		"fourth laser shot pierces the first target and uses the piercing visual")
 	var wall := Rect2(origin + Vector2(36, -24), Vector2(10, 48))
 	game.obstacles.append(wall)
 	var first_health: float = first.health

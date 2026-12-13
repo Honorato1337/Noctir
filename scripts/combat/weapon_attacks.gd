@@ -38,7 +38,8 @@ static func cast(game: Node2D, origin: Vector2, aim: Vector2, key: String, amoun
 			candidates.append({"target":target, "entry":entry})
 	candidates.sort_custom(func(a, b): return a.entry < b.entry)
 
-	var hits_left := 2 if laser and sequence % 4 == 0 else 1
+	var piercing := laser and sequence > 0 and sequence % 4 == 0
+	var hits_left := 2 if piercing else 1
 	for hit in candidates:
 		var target: Node2D = hit.target
 		if not is_instance_valid(target) or target.is_queued_for_deletion():
@@ -60,6 +61,6 @@ static func cast(game: Node2D, origin: Vector2, aim: Vector2, key: String, amoun
 			arena.damage_prop_at(impact, WALL_CLEARANCE + 4.0, amount)
 	if laser:
 		var start := origin + direction * minf(36.0, distance * 0.5)
-		game.fx.laser_beam(start, impact)
+		game.fx.laser_beam(start, impact, piercing)
 	elif wall or hits_left == 0:
-		game.fx.sparks(impact, Color("ebbd83"), 4, 65)
+		game.fx.sparks(impact, Color("ffb354") if wall else Color("ffe577"), 4, 95, 1)
