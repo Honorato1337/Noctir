@@ -155,7 +155,7 @@ func update_animation(delta: float = 0.0) -> void:
 	var has_side := visual.sprite_frames.has_animation(&"walk_side")
 	var side_faces_left := bool(Skins.DATA[skin_id].get("side_faces_left", false))
 	var active: bool = game.state in ["playing", "cleared", "exit", "station"]
-	var blink: bool = game.state == "playing" and immunity > 0 and immunity <= 1.2 and int(clock * 16) % 2 == 0
+	var blink: bool = not game.preferences.access.reduce_flashes and game.state == "playing" and immunity > 0 and immunity <= 1.2 and int(clock * 16) % 2 == 0
 	visual.visible = not use_placeholder_graphics and not blink
 	if is_instance_valid(ground_shadow):
 		ground_shadow.visible = not use_placeholder_graphics and not blink
@@ -171,7 +171,7 @@ func update_animation(delta: float = 0.0) -> void:
 			player_flash_mat.shader = HIT_FLASH_SHADER
 			visual.material = player_flash_mat
 		var fl := 0.85 if immunity > 1.05 else (0.28 if dash_time > 0 else 0.0)
-		player_flash_mat.set_shader_parameter("flash_amount", fl)
+		player_flash_mat.set_shader_parameter("flash_amount", 0.0 if game.preferences.access.reduce_flashes else fl)
 		player_flash_mat.set_shader_parameter("flash_color", Color(0.49, 0.95, 1.0, 1.0) if dash_time > 0 else Color(1.0, 0.96, 0.9, 1.0))
 	elif is_instance_valid(player_flash_mat):
 		player_flash_mat.set_shader_parameter("flash_amount", 0.0)
@@ -244,7 +244,7 @@ func _update_weapon_art(sprite: Sprite2D, flash_sprite: Node2D, key: String, fra
 	sprite.scale = Vector2.ONE * float(art.scale)
 	if is_instance_valid(flash_sprite):
 		flash_sprite.position = Vector2(art.muzzle.x, art.muzzle.y * mirror)
-		flash_sprite.lit = flash and Weapons.archetype(key) != "melee"
+		flash_sprite.lit = flash and not game.preferences.access.reduce_flashes and Weapons.archetype(key) != "melee"
 
 static func orbit_offset(direction: Vector2) -> Vector2:
 	return Vector2(direction.x*34,direction.y*18+4)
@@ -325,6 +325,13 @@ func _physics_process(delta: float) -> void:
 	var attack_allowed: bool = game.combat_input_allowed("fire")
 	var attack_held: bool = attack_allowed and (game.controls.wants_fire() or keyboard_aim != Vector2.ZERO)
 	var berserk_firing := combat_active and berserk_time > 0 and attack_allowed
+	if combat_active and attack_allowed and not attack_held and not berserk_firing and game.controls.auto_attack_enabled():
+		var reach := minf(Weapons.reach(weapon_id), game.controls.AIM_ASSIST_RANGE)
+		var target: Node2D = game.controls.auto_target(position, reach, delta)
+		if is_instance_valid(target):
+			aim = position.direction_to(target.position)
+			if aim == Vector2.ZERO: aim = last_move_dir
+			attack_held = true
 	if weapon_id == "chainsaw" and not attack_held:
 		weapon_animation = 0.0
 	if weapon_id == "minigun":
@@ -580,13 +587,18 @@ func _draw() -> void:
 		draw_arc(Vector2.ZERO,78,aim.angle()-1.1,aim.angle()+1.1,12,Color("ebbd83"),5)
 	if use_placeholder_graphics and not echo_frames.is_empty():
 		draw_astro(echo_pos - position, Color("63dbd3"), true)
+	if game.preferences.access.contrast:
+		draw_arc(Vector2.ZERO, 25, 0, TAU, 32, Color("080b18"), 8)
+		draw_arc(Vector2.ZERO, 25, 0, TAU, 32, Color("84fff2"), 4)
+	if game.preferences.access.reduce_flashes and immunity > 0:
+		draw_arc(Vector2.ZERO, 31, 0, TAU, 32, Color.WHITE, 2)
 	if immunity > 1.5:
 		draw_arc(Vector2.ZERO, 26, 0, TAU, 24, Color("78d6ff"), 3)
 	if overdrive_time > 0:
 		draw_arc(Vector2.ZERO, 22, clock * 5, clock * 5 + PI * 1.5, 16, Color("dda2ff"), 3)
 	if berserk_time > 0:
 		draw_arc(Vector2.ZERO, 32, -clock * 6, -clock * 6 + TAU * .85, 28, Color("ffad70"), 4)
-	if game.state == "playing" and immunity > 0 and immunity <= 1.2 and int(clock * 16) % 2 == 0:
+	if not game.preferences.access.reduce_flashes and game.state == "playing" and immunity > 0 and immunity <= 1.2 and int(clock * 16) % 2 == 0:
 		return
 	if use_placeholder_graphics:
 		draw_astro(Vector2.ZERO, Color("edf5f7"), false)

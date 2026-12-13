@@ -5,11 +5,10 @@
 ## Key Concepts
 
 - **Domínio: scripts/core (Orquestração & Saves)** (18 connections) — `scripts/core/game.gd`
-- **user_settings.gd (scripts/core)** (11 connections) — `scripts/core/user_settings.gd`
+- **user_settings.gd (scripts/core)** (12 connections) — `scripts/core/user_settings.gd`
 - **docs/SALVAMENTO_SEGURO.md** (7 connections) — `docs/SALVAMENTO_SEGURO.md`
 - **Persistência Atômica & Rollback (.tmp, .bak, SHA-256)** (6 connections) — `docs/SALVAMENTO_SEGURO.md`
 - **game_cursor.gd (scripts/core)** (6 connections) — `scripts/core/game_cursor.gd`
-- **test:progression** (6 connections) — `tests/progression.gd`
 - **tool:record_argos_boss_gameplay.gd** (6 connections) — `tools/record_argos_boss_gameplay.gd`
 - **permanent_catalogs.gd (scripts/core)** (5 connections) — `scripts/core/permanent_catalogs.gd`
 - **profile_store.gd (scripts/core)** (5 connections) — `scripts/core/profile_store.gd`
@@ -20,6 +19,7 @@
 - **game_controls.gd (scripts/core)** (4 connections) — `scripts/core/game_controls.gd`
 - **performance_recorder.gd (scripts/core)** (4 connections) — `scripts/core/performance_recorder.gd`
 - **cursor_invert.gdshader (scripts/ui)** (4 connections) — `scripts/ui/cursor_invert.gdshader`
+- **test:accessibility** (4 connections) — `tests/accessibility.gd`
 - **test:interface_settings** (4 connections) — `tests/interface_settings.gd`
 - **test:verify_p2_comfort** (4 connections) — `tests/verify_p2_comfort.gd`
 - **game_audio.gd (scripts/core)** (3 connections) — `scripts/core/game_audio.gd`
@@ -33,12 +33,12 @@
 
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (25 shared connections)
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (15 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (10 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (9 shared connections)
 - [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (9 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (3 shared connections)
-- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (3 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (2 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (2 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (1 shared connections)
 
 ## Source Files
 
@@ -58,14 +58,14 @@
 - `scripts/core/user_settings.gd`
 - `scripts/ui/cursor_invert.gdshader`
 - `scripts/ui/menu_visuals.gd`
+- `tests/accessibility.gd`
 - `tests/interface_settings.gd`
 - `tests/performance_recorder.gd`
-- `tests/progression.gd`
 - `tests/save_safety.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 91 (93%)
+- EXTRACTED: 90 (93%)
 - INFERRED: 7 (7%)
 - AMBIGUOUS: 0 (0%)
 

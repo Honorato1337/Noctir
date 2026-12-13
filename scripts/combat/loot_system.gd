@@ -224,6 +224,8 @@ func _physics_process(delta: float) -> void:
 		var radius: float = (Economy.MAGNET_RADIUS if is_currency else (135.0 if is_collectible_doc else 96.0)) + game.player.pickup_bonus
 		if is_currency and (game.experimental_mode or game.run_mode == "endless"):
 			radius += 80.0
+		if game.preferences.access.magnet and (is_currency or is_collectible_doc):
+			radius *= 2.0
 		if is_currency and game.state == "cleared":
 			radius = maxf(radius, 420.0)
 		var pull_speed: float = 680.0 if game.state == "cleared" and is_currency else 460.0

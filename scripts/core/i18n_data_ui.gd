@@ -2,6 +2,28 @@ extends RefCounted
 
 # Catálogo de interface, menus, configurações, HUD, controles, perfil e painéis narrativos (PT -> EN / ES).
 const CATALOG: Dictionary = {
+	"ACESSIBILIDADE": {"en": "ACCESSIBILITY", "es": "ACCESIBILIDAD"},
+	"TROCAR": {"en": "SWAP", "es": "CAMBIAR"},
+	"Texto e imagem": {"en": "Text and visuals", "es": "Texto e imagen"},
+	"Texto do menu e da pausa": {"en": "Menu and pause text", "es": "Texto del menú y la pausa"},
+	"Destacar jogador e tiros hostis": {"en": "Highlight player and enemy shots", "es": "Resaltar jugador y disparos enemigos"},
+	"Reduzir clarões de combate": {"en": "Reduce combat flashes", "es": "Reducir destellos de combate"},
+	"Bloquear tremor da câmera": {"en": "Disable camera shake", "es": "Desactivar vibración de cámara"},
+	"Partículas de impacto": {"en": "Impact particles", "es": "Partículas de impacto"},
+	"Movimento e ataque": {"en": "Movement and attack", "es": "Movimiento y ataque"},
+	"Uma mão com ataque automático": {"en": "One hand with auto attack", "es": "Una mano con ataque automático"},
+	"Esquerda": {"en": "Left", "es": "Izquierda"},
+	"Direita": {"en": "Right", "es": "Derecha"},
+	"Desligado": {"en": "Off", "es": "No"},
+	"Ligado": {"en": "On", "es": "Sí"},
+	"Direcional de toque": {"en": "Touch joystick", "es": "Control táctil"},
+	"Fixo": {"en": "Fixed", "es": "Fijo"},
+	"Flutuante": {"en": "Floating", "es": "Flotante"},
+	"8 direções": {"en": "8 directions", "es": "8 direcciones"},
+	"Ataque automático em qualquer dispositivo": {"en": "Auto attack on any device", "es": "Ataque automático en cualquier dispositivo"},
+	"Coleta": {"en": "Pickup", "es": "Recogida"},
+	"Dobrar atração de recursos e documentos": {"en": "Double resource and document pickup range", "es": "Duplicar alcance de recogida de recursos y documentos"},
+
 	# --- Abertura / Idioma / Fotossensibilidade ---
 	"ESCOLHA SEU IDIOMA": {"en": "CHOOSE YOUR LANGUAGE", "es": "ELIGE TU IDIOMA"},
 	"Você poderá alterar o idioma a qualquer momento em CONFIGURAÇÕES.": {

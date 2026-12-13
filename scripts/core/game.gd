@@ -478,6 +478,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("pause") and not (experimental_mode and is_instance_valid(expedition) and expedition.radio.cancel_frame >= Engine.get_physics_frames()):
 		if state in ["playing", "cleared", "exit", "station"]:
 			pause_run()
+		elif state == "accessibility":
+			panel.get_node("Accessibility").close()
 		elif state == "paused":
 			state = paused_from
 			close_panel()
@@ -764,6 +766,7 @@ func choose_upgrade() -> void:
 	open_shop()
 
 func open_shop() -> void:
+	touch_controls.release_all()
 	clear_combat_effects()
 	room_cleared = true
 	state = "shop"
@@ -1103,7 +1106,7 @@ func retry_profile_save() -> bool:
 	return success
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and not smoke_mode and state in ["playing", "cleared", "exit", "station"]:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED] and not smoke_mode and state in ["playing", "cleared", "exit", "station"]:
 		pause_run()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		if smoke_mode:
@@ -1604,6 +1607,8 @@ func show_screen(screen_name: String) -> void:
 	close_panel()
 	panel = SCREENS[screen_name].instantiate()
 	$UI/ScreenHost.add_child(panel)
+	if screen_name in ["menu", "pause"]:
+		preload("res://scripts/ui/accessibility_menu.gd").attach(self)
 	preload("res://scripts/ui/menu_visuals.gd").apply(panel)
 	I18n.translate_node(panel)
 	var focus_names := {"menu": "StartButton", "controls": "BackButton", "pause": "ResumeButton", "shop": "LeaveButton", "result": "RestartButton", "permanent": "BackButton", "settings": "VolumeSlider", "test": "BackButton", "difficulty": "MediumButton", "death": "ContinueButton"}
@@ -1931,7 +1936,10 @@ func _input(event: InputEvent) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and remap_action.is_empty():
-		if state == "difficulty" and difficulty_back.is_valid():
+		if state == "accessibility" and not event.is_action_pressed("pause"):
+			panel.get_node("Accessibility").close()
+			get_viewport().set_input_as_handled()
+		elif state == "difficulty" and difficulty_back.is_valid():
 			difficulty_back.call()
 			get_viewport().set_input_as_handled()
 		elif state == "destinations":

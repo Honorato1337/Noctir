@@ -103,7 +103,7 @@ func update_game(game: Node2D) -> void:
 		%MiniTutorial.visible = game.room == 0 and game.state == "playing" and game.elapsed < 12.0 and not touch
 		$MiniTutorial/Instructions.text = game.controls.tutorial()
 	var hurt_fx: float = game.fx.hurt_flash if is_instance_valid(game.fx) else 0.0
-	%ScreenFlash.visible = (game.state == "playing" and (game.flash > 0 or hurt_fx > 0)) or game.state == "cleared"
+	%ScreenFlash.visible = not game.preferences.access.reduce_flashes and ((game.state == "playing" and (game.flash > 0 or hurt_fx > 0)) or game.state == "cleared")
 	if game.state == "cleared":
 		%ScreenFlash.color = Color(1,0.08,0.12,game.extraction_pulse())
 	elif hurt_fx > 0.0:

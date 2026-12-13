@@ -58,6 +58,15 @@ func _draw() -> void:
 		color = Color("78dfff")
 	if velocity.length_squared() > 1.0:
 		draw_line(-velocity.normalized() * 10, Vector2.ZERO, Color(color, 0.55), maxf(1.5, radius * 1.1))
+	if hostile and is_instance_valid(game) and game.preferences.access.contrast:
+		draw_circle(Vector2.ZERO, radius + 5, Color("080b18"))
+		draw_circle(Vector2.ZERO, radius + 3, Color.WHITE)
+		draw_circle(Vector2.ZERO, radius + 1, Color("080b18"))
+		if frost:
+			draw_colored_polygon(PackedVector2Array([Vector2.UP * radius, Vector2.RIGHT * radius, Vector2.DOWN * radius, Vector2.LEFT * radius]), Color("56efff"))
+		else:
+			draw_circle(Vector2.ZERO, radius, Color("ffbf35"))
+		return
 	if ATLAS_TEX:
 		var frame := 2 if frost else (1 if hostile else (3 if echo else 0))
 		var src := Rect2(frame * 16, 0, 16, 16)

@@ -8,6 +8,8 @@ const AIM_ASSIST_RANGE := 560.0
 const AIM_ASSIST_STRENGTH := 0.72
 var game: Node2D
 var last_device := "keyboard"
+var _auto_target: Node2D
+var _scan_in := 0.0
 var touch_move := Vector2.ZERO
 var touch_aim := Vector2.ZERO
 
@@ -117,6 +119,21 @@ func assisted_aim(origin: Vector2, raw_dir: Vector2) -> Vector2:
 			best_dir = to_target
 			found = true
 	return dir.lerp(best_dir, AIM_ASSIST_STRENGTH).normalized() if found else dir
+
+func auto_attack_enabled() -> bool:
+	return game.preferences.access.auto_attack == 1 or (touch_enabled() and game.preferences.access.one_hand != 0)
+
+func auto_target(origin: Vector2, reach: float, delta: float) -> Node2D:
+	# Limit line-of-sight searches to ten per second even in dense waves.
+	_scan_in -= delta
+	if _scan_in <= 0.0 or (is_instance_valid(_auto_target) and _auto_target.is_queued_for_deletion()):
+		_scan_in = 0.1
+		_auto_target = game.deployables.visible_target(origin, reach)
+	if not is_instance_valid(_auto_target) or not _auto_target.is_inside_tree():
+		return null
+	if origin.distance_squared_to(_auto_target.position) > reach * reach:
+		return null
+	return _auto_target
 
 func wants_fire() -> bool:
 	return Input.is_action_pressed("fire") and (not touch_enabled() or last_device == "joypad")

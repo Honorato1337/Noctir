@@ -1,5 +1,14 @@
 # Configurações e controles
 
+## Acessibilidade
+
+Abra **Acessibilidade** no menu inicial ou na pausa. Toque em cada opção para avançar pelos valores. **Voltar** salva as escolhas e retorna à tela anterior.
+
+- Amplie os botões do menu inicial e da pausa e as opções de acessibilidade até 200%. Destaque o personagem e os disparos inimigos, reduza clarões e partículas ou bloqueie o tremor da câmera.
+- No toque, escolha a mão esquerda ou direita para reunir ações perto do direcional e ativar o ataque automático. A mira manual continua disponível. O direcional pode ser fixo, partir do ponto de toque dentro da área de movimento ou usar oito direções.
+- O ataque automático também pode ser ligado separadamente em qualquer dispositivo. A assistência de coleta dobra o alcance de atração de recursos e documentos.
+- O ritmo da partida continua o mesmo. A loja fecha em 20 segundos na campanha e em 10 na sobrevivência. Compras e trocas de ofertas mantêm o prazo original.
+
 ## Áudio
 
 Configurações > Áudio tem volume geral, músicas (menu e planetas), efeitos (arma, combate, clima e habilidades) e interface (cliques, compras e erros). Cada canal é independente e recebe o volume geral. Mudo silencia tudo. Testar efeitos usa o canal de efeitos.

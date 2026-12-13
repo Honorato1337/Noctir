@@ -22,6 +22,7 @@ var game: Node2D
 var fingers: Dictionary = {}
 var left_id := -1
 var right_id := -1
+var floating_origin := Vector2.ZERO
 var left_offset := Vector2.ZERO
 var right_offset := Vector2.ZERO
 
@@ -33,7 +34,7 @@ func _ready() -> void:
 
 func hud_scale() -> float:
 	if is_instance_valid(game) and is_instance_valid(game.preferences):
-		return clampf(game.preferences.touch_scale, 0.75, 1.45)
+		return clampf(game.preferences.touch_scale, 0.75, 1.1 if game.preferences.access.one_hand else 1.45)
 	return 1.0
 
 
@@ -100,6 +101,21 @@ func resolved_layout(view_size: Vector2 = Vector2.ZERO) -> Dictionary:
 	var vs := view_size if view_size != Vector2.ZERO else size
 	if vs.x < 10.0 or vs.y < 10.0:
 		vs = get_viewport_rect().size
+	if is_instance_valid(game) and game.preferences.access.one_hand:
+		# Keep the manual aiming stick available for deposits and target overrides.
+		var points := {
+			"left_stick": Vector2(120, 120), "right_stick": Vector2(vs.x - 145, 120),
+			"dash": Vector2(65, 260), "interact": Vector2(165, 260),
+			"rewind": Vector2(265, 260), "berserk": Vector2(265, 160),
+			"pause": Vector2(65, 360), "radio": Vector2(165, 360),
+			"slot_one": Vector2(265, 60), "slot_two": Vector2(365, 60),
+			"slot_three": Vector2(365, 160), "switch_weapon": Vector2(365, 260),
+		}
+		for key in points:
+			points[key].y = vs.y - points[key].y
+			if game.preferences.access.one_hand == 2:
+				points[key].x = vs.x - points[key].x
+		return points
 	var preset := hud_preset()
 	var base := default_layout_for(0 if preset == 3 else preset, vs)
 	if preset == 3 and is_instance_valid(game) and is_instance_valid(game.preferences):
@@ -112,7 +128,7 @@ func resolved_layout(view_size: Vector2 = Vector2.ZERO) -> Dictionary:
 
 
 func left_center() -> Vector2:
-	return resolved_layout().left_stick
+	return floating_origin if left_id >= 0 and game.preferences.access.stick_mode == 1 else resolved_layout().left_stick
 
 
 func right_center() -> Vector2:
@@ -133,6 +149,8 @@ func buttons() -> Dictionary:
 		"slot_two": layout.slot_two,
 		"slot_three": layout.slot_three,
 	}
+	if layout.has("switch_weapon"):
+		result.switch_weapon = layout.switch_weapon
 	if is_instance_valid(game) and game.experimental_mode and game.state == "playing":
 		result["radio"] = layout.radio
 	return result
@@ -164,6 +182,10 @@ func update_stick(index: int, point: Vector2) -> void:
 	if index == left_id:
 		left_offset = (point - left_center()).limit_length(travel)
 		game.controls.touch_move = left_offset / travel if left_offset.length() > 10.0 * hud_scale() else Vector2.ZERO
+		if game.preferences.access.stick_mode == 2 and game.controls.touch_move != Vector2.ZERO:
+			var angle := snappedf(left_offset.angle(), PI / 4.0)
+			game.controls.touch_move = Vector2.from_angle(angle)
+			left_offset = game.controls.touch_move * travel
 	if index == right_id:
 		right_offset = (point - right_center()).limit_length(travel)
 		game.controls.touch_aim = right_offset / travel if right_offset.length() > 10.0 * hud_scale() else Vector2.ZERO
@@ -177,7 +199,7 @@ func _input(event: InputEvent) -> void:
 	var stick_hit_r := 105.0 * hud_scale()
 	if event is InputEventScreenTouch:
 		var point: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
-		if event.pressed:
+		if event.pressed and not event.canceled:
 			for action: String in btns:
 				if point.distance_to(btns[action]) <= hit_r:
 					fingers[event.index] = action
@@ -185,6 +207,7 @@ func _input(event: InputEvent) -> void:
 					get_viewport().set_input_as_handled()
 					return
 			if left_id < 0 and point.distance_to(left_center()) < stick_hit_r:
+				floating_origin = point
 				left_id = event.index
 				fingers[event.index] = "move"
 			elif game.state != "station" and right_id < 0 and point.distance_to(right_center()) < stick_hit_r:
@@ -228,10 +251,16 @@ func _draw() -> void:
 		draw_arc(center, sr, 0, TAU, 32, color, 3.0)
 		draw_arc(center, sr * 0.48, 0, TAU, 24, Color(0.44, 0.9, 0.82, 0.22 * op), 1.5)
 	draw_circle(lc + left_offset, 24.0 * sc, Color(0.49, 0.95, 1.0, (0.95 if "move" in active_actions else 0.72) * op))
+	if game.preferences.access.stick_mode == 1 and left_id < 0:
+		draw_arc(lc, 105.0 * sc, 0, TAU, 40, color, 2)
+	elif game.preferences.access.stick_mode == 2:
+		for i in 8:
+			var axis := Vector2.from_angle(i * PI / 4)
+			draw_line(lc + axis * sr * 0.58, lc + axis * sr * 0.9, color, 5)
 	if game.state != "station":
 		draw_circle(rc + right_offset, 24.0 * sc, Color(0.49, 0.95, 1.0, (0.95 if "aim" in active_actions else 0.72) * op))
 
-	var labels := {"dash": I18n.t("DASH"), "rewind": I18n.t("ECO"), "berserk": I18n.t("FÚRIA"), "interact": I18n.t("ROVER"), "radio": I18n.t("RÁDIO"), "pause": "II", "slot_one": "1", "slot_two": "2", "slot_three": "3"}
+	var labels := {"switch_weapon": I18n.t("TROCAR"), "dash": I18n.t("DASH"), "rewind": I18n.t("ECO"), "berserk": I18n.t("FÚRIA"), "interact": I18n.t("ROVER"), "radio": I18n.t("RÁDIO"), "pause": "II", "slot_one": "1", "slot_two": "2", "slot_three": "3"}
 	if game.state == "station":
 		labels.interact = I18n.t("USAR")
 	var btns := buttons()

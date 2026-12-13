@@ -1,0 +1,91 @@
+extends SceneTree
+
+const Settings = preload("res://scripts/core/user_settings.gd")
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check(ok: bool, detail: String) -> void:
+	print(("PASS: " if ok else "FAIL: ") + detail)
+	if not ok: failures += 1
+
+func layout_ready(tag: String) -> void:
+	for frame in 5: await process_frame
+	if "--preview" in OS.get_cmdline_user_args():
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("/tmp/orbit-" + tag + ".png")
+
+func run() -> void:
+	var game = load("res://scenes/main.tscn").instantiate()
+	game.smoke_mode = true
+	root.add_child(game)
+	game.set_physics_process(false)
+	var prefs = game.preferences
+	prefs.save_path = "user://access-test-%d.cfg" % OS.get_process_id()
+	var legacy := ConfigFile.new()
+	legacy.set_value("accessibility", "untimed_shop", 1)
+	legacy.set_value("accessibility", "pace", 2)
+	legacy.set_value("accessibility", "text_size", 99)
+	legacy.save(prefs.save_path)
+	prefs.load_settings()
+	check(prefs.text_scale() == 1 and not prefs.access.has("untimed_shop") and not prefs.access.has("pace"), "Ignore obsolete timing options and invalid scale")
+	game.panel.find_child("AccessibilityButton", true, false).pressed.emit()
+	var overlay = game.panel.get_node("Accessibility")
+	check(game.state == "accessibility" and overlay.rows.size() == prefs.ACCESS_OPTIONS.size(), "All preferences available before playing")
+	for key in overlay.rows:
+		for step in prefs.ACCESS_OPTIONS[key] - 1:
+			overlay.rows[key].pressed.emit()
+	await layout_ready("options")
+	check(prefs.text_scale() == 2 and prefs.save_settings() == OK, "Largest text and preferences saved")
+	var loaded := Settings.new()
+	loaded.save_path = prefs.save_path
+	check(loaded.load_settings() == OK and loaded.access == prefs.access, "All settings survive restart")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(prefs.save_path))
+	overlay.find_child("Back", true, false).pressed.emit()
+	await layout_ready("main")
+	check(game.state == "menu" and game.panel.get_node("Center").visible, "Back restores main menu")
+	game.start_run()
+	game.player.set_physics_process(false)
+	prefs.touch_mode = 1
+	prefs.access.auto_attack = 0
+	var touch = game.touch_controls
+	check(game.controls.auto_attack_enabled() and touch.left_center().x > touch.size.x / 2, "Right hand layout enables auto attack")
+	var dummy := Node2D.new()
+	game.enemies.add_child(dummy)
+	dummy.position = game.player.position + Vector2.RIGHT * 48
+	game.player.cooldown = 0
+	game.player._physics_process(0.016)
+	check(game.player.cooldown > 0 and game.player.aim.x > 0.95, "Automatic attack fires at a nearby target")
+	dummy.free()
+	prefs.access.one_hand = 1
+	check(touch.left_center().x < touch.size.x / 2, "Left hand layout mirrors movement")
+	touch.left_id = 4
+	touch.update_stick(4, touch.left_center() + Vector2(50, 6))
+	check(game.controls.touch_move.is_equal_approx(Vector2.RIGHT), "Eight-direction stick snaps")
+	prefs.access.stick_mode = 1
+	touch.floating_origin = touch.left_center() + Vector2(20, 20)
+	touch.update_stick(4, touch.floating_origin)
+	check(game.controls.touch_move == Vector2.ZERO, "Floating stick starts neutral")
+	touch.update_stick(4, touch.floating_origin + Vector2.UP * 40)
+	game.pause_run()
+	check(game.controls.touch_move == Vector2.ZERO and touch.left_id == -1, "Pause clears held movement")
+	game.panel.find_child("AccessibilityButton", true, false).pressed.emit()
+	game.panel.get_node("Accessibility").close()
+	await layout_ready("pause")
+	check(game.state == "paused" and game.panel.find_child("MenuButton", true, false).get_global_rect().end.y <= game.panel.size.y, "Pause actions fit at 200%")
+	game.panel.find_child("ResumeButton", true, false).pressed.emit()
+	touch.left_id = 4
+	touch.floating_origin = Vector2(120, 500)
+	touch.update_stick(4, touch.floating_origin + Vector2.RIGHT * 40)
+	game.state = "cleared"
+	check(game.controls.touch_move.x > 0, "Keep moving into timed collection")
+	game.open_shop()
+	check(game.controls.touch_move == Vector2.ZERO, "Shop releases movement")
+	game._physics_process(15)
+	check(game.shop_left == 5 and game.panel.find_child("ShopTimer", true, false).text == "05s" and Engine.time_scale == 1.0, "Campaign clock counts down at normal speed with assistance")
+	game._physics_process(5)
+	check(game.state == "travel", "Auto boarding at zero")
+	game.queue_free()
+	await process_frame
+	quit(failures)

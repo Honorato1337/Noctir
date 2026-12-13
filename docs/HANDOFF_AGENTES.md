@@ -11,13 +11,18 @@ Quadro vivo de **co-autoria ativa** entre **Antigravity** e **ChatGPT Astra 6.3 
 
 ## EM ANDAMENTO (Mesa de Trabalho Compartilhada)
 
-Nenhuma tarefa aberta no momento. `TASK-005` e `TASK-006` foram encerradas em co-autoria (`Antigravity` + `Codex Astra Medium`) para a entrega `v0.4.7`.
+Nenhuma implementação em andamento.
 
 ---
 
 ## EM REVISÃO
 
-*Sem itens pendentes em revisão.*
+### [HANDOFF] Acessibilidade mobile e multiplataforma · 13/12/2026
+
+- Codex · `codex/acessibilidade-mobile` · menu inicial e pausa, preferências persistentes, toque com uma mão, ataque automático, contraste, coleta e redução de efeitos. Alterações em `scripts/core`, `scripts/ui`, `scripts/combat`, documentação e testes.
+- Direção do jogo · preservar a urgência. Loja obrigatoriamente cronometrada (20 s na campanha, 10 s na sobrevivência). A coleta mantém o movimento ativo na transição. Sem alteração de velocidade do combate.
+- Godot 4.8 headless · passaram smoke, station, station_expansion, performance_budget, accessibility, interface_settings, platform_controls, mobile_optimization, urgency_transport, survival, economy, verify_i18n_en_es, safe_collection e shop_music. O erro de imagem vazia também ocorre na versão anterior. Alguns testes registram recursos em uso ao sair.
+- Revisão visual pendente por indisponibilidade do display. Conferir em celular o alcance do polegar nos dois lados e a legibilidade dos botões a 200% em português, inglês e espanhol.
 
 ---
 

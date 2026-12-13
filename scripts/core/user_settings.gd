@@ -20,6 +20,22 @@ var prologue_seen := false
 var shake_intensity := 1.0
 var show_damage_numbers := true
 var aim_assist := true
+# Index zero preserves manual controls and existing saves.
+const ACCESS_OPTIONS := {
+	"text_size": 4, "one_hand": 3, "stick_mode": 3, "auto_attack": 2,
+	"magnet": 2, "contrast": 2,
+	"reduce_flashes": 2, "particle_level": 3, "steady_camera": 2,
+}
+const TEXT_SCALES := [1.0, 1.25, 1.5, 2.0]
+var access := Dictionary()
+
+func _init() -> void:
+	for key in ACCESS_OPTIONS:
+		access[key] = 0
+
+func text_scale() -> float:
+	return TEXT_SCALES[access.text_size]
+
 var language := "pt"
 var language_chosen := false
 const RESOLUTIONS := [Vector2i(960, 600), Vector2i(1152, 720), Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
@@ -75,6 +91,9 @@ func load_settings() -> Error:
 	canyon_tips_completed = clampi(tips,0,7) if tips is int else 0
 	var saved_prologue: Variant = config.get_value("narrative", "prologue_seen", false)
 	prologue_seen = saved_prologue if saved_prologue is bool else false
+	for key in ACCESS_OPTIONS:
+		var value: Variant = config.get_value("accessibility", key, 0)
+		access[key] = value if value is int and value >= 0 and value < ACCESS_OPTIONS[key] else 0
 	var saved_shake: Variant = config.get_value("comfort", "shake_intensity", 1.0)
 	if (saved_shake is float or saved_shake is int) and is_finite(float(saved_shake)):
 		shake_intensity = clampf(float(saved_shake), 0.0, 1.0)
@@ -136,6 +155,8 @@ func save_settings() -> Error:
 	config.set_value("comfort", "shake_intensity", clampf(shake_intensity, 0.0, 1.0))
 	config.set_value("comfort", "show_damage_numbers", show_damage_numbers)
 	config.set_value("comfort", "aim_assist", aim_assist)
+	for key in ACCESS_OPTIONS:
+		config.set_value("accessibility", key, access[key])
 	config.set_value("language", "code", language if language in ["pt", "en", "es"] else "pt")
 	config.set_value("language", "chosen", language_chosen)
 	for action: String in keybinds:

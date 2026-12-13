@@ -54,6 +54,8 @@ Antes de propor ou aplicar mudanças, leia:
 
 ## 2. Regras imutáveis do projeto
 
+- **Ritmo e urgência.** Antes de alterar combate, coleta, loja ou acessibilidade, preserve o ritmo frenético da partida. Mantenha a contagem visível e obrigatória na loja (20 s na campanha e 10 s na sobrevivência), sem reinício por compra ou troca e com saída automática ao zerar. Valide com `tests/urgency_transport.gd`, `tests/survival.gd` e `tests/accessibility.gd`.
+
 - **Arte autoral e estética pixel art:** preservar integralmente todos os sprites autorais feitos por humanos em `assets/actors/astronauta/`, `assets/gun/`, `assets/gun2/`, `assets/guanapo/`, `assets/mobs_marte/` (incluindo `piranha/`), `assets/mobs_jupiter/`, `assets/mobs_netuno/`, `assets/mob_final/`, `assets/assets-human/`, `assets/weapons/author/`, `assets/station/zeka_author_sheet.png`, `assets/station/zeka_bar_backdrop.png`, `assets/items/turret_idle_sheet.png`, `assets/items/turret_fire_sheet.png` e `assets/ui/Mira.png`. Não redesenhar personagens, armas autorais nem inimigos sem pedido explícito. Manter `default_texture_filter=0` / `TEXTURE_FILTER_NEAREST`.
 - **Tipografia:** usar `after_burner_neue` **somente nos títulos** e `w95fa` **nas interfaces** (`ui_theme.tres`).
 - **Versões vs. Releases:** não confundir versão do código-fonte com pacotes distribuídos. Referência atual antes da nova exportação: **Windows EXE `0.3.3`**, **último Android APK `0.3.0`** (conforme indicação do autor). Sempre deixar explícito o que está só no código-fonte.

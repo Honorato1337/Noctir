@@ -35,7 +35,7 @@ func run() -> void:
 	root.add_child(game)
 	game.set_process(false)
 	game.set_physics_process(false)
-	check(game.panel.find_children("*","Button",true,false).size() == 4, "main menu offers station, training, settings and exit")
+	check(game.panel.find_children("*","Button",true,false).size() == 5, "main menu offers station, training, accessibility, settings and exit")
 	check(game.panel.find_child("Version",true,false).text == "v"+str(ProjectSettings.get_setting("application/config/version")), "source version appears beneath the actions")
 	game.panel.find_child("SettingsButton", true, false).pressed.emit()
 	check(game.state == "settings", "main menu opens settings")

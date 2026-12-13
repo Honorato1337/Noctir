@@ -72,6 +72,7 @@ func visible_bounds() -> Rect2:
 
 func sparks(at: Vector2, color: Color, count: int = 10, power: float = 140.0, kind: int = 0) -> void:
 	if not is_instance_valid(game) or game.state not in ["playing", "cleared", "exit", "station"]: return
+	if game.preferences.access.particle_level == 2: return
 	var mobile: bool = game.mobile_optimized()
 	if not visible_bounds().has_point(at): return
 	var frame := Engine.get_process_frames()
@@ -82,6 +83,7 @@ func sparks(at: Vector2, color: Color, count: int = 10, power: float = 140.0, ki
 	var frame_budget := 16 if mobile else (int(FRAME_BUDGET_WEB * quality) if _is_web else int(FRAME_BUDGET_DESKTOP * quality))
 	if particles.size() >= budget or emitted >= frame_budget: return
 	var emit_scale := 0.12 if mobile else (0.38 if _is_web else 0.60)
+	if game.preferences.access.particle_level == 1: emit_scale *= 0.25
 	emission_remainder += maxi(0, count) * emit_scale * quality
 	var amount := mini(int(emission_remainder), mini(budget - particles.size(), frame_budget - emitted))
 	emission_remainder -= floorf(emission_remainder)
@@ -173,7 +175,7 @@ func _process(delta: float) -> void:
 			labels[index] = labels.back()
 			labels.pop_back()
 	shake = 0.0 if game.state == "station" else move_toward(shake, 0, delta * 14)
-	var shake_scale: float = game.preferences.shake_intensity if is_instance_valid(game.preferences) else 1.0
+	var shake_scale: float = 0.0 if game.preferences.access.steady_camera else game.preferences.shake_intensity
 	game.get_node("Camera2D").offset = Vector2.ZERO if (game.state == "station" or shake_scale <= 0.0) else Vector2(sin(Time.get_ticks_msec() * 0.07), cos(Time.get_ticks_msec() * 0.09)) * (shake * shake_scale)
 	if _dirty_draw or not particles.is_empty() or not labels.is_empty():
 		_dirty_draw = false
