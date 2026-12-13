@@ -801,8 +801,6 @@ func open_shop() -> void:
 func roll_shop_stock() -> void:
 	var options: Array[Dictionary] = []
 	for upgrade: Dictionary in Planets.UPGRADES:
-		if upgrade.key == "spread" and player.spread >= 3:
-			continue
 		if not upgrade_compatible(upgrade.key): continue
 		var already_bought := false
 		for index in shop_stock.size():
@@ -881,8 +879,13 @@ func refresh_shop() -> void:
 		if not shop_purchased[i] and loot.coins < int(stock.cost):
 			price.text = I18n.tf("Faltam %d • %d", [int(stock.cost) - loot.coins, stock.cost])
 		price.modulate = Color("71e4c5") if shop_purchased[i] else (Color.WHITE if loot.coins >= int(stock.cost) else Color("ffb79e"))
-		button.disabled = shop_purchased[i]
-		button.tooltip_text = "%s\n%s\n\n%s" % [stock.name, stock.desc, "Instalado nesta expedição." if shop_purchased[i] else "Custa %d moedas. Módulos repetidos ficam mais caros." % stock.cost]
+		button.disabled = shop_purchased[i] or not upgrade_compatible(stock.key)
+		if button.disabled and not shop_purchased[i]:
+			price.text = I18n.t("Sem efeito")
+			button.tooltip_text = panel.summary_for(self, i)
+			continue
+		var description: String = I18n.t("+1 de vida") if stock.key == "time" and run_mode == "endless" else stock.desc
+		button.tooltip_text = "%s\n%s\n\n%s" % [stock.name, description, "Instalado nesta expedição." if shop_purchased[i] else "Custa %d moedas. Módulos repetidos ficam mais caros." % stock.cost]
 		button.tooltip_text += "\n" + upgrade_comparison(stock.key)
 		if stock.bargain and not shop_purchased[i]:
 			button.tooltip_text += " Oferta: desconto de 35% sobre o preço atual."
@@ -919,6 +922,7 @@ func buy_upgrade(index: int) -> bool:
 	if state != "shop" or shop_left <= 0 or index < 0 or index >= shop_stock.size() or shop_purchased[index]:
 		return false
 	var stock: Dictionary = shop_stock[index]
+	if not upgrade_compatible(stock.key): return false
 	if not developer_unlocked and loot.coins < int(stock.cost):
 		shop_notice("Moedas insuficientes.")
 		return false
@@ -981,11 +985,18 @@ func upgrade_compatible(key: String) -> bool:
 	if key == "rate": return player.interval > 0.07
 	return true
 
+func equipped_comparison(key: String) -> String:
+	if key == "rate":
+		return I18n.tf("Tiro %.3f → %.3f s", [player.fire_interval(), player.fire_interval(true)]) + "\n" + I18n.t("−5% de velocidade")
+	var damage: float = player.shot_damage()
+	return I18n.tf("Dano %.2f → %.2f", [damage, damage * 1.35])
+
 func upgrade_comparison(key: String) -> String:
 	match key:
 		"spread": return I18n.t("Disparos: +2 projéteis; dano por projétil ×0,85.\nCorpo a corpo não é afetado. Pares extras: %d → %d" % [player.spread, mini(3,player.spread+1)])
-		"rate": return I18n.t("Todas as armas: intervalo base %.3fs → %.3fs\nMovimento %.0f → %.0f px/s" % [player.interval,maxf(.07,player.interval*.8),player.speed,player.speed*.95])
-		"damage": return I18n.t("Todas as armas: dano base %.2f → %.2f" % [player.damage,player.damage*1.35])
+		"rate", "damage":
+			return I18n.t("Arma equipada") + " • " + I18n.t(player.Weapons.DATA[player.weapon_id].name) + "\n" + equipped_comparison(key)
+		"time" when run_mode == "endless": return I18n.t("+1 de vida")
 		"health": return I18n.t("Personagem: vida máxima %d → %d; recupera vida." % [player.max_health,player.max_health+1])
 		"speed": return I18n.t("Personagem: movimento %.0f → %.0f px/s; dash %.2f → %.2fs" % [player.speed,player.speed*1.18,player.dash_recharge,maxf(.6,player.dash_recharge*.85)])
 		"time": return I18n.t("Indisponível: o cronômetro experimental apenas mede a duração." if experimental_mode else "Expedição: tempo adicional %.0f → %.0fs; recupera 1 de vida." % [time_bonus,time_bonus+8])
@@ -998,7 +1009,7 @@ func apply_upgrade(key: String) -> void:
 			player.spread = mini(player.spread + 1, 3)
 			player.spread_damage_factor *= 0.85
 		"rate":
-			player.interval = maxf(0.07, player.interval * 0.8)
+			player.interval = player.upgraded_interval()
 			player.speed *= 0.95
 		"health":
 			player.max_health += 1
@@ -1008,7 +1019,7 @@ func apply_upgrade(key: String) -> void:
 			player.dash_recharge = maxf(0.6, player.dash_recharge * 0.85)
 		"damage": player.damage *= 1.35
 		"time":
-			time_bonus += 8
+			if run_mode != "endless": time_bonus += 8
 			player.health = mini(player.max_health, player.health + 1)
 
 func finish(won: bool, reason: String, result_sound: bool = true) -> void:

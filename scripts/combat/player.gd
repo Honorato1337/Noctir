@@ -409,7 +409,10 @@ func _minigun_cadence_progress() -> float:
 	return clampf(inverse_lerp(MINIGUN_WINDUP, MINIGUN_FULL_SPEED, minigun_spin_time), 0.0, 1.0)
 
 
-func fire_interval() -> float:
+func upgraded_interval() -> float:
+	return maxf(0.07, interval * 0.8)
+
+func fire_interval(with_upgrade := false) -> float:
 	# Keep upgrades on the shared base rate, so changing weapons cannot erase them.
 	var base: float = Weapons.DATA[weapon_id].interval
 	var bonus := 0.0
@@ -417,7 +420,7 @@ func fire_interval() -> float:
 		bonus = _minigun_cadence_progress() * 0.5
 	elif weapon_id == "machinegun":
 		bonus = minf(spin / 15.0, 1.0) * 0.5
-	return interval * (base / 0.18) / (1.0 + bonus)
+	return (upgraded_interval() if with_upgrade else interval) * (base / 0.18) / (1.0 + bonus)
 
 func switch_weapon() -> void:
 	var target := primary if weapon_id == sidearm else sidearm

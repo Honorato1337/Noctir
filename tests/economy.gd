@@ -55,6 +55,23 @@ func run() -> void:
 	check(game.buy_supply("bomb") and not game.buy_supply("bomb") and loot.coins == before - 20, "supply stock is limited without charging rejected repeat purchases")
 	loot.coins = 0
 	check(not game.buy_upgrade(1) and loot.coins == 0, "insufficient funds cannot produce negative balance")
+	game.run_mode = "endless"
+	loot.coins = 400
+	game.player.health = game.player.max_health - 1
+	game.shop_stock[1] = Economy.offer(Planets.UPGRADES[5], 0, game.chosen_upgrades, game.rng)
+	game.refresh_shop()
+	check(game.buy_supply("repair") and game.panel.find_child("Choice2", true, false).disabled, "Repair disables redundant Stabilizer in survival")
+	before = loot.coins
+	check(not game.buy_upgrade(1) and loot.coins == before, "Full-health Stabilizer cannot spend coins")
+	game.run_mode = "campaign"
+	game.player.primary = "shotgun"
+	game.player.available_weapons.append("shotgun")
+	game.player.equip_weapon("shotgun")
+	game.shop_stock[1] = Economy.offer(Planets.UPGRADES[1], 0, game.chosen_upgrades, game.rng)
+	game.refresh_shop()
+	var preview: String = game.panel.summary_for(game, 1)
+	var interval: float = game.player.fire_interval()
+	check(game.buy_upgrade(1) and preview.contains("%.3f → %.3f" % [interval, game.player.fire_interval()]), "Reactor preview matches actual shotgun intervals")
 	var first_rng := RandomNumberGenerator.new()
 	var repeat_rng := RandomNumberGenerator.new()
 	first_rng.seed = 42

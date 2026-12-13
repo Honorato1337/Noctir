@@ -35,13 +35,12 @@ func summary_for(game: Node2D, index: int) -> String:
 		"health":
 			var healed := mini(player.max_health + 1 - player.health, 2 + game.progression.prestige_cycles)
 			return I18n.tf("Vida máx. %d → %d", [player.max_health, player.max_health + 1]) + "\n" + I18n.tf("Cura +%d", [healed])
-		"damage": return I18n.tf("Dano %.2f → %.2f", [player.damage, player.damage * 1.35])
+		"rate", "damage": return game.equipped_comparison(game.shop_stock[index].key)
 		"spread": return I18n.t("+2 tiros • −15% por tiro")
 		"speed": return I18n.tf("Velocidade %d → %d", [roundi(player.speed), roundi(player.speed * 1.18)]) + "\nDash %.2f → %.2f s" % [player.dash_recharge, maxf(0.6, player.dash_recharge * 0.85)]
-		"rate": return I18n.tf("Tiro %.3f → %.3f s", [player.interval, maxf(0.07, player.interval * 0.8)]) + "\n" + I18n.t("−5% de velocidade")
 		"time":
-			if game.run_mode == "endless": return I18n.t("+1 de vida")
-			return I18n.tf("Tempo base +%d s", [8]) + "\n" + I18n.t("+1 de vida")
+			if game.run_mode == "endless": return I18n.t("+1 de vida" if game.upgrade_compatible("time") else "Vida cheia")
+			return I18n.tf("Tempo base +%d s", [8]) + ("\n" + I18n.t("+1 de vida") if player.health < player.max_health else "")
 	return I18n.t(game.shop_stock[index].desc)
 
 
