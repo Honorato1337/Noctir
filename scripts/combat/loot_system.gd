@@ -151,10 +151,11 @@ func collect(index: int, allow_bonus: bool = true) -> bool:
 	if drop.type == "material":
 		if not game.developer_unlocked and not game.run_rewards.collect_material(str(drop.key),int(drop.value)): return false
 		if int(drop.get("mineral",0)) > 0 and game.experimental_mode and is_instance_valid(game.expedition): game.expedition.minerals += int(drop.mineral)
-		game.fx.floating(drop.pos,"+%d %s" % [drop.value,Resources.NAMES.get(drop.key,drop.key)],Resources.COLORS.get(drop.key,Color.WHITE))
+		game.fx.floating(drop.pos,"+%d" % drop.value,Resources.COLORS.get(drop.key,Color.WHITE))
 	elif drop.type == "diagram":
 		game.run_rewards.discover(drop.key)
-		game.fx.floating(drop.pos,"DIAGRAMA / "+str(Fabrication.recipes()[drop.key].name),Color("ffaa6e"))
+		game.fx.sparks(drop.pos, Color("ffaa6e"), 10, 110)
+		game.fx.floating(drop.pos,"+1",Color("ffaa6e"))
 	elif drop.type == "document":
 		var key := str(drop.key)
 		if key not in game.run_rewards.documents:
@@ -166,7 +167,7 @@ func collect(index: int, allow_bonus: bool = true) -> bool:
 		var fx_color := Color("d7eef7") if is_doc else Color("ffe58a")
 		game.get_node("GameAudio").play_event("coin_bonus", drop.pos, 0.90 if is_doc else 1.16, 1.5)
 		game.fx.sparks(drop.pos, fx_color, 12, 120)
-		game.fx.floating(drop.pos, label_text, fx_color)
+		game.fx.floating(drop.pos, "+1", fx_color)
 		if not game.smoke_mode and game.run_rewards.documents.size() == 1 and game.progression.lore_documents.is_empty() and game.message_time <= 0.5:
 			game.message = label_text + " • LEIA EM ESTAÇÃO → ACERVO"
 			game.message_time = 3.2
@@ -180,12 +181,12 @@ func collect(index: int, allow_bonus: bool = true) -> bool:
 		game.fx.sparks(drop.pos, Color("ffdf72"), 5, 70)
 		if quick:
 			game.contracts.record("quick")
-			game.fx.floating(drop.pos, "+%d RÁPIDO" % value, Color("71e4c5"))
+			game.fx.floating(drop.pos, "+%d" % value, Color("71e4c5"))
 	elif not add_item(drop.type):
 		return false
 	else:
 		game.play_sfx("item_pickup", drop.pos)
-		game.fx.floating(drop.pos, ITEMS[drop.type].name, ITEMS[drop.type].color)
+		game.fx.sparks(drop.pos, ITEMS[drop.type].color, 8, 90)
 	drops.remove_at(index)
 	return true
 

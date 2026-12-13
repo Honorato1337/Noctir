@@ -2,6 +2,7 @@
 extends Node2D
 
 const OrganicArena = preload("res://scripts/world/organic_arena.gd")
+const DualGrid = preload("res://scripts/world/dual_grid_layer.gd")
 
 const SOLID_DECOR_CELLS: Array[Vector2i] = [
 	Vector2i(3, 0), # cogumelo gigante
@@ -24,10 +25,34 @@ var boss_navigation := AStarGrid2D.new()
 var organic_shape: Dictionary = {}
 var decor_obstacles: Array[Rect2] = []
 
+@onready var painted_floor := get_node_or_null("TilesDualGrid") as DualGrid
+
+func uses_painted_floor() -> bool:
+	return is_instance_valid(painted_floor) and painted_floor.has_floor_collision()
+
+func navigation_cell_size() -> int:
+	return 32
+
+func arena_bounds() -> Rect2:
+	var bounds: Rect2 = $Floor.get_global_rect()
+	if not uses_painted_floor():
+		return bounds
+	var cells := painted_floor.get_used_rect()
+	if not cells.has_area():
+		return bounds
+	var margin := Vector2(painted_floor.tile_set.tile_size) * 0.5
+	var first := painted_floor.to_global(painted_floor.map_to_local(cells.position) - margin)
+	var last := painted_floor.to_global(painted_floor.map_to_local(cells.end - Vector2i.ONE) + margin)
+	# Expand in whole navigation cells, preserving the existing grid alignment.
+	var step := float(navigation_cell_size())
+	var start := bounds.position + ((first - bounds.position) / step).floor() * step
+	var end := bounds.end + ((last - bounds.end) / step).ceil() * step
+	return bounds.expand(start).expand(end)
+
 # Geometry is authored in arena.tscn and shared by visuals and collision.
 func apply_to(game: Node2D) -> void:
-	game.arena = $Floor.get_global_rect()
-	organic_shape = OrganicArena.build_shape(self, game.arena) if organic_perimeter else {}
+	game.arena = arena_bounds()
+	organic_shape = OrganicArena.build_shape(self, $Floor.get_global_rect()) if organic_perimeter else {}
 	game.obstacles.clear()
 	decor_obstacles.clear()
 	for cover in $Obstacles.get_children():
@@ -83,9 +108,9 @@ func apply_to(game: Node2D) -> void:
 			game.hazards.append(marker.global_position)
 	var portal_pos: Vector2 = $Portal.global_position.clamp(game.arena.position + Vector2.ONE*112, game.arena.end - Vector2.ONE*112)
 	game.portal = OrganicArena.clamp_inside(organic_shape, portal_pos, 48.0) if organic_perimeter else portal_pos
-	game.player.position = $PlayerSpawn.global_position
+	game.player.teleport_to($PlayerSpawn.global_position)
 	var dual := get_node_or_null("TilesDualGrid") as TileMapLayer
-	var has_dual := organic_perimeter and is_instance_valid(dual) and not dual.get_used_cells().is_empty()
+	var has_dual := organic_perimeter and (uses_painted_floor() or (is_instance_valid(dual) and not dual.get_used_cells().is_empty()))
 	$Floor.color = Color("0b0d17") if has_dual else game.planet().floor
 	$Border.visible = false
 	$FloorDetails.queue_redraw()
@@ -94,6 +119,10 @@ func apply_to(game: Node2D) -> void:
 	$Border.points = PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y), rect.position])
 	build_navigation(game, navigation, 16)
 	build_navigation(game, boss_navigation, 90 if sector_index >= 3 else 46)
+	if perimeter_blocked(game.player.position, 16.0):
+		game.player.teleport_to(navigation.get_point_position(nearest_open(game.player.position, navigation)))
+	if perimeter_blocked(game.portal, 16.0):
+		game.portal = navigation.get_point_position(nearest_open(game.portal, navigation))
 	var old_light := get_node_or_null("ArenaLighting")
 	if is_instance_valid(old_light):
 		old_light.queue_free()
@@ -124,9 +153,11 @@ func damage_props_along_segment(from_pos: Vector2, to_pos: Vector2, radius: floa
 	return dest.damage_along_segment(from_pos, to_pos, radius, amount, hostile) if is_instance_valid(dest) else 0
 
 func perimeter_blocked(point: Vector2, radius: float) -> bool:
-	if not organic_perimeter or organic_shape.is_empty():
+	if not organic_perimeter:
 		return false
-	return not OrganicArena.contains_circle(organic_shape, point, radius)
+	if uses_painted_floor():
+		return painted_floor.floor_blocked(point, radius)
+	return not organic_shape.is_empty() and not OrganicArena.contains_circle(organic_shape, point, radius)
 
 func spawn_gates() -> Array[Vector2]:
 	var result: Array[Vector2] = []

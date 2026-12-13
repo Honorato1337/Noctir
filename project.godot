@@ -13,7 +13,7 @@ config_version=5
 config/name="One More Orbit"
 config/version="0.4.5"
 run/main_scene="res://scenes/main.tscn"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/stretch_mode=0
 boot_splash/image="res://assets/branding/boot_symbol.png"
@@ -34,6 +34,10 @@ window/handheld/orientation=6
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/StyleboxFancy/plugin.cfg", "res://addons/at-icons/plugin.cfg")
+
+[physics]
+
+common/physics_interpolation=true
 
 [rendering]
 

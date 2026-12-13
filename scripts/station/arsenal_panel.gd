@@ -7,8 +7,6 @@ const ACCENT := Color("78fae6")
 const TEXT := Color("e1eaf3")
 const MUTED := Color("aeb9cc")
 const SHORT = {"original":"Precisão para um alvo.","melee":"Arco amplo. Combate próximo.","shotgun":"Cinco chumbos. Forte de perto.","rifle":"Precisão e longo alcance.","smg":"Disparos rápidos em leque.","machinegun":"Fogo contínuo. Movimento −12%."}
-const PASSIVES = Weapons.SHORT_PASSIVES
-const ORDER = ["original","melee","shotgun","rifle","smg","machinegun"]
 var game: Node2D
 var maintenance := false
 var selected_slot := "primary"
@@ -72,7 +70,7 @@ func surface(parent: Node, minimum_width: float = 0) -> VBoxContainer:
 
 func compatible(key: String, slot: String = "") -> bool:
 	if slot.is_empty(): slot = selected_slot
-	return key in ["original","melee"] if slot == "sidearm" else key not in ["original","melee"]
+	return Weapons.is_sidearm(key) == (slot == "sidearm")
 
 func equipped(slot: String = "") -> String:
 	if slot.is_empty(): slot = selected_slot
@@ -164,7 +162,7 @@ func select_slot(slot: String, take_focus: bool = false) -> void:
 	choice_title.text = ("CALIBRAR / " if maintenance else "")+("RESERVA" if slot == "sidearm" else "PRINCIPAL")
 	for key: String in slot_buttons: slot_buttons[key].add_theme_stylebox_override("normal",box_style(key == selected_slot))
 	for child in choices.get_children(): choices.remove_child(child); child.queue_free()
-	for key: String in ORDER:
+	for key: String in Weapons.DATA:
 		if not compatible(key): continue
 		var data: Dictionary = Weapons.DATA[key]
 		var button := Button.new()
@@ -215,7 +213,7 @@ func calibrated_damage(key: String) -> float:
 	return float(Weapons.DATA[key].damage)*(1+int(game.progression.weapon_levels.get(key,0))*.06)
 
 func range_for(key: String) -> int:
-	return 100 if key == "melee" else (300 if key == "shotgun" else 1650)
+	return Weapons.reach(key)
 
 func comparison(value: float, old: float) -> String:
 	var difference := value-old
@@ -247,9 +245,9 @@ func inspect(key: String) -> void:
 	stat(stats,"Dano",damage_text,comparison(damage*pellets,calibrated_damage(old)*maxi(1,int(Weapons.DATA[old].pellets))) if has_old and old != key else "por disparo")
 	stat(stats,"Cadência","%.2f /s" % (1/float(data.interval)),comparison(1/float(data.interval),1/float(Weapons.DATA[old].interval)) if has_old and old != key else "")
 	stat(stats,"Alcance","%d px" % range_for(key),comparison(range_for(key),range_for(old)) if has_old and old != key else "")
-	stat(stats,"Ataque" if key == "melee" else "Munição","Golpe" if key == "melee" else "∞","")
-	words(inspector,str(SHORT[key]),17,2)
-	var passive := words(inspector,str(PASSIVES[key]),17,3,MUTED)
+	stat(stats,"Ataque" if Weapons.archetype(key) == "melee" else "Munição","Golpe" if Weapons.archetype(key) == "melee" else "∞","")
+	words(inspector,str(data.trade) if key in ["laser", "chainsaw"] else str(SHORT[Weapons.archetype(key)]),17,2)
+	var passive := words(inspector,Weapons.short_passive(key),17,3,MUTED)
 	passive.tooltip_text = str(data.passive)+"\n"+str(data.trade)
 	passive.mouse_filter = Control.MOUSE_FILTER_PASS
 	inspector.tooltip_text = "Valores da arma com calibração. Melhorias do traje e da tentativa são aplicadas no combate."

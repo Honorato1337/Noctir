@@ -8,6 +8,7 @@ const FRAME_BUDGET_WEB := 28
 var particles: Array[Dictionary] = []
 var _particle_pool: Array[Dictionary] = []
 var labels: Array[Dictionary] = []
+var laser_beams: Array[Dictionary] = []
 var shake := 0.0
 var hurt_flash := 0.0
 var hitstop_left := 0.0
@@ -28,6 +29,7 @@ func clear_all() -> void:
 			_particle_pool.append(p)
 	particles.clear()
 	labels.clear()
+	laser_beams.clear()
 	_dirty_draw = true
 	shake = 0.0
 	hurt_flash = 0.0
@@ -108,6 +110,12 @@ func floating(at: Vector2, text: String, color: Color) -> void:
 	if labels.size() < (8 if game.mobile_optimized() else 32):
 		labels.append({"pos": at, "text": text, "color": color, "life": 0.65})
 
+func laser_beam(start: Vector2, end: Vector2) -> void:
+	if laser_beams.size() >= 24:
+		laser_beams.pop_front()
+	laser_beams.append({"start":start, "end":end, "life":0.10})
+	queue_redraw()
+
 func _process(delta: float) -> void:
 	if _hitstop_active:
 		if not is_instance_valid(game) or game.state != "playing" or _radio_slowmo_active():
@@ -140,6 +148,11 @@ func _process(delta: float) -> void:
 				var trimmed: Dictionary = particles.pop_back()
 				if _particle_pool.size() < MAX_PARTICLES:
 					_particle_pool.append(trimmed)
+	for index in range(laser_beams.size() - 1, -1, -1):
+		laser_beams[index].life -= delta
+		if laser_beams[index].life <= 0.0:
+			laser_beams.remove_at(index)
+		_dirty_draw = true
 	var bounds := visible_bounds()
 	for index in range(particles.size() - 1, -1, -1):
 		var particle: Dictionary = particles[index]
@@ -167,6 +180,10 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
+	for beam in laser_beams:
+		var alpha: float = beam.life / 0.10
+		draw_line(beam.start, beam.end, Color(1.0, 0.17, 0.66, alpha * 0.72), 8.0, true)
+		draw_line(beam.start, beam.end, Color(1.0, 0.87, 0.96, alpha), 2.0, true)
 	var fast_rects: bool = _is_web or quality < 0.55
 	for particle in particles:
 		var color: Color = particle.color

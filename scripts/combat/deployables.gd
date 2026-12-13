@@ -2,6 +2,13 @@ extends Node2D
 
 const VisualCategory = preload("res://scripts/ui/item_visual_category.gd")
 
+const TURRET_IDLE := preload("res://assets/items/turret_idle_sheet.png")
+const TURRET_ACTIVE := preload("res://assets/items/turret_fire_sheet.png")
+const TURRET_FRAME_SIZE := 32
+const TURRET_FRAMES := 14
+const TURRET_FPS := 24.0
+const TURRET_ANIMATION_TIME := TURRET_FRAMES / TURRET_FPS
+
 const DATA := {
 	"mine": {"name": "Mina orbital", "life": 24.0, "color": Color("ffbd70")},
 	"turret": {"name": "Torreta", "life": 18.0, "color": Color("91eaff")},
@@ -92,6 +99,9 @@ func _physics_process(delta: float) -> void:
 		if device.life <= 0:
 			placed.remove_at(index)
 			continue
+		if device.kind == "turret" and device.has("last_fire") and device.age - device.last_fire >= TURRET_ANIMATION_TIME:
+			device.erase("last_fire")
+			device.erase("fire_started")
 		if device.cooldown > 0:
 			continue
 		if device.kind == "mine":
@@ -105,7 +115,10 @@ func _physics_process(delta: float) -> void:
 			var target := visible_target(device.pos, 460)
 			if is_instance_valid(target):
 				device.aim = device.pos.direction_to(target.position)
-				game.shoot(device.pos, device.aim, device.damage * .8 + 1, false)
+				if is_instance_valid(game.shoot(device.pos, device.aim, device.damage * .8 + 1, false)):
+					if not device.has("fire_started"):
+						device.fire_started = device.age
+					device.last_fire = device.age
 				game.fx.sparks(device.pos, Color("91eaff"), 3, 50)
 		else:
 			device.cooldown = .35
@@ -119,23 +132,35 @@ func _physics_process(delta: float) -> void:
 			rings.remove_at(index)
 	queue_redraw()
 
+func turret_visual(device: Dictionary) -> Dictionary:
+	var firing := device.has("fire_started")
+	var elapsed := float(device.age) - float(device.get("fire_started", 0.0))
+	var frame := int(elapsed * TURRET_FPS) % TURRET_FRAMES
+	return {
+		"texture": TURRET_ACTIVE if firing else TURRET_IDLE,
+		"region": Rect2(frame * TURRET_FRAME_SIZE, 0, TURRET_FRAME_SIZE, TURRET_FRAME_SIZE)
+	}
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
 func _draw() -> void:
 	for device in placed:
 		var at: Vector2 = device.pos.snapped(Vector2(2, 2))
 		var color: Color = DATA[device.kind].color
 		draw_circle(at + Vector2(0, 5), 20, Color(0, 0, 0, .4))
 		VisualCategory.draw_marker(self,at,device.kind,true)
-		# Installed devices retain the same silhouette as their inventory icon.
-		VisualCategory.draw_icon(self,game.loot.ICONS[device.kind],at,64)
+		if device.kind == "turret":
+			var visual := turret_visual(device)
+			draw_texture_rect_region(visual.texture, Rect2(at - Vector2(32, 32), Vector2(64, 64)), visual.region, Color.WHITE, false, true)
+		else:
+			VisualCategory.draw_icon(self,game.loot.ICONS[device.kind],at,64)
 		var frame := int(float(device.age)*6)%4
 		if float(device.age) < .3:
 			draw_arc(at+Vector2(0,12),20+device.age*40,0,TAU,12,Color("ffaa6e"),2)
 		if device.kind == "mine":
 			draw_rect(Rect2(at+Vector2(-3,-6-frame%2*2),Vector2(6,4)),Color("ffaa6e") if frame < 2 else Color("b23c40"))
-		elif device.kind == "turret":
-			draw_line(at+Vector2(0,-8),at+device.aim*24+Vector2(0,-8),Color("6b74b2"),6)
-			draw_rect(Rect2(at+Vector2(-8,9),Vector2(4+frame*3,3)),Color("53a1ad"))
-		else:
+		elif device.kind == "beacon":
 			draw_line(at+Vector2(0,-20),at+Vector2(-8+frame*6,-30),Color("78fae6"),3)
 		if device.kind == "turret":
 			# A small aiming indicator supplements the recognizable fixed body.

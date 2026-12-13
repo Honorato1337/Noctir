@@ -1,5 +1,7 @@
 extends Node2D
 
+const Weapons = preload("res://scripts/combat/weapon_catalog.gd")
+const BEACON_TEX := preload("res://assets/items/beacon_32x32.png")
 const GATE := Rect2(960,1020,1280,48)
 const NEST_POSITION := Vector2(1600,5200)
 const EXIT := Vector2(1600,520)
@@ -177,7 +179,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 const UPGRADE_META := {
-	"spread": {"color": Color("ff9166"), "icon": "res://assets/weapons/shotgun_32x32.png"},
+	"spread": {"color": Color("ff9166")},
 	"rate": {"color": Color("78fae6"), "icon": "res://assets/items/overdrive_32x32.png"},
 	"health": {"color": Color("ff707d"), "icon": "res://assets/items/medkit_32x32.png"},
 	"speed": {"color": Color("78cef5"), "icon": "res://assets/items/shield_32x32.png"},
@@ -258,7 +260,7 @@ func open_level_choices() -> void:
 		top.add_theme_constant_override("separation", 10)
 		col.add_child(top)
 		var icon := TextureRect.new()
-		icon.texture = load(str(meta.icon))
+		icon.texture = Weapons.icon("shotgun") if item.key == "spread" else load(str(meta.icon))
 		icon.custom_minimum_size = Vector2(36, 36)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -343,7 +345,7 @@ func tick(delta: float) -> void:
 	if not cache_collected and game.player.position.distance_to(CACHE) < 45:
 		cache_collected = true
 		game.loot.coins += 20
-		game.fx.floating(CACHE,"ROTA OPCIONAL / +20 MOEDAS",Color("ffaa6e"))
+		game.fx.floating(CACHE,"+20",Color("ffaa6e"))
 	if required_destroyed >= REQUIRED.size() and not gate_open:
 		gate_open = true
 		gate_visual.hide()
@@ -381,8 +383,8 @@ func _draw() -> void:
 
 func draw_radio() -> void:
 	if is_instance_valid(radio) and (radio.menu_open or not radio.delivery.is_empty()):
-		var at: Vector2 = radio.anchor+Vector2(0,radio.emerge*60)
-		draw_rect(Rect2(at-Vector2(20,12),Vector2(40,24)),Color("12173d"))
-		draw_rect(Rect2(at-Vector2(12,26),Vector2(24,28)),Color("6b74b2"))
-		draw_rect(Rect2(at-Vector2(8,22),Vector2(16,10)),Color("78fae6"))
-		draw_line(at+Vector2(0,-24),at+Vector2(0,-45),Color("c1d9f2"),4)
+		var at: Vector2 = radio.anchor + Vector2(0, radio.emerge * 60)
+		draw_circle(at + Vector2(0, 6), 18.0, Color(0.03, 0.04, 0.08, 0.5))
+		draw_texture_rect(BEACON_TEX, Rect2(at - Vector2(24, 34), Vector2(48, 48)), false)
+		draw_arc(at + Vector2(0, -34), 11.0, -PI * 0.85, -PI * 0.15, 10, Color("78fae6"), 2.0)
+		draw_arc(at + Vector2(0, -34), 18.0, -PI * 0.82, -PI * 0.18, 12, Color(0.47, 0.98, 0.90, 0.55), 2.0)

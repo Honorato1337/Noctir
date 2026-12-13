@@ -17,16 +17,23 @@ func run() -> void:
 	var start: Vector2 = game.player.position
 	check(canyon.colony.SITES.size() == 9,"nine distinct human occupation landmarks")
 	for site in canyon.colony.SITES:
+		if site.id == "lavra":
+			check(not game.blocked(site.pos, 16), "removed machinery leaves walkable floor at lavra")
+		if site.id == "abrigo":
+			check(not game.blocked(site.pos + Vector2(0, 16), 16), "removed machinery leaves walkable floor near the painted edge at abrigo")
 		if site.id == "evacuacao": continue
 		check(not game.blocked(site.center,16) and not canyon.route(start,site.center).is_empty(),"clearing and landmark approach accessible: "+site.id)
-	var bodies_on_floor := true
-	var bodies_block := true
-	for rect: Rect2 in canyon.colony.solid_rects():
-		for corner: Vector2 in [rect.position+Vector2.ONE*4,rect.end-Vector2.ONE*4,Vector2(rect.end.x-4,rect.position.y+4),Vector2(rect.position.x+4,rect.end.y-4)]:
-			if canyon.terrain_blocked(corner,0): bodies_on_floor = false
-		if not game.blocked(rect.get_center(),16): bodies_block = false
-	check(bodies_on_floor,"human structure bodies remain inside canyon floor")
-	check(bodies_block,"visible structure bodies participate in collision")
+	var debris_rects: Array[Rect2] = []
+	for index in canyon.colony.SITES.size():
+		for spec in canyon.colony.debris_specs_for_site(canyon.colony.SITES[index], index):
+			debris_rects.append(spec.world_rect)
+	check(canyon.colony.solid_rects() == debris_rects, "colony registers only debris as obstacles")
+	var debris_blocks := true
+	for rect in debris_rects:
+		if not game.obstacles.has(rect) or not game.blocked(rect.get_center(), 16):
+			debris_blocks = false
+	check(debris_blocks, "colony debris retains its own collision, including props at the painted rim")
+	check(canyon.get_node("MesaRemains").get_child_count() == 11, "mesa retains its eleven debris sprites")
 	var targets_clear := true
 	var targets_reachable := true
 	var ores := 0
@@ -36,7 +43,7 @@ func run() -> void:
 			ores += 1
 			if prop.position.y < expedition.GATE.position.y and prop.position.x < 4000: continue
 		if canyon.route(start,prop.position).is_empty(): targets_reachable = false
-	check(targets_clear,"all fixed targets clear of cliffs and human structures")
+	check(targets_clear,"all fixed targets clear of cliffs and obstacles")
 	check(targets_reachable,"all pre-boss targets reachable")
 	check(ores > 50,"edge deposits and optional ore fields remain plentiful")
 	check(canyon.route(start,expedition.EXIT).is_empty(),"human ruins cannot bypass closed boss gate")

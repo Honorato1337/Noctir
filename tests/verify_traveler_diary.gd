@@ -17,15 +17,24 @@ func run() -> void:
 	create_timer(120).timeout.connect(func(): push_error("TIMEOUT"); quit(1))
 	DirAccess.make_dir_recursive_absolute("res://tmp")
 
-	# 1. Catalogo com 9 páginas (folha amarelada) + 15 documentos (pergaminho) e textos carregados
+	# 1. Catalogo com 10 páginas (folha amarelada) + 20 documentos (pergaminho) e textos carregados
 	var diary_ids := Diary.all_ids()
 	var doc_ids := Diary.all_document_ids()
 	var all_ids := Diary.all_collectible_ids()
-	check(diary_ids.size() == 9 and diary_ids[0] == "diary_01" and diary_ids[8] == "diary_09", "Traveler's Diary defines 9 ordered collectible pages")
-	check(doc_ids.size() == 15 and doc_ids[0] == "doc_01" and doc_ids[14] == "doc_15", "Uranus Documents define 15 ordered collectibles")
-	check(all_ids.size() == 24, "Combined lore pool contains 24 collectibles")
-	check("Dia 40" in Diary.page_body("diary_01") and Diary.page_body("diary_01") != Diary.DEFAULT_EMPTY_BODY, "diary_01 loads Ana's official Dia 40 entry")
-	check("Contaminados" in Diary.entry_body("doc_01") and "seringais" in Diary.entry_body("doc_15"), "Documents load Jackie's official Uranus texts")
+	check(diary_ids.size() == 10 and diary_ids[0] == "diary_01" and diary_ids[9] == "diary_10", "Traveler's Diary defines 10 ordered collectible pages")
+	check(doc_ids.size() == 20 and doc_ids[0] == "doc_01" and doc_ids[19] == "doc_20", "Uranus and Mercury documents define 20 ordered collectibles")
+	check(all_ids.size() == 30, "Combined lore pool contains 30 collectibles")
+	check("Dia 40" in Diary.page_body("diary_01") and Diary.page_body("diary_01") != Diary.DEFAULT_EMPTY_BODY, "diary_01 loads the Dia 40 entry")
+	check("Contaminados" in Diary.entry_body("doc_01") and "seringais" in Diary.entry_body("doc_15"), "Documents load the Uranus texts")
+
+	check("Saturno" in Diary.page_body("diary_01") and "segundo planeta" in Diary.page_body("diary_10"),
+		"diary preserves the submitted first and tenth pages")
+	check("fazenda de energia solar" in Diary.entry_body("doc_20") and Diary.entry_category("doc_16") == "Relatos de Mercúrio",
+		"Mercury scrolls load the submitted texts and categories")
+	for id in all_ids:
+		var body := Diary.entry_body(id)
+		check(body != Diary.DEFAULT_EMPTY_BODY and "Jackie" not in body and "(Ana)" not in body and "anotação pessoal" not in body,
+			"collectible %s has narrative text without author notes" % id)
 
 	var diary_img := Diary.DIARY_ICON.get_image()
 	var scroll_img := Diary.DOCUMENT_ICON.get_image()
@@ -33,7 +42,7 @@ func run() -> void:
 	check(scroll_img != null and scroll_img.get_size() == Vector2i(32, 32) and scroll_img.get_pixel(0, 0).a == 0.0, "document_scroll_32x32.png loads as clean 32x32 pixel sprite")
 	check(diary_img.save_png_to_buffer() != scroll_img.save_png_to_buffer(), "diary page and document scroll sprites are visually distinct")
 
-	# 2. Boot game, drop & collect all 24 collectibles without duplicates
+	# 2. Boot game, drop & collect all 30 collectibles without duplicates
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
 	root.add_child(game)
@@ -49,7 +58,7 @@ func run() -> void:
 	game.loot.drops.clear()
 	game.run_rewards.documents.clear()
 	var dropped_keys: Array[String] = []
-	for i in 24:
+	for i in 30:
 		check(game.loot.roll_document(game.player.position, 1.0), "roll_document drops unseen lore collectible %d" % (i + 1))
 		var key: String = str(game.loot.drops.back().key)
 		check(Diary.has_entry(key) and key not in dropped_keys, "dropped key %s is unique and valid" % key)
@@ -59,21 +68,21 @@ func run() -> void:
 		var saw_feedback := false
 		for lbl in game.fx.labels:
 			var txt := str(lbl.text)
-			if "DIÁRIO DO VIAJANTE" in txt or "DOCUMENTO" in txt:
+			if txt == "+1" or "DIÁRIO DO VIAJANTE" in txt or "DOCUMENTO" in txt:
 				saw_feedback = true
 		check(saw_feedback, "collecting lore collectible spawns floating feedback")
-	check(not game.loot.roll_document(game.player.position, 1.0), "roll_document stops once all 24 lore items are obtained")
-	check(game.run_rewards.documents.size() == 24, "all 24 collected items stage in run_rewards")
+	check(not game.loot.roll_document(game.player.position, 1.0), "roll_document stops once all 30 lore items are obtained")
+	check(game.run_rewards.documents.size() == 30, "all 30 collected items stage in run_rewards")
 
 	# Keep diary_01 + doc_01 in saved profile for Archive test
-	game.run_rewards.documents.assign(["diary_01", "doc_01"])
+	game.run_rewards.documents.assign(["diary_01", "diary_10", "doc_01", "doc_20"])
 	game.smoke_mode = false
 	game.run_active = false
 	game.run_rewards.finish("victory")
 	game.smoke_mode = true
 	var reloaded = load("res://scripts/core/progression.gd").new()
 	reloaded.save_path = TEST_PROFILE
-	check(reloaded.load_profile() == OK and reloaded.lore_documents == ["diary_01", "doc_01"], "collected diary and document persist atomically in progression.cfg")
+	check(reloaded.load_profile() == OK and reloaded.lore_documents == ["diary_01", "diary_10", "doc_01", "doc_20"], "collected diary and document persist atomically in progression.cfg")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_PROFILE))
 
 	# 3. Station Archive -> DIÁRIOS DO VIAJANTE and DOCUMENTOS tabs
@@ -95,7 +104,7 @@ func run() -> void:
 				d_unlocked += 1
 			elif "BLOQUEADA" in ch.text:
 				d_locked += 1
-	check(d_count == 9 and d_unlocked == 1 and d_locked == 8, "Diários tab lists 9 pages (1 collected, 8 locked)")
+	check(d_count == 10 and d_unlocked == 2 and d_locked == 8, "Diários tab lists 10 pages (2 collected, 8 locked)")
 
 	docs_tab.pressed.emit()
 	var doc_count := 0
@@ -108,7 +117,7 @@ func run() -> void:
 				doc_unlocked += 1
 			elif "BLOQUEADO" in ch.text:
 				doc_locked += 1
-	check(doc_count == 15 and doc_unlocked == 1 and doc_locked == 14, "Documentos tab lists 15 scrolls (1 collected, 14 locked)")
+	check(doc_count == 20 and doc_unlocked == 2 and doc_locked == 18, "Documentos tab lists 20 scrolls (2 collected, 18 locked)")
 
 	game.queue_free()
 	await process_frame

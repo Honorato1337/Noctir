@@ -560,6 +560,7 @@ func spawn_enemy(is_boss: bool = false, spawn_at: Vector2 = Vector2.INF, superbo
 	enemy.kind = room_spawn_index % 3 if room == 12 and not is_boss else int(planet().kind)
 	if not is_boss:
 		room_spawn_index += 1
+		enemy.mars_piranha = run_mode == "campaign" and planet_index == 0 and room_spawn_index % 4 == 0
 	if run_mode == "endless":
 		enemy.kind = survival.enemy_kind(is_boss)
 	enemy.boss = is_boss
@@ -955,14 +956,15 @@ func leave_shop() -> void:
 		return
 	state = "exit"
 	if extraction_boarded:
-		player.position = portal
+		player.teleport_to(portal)
+		configure_camera()
 		start_transfer()
 
 func upgrade_compatible(key: String) -> bool:
 	if key == "time" and experimental_mode: return false
 	if key == "time" and run_mode == "endless": return player.health < player.max_health
 	if key == "spread":
-		return player.spread < 3 and (player.sidearm != "melee" or not player.primary.is_empty())
+		return player.spread < 3 and (player.Weapons.archetype(player.sidearm) != "melee" or not player.primary.is_empty())
 	if key == "rate": return player.interval > 0.07
 	return true
 
@@ -1177,8 +1179,8 @@ func show_station() -> void:
 		station.game = self
 		station.z_index = -1
 		add_child(station)
-		player.position = station.SPAWN
-	if station.blocked(player.position,13): player.position = station.SPAWN
+		player.teleport_to(station.SPAWN)
+	if station.blocked(player.position,13): player.teleport_to(station.SPAWN)
 	state = "station"
 	station.show()
 	$UI/HUD.hide()
@@ -1494,7 +1496,7 @@ func equip_player_weapon(key: String) -> bool:
 		play_sfx("error")
 		return false
 	refresh_permanent_shop()
-	panel.find_child("PermanentNotice",true,false).text = "Espingarda equipada para a próxima run." if key == "shotgun" else "Arma original equipada para a próxima run."
+	panel.find_child("PermanentNotice",true,false).text = "%s equipada para a próxima run." % player.Weapons.DATA[key].name
 	play_sfx("purchase")
 	return true
 
@@ -1613,8 +1615,12 @@ func configure_camera() -> void:
 	camera.limit_right = int(arena.end.x) + 64
 	camera.limit_bottom = int(arena.end.y) + 56
 	camera.position = player.position
-	camera.reset_smoothing()
 	camera.force_update_scroll()
+
+func follow_camera(delta: float) -> void:
+	var camera: Camera2D = $Camera2D
+	camera.position = camera.position.lerp(player.position, 1.0 - exp(-12.0 * delta))
+
 
 func _process(delta: float) -> void:
 	$PlanetMusic.pitch_scale = planet_music_rate()
@@ -1623,7 +1629,7 @@ func _process(delta: float) -> void:
 	if state in ["menu", "controls", "settings", "permanent", "testing", "difficulty", "training_offer", "station", "station_bar", "launch_modes", "destinations", "station_workshop", "station_arsenal", "station_archive"] and not $MenuMusic.playing:
 		on_menu_music_finished()
 	if state in ["playing", "cleared", "exit", "station"]:
-		$Camera2D.position = player.position
+		follow_camera(delta)
 		preferences.played_seconds += delta if not practice_mode else 0
 		preferences_autosave += delta
 		if preferences_autosave >= 30:
@@ -1670,8 +1676,6 @@ func _draw() -> void:
 		for branch in 4:
 			var direction := Vector2.RIGHT.rotated(branch * PI / 2)
 			draw_line(hazard + direction * 12, hazard + direction * 36, Color("78cef5"), 2)
-		if warning:
-			text_at(hazard + Vector2(-32, 6), "GEADA" if active else "AVISO", 18, Color("d4f6ff"))
 	if planet().kind == Planets.NEPTUNE.kind and state == "playing":
 		for i in 28:
 			var at := arena.position + Vector2(fmod(i * 97 + environment_clock * (130 if frost_active() else 32), arena.size.x), fposmod(i * 71 - environment_clock * 18, arena.size.y))
@@ -1833,7 +1837,7 @@ func continue_after_death() -> void:
 		if nearest > best_distance:
 			best_distance = nearest
 			safest = candidate
-	player.position = safest
+	player.teleport_to(safest)
 	player.health = player.max_health
 	player.velocity = Vector2.ZERO
 	player.dash_time = 0

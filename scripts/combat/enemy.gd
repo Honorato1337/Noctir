@@ -1,7 +1,17 @@
 extends Node2D
 
 const Names = preload("res://scripts/combat/enemy_names.gd")
+const PIRANHA_FRAMES := preload("res://assets/mobs_marte/piranha/piranha_frames.tres")
 const HIT_FLASH_SHADER := preload("res://scripts/combat/hit_flash.gdshader")
+
+enum PiranhaBite { CHASE, WINDUP, LUNGE, RECOVERY }
+
+const PIRANHA_TRIGGER_DISTANCE := 90.0
+const PIRANHA_WINDUP := 0.32
+const PIRANHA_LUNGE_DURATION := 0.24
+const PIRANHA_LUNGE_SPEED := 420.0
+const PIRANHA_RECOVERY := 0.85
+
 var flash_mat: ShaderMaterial
 var _last_flash_amt := -1.0
 var _last_shield_tint := false
@@ -25,6 +35,10 @@ var is_dashing := false
 
 var game: Node2D
 var kind := 0
+var mars_piranha := false
+var piranha_bite := PiranhaBite.CHASE
+var piranha_bite_time := 0.0
+var piranha_bite_direction := Vector2.RIGHT
 var jupiter_role := 0
 var storm_windup := 0.0
 var storm_aim := Vector2.RIGHT
@@ -65,6 +79,8 @@ var route_points := PackedVector2Array()
 @onready var mars_super_visual: AnimatedSprite2D = $MarsSuperVisual
 
 func _ready() -> void:
+	if mars_piranha:
+		mars_visual.sprite_frames = PIRANHA_FRAMES
 	separation_tick = randf_range(0.0, 0.1)
 	update_visual()
 
@@ -110,6 +126,13 @@ func update_visual() -> void:
 		mars_visual.position.y = -absf(pulse)*3
 		if is_instance_valid(game) and is_instance_valid(game.player):
 			mars_visual.flip_h = game.player.position.x < position.x
+			if mars_piranha:
+				# The authored piranha sprite faces left.
+				mars_visual.flip_h = game.player.position.x > position.x
+				mars_visual.speed_scale = 3.0 if piranha_bite == PiranhaBite.LUNGE else 1.0
+				if piranha_bite in [PiranhaBite.WINDUP, PiranhaBite.LUNGE]:
+					mars_visual.flip_h = piranha_bite_direction.x > 0.0
+					mars_visual.scale = Vector2(1.85, 1.65) if piranha_bite == PiranhaBite.WINDUP else Vector2(2.25, 1.8)
 			mars_visual.modulate = Color(2,2,2) if hit_flash > 0 else Color.WHITE
 			if game.state == "playing":
 				if not mars_visual.is_playing(): mars_visual.play(&"walk")
@@ -238,6 +261,9 @@ func _physics_process(delta: float) -> void:
 	shot_cd -= delta*game.enemy_ability_rate()
 	var direction: Vector2 = position.direction_to(game.player.position)
 	var distance: float = position.distance_to(game.player.position)
+	if mars_piranha and _tick_piranha_bite(delta, direction, distance):
+		queue_redraw()
+		return
 	var chase := direction
 	route_clock -= delta
 	obstruction_tick -= delta
@@ -325,7 +351,7 @@ func _physics_process(delta: float) -> void:
 	if is_dashing:
 		smash_dash_obstacles(motion * delta)
 	game.move_actor(self, motion * delta, radius)
-	if distance < radius + 13:
+	if not mars_piranha and distance < radius + 13:
 		game.player.hurt(game.enemy_damage())
 	if superboss:
 		tick_superboss(delta)
@@ -342,6 +368,48 @@ func _physics_process(delta: float) -> void:
 			for angle in [-0.1, 0.1]:
 				game.shoot(position, direction.rotated(angle), 1, true)
 	queue_redraw()
+
+func _tick_piranha_bite(delta: float, direction: Vector2, distance: float) -> bool:
+	match piranha_bite:
+		PiranhaBite.CHASE:
+			if distance > PIRANHA_TRIGGER_DISTANCE or not _piranha_has_clear_path(position, game.player.position):
+				return false
+			piranha_bite_direction = direction if direction != Vector2.ZERO else Vector2.RIGHT
+			piranha_bite = PiranhaBite.WINDUP
+			piranha_bite_time = PIRANHA_WINDUP
+		PiranhaBite.WINDUP:
+			piranha_bite_time -= delta
+			if piranha_bite_time <= 0.0:
+				piranha_bite = PiranhaBite.LUNGE
+				piranha_bite_time = PIRANHA_LUNGE_DURATION
+		PiranhaBite.LUNGE:
+			var start := position
+			var slowdown: float = game.deployables.enemy_slowdown(position, false)
+			var travel := PIRANHA_LUNGE_SPEED * minf(delta, piranha_bite_time) * slowdown
+			game.move_actor(self, piranha_bite_direction * travel, radius)
+			var closest := Geometry2D.get_closest_point_to_segment(game.player.position, start, position)
+			var hit := closest.distance_to(game.player.position) < radius + 13.0 and _piranha_has_clear_path(closest, game.player.position)
+			piranha_bite_time -= delta
+			if hit or piranha_bite_time <= 0.0 or (position - start).dot(piranha_bite_direction) < travel * 0.5:
+				piranha_bite = PiranhaBite.RECOVERY
+				piranha_bite_time = PIRANHA_RECOVERY
+			if hit:
+				game.player.hurt(game.enemy_damage())
+		PiranhaBite.RECOVERY:
+			piranha_bite_time -= delta
+			if piranha_bite_time <= 0.0:
+				piranha_bite = PiranhaBite.CHASE
+				return false
+	return true
+
+
+func _piranha_has_clear_path(origin: Vector2, target: Vector2) -> bool:
+	var steps := maxi(1, ceili(origin.distance_to(target) / 8.0))
+	for step in range(1, steps + 1):
+		if game.blocked(origin.lerp(target, float(step) / steps), 4.0):
+			return false
+	return true
+
 
 func hurt(amount: float) -> void:
 	if is_queued_for_deletion():
@@ -527,7 +595,11 @@ func super_shard(direction: Vector2, velocity: float, offset: Vector2 = Vector2.
 	bullet.life = 3.5
 
 func _draw() -> void:
-	if not use_placeholder_graphics or not is_instance_valid(game):
+	if not is_instance_valid(game):
+		return
+	if mars_piranha and piranha_bite == PiranhaBite.WINDUP:
+		draw_line(piranha_bite_direction * radius, piranha_bite_direction * PIRANHA_TRIGGER_DISTANCE, Color(1, 0.72, 0.35, 0.85), 3)
+	if not use_placeholder_graphics:
 		return
 	var color: Color = Color.WHITE if hit_flash > 0 else (game.planet().enemy if god else game.Planets.BY_KIND[mini(kind, 2)].enemy)
 	draw_circle(Vector2(0, 8), radius + 2, Color(0, 0, 0, 0.25))
@@ -624,6 +696,8 @@ func smash_dash_obstacles(step_vec: Vector2) -> void:
 
 
 func display_name() -> String:
+	if mars_piranha:
+		return "PIRANHA MARCIANA"
 	return Names.name_for(kind, boss, superboss, god, jupiter_role)
 
 func _biome_sfx_pitch() -> float:

@@ -166,7 +166,8 @@ func contains_exact(point: Vector2) -> bool:
 
 
 func build_mesa_relics() -> void:
-	# Popula a parte de fora do mapa com silos, galpões, refinarias, rochas e destroços (estilo print).
+	# Keep the former building slots reserved so the debris retains its positions and variants.
+	var occupied_slots: Array[Vector2] = []
 	var spacing := maxi(2, edges.size() / 160)
 	for edge_index in range(0, edges.size(), spacing):
 		var first: Vector2 = edges[edge_index]
@@ -177,31 +178,30 @@ func build_mesa_relics() -> void:
 		var normal := tangent.orthogonal()
 		var midpoint := (first + last) * 0.5
 		var outward := normal if not contains(midpoint + normal * 12) else -normal
-		var building := mesa_relics.size() % 3 != 2
-		var offset_dist := 148.0 if building else 108.0
+		var former_building_slot := occupied_slots.size() % 3 != 2
+		var offset_dist := 148.0 if former_building_slot else 108.0
 		var at := (midpoint + outward * offset_dist).snapped(Vector2(4, 4))
 		if not Rect2(-120, -120, 3440, 6640).has_point(at) or contains(at):
 			continue
-		var min_gap := 240.0 if building else 150.0
+		var min_gap := 240.0 if former_building_slot else 150.0
 		var crowded := false
-		for relic in mesa_relics:
-			if relic.position.distance_squared_to(at) < min_gap * min_gap:
+		for occupied in occupied_slots:
+			if occupied.distance_squared_to(at) < min_gap * min_gap:
 				crowded = true
 				break
 		if crowded:
 			continue
-		mesa_relics.append({
-			"position": at,
-			"kind": posmod(mesa_relics.size(), 4 if building else 8),
-			"angle": 0.0,
-			"is_building": building,
-			"scale": 1.15 if building else 1.0,
-		})
-		if mesa_relics.size() >= 34:
+		if not former_building_slot:
+			mesa_relics.append({"position": at, "kind": posmod(occupied_slots.size(), 8)})
+		occupied_slots.append(at)
+		if occupied_slots.size() >= 34:
 			return
 
 
+# Use the painted floor when it exists. The procedural outline still serves the map generator.
 func terrain_blocked(point: Vector2, radius: float) -> bool:
+	if uses_painted_floor():
+		return painted_floor.floor_blocked(point, radius)
 	if not contains(point):
 		return true
 	if radius >= 0 and radius <= 24 and clear_interior_box(point, radius):
@@ -285,17 +285,16 @@ func build_draw_chunks() -> void:
 	for relic in mesa_relics:
 		var prop = preload("res://scripts/expedition/canyon_remnant.gd").new()
 		prop.position = relic.position
-		prop.rotation = float(relic.get("angle", 0.0))
 		prop.kind = int(relic.kind)
-		prop.is_building = bool(relic.get("is_building", false))
-		prop.visual_scale = float(relic.get("scale", 1.0))
 		relic_parent.add_child(prop)
+
+
+func navigation_cell_size() -> int:
+	return 64
 
 
 func apply_to(game: Node2D) -> void:
 	super.apply_to(game)
-	colony.font = game.font
-	colony.queue_redraw()
 	$Floor.hide()
 
 
@@ -345,12 +344,7 @@ func _draw() -> void:
 				var px := float(gx) * 64.0 + float((gx * 13 + gy * 7) % 24)
 				var py := float(gy) * 64.0 + float((gx * 5 + gy * 19) % 24)
 				draw_rect(Rect2(px, py, 16, 8), pebble)
-	if has_dual:
-		# Sombra de penhasco 2.5D sutil atras do piso Dual-Grid
-		draw_set_transform(Vector2(0, 14))
-		for polygon in areas:
-			draw_colored_polygon(polygon, Color("09050f"))
-		draw_set_transform(Vector2.ZERO)
+	if has_dual or uses_painted_floor():
 		return
 	for layer: Dictionary in strata_shelves:
 		for shelf: PackedVector2Array in layer.polygons:

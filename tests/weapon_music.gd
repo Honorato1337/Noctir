@@ -34,13 +34,30 @@ func run() -> void:
 	game.player.set_physics_process(false)
 	check(not music.playing, "menu music stops when combat starts")
 	var player = game.player
-	check(player.weapon_sprite.texture is AtlasTexture and player.weapon_sprite.texture.atlas.resource_path.ends_with("assets/gun/gun.png") and player.weapon_sprite.texture.region.size == Vector2(10, 9), "default gun uses authored gun.png sprite region")
-	var rifle_tex = player.weapon_icons.get("rifle")
-	check(rifle_tex != null and rifle_tex.resource_path.ends_with("assets/weapons/rifle_32x32.png"), "secondary weapons load authored 32x32 sprites")
+	check(player.weapon_sprite.texture == player.Weapons.icon("original")
+		and player.weapon_sprite.texture.atlas.resource_path.ends_with("assets/weapons/author/original_strip.png"),
+		"default gun uses the supplied pistol")
+	var frame_counts := {"original":6, "melee":1, "shotgun":1, "rifle":1, "smg":1, "machinegun":1, "chainsaw":3, "laser":4, "minigun":4, "redesigned":1, "sheriff":1}
+	for key: String in frame_counts:
+		if key not in player.available_weapons: player.available_weapons.append(key)
+		player.equip_weapon(key)
+		check(player.weapon_sprite.texture == player.Weapons.icon(key)
+			and player.Weapons.ART[key].frames == frame_counts[key], "%s uses the supplied art and frame count" % key)
+		player.fire(player.position, Vector2.RIGHT, false)
+		player._process(minf(0.36, player.fire_interval() * 0.9) * 0.4)
+		var frame: int = player.weapon_frame()
+		check(player.weapon_sprite.texture == player.Weapons.art_frame(key, frame)
+			and (frame > 0 if frame_counts[key] > 1 else frame == 0), "%s renders the expected attack frame" % key)
+	for key in ["melee", "shotgun", "rifle", "smg", "machinegun"]:
+		check(player.Weapons.icon(key).resource_path.ends_with("/%s_32x32.png" % key), "%s retains its original artwork" % key)
+	player.equip_weapon("original")
 	for direction in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
 		player.aim = direction
 		player.update_animation()
-		check(is_equal_approx(player.weapon.rotation, direction.angle()) and player.weapon_sprite.flip_v == (direction.x < 0), "gun follows aim %s and remains upright" % direction)
+		var mirrored: bool = direction.x < 0
+		check(is_equal_approx(player.weapon.rotation, direction.angle()) and player.weapon_sprite.flip_v == mirrored
+			and is_equal_approx(player.weapon_sprite.rotation, -PI / 4 if mirrored else PI / 4),
+			"diagonal pistol artwork follows aim %s and keeps its grip upright" % direction)
 	check(player.weapon.z_index == 2, "gun stays layered in front when aiming downward")
 	player.aim = Vector2.UP
 	player.update_animation()
@@ -52,11 +69,14 @@ func run() -> void:
 	player.immunity = 0
 	player.history.clear()
 	for frame in 60:
-		player.history.append({"t": float(frame) / 60, "pos": player.position, "health": player.health, "shots": [], "damage": 1.0, "visual_frame": 0, "aim": Vector2.LEFT})
+		player.history.append({"t": float(frame) / 60, "pos": player.position, "health": player.health, "shots": [], "damage": 1.0, "visual_frame": 0, "weapon_frame": 3, "weapon_flash": true, "aim": Vector2.LEFT})
 	player.clock = 1
 	player.rewind()
 	player.update_animation()
-	check(player.echo_weapon.visible and is_equal_approx(absf(player.echo_weapon.rotation), PI) and player.echo_weapon_sprite.flip_v, "echo weapon replays the recorded aim")
+	check(player.echo_weapon.visible and is_equal_approx(absf(player.echo_weapon.rotation), PI) and player.echo_weapon_sprite.flip_v,
+		"echo weapon replays the recorded aim")
+	check(player.echo_weapon_sprite.texture == player.Weapons.art_frame("original", 3) and player.echo_muzzle.lit,
+		"echo reproduces the pistol animation frame and muzzle flash")
 	game.show_menu()
 	check(music.playing, "returning to menu starts music again")
 	game.set_process(false)

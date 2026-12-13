@@ -21,11 +21,11 @@ static func cost(profile: RefCounted,key: String) -> Dictionary:
 	var factor: int = 1+int(profile.weapon_levels.get(data.target,0)) if data.kind == "calibration" else 1
 	if data.kind == "calibration" and factor == 2:
 		result = {"ferrite":16,"quartz":10,"biomass":8}
-		var pair: Array = Resources.PLANET[2 if data.target in ["smg","machinegun"] else 1]
+		var pair: Array = Resources.PLANET[2 if Weapons.archetype(data.target) in ["smg","machinegun"] else 1]
 		for material in pair: result[material] = 6
 	elif data.kind == "calibration" and factor == 3:
 		result = {"scrap":18,"quartz":12,"biomass":10}
-		var pair: Array = Resources.PLANET[4 if data.target in ["smg","machinegun"] else 3]
+		var pair: Array = Resources.PLANET[4 if Weapons.archetype(data.target) in ["smg","machinegun"] else 3]
 		for material in pair: result[material] = 6
 	for material in result: result[material] *= factor
 	return result

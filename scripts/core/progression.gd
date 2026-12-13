@@ -113,9 +113,9 @@ func load_profile() -> Error:
 	var equipped: Variant = file.get_value("equipment","selected","original")
 	selected_weapon = equipped if equipped is String and equipped in owned_weapons else "original"
 	var saved_side: Variant = file.get_value("equipment","sidearm","original")
-	sidearm = saved_side if saved_side in ["original","melee"] and saved_side in owned_weapons else "original"
+	sidearm = saved_side if saved_side is String and Weapons.is_sidearm(saved_side) and saved_side in owned_weapons else "original"
 	var saved_primary: Variant = file.get_value("equipment","primary",selected_weapon)
-	primary = saved_primary if saved_primary is String and saved_primary in owned_weapons and saved_primary not in ["original","melee"] else ""
+	primary = saved_primary if saved_primary is String and saved_primary in owned_weapons and not Weapons.is_sidearm(saved_primary) else ""
 	if selected_weapon not in [sidearm,primary]: selected_weapon = sidearm
 	for key: String in Weapons.DATA:
 		weapon_levels[key] = valid_int(file.get_value("weapon_upgrades",key,0),0,3)
@@ -206,7 +206,7 @@ func equip_weapon(key: String, persist: bool = true) -> bool:
 	space_coins -= cost
 	if key not in owned_weapons: owned_weapons.append(key)
 	selected_weapon = key
-	if key in ["original","melee"]: sidearm = key
+	if Weapons.is_sidearm(key): sidearm = key
 	else: primary = key
 	if persist and save_profile() != OK:
 		space_coins += cost

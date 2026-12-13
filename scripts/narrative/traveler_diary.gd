@@ -1,6 +1,6 @@
 extends RefCounted
 
-# Diários do Viajante (9 páginas em folha amarelada) e Documentos de Urano (15 pergaminhos)
+# Diários do Viajante (10 páginas em folha amarelada) e Documentos de Urano e Mercúrio (20 pergaminhos)
 # dropados em campo por inimigos e lidos em Estação -> Acervo.
 const DEFAULT_EMPTY_BODY := "Página coletada em campo. Conteúdo oficial aguardando edição."
 const DIARY_ICON := preload("res://assets/items/diary_page_32x32.png")
@@ -16,6 +16,7 @@ const PAGES: Array[Dictionary] = [
 	{"id": "diary_07", "number": 7, "title": "DIÁRIO DO VIAJANTE — PÁGINA 07", "text_path": "res://assets/diary/p07.txt"},
 	{"id": "diary_08", "number": 8, "title": "DIÁRIO DO VIAJANTE — PÁGINA 08", "text_path": "res://assets/diary/p08.txt"},
 	{"id": "diary_09", "number": 9, "title": "DIÁRIO DO VIAJANTE — PÁGINA 09", "text_path": "res://assets/diary/p09.txt"},
+	{"id": "diary_10", "number": 10, "title": "DIÁRIO DO VIAJANTE — PÁGINA 10", "text_path": "res://assets/diary/p10.txt"},
 ]
 
 const DOCUMENTS: Array[Dictionary] = [
@@ -34,6 +35,11 @@ const DOCUMENTS: Array[Dictionary] = [
 	{"id": "doc_13", "number": 13, "category": "Registros dos Operários", "title": "REGISTRO 04 — A NOVA LEVA", "text_path": "res://assets/documents/d13.txt"},
 	{"id": "doc_14", "number": 14, "category": "Registros dos Operários", "title": "REGISTRO 05 — CORMÁC", "text_path": "res://assets/documents/d14.txt"},
 	{"id": "doc_15", "number": 15, "category": "Registros dos Operários", "title": "REGISTRO 06 — HISTÓRIA REPETIDA", "text_path": "res://assets/documents/d15.txt"},
+	{"id": "doc_16", "number": 16, "category": "Relatos de Mercúrio", "title": "RELATO 01 — MEIA ÓRBITA EXTRA", "text_path": "res://assets/documents/d16.txt"},
+	{"id": "doc_17", "number": 17, "category": "Relatos de Mercúrio", "title": "RELATO 02 — O MINERAL INCOMUM", "text_path": "res://assets/documents/d17.txt"},
+	{"id": "doc_18", "number": 18, "category": "Relatos de Mercúrio", "title": "RELATO 03 — ACIDENTE NA ZONA DE CARGA", "text_path": "res://assets/documents/d18.txt"},
+	{"id": "doc_19", "number": 19, "category": "Relatos de Mercúrio", "title": "RELATO 04 — SOMOS SUBSTITUÍVEIS", "text_path": "res://assets/documents/d19.txt"},
+	{"id": "doc_20", "number": 20, "category": "A Alta Casta de Mercúrio", "title": "A ALTA CASTA DE MERCÚRIO", "text_path": "res://assets/documents/d20.txt"},
 ]
 
 

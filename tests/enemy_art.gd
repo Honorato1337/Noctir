@@ -4,6 +4,76 @@ func _initialize() -> void: call_deferred("run")
 func check(ok: bool, detail: String) -> void:
 	print(("PASS: " if ok else "FAIL: ")+detail)
 	if not ok: failures += 1
+func check_mars_piranha(game: Node2D, context: String, origin: Vector2) -> void:
+	for index in 4:
+		game.spawn_enemy()
+	var piranha = game.enemies.get_child(-1)
+	var original = game.enemies.get_child(-2)
+	check(not original.mars_piranha and piranha.mars_piranha, context + " mixes piranhas with the original Mars enemies")
+	check(piranha.mars_visual.visible and piranha.mars_visual.is_playing()
+		and piranha.mars_visual.sprite_frames.get_frame_count(&"walk") == 3, context + " plays the three authored piranha frames")
+	check(piranha.display_name() == "PIRANHA MARCIANA", context + " displays the piranha name")
+	game.spawn_enemy(true)
+	check(not game.boss_ref.mars_piranha, context + " retains the Mars boss")
+	check_piranha_bite(game, piranha, context, origin)
+
+func check_piranha_bite(game: Node2D, piranha: Node2D, context: String, origin: Vector2) -> void:
+	piranha.set_physics_process(false)
+	piranha.position = origin
+	game.player.position = origin - Vector2(78, 0)
+	piranha.update_visual()
+	check(not piranha.mars_visual.flip_h, context + " faces left with the authored sprite")
+	game.player.position = origin + Vector2(78, 0)
+	piranha.update_visual()
+	check(piranha.mars_visual.flip_h, context + " faces right with the mirrored sprite")
+	game.player.immunity = 0.0
+	var health_before: int = game.player.health
+
+	piranha._physics_process(0.01)
+	check(piranha.position == origin and game.player.health == health_before, context + " warns before lunging")
+	var windup_time: float = piranha.piranha_bite_time
+	game.state = "paused"
+	piranha._physics_process(0.4)
+	check(piranha.piranha_bite_time == windup_time, context + " freezes the bite warning during pause")
+	game.state = "playing"
+	piranha._physics_process(0.34)
+	piranha._physics_process(0.14)
+	check(piranha.position.x > origin.x + 40.0 and game.player.health == health_before - game.enemy_damage(),
+		context + " lunges and deals bite damage on contact")
+	var bite_position: Vector2 = piranha.position
+	game.player.immunity = 0.0
+	piranha._physics_process(0.20)
+	check(piranha.position == bite_position and game.player.health == health_before - game.enemy_damage(),
+		context + " recovers without dealing damage again")
+
+	game.player.position = origin + Vector2(0, 190)
+	piranha._physics_process(0.85)
+	piranha.position = origin
+	game.player.position = origin + Vector2(78, 0)
+	piranha._physics_process(0.01)
+	game.player.position = origin + Vector2(-25, 78)
+	piranha.update_visual()
+	check(piranha.mars_visual.flip_h, context + " faces the warned direction during windup")
+	piranha._physics_process(0.34)
+	piranha.update_visual()
+	check(piranha.mars_visual.flip_h, context + " faces the lunge direction")
+	piranha._physics_process(0.24)
+	check(piranha.position.x > origin.x + 40.0 and game.player.health == health_before - game.enemy_damage(),
+		context + " keeps the warned direction so the player can dodge")
+
+	game.player.position = origin + Vector2(0, 190)
+	piranha._physics_process(0.85)
+	piranha.position = origin
+	game.player.position = origin + Vector2(78, 0)
+	piranha._physics_process(0.01)
+	var wall := Rect2(origin + Vector2(36, -65), Vector2(8, 130))
+	game.obstacles.append(wall)
+	piranha._physics_process(0.34)
+	piranha._physics_process(0.24)
+	check(piranha.position.x < wall.position.x and game.player.health == health_before - game.enemy_damage(),
+		context + " stops the lunge at walls")
+	game.obstacles.erase(wall)
+
 func run() -> void:
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true
@@ -11,10 +81,18 @@ func run() -> void:
 	game.set_physics_process(false)
 	game.start_run()
 	game.player.set_physics_process(false)
+	check_mars_piranha(game, "Mars campaign", Vector2(960, 680))
+	game.start_run(false, 0, "medium", "campaign", -1, true)
+	game.player.set_physics_process(false)
+	check_mars_piranha(game, "Mars Experimental", Vector2(1600, 5500))
+	game.start_run(false, 4)
+	game.player.set_physics_process(false)
 	game.room = 4
 	game.start_room()
-	game.spawn_enemy()
+	for index in 4:
+		game.spawn_enemy()
 	var mob = game.enemies.get_child(-1)
+	check(not mob.mars_piranha, "Jupiter retains its own roster")
 	mob.set_physics_process(false)
 	mob.jupiter_role = 1
 	mob.update_visual()

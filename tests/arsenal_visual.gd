@@ -17,11 +17,11 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	var view = board(game)
-	check(view.choices.get_child_count() == 4,"primary slot filters to four compatible choices")
+	check(view.choices.get_child_count() == 7,"primary slot includes three new weapons")
 	check(game.panel.find_child("Equip_machinegun",true,false) != null,"legacy machinegun choice remains discoverable")
 	check(view.slot_buttons.size() == 2,"exactly two weapon equipment slots")
 	view.select_slot("sidearm",false)
-	check(view.choices.get_child_count() == 2,"reserve slot filters to pistol and melee")
+	check(view.choices.get_child_count() == 4,"reserve slot includes the chainsaw and sheriff weapon")
 	var before: int = game.progression.space_coins
 	game.panel.find_child("Equip_melee",true,false).mouse_entered.emit()
 	check(view.candidate == "melee" and game.progression.sidearm == "original" and game.progression.space_coins == before,"hover inspects without buying or equipping")

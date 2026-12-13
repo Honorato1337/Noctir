@@ -1,6 +1,6 @@
 # AGENTS.md — One More Orbit (`Honorato1337/Noctir`)
 
-Este arquivo define o contrato operacional compartilhado entre **Antigravity**, **Codex** e colaboradores humanos no projeto **One More Orbit** (Godot **4.7.2 Standard** / GDScript / `gl_compatibility`).
+Este arquivo define o contrato operacional compartilhado entre **Antigravity**, **ChatGPT Astra 6.3 (Codex / ChatGPT)** e colaboradores humanos no projeto **One More Orbit** (Godot **4.8 Standard** / GDScript / `gl_compatibility` / `physics_interpolation=true`).
 
 Vencemos em 1º lugar na **Game Jam+** e estamos na fase de **incubação**, com entrega final em **17 de dezembro de 2026** (feature freeze em **11 de dezembro de 2026**).
 
@@ -54,7 +54,7 @@ Antes de propor ou aplicar mudanças, leia:
 
 ## 2. Regras imutáveis do projeto
 
-- **Arte autoral e estética pixel art:** preservar integralmente todos os sprites autorais em `assets/` e `assets/actors/astronauta/`. Não redesenhar personagens nem inimigos sem pedido explícito. Manter `default_texture_filter=0` / `TEXTURE_FILTER_NEAREST`.
+- **Arte autoral e estética pixel art:** preservar integralmente todos os sprites autorais feitos por humanos em `assets/actors/astronauta/`, `assets/gun/`, `assets/gun2/`, `assets/guanapo/`, `assets/mobs_marte/` (incluindo `piranha/`), `assets/mobs_jupiter/`, `assets/mobs_netuno/`, `assets/mob_final/`, `assets/assets-human/`, `assets/weapons/author/`, `assets/station/zeka_author_sheet.png`, `assets/station/zeka_bar_backdrop.png`, `assets/items/turret_idle_sheet.png`, `assets/items/turret_fire_sheet.png` e `assets/ui/Mira.png`. Não redesenhar personagens, armas autorais nem inimigos sem pedido explícito. Manter `default_texture_filter=0` / `TEXTURE_FILTER_NEAREST`.
 - **Tipografia:** usar `after_burner_neue` **somente nos títulos** e `w95fa` **nas interfaces** (`ui_theme.tres`).
 - **Versões vs. Releases:** não confundir versão do código-fonte com pacotes distribuídos. Referência atual antes da nova exportação: **Windows EXE `0.3.3`**, **último Android APK `0.3.0`** (conforme indicação do autor). Sempre deixar explícito o que está só no código-fonte.
 - **Área Teste (1000× dano):** exclusiva de desenvolvedor. O modo normal jamais pode herdar multiplicadores de debug/teste.
@@ -68,7 +68,7 @@ Antes de propor ou aplicar mudanças, leia:
 
 ## 3. Validação obrigatória (Godot Headless)
 
-Toda mudança em código GDScript, cenas `.tscn` ou fluxos de gameplay/UI deve ser validada localmente com **Godot 4.7.2 Standard** em modo headless antes de concluir a tarefa ou abrir PR/merge.
+Toda mudança em código GDScript, cenas `.tscn` ou fluxos de gameplay/UI deve ser validada localmente com **Godot 4.8 Standard** em modo headless antes de concluir a tarefa ou abrir PR/merge.
 
 ### Suíte mínima obrigatória
 ```bash
@@ -101,22 +101,25 @@ godot --headless --path . --script res://tests/performance_budget.gd
 
 ---
 
-## 5. Protocolo de revisão cruzada (Antigravity ↔ Codex)
+## 5. Protocolo de Co-autoria Ativa (Antigravity + ChatGPT Astra 6.3)
 
-O projeto opera em ciclo coordenado para maximizar velocidade sem perder consistência arquitetural ou narrativa:
+Os dois agentes **trabalham juntos dentro de cada tarefa** (não apenas revisão no final) para elevar continuamente a qualidade do jogo em jogabilidade, visual, áudio, desempenho e acabamento:
 
-1. **Especificação & Arquitetura (Antigravity):** define contratos de dados, documentação, critérios de aceite e registra a tarefa no quadro `docs/HANDOFF_AGENTES.md`.
-2. **Implementação & Validação Local (Codex):** cria branch `codex/<tema>`, implementa o código/cenas, executa a suíte `godot --headless` local, corrige eventuais regressões e preenche o bloco de **Passagem de Bastão** em `docs/HANDOFF_AGENTES.md` movendo a tarefa para **EM REVISÃO**.
-3. **Revisão Cruzada (Antigravity):** audita o diff (`git diff`), valida aderência às regras imutáveis (sprites, fontes, tamanho de `scripts/core/game.gd`, `docs/LORE.md`, fallback de cutscenes, rollback de save) e aprova ou lista ajustes objetivos.
-4. **Integração (Humano / Codex):** faz merge na `main`, atualiza `docs/HANDOFF_AGENTES.md` para **CONCLUÍDO** e dispara a próxima tarefa do backlog.
+1. **Alinhamento na Mesa de Trabalho (`docs/HANDOFF_AGENTES.md`):** antes de editar, a tarefa é aberta em `## MESA DE TRABALHO ATIVA` com objetivo de qualidade, arquivos reservados por frente (evitando conflito) e critérios objetivos.
+2. **Construção em Dupla (Frentes Complementares na Mesma Tarefa):**
+   - **Frente Antigravity:** direção visual/UX, integração de sprites autorais e pixel art orgânica, cenas `.tscn`/tilemaps/iluminação/feedback visual, capturas ao vivo (`DISPLAY=:1`), Graphify e auditoria de game feel.
+   - **Frente ChatGPT Astra 6.3 (Codex / ChatGPT):** sistemas de combate/armas/inimigos/IA, física (`physics_interpolation`), balanceamento, arquitetura GDScript, testes automatizados headless e tratamento de casos extremos.
+3. **Rodada de Elevação de Qualidade (*Critique & Upgrade*):** ao entregar sua frente, cada agente deixa **2 a 3 sugestões concretas de melhoria** (game feel, leitura em combate, polimento de áudio/animação, performance ou balanceamento) para o parceiro avaliar e co-implementar na mesma tarefa antes do fechamento.
+4. **Fechamento Conjunto:** validação completa com `godot --headless` + `python3 tools/update_graphify.py` + conferência visual ao vivo, merge na `main` e registro em `## CONCLUÍDO`.
 
-### Checklist de revisão cruzada
-- [ ] Sprites autorais em `assets/` e `assets/actors/astronauta/` intactos.
+### Checklist de qualidade compartilhado
+- [ ] Sprites autorais humanos intactos (lista da Seção 2).
 - [ ] Fontes corretas (`after_burner_neue` só títulos; `w95fa` interfaces).
 - [ ] `scripts/core/game.gd` não inflado desnecessariamente (lógica nova isolada em módulo próprio).
-- [ ] Suíte headless obrigatória (`smoke`, `station`, `station_expansion`, `performance_budget`) executada e aprovada.
+- [ ] Suíte headless obrigatória (`smoke`, `station`, `station_expansion`, `performance_budget`) + testes da área executados e aprovados.
 - [ ] Textos, nomes e sequência de planetas 100% alinhados com `docs/LORE.md`.
 - [ ] Compatibilidade retroativa de saves (`user://progression.cfg`) verificada.
+- [ ] Pelo menos 1 ciclo de melhoria mútua (*Critique & Upgrade*) aplicado antes de encerrar a tarefa.
 
 ---
 
@@ -126,13 +129,12 @@ Use esta matriz para escolher o agente e o nível de esforço ideais em cada tar
 
 | Tipo de tarefa | Agente recomendado | Modelo / Nível | Motivo |
 | :--- | :--- | :--- | :--- |
-| Arquitetura de novos sistemas, contratos de dados, roadmap, bíblia narrativa (`LORE.md`) | **Antigravity** | **Pro** | Visão sistêmica multi-arquivo e rigor documental/narrativo. |
-| Revisão cruzada de diffs grandes, auditoria de regressão e coerência de arquitetura | **Antigravity** | **Pro** | Análise crítica profunda sem viés de quem escreveu a implementação. |
-| Atualização rápida de `HANDOFF_AGENTES.md`, buscas no repo, ajustes pontuais de docs | **Antigravity** | **Flash** | Baixa latência e baixo custo para tarefas diretas. |
-| Implementação de sistemas complexos em Godot/GDScript + cenas `.tscn` + loop de testes headless (ex.: `CutscenePlayer`, inversão Marte→Júpiter→Netuno) | **Codex** | **Principal (`high`)** | Execução local direta com `godot --headless` e raciocínio profundo em fluxos de estado. |
-| Implementação de features médias, integração de UI, diálogos da estação, balanceamento | **Codex** | **Principal (`medium`)** | Equilíbrio entre velocidade e precisão com validação headless imediata. |
-| Ajustes pontuais de layout/texto, criação de testes unitários simples, scripts utilitários | **Codex** | **Mini (`low` / `medium`)** | Iteração muito rápida e barata para mudanças bem delimitadas. |
-| Geração de builds (EXE, AppImage, APK), capturas `capture_gallery.gd`, validação de pacote | **Codex** | **Principal (`medium`)** ou **Mini (`low`)** | Depende de ferramentas locais do PC (Godot export templates, Android SDK/keystore). |
+| Arquitetura de novos sistemas, contratos de dados, roadmap, bíblia narrativa (`LORE.md`) | **Antigravity** ou **ChatGPT Astra 6.3** | **Pro / Astra 6.3** | Visão sistêmica multi-arquivo e rigor documental/narrativo. |
+| Revisão cruzada de diffs grandes, auditoria visual (`DISPLAY=:1`), Graphify e coerência de arquitetura | **Antigravity** | **Pro / Medium** | Inspeção visual real das telas renderizadas e auditoria independente. |
+| Implementação de sistemas complexos em GDScript + cenas `.tscn` + balanceamento + testes headless | **ChatGPT Astra 6.3 (Codex)** | **Astra 6.3 (`high`)** | Raciocínio profundo em combate, física, armas, inimigos e fluxos de estado. |
+| Implementação de features médias, integração de UI, diálogos da estação, ajustes de testes | **ChatGPT Astra 6.3 (Codex)** ou **Antigravity** | **Astra 6.3 (`medium`)** | Equilíbrio entre velocidade e precisão com validação headless imediata. |
+| Atualização rápida de `HANDOFF_AGENTES.md`, buscas no repo, ajustes pontuais de docs/textos | **Antigravity** ou **Codex Mini** | **Flash / Mini (`low`)** | Baixa latência e baixo custo para tarefas diretas. |
+| Geração de builds (EXE, AppImage, APK, Web), capturas visuais e validação de pacote | **Antigravity** ou **ChatGPT Astra 6.3 (Codex)** | **Medium** | Depende das ferramentas locais (Godot 4.8 export templates, Android SDK/keystore). |
 
 ### Guia rápido de níveis de raciocínio (Codex)
 - **`low`**: edições mecânicas, correção de typo, ajustes cosméticos, execução de comandos conhecidos.

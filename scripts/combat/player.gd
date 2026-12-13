@@ -4,11 +4,11 @@ const Skins = preload("res://scripts/core/skin_catalog.gd")
 const HIT_FLASH_SHADER := preload("res://scripts/combat/hit_flash.gdshader")
 var player_flash_mat: ShaderMaterial
 const Weapons = preload("res://scripts/combat/weapon_catalog.gd")
+const WeaponAttacks = preload("res://scripts/combat/weapon_attacks.gd")
 var available_weapons: Array[String] = ["original"]
 var sidearm := "original"
 var primary := ""
 var weapon_levels: Dictionary = {}
-var weapon_icons: Dictionary = {}
 var shot_number := 0
 var spin := 0
 var idle_fire := 1.0
@@ -41,31 +41,22 @@ var health := 5
 @onready var echo_visual: Sprite2D = $EchoVisual
 @onready var weapon: Node2D = $Weapon
 @onready var weapon_sprite: Sprite2D = $Weapon/Sprite
-var weapon_body: Sprite2D
-var echo_weapon_body: Sprite2D
 var muzzle: Node2D
 var echo_muzzle: Node2D
 @onready var echo_weapon: Node2D = $EchoWeapon
 @onready var echo_weapon_sprite: Sprite2D = $EchoWeapon/Sprite
-const SHOTGUN_FRAMES = [
-	preload("res://assets/gun2/pixil-frame-0.png"),
-	preload("res://assets/gun2/pixil-frame-1.png"),
-	preload("res://assets/gun2/pixil-frame-2.png"),
-	preload("res://assets/gun2/pixil-frame-3.png"),
-	preload("res://assets/gun2/pixil-frame-4.png"),
-	preload("res://assets/gun2/pixil-frame-5.png"),
-	preload("res://assets/gun2/pixil-frame-6.png"),
-	preload("res://assets/gun2/pixil-frame-7.png"),
-	preload("res://assets/gun2/pixil-frame-8.png"),
-	preload("res://assets/gun2/pixil-frame-9.png")
-]
-const ORIGINAL_GUN = preload("res://assets/gun/gun.png")
-var original_gun: AtlasTexture
+const WEAPON_EFFECT_TIME := 0.5
+const MINIGUN_WINDUP := 0.28
+const MINIGUN_FULL_SPEED := 1.45
+const MINIGUN_SPINDOWN := 0.32
+var minigun_spin_time := 0.0
+var minigun_frame_position := 0.0
 var weapon_id := "original"
 var shotgun_owned := false
 var echo_weapon_id := "original"
 var weapon_animation := 0.0
 var echo_weapon_frame := 0
+var echo_weapon_flash := false
 var echo_aim := Vector2.RIGHT
 var echo_frame := 0
 var echo_animation: StringName = &"walk"
@@ -98,24 +89,6 @@ func _ready() -> void:
 	if is_instance_valid(ground_shadow):
 		ground_shadow.material = null
 	health = max_health
-	original_gun = AtlasTexture.new()
-	original_gun.atlas = ORIGINAL_GUN
-	original_gun.region = Rect2(7,12,10,9)
-	for key: String in Weapons.DATA: weapon_icons[key] = Weapons.icon(key)
-	weapon_body = Sprite2D.new()
-	weapon_body.texture = weapon_icons.shotgun
-	weapon_body.position = Vector2(22,0)
-	weapon_body.scale = Vector2(2,2)
-	weapon_body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	weapon.add_child(weapon_body)
-	weapon.move_child(weapon_body,0)
-	echo_weapon_body = Sprite2D.new()
-	echo_weapon_body.texture = weapon_icons.shotgun
-	echo_weapon_body.position = Vector2(22,0)
-	echo_weapon_body.scale = Vector2(2,2)
-	echo_weapon_body.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	echo_weapon.add_child(echo_weapon_body)
-	echo_weapon.move_child(echo_weapon_body,0)
 	muzzle = preload("res://scripts/combat/weapon_muzzle.gd").new()
 	weapon.add_child(muzzle)
 	echo_muzzle = preload("res://scripts/combat/weapon_muzzle.gd").new()
@@ -131,7 +104,14 @@ func set_skin(key: String) -> void:
 	visual.flip_h = false
 	update_animation()
 
+func teleport_to(destination: Vector2) -> void:
+	position = destination
+	reset_physics_interpolation()
+
+
 func clear_visual_trails() -> void:
+	minigun_spin_time = 0.0
+	minigun_frame_position = 0.0
 	dash_ghosts.clear()
 	echo_frames.clear()
 	history.clear()
@@ -148,7 +128,7 @@ func _process(_delta: float) -> void:
 	if is_instance_valid(game) and game.firing_allowed():
 		weapon_animation = maxf(0, weapon_animation - _delta)
 	if is_instance_valid(game) and game.state in ["playing", "cleared", "exit", "station"]:
-		visual_squash = visual_squash.lerp(Vector2.ONE, clampf(_delta * 14.0, 0.0, 1.0))
+		visual_squash = visual_squash.lerp(Vector2.ONE, 1.0 - exp(-14.0 * _delta))
 		if visual_squash.distance_to(Vector2.ONE) < 0.01:
 			visual_squash = Vector2.ONE
 		var had_ghosts := not dash_ghosts.is_empty()
@@ -158,9 +138,9 @@ func _process(_delta: float) -> void:
 				dash_ghosts.remove_at(i)
 		if had_ghosts:
 			queue_redraw()
-	update_animation()
+	update_animation(_delta)
 
-func update_animation() -> void:
+func update_animation(delta: float = 0.0) -> void:
 	if not is_instance_valid(visual) or not is_instance_valid(game):
 		return
 	var move_input: Vector2 = game.controls.movement()
@@ -183,14 +163,7 @@ func update_animation() -> void:
 	weapon.rotation = aim.angle()
 	weapon.position = orbit_offset(aim)-aim*(2 if weapon_animation > .4 else 0)
 	weapon.z_index = -1 if aim.y < -absf(aim.x) else 2
-	weapon_sprite.flip_v = aim.x < 0
-	var draft_guns := Weapons.using_draft_icons()
-	weapon_sprite.texture = SHOTGUN_FRAMES[weapon_frame()] if weapon_id == "shotgun" and not draft_guns else weapon_icons.get(weapon_id,original_gun)
-	weapon_sprite.flip_h = weapon_id == "shotgun" and not draft_guns
-	weapon_body.hide()
-	weapon_sprite.show()
-	weapon_sprite.position = Vector2.ZERO
-	if is_instance_valid(muzzle): muzzle.lit = weapon_animation > .4 and weapon_id != "melee" and (draft_guns or weapon_id != "shotgun")
+	_update_weapon_art(weapon_sprite, muzzle, weapon_id, weapon_frame(), aim, weapon_animation > 0.4)
 	if active and not game.smoke_mode and not game.mobile_optimized():
 		if player_flash_mat == null:
 			player_flash_mat = ShaderMaterial.new()
@@ -221,7 +194,7 @@ func update_animation() -> void:
 		visual.speed_scale = 1.8 if dash_time > 0 else 1.0
 		var base_scale: float = 1.5 if skin_id == "steampunk" else 2.0
 		visual.scale = Vector2(base_scale * visual_squash.x, base_scale * visual_squash.y)
-		visual.rotation = lerpf(visual.rotation, clampf(velocity.x / 280.0, -0.09, 0.09) if moving else 0.0, 0.25)
+		visual.rotation = lerpf(visual.rotation, clampf(velocity.x / 280.0, -0.09, 0.09) if moving else 0.0, 1.0 - exp(-17.0 * delta))
 		if visual.animation != animation:
 			visual.play(animation)
 		elif moving and not visual.is_playing():
@@ -259,13 +232,18 @@ func update_animation() -> void:
 	echo_weapon.position = echo_pos-position+orbit_offset(echo_aim)
 	echo_weapon.rotation = echo_aim.angle()
 	echo_weapon.z_index = -1 if echo_aim.y < -absf(echo_aim.x) else 2
-	echo_weapon_sprite.flip_v = echo_aim.x < 0
-	echo_weapon_sprite.texture = SHOTGUN_FRAMES[clampi(echo_weapon_frame,0,9)] if echo_weapon_id == "shotgun" and not draft_guns else weapon_icons.get(echo_weapon_id,original_gun)
-	echo_weapon_sprite.flip_h = echo_weapon_id == "shotgun" and not draft_guns
-	echo_weapon_body.hide()
-	echo_weapon_sprite.show()
-	echo_weapon_sprite.position = Vector2.ZERO
-	if is_instance_valid(echo_muzzle): echo_muzzle.lit = echo_weapon_frame < 2 and echo_weapon_id != "melee" and (draft_guns or echo_weapon_id != "shotgun")
+	_update_weapon_art(echo_weapon_sprite, echo_muzzle, echo_weapon_id, echo_weapon_frame, echo_aim, echo_weapon_flash)
+
+func _update_weapon_art(sprite: Sprite2D, flash_sprite: Node2D, key: String, frame: int, direction: Vector2, flash: bool) -> void:
+	var art: Dictionary = Weapons.ART.get(key, Weapons.ART.original)
+	var mirror := -1.0 if direction.x < 0.0 else 1.0
+	sprite.texture = Weapons.art_frame(key, frame)
+	sprite.flip_v = mirror < 0.0
+	sprite.rotation = art.rotation * mirror
+	sprite.scale = Vector2.ONE * float(art.scale)
+	if is_instance_valid(flash_sprite):
+		flash_sprite.position = Vector2(art.muzzle.x, art.muzzle.y * mirror)
+		flash_sprite.lit = flash and Weapons.archetype(key) != "melee"
 
 static func orbit_offset(direction: Vector2) -> Vector2:
 	return Vector2(direction.x*34,direction.y*18+4)
@@ -316,7 +294,7 @@ func _physics_process(delta: float) -> void:
 		visual_squash = Vector2(1.24, 0.78)
 		game.fx.sparks(position, Color("7ef2ff"), 6, 95, 2)
 	var motion: Vector2 = move * speed
-	if combat_active and weapon_id == "machinegun" and idle_fire < 0.18: motion *= 0.88
+	if combat_active and Weapons.archetype(weapon_id) == "machinegun" and idle_fire < 0.18: motion *= 0.88
 	if combat_active: motion *= game.frost_slowdown(position) * game.encounters.movement_multiplier(position)
 	step_dust_cd = maxf(0, step_dust_cd - delta)
 	if dash_time > 0:
@@ -343,18 +321,24 @@ func _physics_process(delta: float) -> void:
 		queue_redraw()
 		return
 	var shots: Array[Vector2] = []
-	var selecting_radio: bool = not game.combat_input_allowed("fire")
-	if combat_active and berserk_time > 0 and cooldown <= 0 and not selecting_radio:
+	var attack_allowed: bool = game.combat_input_allowed("fire")
+	var attack_held: bool = attack_allowed and (game.controls.wants_fire() or keyboard_aim != Vector2.ZERO)
+	var berserk_firing := combat_active and berserk_time > 0 and attack_allowed
+	if weapon_id == "chainsaw" and not attack_held:
+		weapon_animation = 0.0
+	if weapon_id == "minigun":
+		_update_minigun_spin(delta, attack_held and not berserk_firing)
+	if berserk_firing and cooldown <= 0:
 		cooldown = .1
 		shots = fire_berserk()
-	elif not selecting_radio and (game.controls.wants_fire() or keyboard_aim != Vector2.ZERO) and cooldown <= 0:
+	elif attack_held and cooldown <= 0 and (weapon_id != "minigun" or minigun_spin_time >= MINIGUN_WINDUP):
 		cooldown = fire_interval() * (0.45 if combat_active and overdrive_time > 0 else 1.0)
 		shots = fire(position, aim, false)
 	if not combat_active:
 		queue_redraw()
 		return
 	# Store every physics frame: exact fire events must survive into the echo.
-	history.append({"t": clock, "pos": position, "health": health, "shots": shots, "damage": last_shot_damage, "shot_number":shot_number, "berserk":berserk_time > 0, "visual_frame": visual.frame, "visual_animation":visual.animation, "weapon_frame": weapon_frame(), "weapon_id": weapon_id, "flip_h": visual.flip_h, "aim": aim})
+	history.append({"t": clock, "pos": position, "health": health, "shots": shots, "damage": last_shot_damage, "shot_number":shot_number, "berserk":berserk_time > 0, "visual_frame": visual.frame, "visual_animation":visual.animation, "weapon_frame": weapon_frame(), "weapon_flash": weapon_animation > 0.4, "weapon_id": weapon_id, "flip_h": visual.flip_h, "aim": aim})
 	while not history.is_empty() and clock - float(history[0].t) > 5.0:
 		history.pop_front()
 	if game.combat_input_allowed("rewind") and Input.is_action_just_pressed("rewind"):
@@ -367,18 +351,23 @@ func _physics_process(delta: float) -> void:
 			echo_frame = int(frame.get("visual_frame", 0))
 			echo_animation = StringName(frame.get("visual_animation","walk"))
 			echo_weapon_frame = int(frame.get("weapon_frame", 0))
+			echo_weapon_flash = bool(frame.get("weapon_flash", false))
 			echo_weapon_id = str(frame.get("weapon_id", "original"))
 			echo_flip_h = bool(frame.get("flip_h",false))
 			echo_aim = frame.get("aim", aim)
 			for direction in frame.shots:
 				if bool(frame.get("berserk",false)): game.shoot(echo_pos,direction,float(frame.damage),false,true)
-				elif echo_weapon_id == "melee": melee_attack(echo_pos,direction,true,float(frame.damage))
+				elif echo_weapon_id in ["laser", "chainsaw"]:
+					WeaponAttacks.cast(game, echo_pos, direction, echo_weapon_id, float(frame.damage), int(frame.get("shot_number", 0)))
+				elif Weapons.archetype(echo_weapon_id) == "melee": melee_attack(echo_pos,direction,true,float(frame.damage))
 				else: spawn_weapon_shot(echo_pos,direction,float(frame.damage),true,echo_weapon_id,int(frame.get("shot_number",0)))
 	queue_redraw()
 
 func equip_weapon(key: String) -> bool:
 	if not Weapons.DATA.has(key) or (key not in available_weapons and not (key == "shotgun" and shotgun_owned)): return false
 	weapon_id = key
+	minigun_spin_time = 0.0
+	minigun_frame_position = 0.0
 	weapon_animation = 0
 	shot_number = 0
 	spin = 0
@@ -386,60 +375,101 @@ func equip_weapon(key: String) -> bool:
 	update_animation()
 	return true
 
+func _update_minigun_spin(delta: float, held: bool) -> void:
+	var previous := minigun_spin_time
+	if held:
+		minigun_spin_time = minf(MINIGUN_FULL_SPEED, minigun_spin_time + delta)
+	else:
+		minigun_spin_time = move_toward(minigun_spin_time, 0.0, MINIGUN_FULL_SPEED * delta / MINIGUN_SPINDOWN)
+	if minigun_spin_time <= 0.0:
+		minigun_frame_position = 0.0
+		return
+	var frame_count: int = Weapons.ART.minigun.frames
+	var frames_per_second := lerpf(7.0, 30.0, minigun_spin_time / MINIGUN_FULL_SPEED)
+	minigun_frame_position = fposmod(minigun_frame_position + frames_per_second * delta, frame_count)
+	if held and previous < MINIGUN_FULL_SPEED and minigun_spin_time >= MINIGUN_FULL_SPEED:
+		passive_notice("VOLANTE MÁXIMO")
+
+
+func _minigun_cadence_progress() -> float:
+	return clampf(inverse_lerp(MINIGUN_WINDUP, MINIGUN_FULL_SPEED, minigun_spin_time), 0.0, 1.0)
+
+
 func fire_interval() -> float:
 	# Keep upgrades on the shared base rate, so changing weapons cannot erase them.
 	var base: float = Weapons.DATA[weapon_id].interval
-	return interval * (base / 0.18) / (1.0 + minf(spin / 15.0,1.0)*0.50 if weapon_id == "machinegun" else 1.0)
+	var bonus := 0.0
+	if weapon_id == "minigun":
+		bonus = _minigun_cadence_progress() * 0.5
+	elif weapon_id == "machinegun":
+		bonus = minf(spin / 15.0, 1.0) * 0.5
+	return interval * (base / 0.18) / (1.0 + bonus)
 
 func switch_weapon() -> void:
 	var target := primary if weapon_id == sidearm else sidearm
 	if not target.is_empty(): equip_weapon(target)
 
 func weapon_frame() -> int:
-	return clampi(int((0.5 - weapon_animation) * 20), 0, 9) if weapon_animation > 0 else 0
+	if weapon_id == "minigun" and minigun_spin_time > 0.0:
+		return int(minigun_frame_position)
+	var frame_count: int = Weapons.ART[weapon_id].frames
+	if frame_count == 1 or weapon_animation <= 0.0:
+		return 0
+	var duration := minf(0.36, fire_interval() * 0.9)
+	var progress := (WEAPON_EFFECT_TIME - weapon_animation) / duration
+	return clampi(int(progress * frame_count), 0, frame_count - 1) if progress < 1.0 else 0
 
 func fire(origin: Vector2, direction: Vector2, is_echo: bool) -> Array[Vector2]:
+	var behavior := Weapons.archetype(weapon_id)
 	shot_number += 1
 	spin = mini(15,spin+1)
 	idle_fire = 0
 	last_shot_damage = shot_damage()
 	if not is_echo:
-		if weapon_id == "original" and precision_ready: passive_notice("SANGUE-FRIO")
-		elif weapon_id == "rifle" and shot_number % 4 == 0: passive_notice("PERFURAÇÃO")
-		elif weapon_id == "smg" and shot_number % 8 == 0: passive_notice("SOBRESSALTO")
+		if behavior == "original" and precision_ready: passive_notice("SANGUE-FRIO")
+		elif behavior == "rifle" and shot_number % 4 == 0: passive_notice("PERFURAÇÃO")
+		elif behavior == "smg" and shot_number % 8 == 0: passive_notice("SOBRESSALTO")
 		elif weapon_id == "machinegun" and spin == 15: passive_notice("VOLANTE MÁXIMO")
 	if not is_echo:
-		game.get_node("GameAudio").play_weapon_shot(weapon_id, origin, float(spin) / 15.0)
-		weapon_animation = 0.5
-	if weapon_id == "melee":
+		var spin_ratio := minigun_spin_time / MINIGUN_FULL_SPEED if weapon_id == "minigun" else float(spin) / 15.0
+		game.get_node("GameAudio").play_weapon_shot(behavior, origin, spin_ratio)
+		weapon_animation = WEAPON_EFFECT_TIME
+	if weapon_id == "chainsaw":
+		WeaponAttacks.cast(game, origin, direction, weapon_id, last_shot_damage, shot_number)
+		return [direction]
+	if behavior == "melee":
 		melee_attack(origin,direction,is_echo,shot_damage())
 		return [direction]
-	if weapon_id == "smg": direction = direction.rotated(0.07 if shot_number % 2 == 0 else -0.07)
+	if behavior == "smg": direction = direction.rotated(0.07 if shot_number % 2 == 0 else -0.07)
 	var directions: Array[Vector2] = [direction]
-	var pellet_pairs: int = spread + (2 if weapon_id == "shotgun" else 0) + (1 if weapon_id == "smg" and shot_number % 8 == 0 else 0)
+	var pellet_pairs: int = spread + (2 if behavior == "shotgun" else 0) + (1 if behavior == "smg" and shot_number % 8 == 0 else 0)
 	for i in range(1, pellet_pairs + 1):
 		directions.append(direction.rotated(i * 0.16))
 		directions.append(direction.rotated(-i * 0.16))
 	var fired: Array[Vector2] = []
 	for vector in directions:
-		if spawn_weapon_shot(origin, vector, shot_damage(), is_echo, weapon_id, shot_number) != null:
+		if weapon_id == "laser":
+			WeaponAttacks.cast(game, origin, vector, weapon_id, last_shot_damage, shot_number)
+			fired.append(vector)
+		elif spawn_weapon_shot(origin, vector, last_shot_damage, is_echo, weapon_id, shot_number) != null:
 			fired.append(vector)
 	if not is_echo and not fired.is_empty():
-		if weapon_id == "shotgun":
+		if behavior == "shotgun":
 			passive_notice("ABRE-ALAS")
 			game.fx.kick(2.4)
-		elif weapon_id == "rifle" and shot_number % 4 == 0:
+		elif behavior == "rifle" and shot_number % 4 == 0:
 			game.fx.kick(2.2)
 	precision_ready = false
 	return fired
 
 func spawn_weapon_shot(origin: Vector2, direction: Vector2, amount: float, is_echo: bool, key: String, sequence: int) -> Node2D:
+	var behavior := Weapons.archetype(key)
 	var bullet: Node2D = game.shoot(origin,direction,amount,false,is_echo)
 	if bullet == null: return null
-	if key == "shotgun":
+	if behavior == "shotgun":
 		bullet.life = 0.45
 		bullet.knockback = 22.0
-	if key == "rifle" and sequence % 4 == 0: bullet.pierces = 1
+	if behavior == "rifle" and sequence % 4 == 0: bullet.pierces = 1
 	return bullet
 
 func melee_attack(origin: Vector2, direction: Vector2, is_echo: bool, amount: float) -> void:
@@ -465,9 +495,9 @@ func melee_attack(origin: Vector2, direction: Vector2, is_echo: bool, amount: fl
 func shot_damage() -> float:
 	var multiplier := 1.5 if overdrive_time > 0 else 1.0
 	multiplier *= float(Weapons.DATA[weapon_id].damage) * (1.0+int(weapon_levels.get(weapon_id,0))*0.06)
-	if weapon_id != "melee": multiplier *= spread_damage_factor
-	if weapon_id == "original" and precision_ready: multiplier *= 1.6
-	if weapon_id == "rifle" and shot_number > 0 and shot_number % 4 == 0: multiplier *= 1.6
+	if Weapons.archetype(weapon_id) != "melee": multiplier *= spread_damage_factor
+	if Weapons.archetype(weapon_id) == "original" and precision_ready: multiplier *= 1.6
+	if Weapons.archetype(weapon_id) == "rifle" and shot_number > 0 and shot_number % 4 == 0: multiplier *= 1.6
 	multiplier *= 1.25 if berserk_time > 0 else 1.0
 	if game.practice_mode:
 		multiplier *= 1000.0
@@ -491,7 +521,8 @@ func rewind() -> void:
 		return
 	game.play_sfx("echo", position)
 	var first: Dictionary = history[0]
-	position = first.pos
+	teleport_to(first.pos)
+	game.configure_camera()
 	health = maxi(health, int(first.health))
 	echo_frames = history.duplicate(true)
 	echo_clock = float(first.t)
@@ -499,6 +530,7 @@ func rewind() -> void:
 	echo_frame = int(first.get("visual_frame", 0))
 	echo_animation = StringName(first.get("visual_animation","walk"))
 	echo_weapon_frame = int(first.get("weapon_frame", 0))
+	echo_weapon_flash = bool(first.get("weapon_flash", false))
 	echo_weapon_id = str(first.get("weapon_id", "original"))
 	echo_flip_h = bool(first.get("flip_h",false))
 	echo_aim = first.get("aim", aim)
@@ -565,7 +597,7 @@ func _draw() -> void:
 		_draw_weapon_passive_cue()
 
 func _draw_weapon_passive_cue() -> void:
-	match weapon_id:
+	match Weapons.archetype(weapon_id):
 		"original":
 			if precision_ready:
 				draw_arc(Vector2.ZERO, 20.0, aim.angle() - 0.55, aim.angle() + 0.55, 8, Color("78fae6"), 2.5)
@@ -582,10 +614,10 @@ func _draw_weapon_passive_cue() -> void:
 				var col := Color("ffe577") if shot_number % 8 == 7 else Color("dec08b")
 				draw_rect(Rect2(-12.0, 24.0, 24.0 * ratio, 3.0), col)
 		"machinegun":
-			if spin > 0:
-				var ratio := float(spin) / 15.0
+			var ratio := minigun_spin_time / MINIGUN_FULL_SPEED if weapon_id == "minigun" else float(spin) / 15.0
+			if ratio > 0.0:
 				draw_rect(Rect2(-13.0, 24.0, 26.0, 3.0), Color(0.12, 0.14, 0.22, 0.8))
-				var col := Color("ff88e8") if spin >= 15 else Color("bca5d4")
+				var col := Color("ff88e8") if is_equal_approx(ratio, 1.0) else Color("bca5d4")
 				draw_rect(Rect2(-13.0, 24.0, 26.0 * ratio, 3.0), col)
 
 func draw_astro(at: Vector2, color: Color, ghost: bool) -> void:

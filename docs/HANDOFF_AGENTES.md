@@ -1,17 +1,17 @@
 # Handoff entre Agentes — One More Orbit
 
-Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de incubação (prazo final: **17/12/2026**, feature freeze: **11/12/2026**).
+Quadro vivo de coordenação entre **Antigravity** e **ChatGPT Astra 6.3 (Codex / ChatGPT)** durante a reta final de incubação (prazo final: **17/12/2026** · Engine atual: **Godot 4.8 Standard**).
 
 **Como usar este arquivo:**
-1. Ao iniciar uma tarefa, mova-a de **BACKLOG** para **EM ANDAMENTO**, informando agente, branch e data.
-2. Ao concluir a implementação + testes headless, mova para **EM REVISÃO** e preencha o bloco de **Passagem de Bastão**.
-3. Após revisão cruzada e merge na `main`, mova para **CONCLUÍDO** com o hash do commit.
+1. Ao iniciar uma tarefa, mova-a de **BACKLOG PRIORIZADO** para **EM ANDAMENTO**, informando agente (`Antigravity` ou `ChatGPT Astra 6.3 / Codex`), branch e data.
+2. Ao concluir a implementação + `python3 tools/update_graphify.py` + testes headless, mova para **EM REVISÃO** e preencha o bloco `[HANDOFF]`.
+3. Após revisão cruzada pelo outro agente e merge na `main`, mova para **CONCLUÍDO** com o hash do commit.
 
 ---
 
 ## EM ANDAMENTO
 
-*(Nenhuma tarefa em execução no momento — próxima pronta: `TASK-004` quando os textos oficiais dos Diários do Viajante estiverem prontos.)*
+*(Nenhuma tarefa bloqueada em execução — próxima pronta para o **ChatGPT Astra 6.3 / Codex** ou **Antigravity**: `TASK-005`.)*
 
 ---
 
@@ -23,29 +23,33 @@ Quadro vivo de coordenação entre **Antigravity** e **Codex** durante a fase de
 
 ## BACKLOG PRIORIZADO
 
-### `TASK-004` — Preencher textos oficiais dos **Diários do Viajante** (`assets/diary/p01.txt..p09.txt`)
-- **Responsável sugerido:** Autor / Codex (`Mini / low`) · Branch: `codex/diarios-viajante`
+### `TASK-005` — Polimento final de combate, integração de `assets/assets-human/` e playtest pré-entrega
+- **Responsável sugerido:** **ChatGPT Astra 6.3 (Codex)** (`high`) + Revisão Cruzada **Antigravity** · Branch: `codex/polimento-final-incubacao`
 - **Escopo:**
-  1. Adicionar os arquivos de texto UTF-8 oficiais em `res://assets/diary/p01.txt` até `p09.txt` (ou editar `scripts/narrative/traveler_diary.gd`).
-  2. Rodar `godot --headless --path . --script res://tests/verify_traveler_diary.gd` e validar leitura no `Estação → Acervo → Diários do Viajante`.
+  1. Revisar e balancear as 5 novas armas autorais (`chainsaw`, `laser`, `minigun`, `redesigned`, `sheriff` em `scripts/combat/weapon_catalog.gd` e `scripts/combat/weapon_attacks.gd`) + novo inimigo `piranha` (`assets/mobs_marte/piranha/` em `scripts/combat/enemy.gd`) garantindo 0 regressões em `tests/weapon_balance.gd`, `tests/shotgun.gd`, `tests/arsenal_visual.gd` e `tests/enemy_art.gd`.
+  2. Consolidar o uso dos 37 sprites humanos em `assets/assets-human/` nas cenas de Marte (`mars_experimental.tscn`, `mars_quarry.tscn`, `mars_hangars.tscn`, `mars_reactor.tscn`) e remover a cópia solta `scenes/world/Cogumelo1.png` (se não utilizada).
+  3. Validar comportamento com `physics_interpolation=true` (Godot 4.8) em dash, câmera, projéteis e torreta animada (`deployables.gd`), garantindo que `scripts/core/game.gd` não seja inflado.
+  4. Executar a suíte mínima obrigatória (`smoke`, `station`, `station_expansion`, `performance_budget`) + `weapon_balance`, `weapon_music`, `shotgun`, `arsenal_visual`, `enemy_art`, `infinite_deployables`, `mars_experimental`, `verify_traveler_diary` e atualizar o Graphify (`python3 tools/update_graphify.py`).
 
-### `TASK-005` — Playtest humano final pré-Feature Freeze (11/12/2026)
-- **Responsável sugerido:** Humano / Antigravity (`Pro`) + Codex (`Principal / medium`) · Branch: `codex/polimento-incubacao`
+### `TASK-006` — Builds finais Godot 4.8 (Windows / Linux / Web / APK), mídia atualizada e entrega da incubação (17/12/2026)
+- **Responsável sugerido:** **Antigravity** + **ChatGPT Astra 6.3 (Codex)** + Humano · Branch: `codex/release-incubacao`
 - **Escopo:**
-  1. Playtest completo em tela real: Novo Save → CS1/CS2 → Estação → Marte (Clássico e Experimental/Bifurcações) → Júpiter → Netuno → Nexo → Vitória + Plutão.
-  2. Definir e fechar tipografia (`PixelifySans` atual em `ui_theme.tres` vs. `w95fa` / `after_burner_neue`) e validar áudio dedicado/variação para o Nexo.
-  3. Garantir que a Área Teste (1000×) permaneça isolada de desenvolvedor e que `scripts/core/game.gd` não receba novas responsabilidades.
-
-### `TASK-006` — Builds finais (EXE / AppImage / APK), mídia atualizada e entrega da incubação (17/12/2026)
-- **Responsável sugerido:** Codex (`Principal / medium`) + Humano · Branch: `codex/release-incubacao`
-- **Escopo:**
-  1. Atualizar versão em `project.godot` (ex.: `0.4.0`) e `export_presets.cfg` (`version/name="0.4.0"` no Android).
-  2. Exportar e verificar Windows EXE, Linux AppImage/`tar.gz` e Android APK (com keystore se disponível; documentar assinatura caso nova).
-  3. Regenerar galeria (`tools/capture_gallery.gd`, `tools/capture_station.gd`) e alinhar `README.md` / `docs/EXPORTACAO.md` / pitch de encerramento.
+  1. Atualizar versão em `project.godot` (ex.: `0.5.0`) e `export_presets.cfg` (`version/name` e `version/code` no Android) com os export templates do **Godot 4.8**.
+  2. Exportar e verificar Windows EXE, Linux AppImage/`tar.gz`, Web HTML5 (`gh-pages`) e Android APK assinado.
+  3. Regenerar galeria de capturas atualizadas (`docs/media/gallery/`) com a nova Estação, ZÉ-K autoral, armas novas e Marte com `assets/assets-human/`, e alinhar `README.md` / `docs/EXPORTACAO.md`.
 
 ---
 
 ## CONCLUÍDO
+
+### `UPDATE-2026-12-12` — Migração Godot 4.8, 5 Armas Autorais, Piranha, ZÉ-K Autoral, `assets/assets-human/`, Diários `p01..p10` / Documentos `d01..d20` e Rework Orgânico
+- **Agentes:** Humano + Antigravity + Codex · **Data:** 12/12/2026 · **Branch:** `main` (working tree)
+- **Resumo do que foi feito:**
+  - **Engine & Física (`project.godot`):** migrado para **Godot 4.8** com `physics/common/physics_interpolation=true`.
+  - **Armas Autorais & Combate (`scripts/combat/weapon_catalog.gd`, `weapon_attacks.gd`, `player.gd`, `deployables.gd`, `enemy.gd`):** 5 novas armas autorais (`chainsaw`, `laser`, `minigun`, `redesigned`, `sheriff`) + strips em `assets/weapons/author/`, torreta animada de 14 frames (`turret_idle_sheet.png` + `turret_fire_sheet.png`) e novo inimigo de Marte (`assets/mobs_marte/piranha/`).
+  - **Arte Autoral & Rework Orgânico (`assets/assets-human/`, `assets/station/`, `assets/ui/organic/`, `tools/rework_*.py`):** 37 sprites humanos de Marte integrados em `mars_tileset.tres`, ZÉ-K autoral animado de 15 frames (`zeka_author_sheet.png` + `zeka_bar_backdrop.png`), Estação com `station_tiles_32x32.png` + `station_furniture.png` e menus/terrenos/props orgânicos (`<= 16` cores).
+  - **Narrativa (`TASK-004` concluída):** 10 páginas do Diário do Viajante (`assets/diary/p01..p10.txt`) e 20 documentos (`assets/documents/d01..d20.txt`) integrados em `traveler_diary.gd` e `docs/ESTACAO.md`.
+- **Validação:** `12/12` suítes headless aprovadas no Godot 4.8 (`smoke`, `station`, `station_expansion`, `performance_budget`, `station_visual`, `infinite_deployables`, `verify_traveler_diary`, `weapon_music`, `shotgun`, `arsenal_visual`, `enemy_art`, `mars_experimental`) + `verify_art_dropin.py` OK + Graphify atualizado (`372` nós, `1354` conexões).
 
 ### `RELEASE-0.4.5` — Polimento Visual, Narrativa, Vozes, Kit de Pitch e Release Multi-Plataforma `v0.4.5`
 - **Agente:** Antigravity · **Data:** 07/12/2026 · **Branch:** `main`
