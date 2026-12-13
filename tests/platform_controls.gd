@@ -36,6 +36,15 @@ func touch(index: int, at: Vector2, pressed: bool) -> void:
  else:
   Input.parse_input_event(event)
   Input.flush_buffered_events()
+func drag(index: int, at: Vector2) -> void:
+ var event := InputEventScreenDrag.new()
+ event.index = index
+ event.position = at
+ if DisplayServer.get_name() == "headless":
+  root.push_input(event)
+ else:
+  Input.parse_input_event(event)
+  Input.flush_buffered_events()
 func capture(name: String) -> void:
  if "--preview" not in OS.get_cmdline_user_args(): return
  for frame in 4: await process_frame
@@ -160,7 +169,8 @@ func run() -> void:
  before = game.player.position
  var left: Vector2 = game.touch_controls.left_center()
  var right: Vector2 = game.touch_controls.right_center()
- touch(1, left+Vector2(55,0), true)
+ touch(1, left, true)
+ drag(1, left+Vector2(55,0))
  touch(2, right+Vector2(0,-55), true)
  game.player.cooldown = 0
  var shots: int = game.bullets.get_child_count()
@@ -174,9 +184,39 @@ func run() -> void:
  game.player._physics_process(0.01)
  touch(3, dash_at, false)
  check(game.player.dash_cd > 0, "touch dash button activates dash")
+ var btns: Dictionary = game.touch_controls.buttons()
+ var overlap_ok := true
+ var btn_keys := btns.keys()
+ var min_btn_sep: float = game.touch_controls.button_radius() * 1.9
+ for i in btn_keys.size():
+  for j in range(i + 1, btn_keys.size()):
+   if btns[btn_keys[i]].distance_to(btns[btn_keys[j]]) < min_btn_sep:
+    overlap_ok = false
+ check(overlap_ok and btns.has("switch_weapon"), "touch buttons stay separated with dedicated switch_weapon button")
  game.get_node("UI/HUD").update_game(game)
- check(not game.get_node("UI/HUD/MiniTutorial").visible and not game.get_node("UI/HUD/DashCard").visible and game.get_node("UI/HUD/SlotThree").position.y == 100, "mobile HUD avoids covering touch controls")
+ check(not game.get_node("UI/HUD/MiniTutorial").visible and not game.get_node("UI/HUD/DashCard").visible and not game.get_node("UI/HUD").weapon_swap.visible and game.get_node("UI/HUD/SlotThree").position.y == 100, "mobile HUD avoids covering touch controls")
  await capture("touch-controls")
+ game.player.available_weapons.append("shotgun")
+ game.player.primary = "shotgun"
+ var before_weapon: String = game.player.weapon_id
+ touch(5, btns.switch_weapon, true)
+ game.player._physics_process(0.01)
+ touch(5, btns.switch_weapon, false)
+ check(game.player.weapon_id != before_weapon, "touch switch_weapon button swaps weapons")
+ var saved_state: String = game.state
+ game.state = "cleared"
+ game.player.position = game.portal
+ game.get_node("UI/HUD").update_game(game)
+ await process_frame
+ var ship_btn: Button = game.get_node("UI/HUD/%CleanupShopButton")
+ var shop_pos: Vector2 = ship_btn.get_global_rect().get_center()
+ touch(6, shop_pos, true)
+ await process_frame
+ touch(6, shop_pos, false)
+ await process_frame
+ check(game.state == "shop", "touch activates HUD button while touch_controls is active")
+ game.state = saved_state
+ game.get_node("UI/HUD").update_game(game)
  touch(4, game.touch_controls.buttons().pause, true)
  game._physics_process(0.01)
  game.touch_controls._process(0)

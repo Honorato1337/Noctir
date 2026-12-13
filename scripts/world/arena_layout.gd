@@ -17,6 +17,14 @@ const SOLID_DECOR_CELLS: Array[Vector2i] = [
 	Vector2i(3, 3), # terminal
 ]
 
+const SOLID_MANUAL_PROPS := {
+	"lata(1).png": {"size": Vector2(18.0, 16.0), "offset": Vector2(0.0, 5.0)},
+	"latavazando.png": {"size": Vector2(18.0, 16.0), "offset": Vector2(0.0, 5.0)},
+	"Lapide1.png": {"size": Vector2(10.0, 8.0), "offset": Vector2(0.0, 3.0)},
+	"Lapide2.png": {"size": Vector2(10.0, 8.0), "offset": Vector2(0.0, 3.0)},
+	"lapidecruz.png": {"size": Vector2(10.0, 8.0), "offset": Vector2(0.0, 4.0)},
+}
+
 @export var layout_name := "MARTE / COLONIA FERRUGEM"
 @export_range(0, 4) var sector_index := 0
 @export var organic_perimeter := true
@@ -68,22 +76,22 @@ func apply_to(game: Node2D) -> void:
 			prev_dest.restore_erased()
 		remove_child(prev_dest)
 		prev_dest.queue_free()
+	var guard_points: Array[Vector2] = []
+	for m_name: String in ["PlayerSpawn", "Portal", "BossSpawn"]:
+		var m_node := get_node_or_null(m_name) as Node2D
+		if is_instance_valid(m_node):
+			guard_points.append(m_node.global_position)
+	for g_name: String in ["SpawnGates", "Hazards"]:
+		var g_node := get_node_or_null(g_name)
+		if is_instance_valid(g_node):
+			var margin := 104.0 if sector_index >= 3 else 64.0
+			for ch in g_node.get_children():
+				if ch is Node2D:
+					var g_pos: Vector2 = ch.global_position
+					guard_points.append(g_pos)
+					if g_name == "SpawnGates" and organic_perimeter and not organic_shape.is_empty():
+						guard_points.append(OrganicArena.clamp_inside(organic_shape, g_pos, margin))
 	if is_instance_valid(decor):
-		var guard_points: Array[Vector2] = []
-		for m_name: String in ["PlayerSpawn", "Portal", "BossSpawn"]:
-			var m_node := get_node_or_null(m_name) as Node2D
-			if is_instance_valid(m_node):
-				guard_points.append(m_node.global_position)
-		for g_name: String in ["SpawnGates", "Hazards"]:
-			var g_node := get_node_or_null(g_name)
-			if is_instance_valid(g_node):
-				var margin := 104.0 if sector_index >= 3 else 64.0
-				for ch in g_node.get_children():
-					if ch is Node2D:
-						var g_pos: Vector2 = ch.global_position
-						guard_points.append(g_pos)
-						if g_name == "SpawnGates" and organic_perimeter and not organic_shape.is_empty():
-							guard_points.append(OrganicArena.clamp_inside(organic_shape, g_pos, margin))
 		for cell: Vector2i in decor.get_used_cells():
 			# Only the shared props atlas defines solid cells. Mars decals reuse its coordinates.
 			if decor.get_cell_source_id(cell) != 1 or decor.get_cell_atlas_coords(cell) not in SOLID_DECOR_CELLS:
@@ -103,6 +111,29 @@ func apply_to(game: Node2D) -> void:
 			if safe:
 				decor_obstacles.append(rect)
 				destructible_specs.append({"cell": cell, "atlas": decor.get_cell_atlas_coords(cell), "pos": center, "rect": rect})
+	var props_node := get_node_or_null("PropsManuais")
+	if is_instance_valid(props_node):
+		for child in props_node.get_children():
+			if not (child is Sprite2D):
+				continue
+			var sp := child as Sprite2D
+			if not sp.visible or sp.texture == null:
+				continue
+			var fname := sp.texture.resource_path.get_file()
+			if not SOLID_MANUAL_PROPS.has(fname):
+				continue
+			var spec: Dictionary = SOLID_MANUAL_PROPS[fname]
+			var sc := sp.global_scale.abs()
+			var box_size := Vector2(spec.size.x * sc.x, spec.size.y * sc.y)
+			var center := sp.global_position + Vector2(spec.offset.x * sc.x, spec.offset.y * sc.y)
+			var rect := Rect2(center - box_size * 0.5, box_size)
+			var safe := true
+			for pt: Vector2 in guard_points:
+				if center.distance_to(pt) < 84.0:
+					safe = false
+					break
+			if safe:
+				decor_obstacles.append(rect)
 	game.hazards.clear()
 	if game.planet().kind == game.Planets.NEPTUNE.kind:
 		for marker in $Hazards.get_children():

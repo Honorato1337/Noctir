@@ -23,18 +23,20 @@ func run() -> void:
 	game.set_physics_process(false)
 	var prefs = game.preferences
 	prefs.save_path = "user://access-test-%d.cfg" % OS.get_process_id()
+	var fresh := Settings.new()
+	check(fresh.access.contrast == 1 and fresh.access.reduce_flashes == 1 and fresh.access.steady_camera == 1 and fresh.access.auto_attack == 1 and fresh.access.magnet == 1 and fresh.access.particle_level == 1 and fresh.access.text_size == 1 and fresh.access.stick_mode == 1, "Accessibility options start active by default")
 	var legacy := ConfigFile.new()
 	legacy.set_value("accessibility", "untimed_shop", 1)
 	legacy.set_value("accessibility", "pace", 2)
 	legacy.set_value("accessibility", "text_size", 99)
 	legacy.save(prefs.save_path)
 	prefs.load_settings()
-	check(prefs.text_scale() == 1 and not prefs.access.has("untimed_shop") and not prefs.access.has("pace"), "Ignore obsolete timing options and invalid scale")
+	check(is_equal_approx(prefs.text_scale(), 1.25) and not prefs.access.has("untimed_shop") and not prefs.access.has("pace"), "Ignore obsolete timing options and invalid scale")
 	game.panel.find_child("AccessibilityButton", true, false).pressed.emit()
 	var overlay = game.panel.get_node("Accessibility")
 	check(game.state == "accessibility" and overlay.rows.size() == prefs.ACCESS_OPTIONS.size(), "All preferences available before playing")
 	for key in overlay.rows:
-		for step in prefs.ACCESS_OPTIONS[key] - 1:
+		while prefs.access[key] != prefs.ACCESS_OPTIONS[key] - 1:
 			overlay.rows[key].pressed.emit()
 	await layout_ready("options")
 	check(prefs.text_scale() == 2 and prefs.save_settings() == OK, "Largest text and preferences saved")

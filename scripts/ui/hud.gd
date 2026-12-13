@@ -31,7 +31,7 @@ func update_game(game: Node2D) -> void:
 	%ScreenFlash.size = view_size
 	var touch: bool = game.controls.touch_enabled()
 	weapon_swap.position = Vector2(610,view_size.y-48)-margin
-	weapon_swap.visible = game.state == "playing" and is_instance_valid(game.player)
+	weapon_swap.visible = game.state == "playing" and is_instance_valid(game.player) and not touch
 	if is_instance_valid(game.player):
 		weapon_swap.text = "[%s] %s" % [game.controls.hint("switch_weapon"), I18n.t(game.player.Weapons.DATA[game.player.weapon_id].class)]
 		weapon_swap.tooltip_text = ""

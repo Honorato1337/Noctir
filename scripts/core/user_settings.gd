@@ -20,18 +20,29 @@ var prologue_seen := false
 var shake_intensity := 1.0
 var show_damage_numbers := true
 var aim_assist := true
-# Index zero preserves manual controls and existing saves.
+# Default assistive options remain active out of the box while allowing opt-out.
 const ACCESS_OPTIONS := {
 	"text_size": 4, "one_hand": 3, "stick_mode": 3, "auto_attack": 2,
 	"magnet": 2, "contrast": 2,
 	"reduce_flashes": 2, "particle_level": 3, "steady_camera": 2,
+}
+const ACCESS_DEFAULTS := {
+	"text_size": 1,
+	"one_hand": 0,
+	"stick_mode": 1,
+	"auto_attack": 1,
+	"magnet": 1,
+	"contrast": 1,
+	"reduce_flashes": 1,
+	"particle_level": 1,
+	"steady_camera": 1,
 }
 const TEXT_SCALES := [1.0, 1.25, 1.5, 2.0]
 var access := Dictionary()
 
 func _init() -> void:
 	for key in ACCESS_OPTIONS:
-		access[key] = 0
+		access[key] = ACCESS_DEFAULTS.get(key, 0)
 
 func text_scale() -> float:
 	return TEXT_SCALES[access.text_size]
@@ -92,8 +103,9 @@ func load_settings() -> Error:
 	var saved_prologue: Variant = config.get_value("narrative", "prologue_seen", false)
 	prologue_seen = saved_prologue if saved_prologue is bool else false
 	for key in ACCESS_OPTIONS:
-		var value: Variant = config.get_value("accessibility", key, 0)
-		access[key] = value if value is int and value >= 0 and value < ACCESS_OPTIONS[key] else 0
+		var default_val: int = ACCESS_DEFAULTS.get(key, 0)
+		var value: Variant = config.get_value("accessibility", key, default_val)
+		access[key] = value if value is int and value >= 0 and value < ACCESS_OPTIONS[key] else default_val
 	var saved_shake: Variant = config.get_value("comfort", "shake_intensity", 1.0)
 	if (saved_shake is float or saved_shake is int) and is_finite(float(saved_shake)):
 		shake_intensity = clampf(float(saved_shake), 0.0, 1.0)

@@ -9,9 +9,9 @@
 - **permanent_catalogs.gd (scripts/core)** (5 connections) — `scripts/core/permanent_catalogs.gd`
 - **save_status.gd (scripts/core)** (5 connections) — `scripts/core/save_status.gd`
 - **menu_visuals.gd (scripts/ui)** (5 connections) — `scripts/ui/menu_visuals.gd`
+- **test:accessibility** (5 connections) — `tests/accessibility.gd`
 - **game_controls.gd (scripts/core)** (4 connections) — `scripts/core/game_controls.gd`
 - **performance_recorder.gd (scripts/core)** (4 connections) — `scripts/core/performance_recorder.gd`
-- **test:accessibility** (4 connections) — `tests/accessibility.gd`
 - **test:interface_settings** (4 connections) — `tests/interface_settings.gd`
 - **test:verify_p2_comfort** (4 connections) — `tests/verify_p2_comfort.gd`
 - **game_audio.gd (scripts/core)** (3 connections) — `scripts/core/game_audio.gd`
@@ -23,7 +23,7 @@
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (20 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (21 shared connections)
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (19 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (5 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (3 shared connections)
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 65 (97%)
+- EXTRACTED: 66 (97%)
 - INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 

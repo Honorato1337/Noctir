@@ -2,7 +2,7 @@
 
 [Voltar ao README principal](../../README.md) · [Bestiário](../BESTIARIO.md) · [História / Lore](../LORE.md) · [Arenas e Mapas](../ARENAS.md)
 
-Capturas em **1920×1080**, renderizadas diretamente pelo **Godot 4.8 Standard** (`gl_compatibility`) na versão **`v0.4.9`** via [capture_v045_media.gd](../../tools/capture_v045_media.gd), exibindo o menu orgânico em português, a Estação Última Órbita com bancada unificada dos irmãos **Andrezam + M8** e **Zeka** autoral, as armas autorais (`laser` com 4º feixe ciano, `minigun`, `chainsaw`, `redesigned`, `sheriff`), torreta de 14 quadros, **Piranha** e `PropsManuais` redimensionados em Marte, os **12 novos sprites autorais de minérios**, Marte Experimental, dungeons de esgoto, HUD touch ergonômico e Acervo multilíngue.
+Capturas em **1920×1080**, renderizadas diretamente pelo **Godot 4.8 Standard** (`gl_compatibility`) na versão **`v0.4.10`** via [capture_v045_media.gd](../../tools/capture_v045_media.gd), exibindo o menu orgânico em português, a Estação Última Órbita com bancada unificada dos irmãos **Andrezam + M8** e **Zeka** autoral, as armas autorais (`laser` com 4º feixe ciano, `minigun`, `chainsaw`, `redesigned`, `sheriff`), torreta de 14 quadros, **Piranha** e `PropsManuais` reorganizados e com colisão em Marte, os **12 novos sprites autorais de minérios**, Marte Experimental, dungeons de esgoto, HUD touch corrigido (com botão de arma e acessibilidade ativa) e Acervo multilíngue.
 
 ## Vídeo de Gameplay — Boss Final (Argos, o Olho do Caos)
 

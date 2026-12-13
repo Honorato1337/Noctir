@@ -14,13 +14,14 @@
 - **story_panels.gd (scripts/narrative)** (10 connections) — `scripts/narrative/story_panels.gd`
 - **main_menu.tscn (scenes/ui)** (9 connections) — `scenes/ui/main_menu.tscn`
 - **permanent_shop.tscn (scenes/ui)** (9 connections) — `scenes/ui/permanent_shop.tscn`
+- **hud.gd (scripts/ui)** (9 connections) — `scripts/ui/hud.gd`
 - **fonts/interface_title.tres** (8 connections) — `fonts/interface_title.tres`
 - **hud.tscn (scenes/ui)** (8 connections) — `scenes/ui/hud.tscn`
-- **hud.gd (scripts/ui)** (8 connections) — `scripts/ui/hud.gd`
+- **touch_controls.gd (scripts/ui)** (8 connections) — `scripts/ui/touch_controls.gd`
 - **shop_screen.tscn (scenes/ui)** (7 connections) — `scenes/ui/shop_screen.tscn`
-- **touch_controls.gd (scripts/ui)** (7 connections) — `scripts/ui/touch_controls.gd`
 - **Achado de Auditoria: Divergência de Fonte (ui_theme.tres usa PixelifySans vs. regra w95fa no AGENTS.md)** (6 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **boot_intro.gd (scripts/ui)** (6 connections) — `scripts/ui/boot_intro.gd`
+- **touch_hud_editor.gd (scripts/ui)** (6 connections) — `scripts/ui/touch_hud_editor.gd`
 - **travel_screen.gd (scripts/ui)** (6 connections) — `scripts/ui/travel_screen.gd`
 - **test:verify_ux_boot_perf** (6 connections) — `tests/verify_ux_boot_perf.gd`
 - **fonts/interface_readable.tres** (5 connections) — `fonts/interface_readable.tres`
@@ -28,12 +29,11 @@
 - **pause_menu.tscn (scenes/ui)** (5 connections) — `scenes/ui/pause_menu.tscn`
 - **result_screen.tscn (scenes/ui)** (5 connections) — `scenes/ui/result_screen.tscn`
 - **settings_menu.tscn (scenes/ui)** (5 connections) — `scenes/ui/settings_menu.tscn`
-- **test_arena_menu.tscn (scenes/ui)** (5 connections) — `scenes/ui/test_arena_menu.tscn`
 - *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (37 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (40 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (21 shared connections)
 - [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (19 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (19 shared connections)
@@ -70,7 +70,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 262 (96%)
+- EXTRACTED: 265 (96%)
 - INFERRED: 12 (4%)
 - AMBIGUOUS: 0 (0%)
 

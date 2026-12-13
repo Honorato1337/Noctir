@@ -204,6 +204,32 @@ func run() -> void:
 	game.start_run()
 	game.player.set_physics_process(false)
 	check(not game.experimental_mode and game.pending == 36,"normal expedition retains original wave flow")
+	var old_arena: Node = game.get_node_or_null("Arena")
+	if is_instance_valid(old_arena):
+		game.remove_child(old_arena)
+		old_arena.queue_free()
+	game.state = "playing"
+	game.experimental_mode = false
+	for arena_key: String in ["quarry", "hangars", "reactor", "experimental"]:
+		var arena := (load("res://scenes/world/mars_%s.tscn" % arena_key) as PackedScene).instantiate()
+		arena.name = "Arena"
+		game.add_child(arena)
+		arena.apply_to(game)
+		var props := arena.get_node("PropsManuais") as Node2D
+		var solid_checked := 0
+		for child in props.get_children():
+			if child is Sprite2D and child.texture != null:
+				var fname: String = child.texture.resource_path.get_file()
+				if arena.SOLID_MANUAL_PROPS.has(fname):
+					var spec: Dictionary = arena.SOLID_MANUAL_PROPS[fname]
+					var sc: Vector2 = child.global_scale.abs()
+					var center: Vector2 = child.global_position + Vector2(spec.offset.x * sc.x, spec.offset.y * sc.y)
+					check(game.blocked(center, 10.0), "%s solid prop blocks actors: %s" % [arena_key, child.name])
+					solid_checked += 1
+		check(solid_checked > 0, "%s validates solid latas/lapides (%d)" % [arena_key, solid_checked])
+		check(not arena.route(arena.get_node("PlayerSpawn").global_position, arena.get_node("Portal").global_position, 14.0).is_empty(), "%s route remains open after solid props" % arena_key)
+		game.remove_child(arena)
+		arena.free()
 	game.queue_free()
 	await process_frame
 	print("MARS EXPERIMENTAL RESULT: %d failures" % failures)

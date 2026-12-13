@@ -68,9 +68,9 @@
 - test:station `EXTRACTED`
 - test:verify_traveler_diary `EXTRACTED`
 - test:verify_ux_boot_perf `EXTRACTED`
+- test:accessibility `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
 - test:density `EXTRACTED`
-- test:loop_director `EXTRACTED`
 - *…and 64 more `tests_target` connection(s) not listed (lowest-degree first to go)*
 
 ---

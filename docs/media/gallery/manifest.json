@@ -1,5 +1,5 @@
 {
-	"note": "Capturas oficiais da build 0.4.9 geradas via script no runtime gráfico gl_compatibility.",
+	"note": "Capturas oficiais da build 0.4.10 geradas via script no runtime gráfico gl_compatibility.",
 	"screenshots": [
 		{
 			"caption": "Menu principal orgânico v0.4.7 com cenário espacial pixel-art e astronauta autoral",
@@ -74,6 +74,6 @@
 			"width": 1920
 		}
 	],
-	"source": "Godot 4.8 Standard, versão 0.4.9",
+	"source": "Godot 4.8 Standard, versão 0.4.10",
 	"staged": true
 }

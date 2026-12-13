@@ -9,7 +9,7 @@ GALLERY = ROOT / "docs/media/gallery"
 manifest = json.loads((GALLERY / "manifest.json").read_text(encoding="utf-8"))
 shots = manifest["screenshots"]
 assert len(shots) == 12 and len({s["file"] for s in shots}) == 12
-captions = ["One More Orbit — capturas da branch main", "", "12 PNGs em 1920×1080, renderizados no Godot 4.8 Standard (v0.4.9).", "Cenários de demonstração montados por script; sem montagem externa dos PNGs.", ""]
+captions = ["One More Orbit — capturas da branch main", "", "12 PNGs em 1920×1080, renderizados no Godot 4.8 Standard (v0.4.10).", "Cenários de demonstração montados por script; sem montagem externa dos PNGs.", ""]
 checksums = []
 for shot in shots:
     path = GALLERY / shot["file"]

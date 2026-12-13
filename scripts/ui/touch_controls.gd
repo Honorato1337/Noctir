@@ -3,7 +3,7 @@ extends Control
 const I18n = preload("res://scripts/core/i18n.gd")
 const ABILITY_ICONS = {"berserk": preload("res://assets/items/berserk_32x32.png"), "rewind": preload("res://assets/items/echo_32x32.png")}
 const SlotFrame = preload("res://scripts/ui/pixel_slot.gd")
-const CONTROL_ORDER := ["left_stick", "right_stick", "dash", "rewind", "berserk", "interact", "radio", "pause", "slot_one", "slot_two", "slot_three"]
+const CONTROL_ORDER := ["left_stick", "right_stick", "dash", "rewind", "berserk", "interact", "switch_weapon", "radio", "pause", "slot_one", "slot_two", "slot_three"]
 const CONTROL_LABELS := {
 	"left_stick": "MOVER",
 	"right_stick": "MIRAR",
@@ -11,6 +11,7 @@ const CONTROL_LABELS := {
 	"rewind": "ECO",
 	"berserk": "FÚRIA",
 	"interact": "USAR / ROVER",
+	"switch_weapon": "ARMA",
 	"radio": "RÁDIO",
 	"pause": "PAUSA",
 	"slot_one": "SLOT 1",
@@ -30,6 +31,11 @@ var right_offset := Vector2.ZERO
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		release_all()
 
 
 func hud_scale() -> float:
@@ -66,28 +72,30 @@ static func default_layout_for(preset: int, view_size: Vector2) -> Dictionary:
 		"left_stick": Vector2(142.0, h - 122.0),
 		"right_stick": Vector2(w - 148.0, h - 122.0),
 		"dash": Vector2(w - 58.0, h - 252.0),
-		"rewind": Vector2(w - 142.0, h - 294.0),
-		"berserk": Vector2(w - 236.0, h - 270.0),
-		"interact": Vector2(w - 284.0, h - 180.0),
+		"rewind": Vector2(w - 150.0, h - 298.0),
+		"berserk": Vector2(w - 248.0, h - 270.0),
+		"interact": Vector2(w - 294.0, h - 174.0),
+		"switch_weapon": Vector2(w - 282.0, h - 66.0),
 		"radio": Vector2(78.0, h - 258.0),
-		"pause": Vector2(w - 46.0, 118.0),
-		"slot_one": Vector2(w * 0.5 - 98.0, h - 66.0),
+		"pause": Vector2(w - 48.0, 128.0),
+		"slot_one": Vector2(w * 0.5 - 102.0, h - 66.0),
 		"slot_two": Vector2(w * 0.5, h - 66.0),
-		"slot_three": Vector2(w * 0.5 + 98.0, h - 66.0),
+		"slot_three": Vector2(w * 0.5 + 102.0, h - 66.0),
 	}
 	if preset == 1:
-		# Compacto: puxado para as bordas inferiores (telas menores)
+		# Compacto: puxado para as bordas inferiores (telas menores, sem sobreposicao)
 		layout.left_stick = Vector2(108.0, h - 98.0)
 		layout.right_stick = Vector2(w - 114.0, h - 98.0)
-		layout.dash = Vector2(w - 52.0, h - 216.0)
-		layout.rewind = Vector2(w - 134.0, h - 232.0)
-		layout.berserk = Vector2(w - 214.0, h - 212.0)
-		layout.interact = Vector2(w - 236.0, h - 132.0)
+		layout.dash = Vector2(w - 50.0, h - 220.0)
+		layout.rewind = Vector2(w - 138.0, h - 246.0)
+		layout.berserk = Vector2(w - 226.0, h - 224.0)
+		layout.interact = Vector2(w - 248.0, h - 136.0)
+		layout.switch_weapon = Vector2(168.0, h - 214.0)
 		layout.radio = Vector2(64.0, h - 216.0)
-		layout.pause = Vector2(w - 38.0, 108.0)
-		layout.slot_one = Vector2(w * 0.5 - 82.0, h - 54.0)
-		layout.slot_two = Vector2(w * 0.5, h - 54.0)
-		layout.slot_three = Vector2(w * 0.5 + 82.0, h - 54.0)
+		layout.pause = Vector2(w - 44.0, 118.0)
+		layout.slot_one = Vector2(w * 0.5 - 92.0, h - 56.0)
+		layout.slot_two = Vector2(w * 0.5, h - 56.0)
+		layout.slot_three = Vector2(w * 0.5 + 92.0, h - 56.0)
 	elif preset == 2:
 		# Canhoto: espelha sticks e arco de acoes horizontalmente
 		for k: String in layout.keys():
@@ -101,30 +109,47 @@ func resolved_layout(view_size: Vector2 = Vector2.ZERO) -> Dictionary:
 	var vs := view_size if view_size != Vector2.ZERO else size
 	if vs.x < 10.0 or vs.y < 10.0:
 		vs = get_viewport_rect().size
+	var br := button_radius()
+	var sr := stick_radius()
+	var result_layout: Dictionary = {}
 	if is_instance_valid(game) and game.preferences.access.one_hand:
 		# Keep the manual aiming stick available for deposits and target overrides.
 		var points := {
-			"left_stick": Vector2(120, 120), "right_stick": Vector2(vs.x - 145, 120),
-			"dash": Vector2(65, 260), "interact": Vector2(165, 260),
-			"rewind": Vector2(265, 260), "berserk": Vector2(265, 160),
-			"pause": Vector2(65, 360), "radio": Vector2(165, 360),
-			"slot_one": Vector2(265, 60), "slot_two": Vector2(365, 60),
-			"slot_three": Vector2(365, 160), "switch_weapon": Vector2(365, 260),
+			"left_stick": Vector2(124.0, vs.y - 126.0),
+			"right_stick": Vector2(vs.x - 124.0, vs.y - 126.0),
+			"dash": Vector2(70.0, vs.y - 264.0),
+			"interact": Vector2(172.0, vs.y - 264.0),
+			"rewind": Vector2(274.0, vs.y - 264.0),
+			"berserk": Vector2(274.0, vs.y - 162.0),
+			"slot_one": Vector2(258.0, vs.y - 60.0),
+			"slot_two": Vector2(360.0, vs.y - 60.0),
+			"slot_three": Vector2(376.0, vs.y - 162.0),
+			"switch_weapon": Vector2(376.0, vs.y - 264.0),
+			"radio": Vector2(468.0, vs.y - 60.0),
+			"pause": Vector2(vs.x - 56.0, 128.0),
 		}
-		for key in points:
-			points[key].y = vs.y - points[key].y
-			if game.preferences.access.one_hand == 2:
+		if game.preferences.access.one_hand == 2:
+			for key in points:
 				points[key].x = vs.x - points[key].x
-		return points
-	var preset := hud_preset()
-	var base := default_layout_for(0 if preset == 3 else preset, vs)
-	if preset == 3 and is_instance_valid(game) and is_instance_valid(game.preferences):
-		var customs: Dictionary = game.preferences.touch_custom_offsets
-		for k: String in customs:
-			if base.has(k) and customs[k] is Vector2:
-				var norm: Vector2 = customs[k]
-				base[k] = Vector2(clampf(norm.x, 0.03, 0.97) * vs.x, clampf(norm.y, 0.08, 0.94) * vs.y)
-	return base
+		result_layout = points
+	else:
+		var preset := hud_preset()
+		result_layout = default_layout_for(0 if preset == 3 else preset, vs)
+		if preset == 3 and is_instance_valid(game) and is_instance_valid(game.preferences):
+			var customs: Dictionary = game.preferences.touch_custom_offsets
+			for k: String in customs:
+				if result_layout.has(k) and customs[k] is Vector2:
+					var norm: Vector2 = customs[k]
+					result_layout[k] = Vector2(clampf(norm.x, 0.03, 0.97) * vs.x, clampf(norm.y, 0.08, 0.94) * vs.y)
+	if vs.x >= 320.0 and vs.y >= 240.0:
+		for key: String in result_layout:
+			var pad := (sr + 8.0) if key in ["left_stick", "right_stick"] else (br + 8.0)
+			var pt: Vector2 = result_layout[key]
+			result_layout[key] = Vector2(
+				clampf(pt.x, pad, maxf(pad, vs.x - pad)),
+				clampf(pt.y, maxf(pad, 92.0 + br * 0.5), maxf(pad, vs.y - pad))
+			)
+	return result_layout
 
 
 func left_center() -> Vector2:
@@ -199,24 +224,35 @@ func _input(event: InputEvent) -> void:
 	var stick_hit_r := 105.0 * hud_scale()
 	if event is InputEventScreenTouch:
 		var point: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
+		var handled := false
 		if event.pressed and not event.canceled:
+			var best_action := ""
+			var best_dist := hit_r
 			for action: String in btns:
-				if point.distance_to(btns[action]) <= hit_r:
-					fingers[event.index] = action
-					Input.action_press(action)
-					get_viewport().set_input_as_handled()
-					return
+				var dist := point.distance_to(btns[action])
+				if dist <= best_dist:
+					best_dist = dist
+					best_action = action
+			if not best_action.is_empty():
+				fingers[event.index] = best_action
+				Input.action_press(best_action)
+				get_viewport().set_input_as_handled()
+				return
 			if left_id < 0 and point.distance_to(left_center()) < stick_hit_r:
 				floating_origin = point
 				left_id = event.index
 				fingers[event.index] = "move"
+				handled = true
 			elif game.state != "station" and right_id < 0 and point.distance_to(right_center()) < stick_hit_r:
 				right_id = event.index
 				fingers[event.index] = "aim"
-			update_stick(event.index, point)
+				handled = true
+			if handled:
+				update_stick(event.index, point)
 		elif fingers.has(event.index):
 			var action: String = fingers[event.index]
 			fingers.erase(event.index)
+			handled = true
 			if event.index == left_id:
 				left_id = -1
 				left_offset = Vector2.ZERO
@@ -227,7 +263,7 @@ func _input(event: InputEvent) -> void:
 				game.controls.touch_aim = Vector2.ZERO
 			elif not fingers.values().has(action):
 				Input.action_release(action)
-		if fingers.has(event.index) or not event.pressed:
+		if handled:
 			get_viewport().set_input_as_handled()
 	elif event is InputEventScreenDrag and fingers.has(event.index):
 		update_stick(event.index, get_global_transform_with_canvas().affine_inverse() * event.position)
@@ -283,26 +319,33 @@ func _draw() -> void:
 
 		var text: String = labels[action]
 		if action == "interact" and game.state == "cleared":
-			text = "IR"
+			text = I18n.t("IR")
 		elif action == "interact" and game.state == "exit":
-			text = "IR" if game.extraction_vehicle() == "rocket" else "ROVER"
+			text = I18n.t("IR") if game.extraction_vehicle() == "rocket" else I18n.t("ROVER")
 		if action == "dash" and is_instance_valid(game.player) and game.player.dash_cd > 0:
 			text = "%.1f" % game.player.dash_cd
 		elif action == "berserk" and is_instance_valid(game.player):
-			text = "%.0fs" % game.player.berserk_time if game.player.berserk_time > 0 else ("USADO" if game.berserk_used else "FÚRIA")
+			text = "%.0fs" % game.player.berserk_time if game.player.berserk_time > 0 else (I18n.t("USADO") if game.berserk_used else I18n.t("FÚRIA"))
 		if action in ABILITY_ICONS:
 			var isz := 20.0 * sc
 			draw_texture_rect(ABILITY_ICONS[action], Rect2(point - Vector2(isz * 0.5, isz * 1.4), Vector2.ONE * isz), false, Color(1, 1, 1, op))
 			point.y += 7.0 * sc
 			if game.run_mode == "endless":
 				var cd: float = game.berserk_cd if action == "berserk" else game.echo_cd
-				text = "%ds" % ceili(cd) if cd > 0 else ("FÚRIA" if action == "berserk" else "ECO")
+				text = "%ds" % ceili(cd) if cd > 0 else (I18n.t("FÚRIA") if action == "berserk" else I18n.t("ECO"))
 				if action == "berserk" and game.player.berserk_time > 0:
-					text = "ATIVO"
+					text = I18n.t("ATIVO")
 		if action in ["slot_one", "slot_two", "slot_three"]:
 			var kind: String = game.deployables.inventory if action == "slot_three" else game.loot.slots[0 if action == "slot_one" else 1]
 			if game.loot.ICONS.has(kind):
 				var icon_sz := 32.0 * sc
 				draw_texture_rect(game.loot.ICONS[kind], Rect2(point - Vector2(icon_sz * 0.5, icon_sz * 0.8), Vector2.ONE * icon_sz), false, Color(1, 1, 1, op))
 			point.y += 18.0 * sc
-		draw_string(game.font, point + Vector2(-game.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_sz).x / 2, 7.0 * sc), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_sz, Color(1, 1, 1, op))
+		var is_slot := action in ["slot_one", "slot_two", "slot_three", "rewind"]
+		var max_w := (64.0 * sc * 0.88) if is_slot else (br * 1.68)
+		var draw_font_sz := font_sz
+		var font_ref: Font = game.font
+		while draw_font_sz > 11 and font_ref.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, draw_font_sz).x > max_w:
+			draw_font_sz -= 1
+		var str_w: float = font_ref.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, draw_font_sz).x
+		draw_string(font_ref, point + Vector2(-str_w * 0.5, 6.0 * sc), text, HORIZONTAL_ALIGNMENT_LEFT, -1, draw_font_sz, Color(1, 1, 1, op))

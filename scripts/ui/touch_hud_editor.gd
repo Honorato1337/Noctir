@@ -203,6 +203,8 @@ func _on_canvas_input(event: InputEvent) -> void:
 	var released := false
 	var dragging := false
 	var pos := Vector2.ZERO
+	if (event is InputEventMouseButton or event is InputEventMouseMotion) and event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		pos = event.position
 		pressed = event.pressed

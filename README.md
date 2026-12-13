@@ -10,10 +10,10 @@
 
 ---
 
-> **Versão atual no código-fonte e na release (`v0.4.9`):**
-> - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.9) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
-> - **Novidades na `v0.4.9`:** ajuste completo de proporção visual e fundo das decorações de cenário em Marte (`troncoarvore`, `troncoarvorecortado`, `Lapide1`, `Lapide2`, `lapidecruz`, `lata(1)`, `latavazando` e `pc_quebrado` redimensionados para superar o astronauta, conversão dos objetos `1×` do Cânion, remoção de tiles quadrados opacos avulsos e remoção do fundo preto de `pedra.png`).
-> - **Destaques recentes (`v0.4.7` / `v0.4.8`):** nova tela de **Acessibilidade** (texto até `200%`, alto contraste, redução de clarões/partículas, bloqueio de tremor de câmera, modo uma mão, direcional configurável e ataque automático preservando o ritmo e prazos da loja), **Godot 4.8 Standard**, localização completa **PT / EN / ES**, Estação Última Órbita orgânica com bancada unificada **Andrezam + M8**, **Zeka** autoral, 5 novas armas autorais, **12 novos sprites autorais de minérios**, galeria `1920×1080` e vídeo do boss final. Confira [CONFIGURACOES_E_CONTROLES.md](docs/CONFIGURACOES_E_CONTROLES.md) e [EXPORTACAO.md](docs/EXPORTACAO.md).
+> **Versão atual no código-fonte e na release (`v0.4.10`):**
+> - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.10) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
+> - **Novidades na `v0.4.10`:** correções nos botões touch do Android (fim do bloqueio de cliques em botões de UI ao soltar o toque, botão dedicado de troca de arma `ARMA` em todos os layouts sem sobreposições, ajuste de fonte dentro dos círculos e prevenção de toque preso ao perder foco), opções de acessibilidade ativas por padrão (`125%` texto, direcional flutuante, ataque automático, ímã `2×`, alto contraste, redução de clarões, partículas `25%` e câmera estável), colisão sólida em latas (`lata(1)`, `latavazando`) e lápides (`Lapide1`, `Lapide2`, `lapidecruz`) e reorganização temática dos mapas de Marte.
+> - **Destaques recentes (`v0.4.7` – `v0.4.9`):** proporções e transparência das decorações de Marte, tela de **Acessibilidade** completa, **Godot 4.8 Standard**, localização **PT / EN / ES**, Estação Última Órbita orgânica com bancada unificada **Andrezam + M8**, **Zeka** autoral, 5 novas armas autorais, **12 novos sprites autorais de minérios**, galeria `1920×1080` e vídeo do boss final. Confira [CONFIGURACOES_E_CONTROLES.md](docs/CONFIGURACOES_E_CONTROLES.md) e [EXPORTACAO.md](docs/EXPORTACAO.md).
 
 ![Confronto no Nexo contra Argos](docs/media/gallery/06-nexo-argos.png)
 

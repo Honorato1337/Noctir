@@ -5,7 +5,7 @@
 ## Key Concepts
 
 - **main.tscn (scenes)** (118 connections) — `scenes/main.tscn`
-- **docs/HANDOFF_AGENTES.md** (90 connections) — `docs/HANDOFF_AGENTES.md`
+- **docs/HANDOFF_AGENTES.md** (94 connections) — `docs/HANDOFF_AGENTES.md`
 - **Domínio: tests/ (Suíte Godot Headless)** (90 connections) — `tests/smoke.gd`
 - **AGENTS.md** (36 connections) — `AGENTS.md`
 - **Domínio: docs/ (Arquitetura, Performance & Lore)** (35 connections) — `AGENTS.md`
@@ -34,13 +34,13 @@
 ## Relationships
 
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (45 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (40 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (39 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (37 shared connections)
 - [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (35 shared connections)
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (35 shared connections)
 - [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (34 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (21 shared connections)
 - [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (20 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (20 shared connections)
 - [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (15 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (10 shared connections)
 - [Core, Orquestração e Persistência (game_cursor)](Core,_Orquestração_e_Persistência_game_cursor.md) (3 shared connections)
@@ -70,7 +70,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 485 (97%)
+- EXTRACTED: 489 (97%)
 - INFERRED: 17 (3%)
 - AMBIGUOUS: 0 (0%)
 

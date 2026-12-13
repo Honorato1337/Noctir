@@ -1,15 +1,15 @@
 # Graph Report - Noctir-main  (2026-12-13)
 
 ## Corpus Check
-- Large corpus: 4715 files · ~656,220 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
+- Large corpus: 4715 files · ~657,243 words. Semantic extraction will be expensive (many Claude tokens). Consider running on a subfolder.
 
 ## Summary
-- 381 nodes · 1435 edges · 12 communities
+- 381 nodes · 1439 edges · 12 communities
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 99 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8ce4736`
+- Built from commit: `4cd5b55`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -112,7 +112,7 @@ Nodes (4): game_cursor.gd (scripts/core), cursor_invert.gdshader (scripts/ui), t
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `main.tscn (scenes)` connect `Suíte de Testes Headless` to `Ferramentas de Automação e Build`, `Estação Última Órbita, Robôs e Fabricação`, `HUD, Menus e Interfaces`, `Marte Experimental, Cânion e Dungeons`, `Combate, Jogador, Inimigos e Armas`, `Cenas de Arenas (Campanha)`, `Planetas, Arenas e Terrenos`, `Cutscenes HQ e Arco Narrativo`, `Core, Orquestração e Persistência`, `Core, Orquestração e Persistência (progression)`, `Core, Orquestração e Persistência (game_cursor)`?**
-  _High betweenness centrality (0.269) - this node is a cross-community bridge._
+  _High betweenness centrality (0.267) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `game.gd (scripts/core)` (e.g. with `Habilidades: Eco Temporal (5s) & Berserk (Projeto Híbrido / CS07)` and `Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades)`) actually correct?**
   _`game.gd (scripts/core)` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `station_robot_art.gd (scripts/station)`, `tool:check_pixel_font.gd`, `tool:prepare_alarm_audio.gd` to the rest of the system?**
@@ -120,7 +120,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Suíte de Testes Headless` be split into smaller, more focused modules?**
   _Cohesion score 0.06613924050632912 - nodes in this community are weakly interconnected._
 - **Why does `game.gd (scripts/core)` connect `HUD, Menus e Interfaces` to `Suíte de Testes Headless`, `Estação Última Órbita, Robôs e Fabricação`, `Marte Experimental, Cânion e Dungeons`, `Combate, Jogador, Inimigos e Armas`, `Cenas de Arenas (Campanha)`, `Planetas, Arenas e Terrenos`, `Cutscenes HQ e Arco Narrativo`, `Core, Orquestração e Persistência`, `Core, Orquestração e Persistência (progression)`, `Core, Orquestração e Persistência (game_cursor)`?**
-  _High betweenness centrality (0.163) - this node is a cross-community bridge._
+  _High betweenness centrality (0.160) - this node is a cross-community bridge._
 - **Should `Ferramentas de Automação e Build` be split into smaller, more focused modules?**
   _Cohesion score 0.04878048780487805 - nodes in this community are weakly interconnected._
 - **Why does `Domínio: tools/ (Automação, Captura & Exportação)` connect `Ferramentas de Automação e Build` to `Suíte de Testes Headless`, `Estação Última Órbita, Robôs e Fabricação`, `HUD, Menus e Interfaces`, `Marte Experimental, Cânion e Dungeons`, `Combate, Jogador, Inimigos e Armas`, `Planetas, Arenas e Terrenos`, `Core, Orquestração e Persistência (progression)`, `Core, Orquestração e Persistência (game_cursor)`?**

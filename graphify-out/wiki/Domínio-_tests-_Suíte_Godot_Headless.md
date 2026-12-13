@@ -24,9 +24,9 @@
 - test:station `EXTRACTED`
 - test:verify_traveler_diary `EXTRACTED`
 - test:verify_ux_boot_perf `EXTRACTED`
+- test:accessibility `EXTRACTED`
 - test:arsenal_visual `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
-- test:density `EXTRACTED`
 - *…and 70 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 
 ---
