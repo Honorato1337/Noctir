@@ -1,91 +1,96 @@
-[gd_scene format=3]
-[ext_resource type="Script" path="res://scripts/combat/enemy.gd" id="1"]
+[gd_scene format=3 uid="uid://ntihvv4g65tr"]
+
+[ext_resource type="Script" uid="uid://mum73efl3cvn" path="res://scripts/combat/enemy.gd" id="1"]
 [ext_resource type="SpriteFrames" path="res://assets/mobs_marte/mob_marte1/mars_frames.tres" id="2_mars"]
-
 [ext_resource type="SpriteFrames" path="res://assets/mobs_marte/mob_marte2/boss_frames.tres" id="boss_mars"]
-
-[ext_resource type="SpriteFrames" path="res://assets/mobs_marte/mob_marte3/super_frames.tres" id="super_mars"]
-
-[ext_resource type="SpriteFrames" path="res://assets/mobs_netuno/mob_netuno1/neptune_frames.tres" id="neptune"]
-
-[ext_resource type="SpriteFrames" path="res://assets/mobs_netuno/mob_neturno2/boss_frames.tres" id="neptune_boss"]
-
-[ext_resource type="SpriteFrames" path="res://assets/mobs_netuno/mob_netuno3/super_frames.tres" id="neptune_super"]
-
-[ext_resource type="SpriteFrames" path="res://assets/mobs_jupiter/mob-jupiter1/jupiter_frames.tres" id="jupiter"]
 [ext_resource type="SpriteFrames" path="res://assets/mob_final/final_frames.tres" id="final"]
-
+[ext_resource type="SpriteFrames" path="res://assets/mobs_jupiter/mob-jupiter1/jupiter_frames.tres" id="jupiter"]
 [ext_resource type="SpriteFrames" path="res://assets/mobs_jupiter/mob_jupiter2/boss_frames.tres" id="jupiter_boss"]
 [ext_resource type="SpriteFrames" path="res://assets/mobs_jupiter/mob_jupiter3/super_frames.tres" id="jupiter_super"]
+[ext_resource type="SpriteFrames" path="res://assets/mobs_netuno/mob_netuno1/neptune_frames.tres" id="neptune"]
+[ext_resource type="SpriteFrames" path="res://assets/mobs_netuno/mob_neturno2/boss_frames.tres" id="neptune_boss"]
+[ext_resource type="SpriteFrames" path="res://assets/mobs_netuno/mob_netuno3/super_frames.tres" id="neptune_super"]
+[ext_resource type="SpriteFrames" path="res://assets/mobs_marte/mob_marte3/super_frames.tres" id="super_mars"]
 
-[node name="Enemy" type="Node2D"]
+[node name="Enemy" type="Node2D" unique_id=1066978335]
+physics_interpolation_mode = 1
 script = ExtResource("1")
 
-[node name="MarsVisual" type="AnimatedSprite2D" parent="."]
+[node name="MarsVisual" type="AnimatedSprite2D" parent="." unique_id=1290906989]
+physics_interpolation_mode = 2
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("2_mars")
 animation = &"walk"
 
-[node name="MarsBossVisual" type="AnimatedSprite2D" parent="."]
+[node name="MarsBossVisual" type="AnimatedSprite2D" parent="." unique_id=998752112]
+physics_interpolation_mode = 2
 visible = false
 texture_filter = 1
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("boss_mars")
 animation = &"walk"
 
-[node name="MarsSuperVisual" type="AnimatedSprite2D" parent="."]
+[node name="MarsSuperVisual" type="AnimatedSprite2D" parent="." unique_id=416811833]
+physics_interpolation_mode = 2
 visible = false
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("super_mars")
 animation = &"walk"
 
-[node name="NeptuneVisual" type="AnimatedSprite2D" parent="."]
+[node name="NeptuneVisual" type="AnimatedSprite2D" parent="." unique_id=1242528506]
+physics_interpolation_mode = 2
 visible = false
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("neptune")
 animation = &"walk"
 
-[node name="NeptuneBossVisual" type="AnimatedSprite2D" parent="."]
+[node name="NeptuneBossVisual" type="AnimatedSprite2D" parent="." unique_id=369101507]
+physics_interpolation_mode = 2
 visible = false
 texture_filter = 1
-scale = Vector2(3,3)
+scale = Vector2(3, 3)
 sprite_frames = ExtResource("neptune_boss")
 animation = &"walk"
 
-[node name="NeptuneSuperVisual" type="AnimatedSprite2D" parent="."]
+[node name="NeptuneSuperVisual" type="AnimatedSprite2D" parent="." unique_id=585322367]
+physics_interpolation_mode = 2
 visible = false
 texture_filter = 1
-scale = Vector2(2,2)
+scale = Vector2(2, 2)
 sprite_frames = ExtResource("neptune_super")
 animation = &"walk"
 
-[node name="JupiterVisual" type="AnimatedSprite2D" parent="."]
+[node name="JupiterVisual" type="AnimatedSprite2D" parent="." unique_id=403162653]
+physics_interpolation_mode = 2
 visible = false
 texture_filter = 1
-scale = Vector2(1.5,1.5)
+scale = Vector2(1.5, 1.5)
 sprite_frames = ExtResource("jupiter")
 animation = &"idle"
 
-[node name="FinalVisual" type="AnimatedSprite2D" parent="."]
+[node name="FinalVisual" type="AnimatedSprite2D" parent="." unique_id=587220097]
+physics_interpolation_mode = 2
 visible = false
 texture_filter = 1
-scale = Vector2(4,4)
+scale = Vector2(4, 4)
 sprite_frames = ExtResource("final")
 animation = &"walk"
 
-[node name="JupiterBossVisual" type="AnimatedSprite2D" parent="."]
+[node name="JupiterBossVisual" type="AnimatedSprite2D" parent="." unique_id=1900463604]
+physics_interpolation_mode = 2
 visible = false
 texture_filter = 1
-scale = Vector2(2,2)
+scale = Vector2(2, 2)
 sprite_frames = ExtResource("jupiter_boss")
 animation = &"walk"
 
-[node name="JupiterSuperVisual" type="AnimatedSprite2D" parent="."]
+[node name="JupiterSuperVisual" type="AnimatedSprite2D" parent="." unique_id=460561315]
+physics_interpolation_mode = 2
 visible = false
 texture_filter = 1
-scale = Vector2(2.9,2.9)
+scale = Vector2(2.9, 2.9)
 sprite_frames = ExtResource("jupiter_super")
 animation = &"walk"

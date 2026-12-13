@@ -76,7 +76,7 @@ func run() -> void:
 	game.boss_spawned = true
 	game._physics_process(0.01)
 	check(game.state == "cleared", "defeating the last wave enters safe collection")
-	game.player.position = Vector2(250,552)
+	game.player.position = Vector2(360,680)
 	game.player.aim = Vector2.RIGHT
 	game.player.dash_cd = 0
 	game.player.cooldown = 0
@@ -85,11 +85,13 @@ func run() -> void:
 	game.player.set_physics_process(true)
 	Input.action_press("dash")
 	Input.action_press("right")
+	Input.action_press("aim_right")
 	Input.action_press("fire")
 	await physics_frame
 	await process_frame
 	Input.action_release("dash")
 	Input.action_release("right")
+	Input.action_release("aim_right")
 	Input.action_release("fire")
 	game.player.set_physics_process(false)
 	check(game.player.position.x > before.x+10 and game.player.dash_cd > 0, "dash moves and starts cooldown after the last enemy dies")

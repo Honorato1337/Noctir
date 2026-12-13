@@ -24,14 +24,14 @@ func run() -> void:
 	for material in load("res://scripts/expedition/resource_catalog.gd").NAMES: profile.materials[material] = 1000
 	for key: String in Weapons.DATA:
 		check((key == "original" or Recipes.build(profile,"weapon_"+key,false)) and profile.equip_weapon(key,false),"fabricate and equip class "+key)
-	check(profile.sidearm == "melee" and profile.primary == "machinegun", "loadout separates sidearms and primary weapons")
+	check(profile.sidearm == "sheriff" and profile.primary == "redesigned", "loadout separates sidearms and primary weapons")
 	check(profile.upgrade_weapon("rifle",false) and profile.weapon_levels.rifle == 1 and profile.coins == 1000,"workshop calibration uses materials instead of Coins")
 	profile.save_path = "res://tmp/station-expansion.cfg"
 	check(profile.save_profile() == OK,"save extended loadout")
 	var restored = Profile.new()
 	restored.save_path = profile.save_path
 	restored.load_profile()
-	check(restored.sidearm == "melee" and restored.primary == "machinegun" and restored.weapon_levels.rifle == 1 and restored.owned_weapons.size() == 6,"loadout, ownership and calibration survive reload")
+	check(restored.sidearm == "sheriff" and restored.primary == "redesigned" and restored.weapon_levels.rifle == 1 and restored.owned_weapons.size() == Weapons.DATA.size(),"loadout, ownership and calibration survive reload")
 	var rollback = Profile.new()
 	rollback.coins = 100
 	rollback.space_coins = 10

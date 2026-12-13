@@ -1,5 +1,7 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://scripts/combat/projectile.gd" id="1"]
+[gd_scene format=3 uid="uid://cuoxdo0qrmupy"]
 
-[node name="Projectile" type="Node2D"]
+[ext_resource type="Script" uid="uid://ciyvx8kgj0t3l" path="res://scripts/combat/projectile.gd" id="1"]
+
+[node name="Projectile" type="Node2D" unique_id=308352399]
+physics_interpolation_mode = 1
 script = ExtResource("1")
