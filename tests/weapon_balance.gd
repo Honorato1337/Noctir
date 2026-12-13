@@ -49,6 +49,7 @@ func check_new_attacks(game: Node2D, origin: Vector2) -> void:
 	player.echo_frames.clear()
 
 	game.clear_container(game.enemies)
+	var behind := stationary_target(game, origin - Vector2(18, 0))
 	first = stationary_target(game, origin + Vector2(58, 0))
 	second = stationary_target(game, origin + Vector2(130, 0))
 	player.equip_weapon("chainsaw")
@@ -60,7 +61,7 @@ func check_new_attacks(game: Node2D, origin: Vector2) -> void:
 	var after_first_cut: float = first.health
 	for index in 12:
 		player._physics_process(0.04)
-	check(after_first_cut < 100 and first.health < after_first_cut and second.health == 100
+	check(behind.health == 100 and after_first_cut < 100 and first.health < after_first_cut and second.health == 100
 		and game.bullets.get_child_count() == 0, "holding the chainsaw deals repeated contact damage at short range")
 	first.position = origin + Vector2(75, 0)
 	game.obstacles.append(wall)
@@ -187,11 +188,13 @@ func run() -> void:
 				player.position = target.position-Vector2(70,0)
 				game.target_grid_frame = -1
 				var seconds := 0.0
-				var next_shot := 0.0
+				var next_shot: float = player.MINIGUN_WINDUP if key == "minigun" else 0.0
 				var shots := 0
 				while target.health > 0 and seconds < 30:
 					target.position = game.arena.get_center()
 					game.target_grid_frame = -1
+					if key == "minigun":
+						player._update_minigun_spin(1.0 / 60.0, true)
 					if seconds >= next_shot:
 						player.fire(player.position,Vector2.RIGHT,false)
 						next_shot = seconds+player.fire_interval()
@@ -200,6 +203,8 @@ func run() -> void:
 						if not bullet.is_queued_for_deletion(): bullet._physics_process(1.0/60)
 					seconds += 1.0/60
 				check(target.health <= 0, "controlled combat completes: %s build=%d boss=%s" % [key,build,boss])
+				if boss and build == 0 and key in player.Weapons.ARCHETYPES:
+						check(seconds >= 7.5 and seconds <= 12.5, "base boss time within reference range: " + key)
 				print("BALANCE_SAMPLE ", JSON.stringify({"weapon":key,"build":build,"boss":boss,"seconds":snappedf(seconds,.001),"attacks":shots}))
 	check_new_attacks(game, Vector2(920, 680))
 	game.start_run(false, 0, "medium", "campaign", -1, true)

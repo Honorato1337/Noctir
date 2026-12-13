@@ -58,6 +58,8 @@ func check_piranha_bite(game: Node2D, piranha: Node2D, context: String, origin: 
 	piranha.update_visual()
 	check(piranha.mars_visual.flip_h, context + " faces the lunge direction")
 	piranha._physics_process(0.24)
+	check(piranha.position.distance_to(origin) <= piranha.PIRANHA_TRIGGER_DISTANCE + 0.01,
+		context + " lunge stops within the telegraphed distance")
 	check(piranha.position.x > origin.x + 40.0 and game.player.health == health_before - game.enemy_damage(),
 		context + " keeps the warned direction so the player can dodge")
 

@@ -147,8 +147,27 @@ func run() -> void:
 	game.clear_container(game.bullets)
 	devices.inventory = "turret"
 	devices.place()
+	var turret: Dictionary = devices.placed.back()
+	check(devices.turret_visual(turret).texture == devices.TURRET_IDLE, "turret starts idle")
 	devices._physics_process(.2)
 	check(game.bullets.get_child_count() == 1 and not game.bullets.get_child(0).hostile, "turret acquires a target and fires allied projectiles")
+	var shot_node: Node2D = game.bullets.get_child(0)
+	var spawn := shot_node.position
+	shot_node._physics_process(1.0 / 60.0)
+	check(shot_node.is_physics_interpolated_and_enabled() and shot_node.position.is_equal_approx(spawn + shot_node.velocity / 60.0),
+		"turret projectile advances one physics tick from its spawn")
+	var active: Dictionary = devices.turret_visual(turret)
+	check(active.texture == devices.TURRET_ACTIVE and active.region.position.x == 0, "first shot starts firing strip")
+	devices._physics_process(0.1)
+	var frame: Rect2 = devices.turret_visual(turret).region
+	check(frame.position.x == 2 * devices.TURRET_FRAME_SIZE, "turret advances at 24 frames per second")
+	game.state = "paused"
+	devices._physics_process(0.7)
+	check(devices.turret_visual(turret).region == frame, "pause freezes turret animation")
+	game.state = "playing"
+	game.clear_container(game.enemies)
+	devices._physics_process(devices.TURRET_ANIMATION_TIME)
+	check(devices.turret_visual(turret).texture == devices.TURRET_IDLE, "turret returns to idle without targets")
 	devices.clear_room()
 	devices.inventory = "beacon"
 	devices.place()

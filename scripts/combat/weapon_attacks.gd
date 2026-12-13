@@ -34,7 +34,7 @@ static func cast(game: Node2D, origin: Vector2, aim: Vector2, key: String, amoun
 			continue
 		var half_chord := sqrt(radius * radius - perpendicular_squared)
 		var entry := maxf(0.0, projection - half_chord)
-		if projection + half_chord >= 0.0 and entry < distance:
+		if projection >= 0.0 and entry < distance:
 			candidates.append({"target":target, "entry":entry})
 	candidates.sort_custom(func(a, b): return a.entry < b.entry)
 

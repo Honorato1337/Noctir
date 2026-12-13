@@ -60,6 +60,16 @@ func run() -> void:
 	game.player.dash_cd = 0
 	hud.update_game(game)
 	check(hud.get_node("DashCard/DashStatus").text.contains("PRONTO") and hud.get_node("DashCard/DashCooldown").value == 1, "dash visibly returns to ready")
+	game.controls.last_device = "joypad"
+	game.player.aim = Vector2.RIGHT
+	var dash_start: Vector2 = game.player.position
+	Input.action_press("dash")
+	game.player._physics_process(1.0 / 60.0)
+	Input.action_release("dash")
+	game.follow_camera(1.0 / 60.0)
+	check(game.player.dash_time > 0 and game.player.position.x > dash_start.x
+		and camera.position.x > dash_start.x and camera.position.x < game.player.position.x,
+		"dash moves the interpolated player while the render camera follows")
 	game.spawn_enemy()
 	var mob = game.enemies.get_child(0)
 	mob.set_physics_process(false)
