@@ -737,9 +737,9 @@ const CATALOG: Dictionary = {
 		"es": "Con el sector despejado y los datos de Misión Horizonte transmitidos a la Estación Última Órbita, Andrezam, M8 y Zeka celebran tu regreso — pero la señal profunda de Argos sigue resonando más allá del Nexo.",
 	},
 	"VER CRÉDITOS": {"en": "VIEW CREDITS", "es": "VER CRÉDITOS"},
-	"1º LUGAR GAME JAM+  •  FASE DE INCUBAÇÃO 2026  •  VERSÃO 0.4.8": {
-		"en": "1ST PLACE GAME JAM+  •  INCUBATION 2026  •  VERSION 0.4.8",
-		"es": "1.º LUGAR GAME JAM+  •  FASE DE INCUBACIÓN 2026  •  VERSIÓN 0.4.8",
+	"1º LUGAR GAME JAM+  •  FASE DE INCUBAÇÃO 2026  •  VERSÃO 0.4.9": {
+		"en": "1ST PLACE GAME JAM+  •  INCUBATION 2026  •  VERSION 0.4.9",
+		"es": "1.º LUGAR GAME JAM+  •  FASE DE INCUBACIÓN 2026  •  VERSIÓN 0.4.9",
 	},
 	"DIREÇÃO, GAME DESIGN & ENGENHARIA": {
 		"en": "DIRECTION, GAME DESIGN & ENGINEERING",
@@ -779,9 +779,9 @@ const CATALOG: Dictionary = {
 		"en": "ONE MORE ORBIT — TEAM & STORY",
 		"es": "ONE MORE ORBIT — EQUIPO E HISTORIA",
 	},
-	"Vencedor em 1º lugar na Game Jam+ • Build de Incubação v0.4.8\nDesenvolvido em Godot 4.8 Standard (GDScript / gl_compatibility).\n\nEquipe Noctir (Honorato1337): Programação, Game Design, Pixel Art, Narrativa e Áudio.\nCampanha oficial: Marte (Ato I) → Júpiter (Ato II) → Netuno (Ato II) → Nexo de Argos (Ato III).": {
-		"en": "1st Place Winner at Game Jam+ • Incubation Build v0.4.8\nBuilt with Godot 4.8 Standard (GDScript / gl_compatibility).\n\nTeam Noctir (Honorato1337): Programming, Game Design, Pixel Art, Narrative, and Audio.\nOfficial campaign: Mars (Act I) → Jupiter (Act II) → Neptune (Act II) → Nexus of Argos (Act III).",
-		"es": "Ganador del 1.º puesto en Game Jam+ • Build de Incubación v0.4.8\nDesarrollado en Godot 4.8 Standard (GDScript / gl_compatibility).\n\nEquipo Noctir (Honorato1337): Programación, Diseño, Pixel Art, Narrativa y Audio.\nCampaña oficial: Marte (Acto I) → Júpiter (Acto II) → Neptuno (Acto II) → Nexo de Argos (Acto III).",
+	"Vencedor em 1º lugar na Game Jam+ • Build de Incubação v0.4.9\nDesenvolvido em Godot 4.8 Standard (GDScript / gl_compatibility).\n\nEquipe Noctir (Honorato1337): Programação, Game Design, Pixel Art, Narrativa e Áudio.\nCampanha oficial: Marte (Ato I) → Júpiter (Ato II) → Netuno (Ato II) → Nexo de Argos (Ato III).": {
+		"en": "1st Place Winner at Game Jam+ • Incubation Build v0.4.9\nBuilt with Godot 4.8 Standard (GDScript / gl_compatibility).\n\nTeam Noctir (Honorato1337): Programming, Game Design, Pixel Art, Narrative, and Audio.\nOfficial campaign: Mars (Act I) → Jupiter (Act II) → Neptune (Act II) → Nexus of Argos (Act III).",
+		"es": "Ganador del 1.º puesto en Game Jam+ • Build de Incubación v0.4.9\nDesarrollado en Godot 4.8 Standard (GDScript / gl_compatibility).\n\nEquipo Noctir (Honorato1337): Programación, Diseño, Pixel Art, Narrativa y Audio.\nCampaña oficial: Marte (Acto I) → Júpiter (Acto II) → Neptuno (Acto II) → Nexo de Argos (Acto III).",
 	},
 	"VER CRÉDITOS COMPLETOS": {"en": "VIEW FULL CREDITS", "es": "VER CRÉDITOS COMPLETOS"},
 

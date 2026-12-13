@@ -1,6 +1,6 @@
 # Marte Experimental, Cânion e Dungeons
 
-> 38 nodes · cohesion 0.11
+> 39 nodes · cohesion 0.11
 
 ## Key Concepts
 
@@ -23,28 +23,26 @@
 - **test:open_expedition** (6 connections) — `tests/open_expedition.gd`
 - **canyon_guidance.gd (scripts/expedition)** (5 connections) — `scripts/expedition/canyon_guidance.gd`
 - **mars_expedition.gd (scripts/expedition)** (5 connections) — `scripts/expedition/mars_expedition.gd`
+- **organic_arena.gd (scripts/world)** (5 connections) — `scripts/world/organic_arena.gd`
 - **test:loop_director** (5 connections) — `tests/loop_director.gd`
+- **test:mars_experimental** (5 connections) — `tests/mars_experimental.gd`
 - **Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades)** (4 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **canyon_layout.gd (scripts/expedition)** (4 connections) — `scripts/expedition/canyon_layout.gd`
-- **dungeon_layout.gd (scripts/expedition)** (4 connections) — `scripts/expedition/dungeon_layout.gd`
 - **resource_field.gd (scripts/expedition)** (4 connections) — `scripts/expedition/resource_field.gd`
-- **test:mars_experimental** (4 connections) — `tests/mars_experimental.gd`
-- *... and 13 more nodes in this community*
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (21 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (21 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (15 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (39 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (19 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (16 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (10 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (8 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (8 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (9 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (6 shared connections)
 - [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (5 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (5 shared connections)
-- [Combate, Jogador, Inimigos e Armas (progression)](Combate,_Jogador,_Inimigos_e_Armas_progression.md) (5 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (README.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_README.md.md) (3 shared connections)
 - [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (3 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (2 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (2 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (2 shared connections)
 
 ## Source Files
 
@@ -58,7 +56,6 @@
 - `scripts/expedition/canyon_remnant.gd`
 - `scripts/expedition/canyon_routes.gd`
 - `scripts/expedition/dungeon_entrance_art.gd`
-- `scripts/expedition/dungeon_layout.gd`
 - `scripts/expedition/expedition_marker_art.gd`
 - `scripts/expedition/expedition_prop.gd`
 - `scripts/expedition/expedition_radar.gd`
@@ -68,11 +65,12 @@
 - `scripts/expedition/mars_expedition.gd`
 - `scripts/expedition/open_expedition.gd`
 - `scripts/expedition/optional_dungeons.gd`
+- `scripts/expedition/resource_field.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 149 (80%)
-- INFERRED: 37 (20%)
+- EXTRACTED: 154 (81%)
+- INFERRED: 37 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

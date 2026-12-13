@@ -9,7 +9,7 @@ O projeto está pré-configurado para exportar nativamente no **Godot 4.8 Standa
 | **`Windows Desktop`** | `builds/windows/OneMoreOrbit.exe` | x86_64 com `.pck` embutido e ícone oficial |
 | **`Linux`** | `builds/linux/OneMoreOrbit.x86_64` | x86_64 com `.pck` embutido (OpenGL 3.3+) |
 | **`macOS`** | `builds/macos/OneMoreOrbit.zip` | Binário Universal (`arm64` + `x86_64`), bundle `com.noctir.onemoreorbit` |
-| **`Android`** | `builds/android/OneMoreOrbit.apk` | `arm64-v8a` + `armeabi-v7a`, modo paisagem imersivo, versão `0.4.8` (`code 30`) |
+| **`Android`** | `builds/android/OneMoreOrbit.apk` | `arm64-v8a` + `armeabi-v7a`, modo paisagem imersivo, versão `0.4.9` (`code 31`) |
 | **`Web`** | `builds/web/index.html` | HTML5/Wasm *single-threaded* (compatível com GitHub Pages e itch.io sem headers COOP/COEP) |
 
 ### Como exportar no Editor ou CLI

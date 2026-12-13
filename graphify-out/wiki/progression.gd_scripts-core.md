@@ -2,7 +2,7 @@
 
 > God node · 46 connections · `scripts/core/progression.gd`
 
-**Community:** [Combate, Jogador, Inimigos e Armas (progression)](Combate,_Jogador,_Inimigos_e_Armas_progression.md)
+**Community:** [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md)
 
 ## Connections by Relation
 

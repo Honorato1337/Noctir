@@ -5,27 +5,42 @@ func check(ok: bool, detail: String) -> void:
 	print(("PASS: " if ok else "FAIL: ")+detail)
 	if not ok: failures += 1
 func check_mars_art() -> void:
-	var used := {}
+	var major_props := ["troncoarvore.png", "troncoarvorecortado.png", "Lapide1.png", "Lapide2.png", "lapidecruz.png", "lata(1).png", "latavazando.png", "pc_quebrado.png"]
+	var major_seen := {}
+	var img_cache := {}
 	for key in ["quarry", "hangars", "reactor", "experimental"]:
 		var arena := (load("res://scenes/world/mars_%s.tscn" % key) as PackedScene).instantiate()
 		var decor := arena.get_node("TilesDecoracao") as TileMapLayer
 		var props := arena.get_node("PropsManuais") as Node2D
 		var count := 0
 		for sprite in props.get_children():
-			if sprite is Sprite2D and sprite.texture.resource_path.begins_with("res://assets/assets-human/"):
-				used[sprite.texture.resource_path] = true
+			if sprite is Sprite2D and sprite.texture != null and sprite.texture.resource_path.begins_with("res://assets/assets-human/"):
+				var rpath: String = sprite.texture.resource_path
+				var fname: String = rpath.get_file()
 				count += 1
-				check(sprite.visible and sprite.get_rect().size.length() * sprite.scale.x <= 46.0
-					and decor.get_cell_source_id(decor.local_to_map(sprite.position)) == -1,
-					key + " fits authored sprite in free cell: " + sprite.name)
+				check(sprite.visible and decor.get_cell_source_id(decor.local_to_map(sprite.position)) == -1,
+					key + " places visible authored sprite in free cell: " + sprite.name)
+				if not img_cache.has(rpath):
+					img_cache[rpath] = sprite.texture.get_image()
+				var im: Image = img_cache[rpath]
+				if im != null and not im.is_empty():
+					check(im.get_pixel(0, 0).a == 0.0,
+						key + " prop has transparent background corner: " + fname)
+					if fname in major_props:
+						major_seen[fname] = true
+						var used_rect := im.get_used_rect()
+						var max_vis := maxf(float(used_rect.size.x) * absf(sprite.scale.x), float(used_rect.size.y) * absf(sprite.scale.y))
+						check(max_vis >= 60.0, key + " major prop larger than astronaut (>=60px): " + fname + " (%.1f)" % max_vis)
 		check(count > 0 and props.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST,
 			key + " shows authored props with nearest filtering")
-		for cell in decor.get_used_cells():
-			var source := decor.tile_set.get_source(decor.get_cell_source_id(cell)) as TileSetAtlasSource
-			if source.texture.resource_path.begins_with("res://assets/assets-human/"):
-				used[source.texture.resource_path] = true
+		if key == "experimental":
+			for cell in decor.get_used_cells():
+				if decor.get_cell_source_id(cell) == 46:
+					var ac: Vector2i = decor.get_cell_atlas_coords(cell)
+					check(ac in [Vector2i(2, 0), Vector2i(0, 1)],
+						"experimental TilesDecoracao keeps only floor decals on source 46: " + str(ac))
 		arena.free()
-	check(used.size() == 37, "four Mars scenes use all 37 authored textures from the Mars TileSet")
+	check(major_seen.size() == major_props.size(), "Mars scenes cover all major scaled authored props (%d/%d)" % [major_seen.size(), major_props.size()])
 
 func run() -> void:
 	check_mars_art()

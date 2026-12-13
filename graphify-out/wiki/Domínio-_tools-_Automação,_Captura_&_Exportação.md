@@ -1,6 +1,6 @@
 # Domínio: tools/ (Automação, Captura & Exportação)
 
-> God node · 53 connections · `tools/export_game.py`
+> God node · 54 connections · `tools/export_game.py`
 
 **Community:** [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md)
 
@@ -19,6 +19,7 @@
 - tool:capture_station.gd `EXTRACTED`
 - tool:capture_mechanics.gd `EXTRACTED`
 - tool:capture_showcase.gd `EXTRACTED`
+- tool:fix_mars_decorations.gd `EXTRACTED`
 - tool:build_tilesets.gd `EXTRACTED`
 - tool:capture_item_shop.gd `EXTRACTED`
 - tool:capture_neptune_super.gd `EXTRACTED`
@@ -26,8 +27,7 @@
 - tool:capture_training.gd `EXTRACTED`
 - tool:export_game.py `EXTRACTED`
 - tool:generate_32x32_pixel_art.py `EXTRACTED`
-- tool:generate_gungeon_art.py `EXTRACTED`
-- *…and 33 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
+- *…and 34 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

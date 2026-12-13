@@ -29,6 +29,11 @@ Nenhuma implementação em andamento.
 
 ## CONCLUÍDO
 
+### `RELEASE-0.4.9` — Correção de Escala e Transparência das Decorações em Marte
+- **Agente:** **Antigravity** · **Data:** 13/12/2026 · **Branch:** `main` · **Versão:** `0.4.9` (`Godot 4.8.stable`, Android `versionCode=31`)
+- **Resumo:** Removido o fundo preto opaco de `assets/assets-human/pedra.png` (flood-fill externo preservando pixels da rocha + reimportação headless); removidos tiles quadrados opacos de piso (`PedraMarte0..4`, `TerraMarte0..4`) soltos em `PropsManuais` nas 4 cenas de Marte; convertidos objetos `1×` do `atlas1.png` em `mars_experimental.tscn` (`TilesDecoracao`) para `Sprite2D` individuais em `PropsManuais`; e aplicadas escalas proporcionais em `tools/fix_mars_decorations.gd` para que troncos (`84×44 px` / `72×72 px`), lápides (`68×72 px` / `70×80 px`), latas (`44×72 px` / `94×60 px`) e `pc_quebrado` (`60×70,5 px`) superem a altura do astronauta (`30×58 px`).
+- **Validação:** `tests/mars_experimental.gd` atualizado exigindo transparência de canto e tamanho `>= 60 px` nos props principais + conferência visual `DISPLAY=:1` + galeria `1920×1080` regerada + exportação e release nas 5 plataformas (`v0.4.9`).
+
 ### `RELEASE-0.4.8` — Acessibilidade Mobile & Multiplataforma (`codex/acessibilidade-mobile`)
 - **Agentes:** **Codex (`codex/acessibilidade-mobile`)** + **Antigravity** · **Data:** 13/12/2026 · **Branch:** `main` · **Versão:** `0.4.8` (`Godot 4.8.stable`, Android `versionCode=30`)
 - **Resumo:** Nova tela `ACESSIBILIDADE` no menu inicial e pausa (`scripts/ui/accessibility_menu.gd`), 9 preferências persistentes em `user://settings.cfg` (`text_size` até `200%`, alto contraste de jogador e projéteis hostis, `reduce_flashes`, `steady_camera`, `particle_level`, modo uma mão esquerda/direita, direcional `Fixo / Flutuante / 8 direções`, `auto_attack` e `magnet`), traduções PT/EN/ES e preservação estrita dos cronômetros de loja (`20 s` / `10 s`) e velocidade de combate.

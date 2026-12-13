@@ -2,7 +2,7 @@
 
 > God node · 35 connections · `AGENTS.md`
 
-**Community:** [Governança, Lore e Auditoria de Entrega (17/12) (README.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_README.md.md)
+**Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
 ## Connections by Relation
 
