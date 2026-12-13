@@ -1,10 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bcijhm2ars41j"]
 
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2_pixel"]
 
-[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2_pixel"]
-
-[node name="UpgradeScreen" type="Control"]
+[node name="UpgradeScreen" type="Control" unique_id=429866398]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,8 +12,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1")
 
-[node name="Backdrop" type="ColorRect" parent="."]
-layout_mode = 3
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1150946302]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -24,8 +23,8 @@ mouse_filter = 2
 color = Color(0.02, 0.035, 0.07, 1)
 script = ExtResource("2_pixel")
 
-[node name="Center" type="CenterContainer" parent="."]
-layout_mode = 3
+[node name="Center" type="CenterContainer" parent="." unique_id=1456377676]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,40 +32,46 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Card" type="PanelContainer" parent="Center"]
-layout_mode = 2
+[node name="Card" type="PanelContainer" parent="Center" unique_id=525628811]
 custom_minimum_size = Vector2(660, 0)
+layout_mode = 2
 
-[node name="Box" type="VBoxContainer" parent="Center/Card"]
+[node name="Box" type="VBoxContainer" parent="Center/Card" unique_id=1207267152]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Center/Card/Box"]
+[node name="Title" type="Label" parent="Center/Card/Box" unique_id=15100749]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 theme_override_font_sizes/font_size = 36
 text = "ARENA CONCLUÍDA"
 horizontal_alignment = 1
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 
-[node name="Description" type="Label" parent="Center/Card/Box"]
+[node name="Description" type="Label" parent="Center/Card/Box" unique_id=360549676]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Escolha uma melhoria para esta tentativa."
 horizontal_alignment = 1
 autowrap_mode = 2
-custom_minimum_size = Vector2(600, 0)
 
-[node name="Choice1" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="Choice1" type="Button" parent="Center/Card/Box" unique_id=832352039]
 custom_minimum_size = Vector2(0, 62)
-text = "PRISMA\n+2 projéteis em leque\nDano por projétil -15%"
+layout_mode = 2
+text = "PRISMA
++2 projéteis em leque
+Dano por projétil -15%"
 
-[node name="Choice2" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="Choice2" type="Button" parent="Center/Card/Box" unique_id=266038710]
 custom_minimum_size = Vector2(0, 62)
-text = "TRAJE\n+1 vida máxima\nRecupera 2 de vida"
+layout_mode = 2
+text = "TRAJE
++1 vida máxima
+Recupera 2 de vida"
 
-[node name="Choice3" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="Choice3" type="Button" parent="Center/Card/Box" unique_id=1729784987]
 custom_minimum_size = Vector2(0, 62)
-text = "PLASMA\nDano +35%\nProjéteis maiores"
+layout_mode = 2
+text = "PLASMA
+Dano +35%
+Projéteis maiores"

@@ -1,5 +1,6 @@
 extends RefCounted
 
+const I18n = preload("res://scripts/core/i18n.gd")
 # Diários do Viajante (10 páginas em folha amarelada) e Documentos de Urano e Mercúrio (20 pergaminhos)
 # dropados em campo por inimigos e lidos em Estação -> Acervo.
 const DEFAULT_EMPTY_BODY := "Página coletada em campo. Conteúdo oficial aguardando edição."
@@ -113,38 +114,49 @@ static func get_entry(id: String) -> Dictionary:
 static func page_title(id: String) -> String:
 	var entry := get_page(id)
 	if entry.is_empty():
-		return "DIÁRIOS DO VIAJANTE"
-	return "DIÁRIO DO VIAJANTE — PÁGINA %02d" % int(entry.get("number", 1))
+		return I18n.t("DIÁRIOS DO VIAJANTE")
+	return I18n.tf("DIÁRIO DO VIAJANTE — PÁGINA %02d", [int(entry.get("number", 1))])
 
 
 static func entry_title(id: String) -> String:
 	var doc := get_document(id)
 	if not doc.is_empty():
-		return str(doc.get("title", "DOCUMENTO"))
+		return I18n.t(str(doc.get("title", "DOCUMENTO")))
 	return page_title(id)
 
 
 static func entry_category(id: String) -> String:
 	var doc := get_document(id)
 	if not doc.is_empty():
-		return str(doc.get("category", "Documento"))
-	return "Diário do Viajante"
+		return I18n.t(str(doc.get("category", "Documento")))
+	return I18n.t("Diário do Viajante")
 
 
 static func entry_icon(id: String) -> Texture2D:
 	return DOCUMENT_ICON if is_document(id) else DIARY_ICON
 
 
+static func _localized_path(pt_path: String, lang: String) -> String:
+	if lang == "pt" or pt_path.is_empty():
+		return pt_path
+	var idx := pt_path.rfind("/")
+	if idx < 0:
+		return pt_path
+	return "%s/%s/%s" % [pt_path.substr(0, idx), lang, pt_path.substr(idx + 1)]
+
+
 static func entry_body(id: String) -> String:
 	var entry := get_entry(id)
 	if entry.is_empty():
-		return DEFAULT_EMPTY_BODY
-	var path := str(entry.get("text_path", ""))
-	if not path.is_empty() and FileAccess.file_exists(path):
-		var raw := FileAccess.get_file_as_string(path).strip_edges()
-		if not raw.is_empty():
-			return raw
-	return DEFAULT_EMPTY_BODY
+		return I18n.t(DEFAULT_EMPTY_BODY)
+	var base_path := str(entry.get("text_path", ""))
+	var lang := I18n.current()
+	for candidate: String in [_localized_path(base_path, lang), base_path]:
+		if not candidate.is_empty() and FileAccess.file_exists(candidate):
+			var raw := FileAccess.get_file_as_string(candidate).strip_edges()
+			if not raw.is_empty():
+				return raw
+	return I18n.t(DEFAULT_EMPTY_BODY)
 
 
 static func page_body(id: String) -> String:

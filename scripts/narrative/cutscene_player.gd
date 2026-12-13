@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const Catalog = preload("res://scripts/narrative/cutscene_catalog.gd")
+const I18n = preload("res://scripts/core/i18n.gd")
 const Profile = preload("res://scripts/core/progression.gd")
 const DestinationArt = preload("res://scripts/world/destination_art.gd")
 const CUTSCENES_ENABLED := false
@@ -79,8 +80,9 @@ func open_next() -> void:
 	current_id = pending.pop_front()
 	page_index = 0
 	var entry := Catalog.get_cutscene(current_id)
-	%Title.text = entry.title
-	%Act.text = entry.act
+	%Title.text = I18n.t(entry.title)
+	%Act.text = I18n.t(entry.act)
+	%Back.text = I18n.t("Voltar")
 	var accent: Color = entry.accent
 	%Frame.get_theme_stylebox("panel").border_color = accent
 	%Heading.modulate = accent
@@ -91,9 +93,9 @@ func open_next() -> void:
 func render_page() -> void:
 	var entry := Catalog.get_cutscene(current_id)
 	var page: Dictionary = entry.pages[page_index]
-	%Badge.text = "PÁGINA %d/%d — %s" % [page.page, entry.pages.size(), page.side]
+	%Badge.text = "%s %d/%d — %s" % [I18n.t("PÁGINA"), page.page, entry.pages.size(), I18n.t(page.side)]
 	%Back.disabled = page_index == 0
-	%Next.text = "Avançar" if page_index == 0 else "Continuar"
+	%Next.text = I18n.t("Avançar" if page_index == 0 else "Continuar")
 	show_page_content(page, entry.planet)
 
 func show_page_content(page: Dictionary, planet: String) -> void:
@@ -101,8 +103,8 @@ func show_page_content(page: Dictionary, planet: String) -> void:
 	%Art.visible = %Art.texture != null
 	%Storyboard.visible = not %Art.visible
 	if %Storyboard.visible:
-		%Heading.text = page.heading
-		%Body.text = page.placeholder_text
+		%Heading.text = I18n.t(page.heading)
+		%Body.text = I18n.t(page.placeholder_text)
 		if DestinationArt.COLORS.has(planet):
 			%Portrait.texture = DestinationArt.portrait(planet)
 		else:

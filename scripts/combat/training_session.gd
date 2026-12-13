@@ -1,4 +1,5 @@
 extends Node2D
+const I18n = preload("res://scripts/core/i18n.gd")
 const Preview = preload("res://scripts/ui/ui_pixel_preview.gd")
 const Weapons = preload("res://scripts/combat/weapon_catalog.gd")
 const THEME = preload("res://ui_theme.tres")
@@ -53,23 +54,23 @@ static func offer(game: Node2D, args: Array) -> void:
 	box.custom_minimum_size.x = 480
 	box.add_theme_constant_override("separation",16)
 	center.add_child(box)
-	words(box,"ANTES DA PRIMEIRA EXPEDIÇÃO",26)
+	words(box,I18n.t("ANTES DA PRIMEIRA EXPEDIÇÃO"),26)
 	var preview := Preview.new()
 	preview.custom_minimum_size = Vector2(0,100)
 	preview.texture = game.Progression.Skins.DATA.astronaut.frames.get_frame_texture(&"walk",0)
 	box.add_child(preview)
-	words(box,"Pratique os comandos em um treino seguro e curto.",20)
+	words(box,I18n.t("Pratique os comandos em um treino seguro e curto."),20)
 	for choice in [["COMEÇAR TREINO",true],["PULAR E EMBARCAR",false]]:
 		var button := Button.new()
 		button.name = "BeginTraining" if choice[1] else "SkipTraining"
-		button.text = choice[0]
+		button.text = I18n.t(choice[0])
 		button.custom_minimum_size.y = 50
 		button.pressed.connect(choose_offer.bind(game,args,choice[1]))
 		box.add_child(button)
 		if choice[1]: button.grab_focus()
 	var back := Button.new()
 	back.name = "BackButton"
-	back.text = "VOLTAR À ESTAÇÃO"
+	back.text = I18n.t("VOLTAR À ESTAÇÃO")
 	back.custom_minimum_size.y = 44
 	back.pressed.connect(game.show_station)
 	box.add_child(back)
@@ -124,7 +125,7 @@ func build_ui() -> void:
 	counter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	leave_button = Button.new()
 	leave_button.name = "LeaveTraining"
-	leave_button.text = "PULAR TREINO"
+	leave_button.text = I18n.t("PULAR TREINO")
 	leave_button.custom_minimum_size.y = 36
 	leave_button.add_theme_font_size_override("font_size",16)
 	leave_button.pressed.connect(leave.bind(false))
@@ -143,7 +144,7 @@ func build_ui() -> void:
 	instruction.custom_minimum_size.x = 350
 	complete_button = Button.new()
 	complete_button.name = "FinishTraining"
-	complete_button.text = "EMBARCAR" if not continuation.is_empty() else "VOLTAR À ESTAÇÃO"
+	complete_button.text = I18n.t("EMBARCAR" if not continuation.is_empty() else "VOLTAR À ESTAÇÃO")
 	complete_button.custom_minimum_size.y = 44
 	complete_button.pressed.connect(leave.bind(true))
 	complete_button.hide()
@@ -164,8 +165,8 @@ func enter_step(value: int) -> void:
 	help_shown = false
 	game.message_time = 0
 	if value >= TITLES.size(): finish_training(); return
-	counter.text = "TREINO  %d / %d" % [value+1,TITLES.size()]
-	heading.text = TITLES[value]
+	counter.text = I18n.t("TREINO  %d / %d" % [value+1,TITLES.size()])
+	heading.text = I18n.t(TITLES[value])
 	match value:
 		0: goal = game.player.position+Vector2(130,0)
 		1:
@@ -197,12 +198,26 @@ func enter_step(value: int) -> void:
 func refresh_instruction() -> void:
 	if completed or not is_instance_valid(instruction): return
 	var controls = game.controls
-	var move := "ANALÓGICO ESQUERDO" if controls.last_device == "joypad" else "%s / %s / %s / %s" % [controls.hint("up"),controls.hint("left"),controls.hint("down"),controls.hint("right")]
-	var messages := ["[%s] Chegue à marca no chão." % move,"[%s] Mire e acerte o alvo de treino." % controls.hint("fire"),"[%s] Use o dash para avançar rapidamente." % controls.hint("dash"),"[%s] Use o kit para recuperar os corações." % controls.hint("slot_one"),"[%s] Coloque a mina em uma área livre." % controls.hint("slot_three"),"Mova-se por um instante. [%s] Crie o Eco do seu passado." % controls.hint("rewind")]
+	var move := I18n.t("ANALÓGICO ESQUERDO") if controls.last_device == "joypad" else "%s / %s / %s / %s" % [controls.hint("up"),controls.hint("left"),controls.hint("down"),controls.hint("right")]
+	var messages := [
+		I18n.tf("[%s] Chegue à marca no chão.", [move]),
+		I18n.tf("[%s] Mire e acerte o alvo de treino.", [controls.hint("fire")]),
+		I18n.tf("[%s] Use o dash para avançar rapidamente.", [controls.hint("dash")]),
+		I18n.tf("[%s] Use o kit para recuperar os corações.", [controls.hint("slot_one")]),
+		I18n.tf("[%s] Coloque a mina em uma área livre.", [controls.hint("slot_three")]),
+		I18n.tf("Mova-se por um instante. [%s] Crie o Eco do seu passado.", [controls.hint("rewind")]),
+	]
 	instruction.text = messages[step]
 	if help_shown:
-		var help := ["Siga o losango azul no chão.","Aponte o cursor para a criatura e segure o tiro.","Você pode usar o dash parado ou enquanto anda.","O kit azul está no primeiro slot, à direita.","A mina laranja ocupa o terceiro slot.","Ande por um segundo antes de usar o Eco."]
-		if controls.last_device == "joypad": help[1] = "Aponte com o analógico direito e segure o gatilho direito."
+		var help := [
+			I18n.t("Siga o losango azul no chão."),
+			I18n.t("Aponte o cursor para a criatura e segure o tiro."),
+			I18n.t("Você pode usar o dash parado ou enquanto anda."),
+			I18n.t("O kit azul está no primeiro slot, à direita."),
+			I18n.t("A mina laranja ocupa o terceiro slot."),
+			I18n.t("Ande por um segundo antes de usar o Eco."),
+		]
+		if controls.last_device == "joypad": help[1] = I18n.t("Aponte com o analógico direito e segure o gatilho direito.")
 		instruction.text += "\n"+help[step]
 	if step in [0,2]: image.texture = game.player.visual.sprite_frames.get_frame_texture(&"walk",0)
 	elif step == 1: image.texture = Weapons.icon("original")
@@ -230,9 +245,9 @@ func tick(delta: float) -> void:
 
 func finish_training() -> void:
 	completed = true
-	counter.text = "TREINO  6 / 6"
-	heading.text = "PRONTO PARA A EXPEDIÇÃO"
-	instruction.text = "Explore o canyon. As próximas dicas aparecem perto das descobertas."
+	counter.text = I18n.t("TREINO  6 / 6")
+	heading.text = I18n.t("PRONTO PARA A EXPEDIÇÃO")
+	instruction.text = I18n.t("Explore o canyon. As próximas dicas aparecem perto das descobertas.")
 	image.texture = game.player.visual.sprite_frames.get_frame_texture(&"walk",0)
 	leave_button.hide()
 	complete_button.show()
@@ -241,7 +256,7 @@ func finish_training() -> void:
 	game.preferences.tutorial_completed = true
 	if not game.smoke_mode and game.preferences.save_settings() != OK:
 		game.preferences.tutorial_completed = previous
-		instruction.text = "Treino concluído nesta sessão. Não foi possível gravar o registro."
+		instruction.text = I18n.t("Treino concluído nesta sessão. Não foi possível gravar o registro.")
 
 func leave(_finished: bool = false) -> void:
 	var args := continuation.duplicate()

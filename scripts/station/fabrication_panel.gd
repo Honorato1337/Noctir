@@ -1,4 +1,5 @@
 extends VBoxContainer
+const I18n = preload("res://scripts/core/i18n.gd")
 const Recipes = preload("res://scripts/station/fabrication.gd")
 const Resources = preload("res://scripts/expedition/resource_catalog.gd")
 const Preview = preload("res://scripts/ui/ui_pixel_preview.gd")
@@ -25,7 +26,7 @@ func _ready() -> void:
 	var tab_group := ButtonGroup.new()
 	for category: String in CATEGORIES:
 		var tab := Button.new()
-		tab.text = CATEGORIES[category]
+		tab.text = I18n.t(CATEGORIES[category])
 		tab.add_theme_font_size_override("font_size",16)
 		tab.custom_minimum_size.y = 40
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -57,7 +58,7 @@ func refresh() -> void:
 		var button := Button.new()
 		button.name = "Recipe_"+key
 		button.custom_minimum_size.y = 57
-		button.tooltip_text = data.effect
+		button.tooltip_text = I18n.t(data.effect)
 		button.toggle_mode = true
 		button.button_group = recipe_group
 		button.pressed.connect(inspect.bind(key))
@@ -77,7 +78,7 @@ func refresh() -> void:
 		captions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		captions.alignment = BoxContainer.ALIGNMENT_CENTER
 		content.add_child(captions)
-		words(captions,str(data.name),16)
+		words(captions,I18n.t(str(data.name)),16)
 		var caption := words(captions,recipe_status(key),14)
 		caption.modulate = Color("8bd7ca") if key in game.progression.blueprints else Color("9daebe")
 	if Recipes.recipes()[selected].kind != kind:
@@ -85,9 +86,9 @@ func refresh() -> void:
 			if Recipes.recipes()[key].kind == kind: selected = key; break
 	inspect(selected)
 func recipe_status(key: String) -> String:
-	if Recipes.complete(game.progression,key): return "CONCLUÍDO"
-	if key not in game.progression.blueprints: return "SEM DIAGRAMA"
-	return "PRONTO PARA FABRICAR" if Recipes.can_build(game.progression,key) else "FALTAM REQUISITOS"
+	if Recipes.complete(game.progression,key): return I18n.t("CONCLUÍDO")
+	if key not in game.progression.blueprints: return I18n.t("SEM DIAGRAMA")
+	return I18n.t("PRONTO PARA FABRICAR" if Recipes.can_build(game.progression,key) else "FALTAM REQUISITOS")
 func inspect(key: String) -> void:
 	selected = key
 	var recipe: Button = choices.get_node_or_null("Recipe_"+key)
@@ -95,26 +96,26 @@ func inspect(key: String) -> void:
 	for child in details.get_children(): details.remove_child(child); child.queue_free()
 	var data: Dictionary = Recipes.recipes()[key]
 	var image := Preview.new(); image.texture = Recipes.icon(key); image.custom_minimum_size = Vector2(0,88); details.add_child(image)
-	words(details,data.name,24)
-	words(details,data.effect,18)
+	words(details,I18n.t(data.name),24)
+	words(details,I18n.t(data.effect),18)
 	words(details,recipe_status(key),16).modulate = Color("8bd7ca")
 	var row := GridContainer.new(); row.columns = 4; row.add_theme_constant_override("h_separation",8); details.add_child(row)
 	var amounts: Dictionary = Recipes.cost(game.progression,key)
 	for resource: String in amounts:
-		var box := VBoxContainer.new(); box.custom_minimum_size.x = 64; box.tooltip_text = Resources.NAMES[resource]; row.add_child(box)
-		var icon := TextureRect.new(); icon.texture = Resources.icon(resource); icon.custom_minimum_size = Vector2(40,40); icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; icon.tooltip_text = Resources.NAMES[resource]; box.add_child(icon)
+		var box := VBoxContainer.new(); box.custom_minimum_size.x = 64; box.tooltip_text = I18n.t(Resources.NAMES[resource]); row.add_child(box)
+		var icon := TextureRect.new(); icon.texture = Resources.icon(resource); icon.custom_minimum_size = Vector2(40,40); icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED; icon.tooltip_text = I18n.t(Resources.NAMES[resource]); box.add_child(icon)
 		var count: int = game.progression.materials.get(resource,0)
 		var label := words(box,"%s/%d" % ["∞" if game.developer_unlocked else str(count),amounts[resource]],16)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.add_theme_color_override("font_color",Color("8bd7ca") if count >= int(amounts[resource]) or game.developer_unlocked else Color("ffaa8e"))
 	var button := Button.new(); button.name = "BuildRecipe"; button.custom_minimum_size.y = 46; button.add_theme_font_size_override("font_size",20); details.add_child(button)
 	var owned_armor: bool = data.kind == "armor" and int(game.progression.crafted.get(key,0)) > 0
-	button.text = ("EQUIPADA" if game.progression.armor_id == key else "EQUIPAR ARMADURA") if owned_armor else ("CONCLUÍDO" if Recipes.complete(game.progression,key) else "FABRICAR")
+	button.text = I18n.t("EQUIPADA" if game.progression.armor_id == key else "EQUIPAR ARMADURA") if owned_armor else I18n.t("CONCLUÍDO" if Recipes.complete(game.progression,key) else "FABRICAR")
 	button.disabled = (game.progression.armor_id == key) if owned_armor else not Recipes.can_build(game.progression,key)
 	button.pressed.connect(func():
 		if owned_armor: game.station_equip_armor(key); return
 		var success := Recipes.build(game.progression,key,not game.smoke_mode)
 		refresh()
-		note.text = "FABRICAÇÃO CONCLUÍDA" if success else "Não foi possível concluir. Materiais preservados."
+		note.text = I18n.t("FABRICAÇÃO CONCLUÍDA" if success else "Não foi possível concluir. Materiais preservados.")
 		game.play_sfx("purchase" if success else "error"))
-	note = words(details,"Diagramas são raros: explore dungeons e enfrente minibosses/bosses.",16)
+	note = words(details,I18n.t("Diagramas são raros: explore dungeons e enfrente minibosses/bosses."),16)

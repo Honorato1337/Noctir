@@ -78,7 +78,7 @@ func apply_to(game: Node2D) -> void:
 	game.obstacles.assign(COVERS)
 	game.hazards.clear()
 	game.portal = $Portal.position
-	game.player.position = $PlayerSpawn.position
+	game.player.teleport_to($PlayerSpawn.position)
 	build_navigation(game, navigation, 16)
 	build_navigation(game, boss_navigation, 46)
 	var old_light := get_node_or_null("ArenaLighting")
@@ -136,30 +136,40 @@ func light_points() -> Array:
 func _draw() -> void:
 	draw_rect(BOUNDS.grow(256.0), Color("07080e"))
 	for r: Rect2 in rooms:
-		draw_rect(r.grow(16.0), Color("1f2638"))
-		draw_rect(r.grow(6.0), Color("0b0d14"))
+		draw_rect(r.grow(14.0), Color("1f2638"))
+		draw_rect(r.grow(5.0), Color("0b0d14"))
+		for corner in [r.position, Vector2(r.end.x, r.position.y), Vector2(r.position.x, r.end.y), r.end]:
+			draw_circle(corner, 16.0, Color("1f2638"))
+			draw_circle(corner, 8.0, Color("0b0d14"))
 	var floor_cols := [Color("141822"), Color("181520"), Color("111b1e")]
 	for r: Rect2 in rooms:
 		draw_rect(r, floor_cols[variant])
-		# Canaleta central de lodo do esgoto nos trechos verticais/largos
-		var canal_x := r.get_center().x - 22.0
-		draw_rect(Rect2(canal_x, r.position.y, 44.0, r.size.y), Color("0c1514"))
-		draw_rect(Rect2(canal_x + 8.0, r.position.y, 28.0, r.size.y), Color("163829"))
-		draw_line(Vector2(canal_x + 18.0, r.position.y), Vector2(canal_x + 18.0, r.end.y), Color("286240"), 3.0)
-		# Juntas de tijolo/laje úmida
-		for x in range(int(r.position.x) + 32, int(r.end.x), 48):
-			for y in range(int(r.position.y) + 32, int(r.end.y), 48):
-				draw_rect(Rect2(x, y, 22, 2), Color("222b3a"))
+		# Canaleta central de lodo com bordas orgânicas e bolhas
+		var cx := r.get_center().x
+		draw_line(Vector2(cx, r.position.y), Vector2(cx, r.end.y), Color("0c1514"), 44.0)
+		draw_line(Vector2(cx, r.position.y), Vector2(cx, r.end.y), Color("163829"), 28.0)
+		draw_line(Vector2(cx - 4.0, r.position.y), Vector2(cx - 4.0, r.end.y), Color("286240"), 3.0)
+		for y in range(int(r.position.y) + 28, int(r.end.y) - 20, 44):
+			draw_circle(Vector2(cx + float((y % 11) - 5), float(y)), 5.0, Color("286240"))
+			draw_circle(Vector2(cx + float((y % 11) - 6), float(y - 1)), 2.2, Color("64df7c"))
+		# Pedregulhos e desgaste orgânico (sem grade regular)
+		for x in range(int(r.position.x) + 32, int(r.end.x) - 24, 68):
+			for y in range(int(r.position.y) + 32, int(r.end.y) - 24, 64):
+				var jx := float((x * 13 + y * 7) % 24 - 12)
+				var jy := float((x * 5 + y * 19) % 24 - 12)
+				draw_circle(Vector2(x + jx, y + jy), 4.5, Color("222b3a"))
 	# Props decorativos do esgoto
 	for p: Dictionary in _prop_positions():
 		var c: Vector2i = p.cell
 		draw_texture_rect_region(SEWER_PROPS, Rect2(p.pos - Vector2(20, 20), Vector2(40, 40)), Rect2(c.x * 32, c.y * 32, 32, 32))
-	# Coberturas 2.5D de pilar úmido
+	# Coberturas 2.5D de pilar úmido com sombra elíptica suave
 	for cover: Rect2 in COVERS:
-		draw_rect(Rect2(cover.position + Vector2(0, cover.size.y - 6), Vector2(cover.size.x, 10)), Color(0.03, 0.04, 0.08, 0.7))
+		var base := Vector2(cover.get_center().x, cover.end.y - 2.0)
+		draw_circle(base, cover.size.x * 0.44, Color(0.03, 0.04, 0.08, 0.55))
 		draw_texture_rect_region(SEWER_PROPS, cover, Rect2(3 * 32, 1 * 32, 32, 32))
-	# Grade/escada iluminada de retorno ao cânion no sul (Portal)
+	# Alçapão orgânico iluminado de retorno ao cânion no sul (Portal)
 	var exit_pos := Vector2(512, 2624)
-	draw_rect(Rect2(exit_pos - Vector2(52, 34), Vector2(104, 68)), Color("0d0e1a"))
-	draw_texture_rect_region(SEWER_PROPS, Rect2(exit_pos - Vector2(44, 28), Vector2(88, 56)), Rect2(4 * 32, 1 * 32, 32, 32))
-	draw_rect(Rect2(exit_pos - Vector2(48, 30), Vector2(96, 60)), Color("64df7c"), false, 3.0)
+	draw_circle(exit_pos, 48.0, Color("0d0e1a"))
+	draw_circle(exit_pos, 44.0, Color(0.39, 0.87, 0.49, 0.16))
+	draw_texture_rect_region(SEWER_PROPS, Rect2(exit_pos - Vector2(36, 36), Vector2(72, 72)), Rect2(4 * 32, 1 * 32, 32, 32))
+	draw_arc(exit_pos, 42.0, 0.0, TAU, 32, Color("64df7c"), 2.5)

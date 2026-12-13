@@ -1,12 +1,13 @@
-[gd_scene format=3]
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/ui/shop_details.gd" id="details"]
-[ext_resource type="Script" path="res://scripts/ui/attribute_panel.gd" id="attributes"]
-[ext_resource type="Script" path="res://scripts/ui/menu_inspector.gd" id="inspector"]
+[gd_scene format=3 uid="uid://dl17sbkbb5n78"]
 
-[node name="PermanentShop" type="Control"]
-script = ExtResource("details")
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
+[ext_resource type="Script" uid="uid://dojv7d7wa6v4r" path="res://scripts/ui/attribute_panel.gd" id="attributes"]
+[ext_resource type="Script" uid="uid://18k4e6o3ssok" path="res://scripts/ui/shop_details.gd" id="details"]
+[ext_resource type="Script" uid="uid://cgsyxnpj28r7a" path="res://scripts/ui/menu_inspector.gd" id="inspector"]
+
+[node name="PermanentShop" type="Control" unique_id=1641850689]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,9 +15,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1")
-texture_filter = 1
+script = ExtResource("details")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1649840667]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +28,7 @@ mouse_filter = 2
 color = Color(0.008, 0.016, 0.03, 1)
 script = ExtResource("2")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=890766148]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,164 +36,160 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-
-[node name="Card" type="PanelContainer" parent="Center"]
-layout_mode = 2
+[node name="Card" type="PanelContainer" parent="Center" unique_id=1818072265]
 custom_minimum_size = Vector2(1024, 0)
+layout_mode = 2
 
-[node name="Box" type="VBoxContainer" parent="Center/Card"]
+[node name="Box" type="VBoxContainer" parent="Center/Card" unique_id=997949339]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="HBoxContainer" parent="Center/Card/Box"]
+[node name="Header" type="HBoxContainer" parent="Center/Card/Box" unique_id=263239714]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="Center/Card/Box/Header"]
+[node name="Title" type="Label" parent="Center/Card/Box/Header" unique_id=928561094]
 layout_mode = 2
-mouse_filter = 2
-text = "LOJA"
-theme_override_font_sizes/font_size = 32
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 32
+text = "LOJA"
 
-[node name="PermanentWallet" type="Label" parent="Center/Card/Box/Header"]
+[node name="PermanentWallet" type="Label" parent="Center/Card/Box/Header" unique_id=2134877324]
 layout_mode = 2
-mouse_filter = 2
-text = "SALDO   0 COINS"
-theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "SALDO   0 COINS"
 
-
-[node name="Tabs" type="HBoxContainer" parent="Center/Card/Box"]
+[node name="Tabs" type="HBoxContainer" parent="Center/Card/Box" unique_id=1780045341]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="AttributesTab" type="Button" parent="Center/Card/Box/Tabs"]
-layout_mode = 2
+[node name="AttributesTab" type="Button" parent="Center/Card/Box/Tabs" unique_id=1828040636]
 custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "ATRIBUTOS"
 
-[node name="SkillsTab" type="Button" parent="Center/Card/Box/Tabs"]
-layout_mode = 2
+[node name="SkillsTab" type="Button" parent="Center/Card/Box/Tabs" unique_id=49447308]
 custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "HABILIDADES"
 
-[node name="EquipmentTab" type="Button" parent="Center/Card/Box/Tabs"]
-layout_mode = 2
+[node name="EquipmentTab" type="Button" parent="Center/Card/Box/Tabs" unique_id=1332589193]
 custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "ARMAS"
 
-[node name="PrestigeTab" type="Button" parent="Center/Card/Box/Tabs"]
-layout_mode = 2
+[node name="PrestigeTab" type="Button" parent="Center/Card/Box/Tabs" unique_id=2079713004]
 custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "PRESTÍGIO"
 
-[node name="SkinsTab" type="Button" parent="Center/Card/Box/Tabs"]
-layout_mode = 2
+[node name="SkinsTab" type="Button" parent="Center/Card/Box/Tabs" unique_id=540158851]
 custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
 size_flags_horizontal = 3
 text = "APARÊNCIA"
 
-[node name="Content" type="VBoxContainer" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="Content" type="VBoxContainer" parent="Center/Card/Box" unique_id=1997944000]
 custom_minimum_size = Vector2(0, 290)
+layout_mode = 2
 
-
-[node name="Skills" type="HBoxContainer" parent="Center/Card/Box/Content"]
+[node name="Skills" type="HBoxContainer" parent="Center/Card/Box/Content" unique_id=1087512576]
 visible = false
 layout_mode = 2
 script = ExtResource("inspector")
 
-[node name="Attributes" type="HBoxContainer" parent="Center/Card/Box/Content"]
+[node name="Attributes" type="HBoxContainer" parent="Center/Card/Box/Content" unique_id=813503633]
 layout_mode = 2
 script = ExtResource("attributes")
 
-[node name="Equipment" type="HBoxContainer" parent="Center/Card/Box/Content"]
+[node name="Equipment" type="HBoxContainer" parent="Center/Card/Box/Content" unique_id=1800634187]
 visible = false
 layout_mode = 2
 script = ExtResource("inspector")
 
-[node name="Skins" type="HBoxContainer" parent="Center/Card/Box/Content"]
+[node name="Skins" type="HBoxContainer" parent="Center/Card/Box/Content" unique_id=1021536905]
 visible = false
 layout_mode = 2
 script = ExtResource("inspector")
 
-[node name="Prestige" type="HBoxContainer" parent="Center/Card/Box/Content"]
+[node name="Prestige" type="HBoxContainer" parent="Center/Card/Box/Content" unique_id=253035401]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Requirements" type="PanelContainer" parent="Center/Card/Box/Content/Prestige"]
+[node name="Requirements" type="PanelContainer" parent="Center/Card/Box/Content/Prestige" unique_id=89539763]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 
-[node name="List" type="VBoxContainer" parent="Center/Card/Box/Content/Prestige/Requirements"]
+[node name="List" type="VBoxContainer" parent="Center/Card/Box/Content/Prestige/Requirements" unique_id=1911522935]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Heading" type="Label" parent="Center/Card/Box/Content/Prestige/Requirements/List"]
+[node name="Heading" type="Label" parent="Center/Card/Box/Content/Prestige/Requirements/List" unique_id=1567409538]
 layout_mode = 2
-text = "REQUISITOS"
 theme_override_font_sizes/font_size = 23
+text = "REQUISITOS"
 
-[node name="PrestigeRequirements" type="Label" parent="Center/Card/Box/Content/Prestige/Requirements/List"]
+[node name="PrestigeRequirements" type="Label" parent="Center/Card/Box/Content/Prestige/Requirements/List" unique_id=70188697]
 layout_mode = 2
 text = "ATRIBUTOS BÁSICOS 0/6"
 autowrap_mode = 2
 
-[node name="Preview" type="PanelContainer" parent="Center/Card/Box/Content/Prestige"]
+[node name="Preview" type="PanelContainer" parent="Center/Card/Box/Content/Prestige" unique_id=1040731741]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.5
 size_flags_vertical = 0
+size_flags_stretch_ratio = 1.5
 
-[node name="List" type="VBoxContainer" parent="Center/Card/Box/Content/Prestige/Preview"]
+[node name="List" type="VBoxContainer" parent="Center/Card/Box/Content/Prestige/Preview" unique_id=1441743142]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Heading" type="Label" parent="Center/Card/Box/Content/Prestige/Preview/List"]
+[node name="Heading" type="Label" parent="Center/Card/Box/Content/Prestige/Preview/List" unique_id=895326720]
 layout_mode = 2
-text = "PRÓXIMO CICLO"
 theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 theme_override_font_sizes/font_size = 23
+text = "PRÓXIMO CICLO"
 
-[node name="Description" type="Label" parent="Center/Card/Box/Content/Prestige/Preview/List"]
+[node name="Description" type="Label" parent="Center/Card/Box/Content/Prestige/Preview/List" unique_id=1346013007]
 layout_mode = 2
-text = "+1 Prestígio · Limites básicos maiores.\nOs atributos de campo permanecem."
+text = "+1 Prestígio · Limites básicos maiores.
+Os atributos de campo permanecem."
 autowrap_mode = 2
 
-[node name="PrestigeButton" type="Button" parent="Center/Card/Box/Content/Prestige/Preview/List"]
-layout_mode = 2
+[node name="PrestigeButton" type="Button" parent="Center/Card/Box/Content/Prestige/Preview/List" unique_id=834639297]
 custom_minimum_size = Vector2(0, 56)
-text = "INICIAR NOVO CICLO"
+layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 disabled = true
+text = "INICIAR NOVO CICLO"
 
-[node name="PermanentNotice" type="Label" parent="Center/Card/Box"]
-layout_mode = 2
-mouse_filter = 2
-text = "Bônus permanentes para todas as próximas runs. Moedas da arena são separadas."
-theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-autowrap_mode = 2
+[node name="PermanentNotice" type="Label" parent="Center/Card/Box" unique_id=131303910]
 custom_minimum_size = Vector2(0, 28)
-
-[node name="BackButton" type="Button" parent="Center/Card/Box"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 22
+text = "Bônus permanentes para todas as próximas runs. Moedas da arena são separadas."
+autowrap_mode = 2
+
+[node name="BackButton" type="Button" parent="Center/Card/Box" unique_id=970934747]
 custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "<   VOLTAR AO MENU"
 
-[node name="PrestigeConfirmation" type="ConfirmationDialog" parent="."]
+[node name="PrestigeConfirmation" type="ConfirmationDialog" parent="." unique_id=197351836]
 title = "CONFIRMAR PRESTÍGIO"
 size = Vector2i(680, 240)
-exclusive = true
-dialog_text = "Gastar 1.000 Coins e zerar os seis atributos básicos?\nVocê receberá 1 Prestígio. Os limites básicos e a dificuldade aumentarão.\nPerfuração, Bateria de Campo e SpaceCoin serão mantidos."
 ok_button_text = "CONFIRMAR RESET"
+dialog_text = "Gastar 1.000 Coins e zerar os seis atributos básicos?
+Você receberá 1 Prestígio. Os limites básicos e a dificuldade aumentarão.
+Perfuração, Bateria de Campo e SpaceCoin serão mantidos."
 cancel_button_text = "CANCELAR"

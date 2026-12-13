@@ -1,5 +1,6 @@
 extends HBoxContainer
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const Progression = preload("res://scripts/core/progression.gd")
 const ICONS = preload("res://assets/ui/attribute_icons_16x16.png")
 
@@ -56,8 +57,8 @@ func configure(owner_game: Node2D) -> void:
 	var values := HBoxContainer.new()
 	values.add_theme_constant_override("separation",12)
 	inspector.add_child(values)
-	current = value_column(values,"ATUAL",Color("9daebe"))
-	next_value = value_column(values,"PRÓXIMO NÍVEL",Color("8bd7ca"))
+	current = value_column(values, I18n.t("ATUAL"), Color("9daebe"))
+	next_value = value_column(values, I18n.t("PRÓXIMO NÍVEL"), Color("8bd7ca"))
 	purchase = game.StationServices.button(inspector,"",buy_selected,"BuyAttribute")
 	refresh()
 
@@ -87,21 +88,21 @@ func refresh() -> void:
 	for index in choices.size():
 		var item: Dictionary = Progression.UPGRADES[index]
 		var rank: int = profile.levels[item.key]
-		choices[index].text = "%s\n%d/%d" % [item.name,rank,profile.max_level(item.key)]
-		choices[index].tooltip_text = item.effect
+		choices[index].text = "%s\n%d/%d" % [I18n.t(item.name), rank, profile.max_level(item.key)]
+		choices[index].tooltip_text = I18n.t(item.effect)
 		choices[index].set_pressed_no_signal(index == selected)
 	var data: Dictionary = Progression.UPGRADES[selected]
 	var level: int = profile.levels[data.key]
 	var cost: int = profile.price(selected)
 	illustration.texture = choices[selected].icon
-	title.text = data.name
-	effect.text = data.effect
+	title.text = I18n.t(data.name)
+	effect.text = I18n.t(data.effect)
 	current.text = profile.attribute_value(data.key,level)
 	next_value.text = profile.attribute_value(data.key,level+1) if cost >= 0 else "—"
 	purchase.disabled = cost < 0 or profile.coins < cost
 	if cost < 0:
-		purchase.text = "NÍVEL MÁXIMO"
+		purchase.text = I18n.t("NÍVEL MÁXIMO")
 	elif profile.coins < cost:
-		purchase.text = "%d COINS · SALDO INSUFICIENTE" % cost
+		purchase.text = I18n.t("%d COINS · SALDO INSUFICIENTE" % cost)
 	else:
-		purchase.text = "MELHORAR / %d COINS" % cost
+		purchase.text = I18n.t("MELHORAR / %d COINS" % cost)

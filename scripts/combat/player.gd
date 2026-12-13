@@ -1,5 +1,6 @@
 extends Node2D
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const Skins = preload("res://scripts/core/skin_catalog.gd")
 const HIT_FLASH_SHADER := preload("res://scripts/combat/hit_flash.gdshader")
 var player_flash_mat: ShaderMaterial
@@ -22,7 +23,7 @@ var _echo_hint_shown := false
 func passive_notice(text: String) -> void:
 	if passive_notice_cd > 0: return
 	passive_notice_cd = 1.5
-	game.fx.floating(position + Vector2(-45, -35), text, Color("8bd7ca"))
+	game.fx.floating(position + Vector2(-45, -35), I18n.t(text), Color("8bd7ca"))
 var skin_id := "astronaut"
 var facing_left := false
 var last_move_dir := Vector2.DOWN
@@ -559,7 +560,7 @@ func hurt(amount: int) -> void:
 		if game.message_time <= 0.5:
 			game.message = hint_msg
 			game.message_time = 3.5
-		game.fx.floating(position + Vector2(-46, -34), "USE O ECO!", Color("78fae6"))
+		game.fx.floating(position + Vector2(-46, -34), I18n.t("USE O ECO!"), Color("78fae6"))
 	if health <= 0:
 		game.handle_player_death()
 

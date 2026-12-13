@@ -1,5 +1,6 @@
 extends Node2D
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const Economy = preload("res://scripts/core/economy.gd")
 const VisualCategory = preload("res://scripts/ui/item_visual_category.gd")
 const Resources = preload("res://scripts/expedition/resource_catalog.gd")
@@ -116,7 +117,7 @@ func use_slot(index: int) -> bool:
 			game.flash = 0.5
 			game.fx.explosion(game.player.position, Color("ffb676"), 120)
 	game.fx.explosion(game.player.position, ITEMS[kind].color, 36)
-	game.message = ITEMS[kind].name + " ativado!"
+	game.message = I18n.t(ITEMS[kind].name + " ativado!")
 	game.message_time = 2
 	return true
 

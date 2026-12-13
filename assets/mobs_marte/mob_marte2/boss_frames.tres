@@ -1,7 +1,26 @@
-[gd_resource type="SpriteFrames" load_steps=5 format=3]
-[ext_resource type="Texture2D" path="res://assets/mobs_marte/mob_marte2/pixil-frame-0.png" id="0"]
-[ext_resource type="Texture2D" path="res://assets/mobs_marte/mob_marte2/pixil-frame-1.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/mobs_marte/mob_marte2/pixil-frame-2.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/mobs_marte/mob_marte2/pixil-frame-3.png" id="3"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://h3vrs3kpvlpj"]
+
+[ext_resource type="Texture2D" uid="uid://w06p786w8h76" path="res://assets/mobs_marte/mob_marte2/pixil-frame-0.png" id="0"]
+[ext_resource type="Texture2D" uid="uid://dcqayvppy8d83" path="res://assets/mobs_marte/mob_marte2/pixil-frame-1.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dv3o0xlhgnhkd" path="res://assets/mobs_marte/mob_marte2/pixil-frame-2.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://qih1h2e38rfo" path="res://assets/mobs_marte/mob_marte2/pixil-frame-3.png" id="3"]
+
 [resource]
-animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("0")}, {"duration": 1.0, "texture": ExtResource("1")}, {"duration": 1.0, "texture": ExtResource("2")}, {"duration": 1.0, "texture": ExtResource("3")}], "loop": true, "name": &"walk", "speed": 8.0}]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]

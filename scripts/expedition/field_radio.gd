@@ -17,6 +17,7 @@ class RingGuide extends Control:
 			draw_arc(center, radius + 12.0, -PI * 0.5, -PI * 0.5 + TAU * clampf(slowmo_ratio, 0.0, 1.0), 64, Color(0.49, 0.95, 1.0, 0.85), 3.0)
 
 const Economy = preload("res://scripts/core/economy.gd")
+const I18n = preload("res://scripts/core/i18n.gd")
 const PixelPreview = preload("res://scripts/ui/ui_pixel_preview.gd")
 const SLOWMO_DURATION := 5.0
 const SLOWMO_SCALE := 0.35
@@ -180,8 +181,8 @@ func build_menu() -> void:
 		button.add_theme_stylebox_override("hover", btn_hover)
 		button.add_theme_stylebox_override("focus", btn_hover)
 		button.add_theme_stylebox_override("disabled", btn_disabled)
-		var cat_label: String = {"consumiveis":"CONSUMÍVEIS","municao":"MUNIÇÃO","equipamentos":"EQUIPAMENTOS","melhorias":"MELHORIAS"}.get(key,key)
-		button.text = "[%d] %s" % [index + 1, cat_label] if category.is_empty() else "[%d] %s\n%d MOEDAS" % [index + 1, item_name(key), price(key)]
+		var cat_label: String = I18n.t({"consumiveis":"CONSUMÍVEIS","municao":"MUNIÇÃO","equipamentos":"EQUIPAMENTOS","melhorias":"MELHORIAS"}.get(key,key))
+		button.text = "[%d] %s" % [index + 1, cat_label] if category.is_empty() else I18n.t("[%d] %s\n%d MOEDAS" % [index + 1, item_name(key), price(key)])
 		if category.is_empty():
 			var icon_key: String = {"consumiveis":"bag","municao":"scope","equipamentos":"wrench","melhorias":"bolt"}[key]
 			preload("res://scripts/ui/menu_visuals.gd").decorate(button,icon_key)
@@ -190,7 +191,7 @@ func build_menu() -> void:
 			button.set_meta("item",key)
 			if illustrated: illustrate_item(button,key,index + 1)
 			button.disabled = not available(key) or cooldown > 0 or not delivery.is_empty() or (not game.developer_unlocked and game.loot.coins < price(key))
-			button.tooltip_text = game.upgrade_comparison(key) if category == "melhorias" else "Entrega no chão. Inventário cheio: use ou troque um item primeiro."
+			button.tooltip_text = game.upgrade_comparison(key) if category == "melhorias" else I18n.t("Entrega no chão. Inventário cheio: use ou troque um item primeiro.")
 			button.pressed.connect(request.bind(key))
 		menu.add_child(button)
 		_slot_buttons.append(button)
@@ -198,7 +199,7 @@ func build_menu() -> void:
 	_guide.slot_angles = angles
 
 	var back := Button.new()
-	back.text = "FECHAR [%s/ESC]" % game.controls.hint("radio") if category.is_empty() else "VOLTAR [RMB]"
+	back.text = I18n.t("FECHAR [%s/ESC]" % game.controls.hint("radio")) if category.is_empty() else I18n.t("VOLTAR [RMB]")
 	back.position = center+Vector2(-70,62)
 	back.size = Vector2(140,42)
 	back.add_theme_stylebox_override("normal", btn_normal)
@@ -225,7 +226,7 @@ func illustrate_item(button: Button, key: String, slot_num: int = 0) -> void:
 	image.texture = game.loot.ICONS[key]
 	rows.add_child(image)
 	var title_line := ("[%d] %s" % [slot_num, item_name(key)]) if slot_num > 0 else item_name(key)
-	for text: String in [title_line,"%d MOEDAS" % price(key)]:
+	for text: String in [title_line, I18n.t("%d MOEDAS" % price(key))]:
 		var label := Label.new()
 		label.text = text
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -247,9 +248,9 @@ func items_for(key: String) -> Array:
 	return []
 
 func item_name(key: String) -> String:
-	if category != "melhorias": return game.loot.ITEMS[key].name
+	if category != "melhorias": return I18n.t(game.loot.ITEMS[key].name)
 	for data: Dictionary in game.Planets.UPGRADES:
-		if data.key == key: return data.name
+		if data.key == key: return I18n.t(data.name)
 	return key
 
 func price(key: String) -> int:
@@ -279,14 +280,14 @@ func request(key: String) -> bool:
 
 func update_label() -> void:
 	if not is_instance_valid(center_label): return
-	center_label.text = ("MUNIÇÃO ILIMITADA\nSem compra." if category == "municao" else "COMUNICADOR\n%s MOEDAS\n[1-6] ou clique para pedir" % ("∞" if game.developer_unlocked else str(game.loot.coins)))
+	center_label.text = (I18n.t("MUNIÇÃO ILIMITADA\nSem compra.") if category == "municao" else I18n.t("COMUNICADOR\n%s MOEDAS\n[1-6] ou clique para pedir" % ("∞" if game.developer_unlocked else str(game.loot.coins))))
 	if category == "equipamentos" and not game.deployables.inventory.is_empty():
-		center_label.text = "ESPAÇO [3] OCUPADO\nFeche e coloque o equipamento com [3]."
+		center_label.text = I18n.t("ESPAÇO [3] OCUPADO\nFeche e coloque o equipamento com [3].")
 	if category == "consumiveis" and not game.loot.slots.has(""):
-		center_label.text = "SLOTS CHEIOS\nFeche e use um item com [1/2]."
+		center_label.text = I18n.t("SLOTS CHEIOS\nFeche e use um item com [1/2].")
 	if slowmo_left > 0.0:
-		center_label.text += "\nTEMPO LENTO %.1fs" % slowmo_left
-	if cooldown > 0: center_label.text += "\nRecarga %.1fs" % cooldown
+		center_label.text += "\n" + I18n.t("TEMPO LENTO %.1fs" % slowmo_left)
+	if cooldown > 0: center_label.text += "\n" + I18n.t("Recarga %.1fs" % cooldown)
 
 func _process(delta: float) -> void:
 	var real_delta := delta / maxf(0.05, Engine.time_scale)

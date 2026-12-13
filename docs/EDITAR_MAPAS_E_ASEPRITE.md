@@ -10,9 +10,9 @@ Existem **dois tipos de mapa** no projeto — ambos muito fáceis de editar:
 
 ### A) Arenas da Campanha (13 arenas + Plutão em `scenes/world/*.tscn`)
 1. No Godot, abra qualquer cena em `scenes/world/` (ex.: `arena.tscn`, `mars_hangars.tscn`, `jupiter_docks.tscn`).
-2. As arenas clássicas agora usam **circunferência orgânica natural** (`organic_perimeter = true` em `scripts/world/arena_layout.gd` + `scripts/world/organic_arena.gd`): deixam de ser quadradões duros, mantêm silhueta curva irregular e garantem automaticamente alcovas e rotas livres para `PlayerSpawn`, `Portal`, `BossSpawn`, `SpawnGates`, `Hazards` e `Obstacles`.
+2. Pinte a silhueta navegável em **`MapaLogico`**. A camada **`TilesDualGrid`** desenha a borda e fornece o contorno da colisão.
 3. Na árvore de nós (painel esquerdo), você verá:
-   - **`Floor`** (`ColorRect`): define os limites externos máximos da arena. Se quiser desativar a curva automática em alguma arena experimental, desmarque `Organic Perimeter` no Inspector do nó raiz `Arena`.
+   - **`Floor`** (`ColorRect`): define a área de referência da arena. Se o piso pintado passar desse retângulo, os limites técnicos se ajustam para incluir o piso.
    - **`Obstacles`** (`Node2D`): pilares/coberturas 2.5D estilo *Enter the Gungeon* (`scripts/world/pixel_cover.gd` + `assets/environment/planet_tiles/gungeon_pillars_32x32.png`). Duplique (`Ctrl+D`), mova ou apague — a colisão e a rota `AStarGrid2D` se atualizam sozinhas.
    - **`PlayerSpawn`**, **`Portal`**, **`BossSpawn`** e **`SpawnGates`**: arraste para definir spawns e extração.
 
@@ -23,7 +23,7 @@ O mapa contínuo de Marte Experimental é gerado a partir de curvas suaves em `s
    - `PATHS[1..3]` são os 3 ramais laterais das dungeons.
    - `widths = [520.0, 240.0, 240.0, 240.0]` controla a metade da largura de cada corredor (`520` = `1040 px` livres).
    - `ROOMS` define os retângulos das clareiras de pouso, boss e entradas das dungeons.
-2. Como a cena `mars_experimental.tscn` usa `@tool`, ao salvar `canyon_routes.gd` você enxerga o formato novo diretamente no editor do Godot e pode pintar decorações em cima com `TilesDecoracao`!
+2. Para editar o piso já salvo de Marte Experimental, pinte diretamente em **`MapaLogico`**. As curvas do script servem de base para a geração do mapa. Use **`TilesDecoracao`** para pintar os objetos decorativos.
 
 ---
 
@@ -33,10 +33,10 @@ Com **Grade Dupla**, em vez de escolher manualmente dezenas de cantos e bordas, 
 
 ### Passo a passo no Editor do Godot:
 1. Abra qualquer cena de `scenes/world/*.tscn`.
-2. Selecione o nó **`MapaLogico`** na árvore da cena.
+2. Selecione **`MapaLogico`** na árvore da cena e clique no ícone de olho se quiser ver os marcadores enquanto pinta.
 3. No painel inferior **`TileMap`**, escolha o **único quadrado ciano** (tile `(0, 0)`) e pinte a silhueta do chão no viewport 2D.
-4. Em até `0,25s`, o nó irmão **`TilesDualGrid`** (deslocado automaticamente em `(-16, -16)`) preenche todas as bordas, cantos internos/externos e frisos metálicos sozinho!
-5. Ao rodar o jogo (`F5` / `F6`), `MapaLogico` fica invisível automaticamente, deixando só a arte final de `TilesDualGrid`.
+4. Em até `0,25s`, **`TilesDualGrid`** refaz os cantos e as bordas. A grade visual fica deslocada em meia célula em relação ao `MapaLogico` para arredondar o contorno.
+5. Ao rodar o jogo (`F5` / `F6`), os marcadores ficam ocultos e a colisão externa segue o contorno visível do piso pintado.
 
 ---
 

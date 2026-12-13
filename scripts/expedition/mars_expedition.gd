@@ -1,5 +1,6 @@
 extends Node2D
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const GATE := Rect2(2464,880,32,250)
 const NEST_POSITION := Vector2(2040,1000)
 const EXIT := Vector2(2720,1000)
@@ -43,9 +44,9 @@ func rebuild_navigation() -> void:
 	arena.build_navigation(game,arena.boss_navigation,46)
 
 func objective() -> String:
-	if gate_open: return "ATRAVESSE A PASSAGEM / [E] CONCLUIR NO MARCADOR"
-	if nest_destroyed: return "ELIMINE A HORDA / ENTRADAS RESTANTES %d" % initial_budget
-	return "DESTRUA O NINHO / [%s] COMUNICADOR" % game.controls.hint("radio")
+	if gate_open: return I18n.t("ATRAVESSE A PASSAGEM / [E] CONCLUIR NO MARCADOR")
+	if nest_destroyed: return I18n.t("ELIMINE A HORDA / ENTRADAS RESTANTES %d" % initial_budget)
+	return I18n.t("DESTRUA O NINHO / [%s] COMUNICADOR" % game.controls.hint("radio"))
 
 func tick(delta: float) -> void:
 	spawn_wait -= delta
@@ -68,7 +69,7 @@ func tick(delta: float) -> void:
 	if not cache_collected and game.player.position.distance_to(CACHE) < 35:
 		cache_collected = true
 		game.loot.coins += 20
-		game.fx.floating(CACHE,"ROTA OPCIONAL / +20 MOEDAS",Color("ffaa6e"))
+		game.fx.floating(CACHE,"+20",Color("ffaa6e"))
 	var live := 0
 	for enemy in game.enemies.get_children():
 		if not enemy.is_queued_for_deletion(): live += 1
@@ -80,7 +81,7 @@ func tick(delta: float) -> void:
 		game.message = "PASSAGEM ABERTA / SIGA PARA LESTE"
 		game.message_time = 4
 	if gate_open and game.player.position.distance_to(EXIT) < 90 and Input.is_action_just_pressed("interact"):
-		game.finish(true,"Trecho experimental concluído. Retorne à estação.")
+		game.finish(true, I18n.t("Trecho experimental concluído. Retorne à estação."))
 	queue_redraw()
 
 func _draw() -> void:

@@ -2,7 +2,7 @@
 
 > God node · 45 connections · `scripts/core/progression.gd`
 
-**Community:** [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md)
+**Community:** [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md)
 
 ## Connections by Relation
 
@@ -34,14 +34,14 @@
 - resource_catalog.gd (scripts/expedition) `EXTRACTED`
 - fabrication.gd (scripts/station) `EXTRACTED`
 - skin_catalog.gd (scripts/core) `EXTRACTED`
+- permanent_catalogs.gd (scripts/core) `EXTRACTED`
+- profile_store.gd (scripts/core) `EXTRACTED`
 - tool:capture_gallery.gd `EXTRACTED`
 - tool:capture_v045_media.gd `EXTRACTED`
 - tool:record_showcase.gd `EXTRACTED`
-- permanent_catalogs.gd (scripts/core) `EXTRACTED`
-- profile_store.gd (scripts/core) `EXTRACTED`
+- attribute_panel.gd (scripts/ui) `EXTRACTED`
 - tool:capture_chaos.gd `EXTRACTED`
 - tool:capture_repository.gd `EXTRACTED`
-- attribute_panel.gd (scripts/ui) `EXTRACTED`
 - tool:capture_mechanics.gd `EXTRACTED`
 - tool:capture_showcase.gd `EXTRACTED`
 

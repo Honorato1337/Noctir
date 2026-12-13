@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d38smbefb68ii"]
 
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2"]
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
 
-
-[node name="PauseMenu" type="Control"]
+[node name="PauseMenu" type="Control" unique_id=1701516056]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,9 +12,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1")
-texture_filter = 1
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1725339935]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +24,7 @@ mouse_filter = 2
 color = Color(0.008, 0.016, 0.03, 1)
 script = ExtResource("2")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=1458171154]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,67 +32,56 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-
-[node name="Card" type="PanelContainer" parent="Center"]
-layout_mode = 2
+[node name="Card" type="PanelContainer" parent="Center" unique_id=1412793908]
 custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
 
-[node name="Box" type="VBoxContainer" parent="Center/Card"]
+[node name="Box" type="VBoxContainer" parent="Center/Card" unique_id=306590932]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Tag" type="Label" parent="Center/Card/Box"]
+[node name="Tag" type="Label" parent="Center/Card/Box" unique_id=2093599828]
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 theme_override_font_sizes/font_size = 22
 text = "SINAL EM ESPERA"
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 
-
-[node name="Title" type="Label" parent="Center/Card/Box"]
+[node name="Title" type="Label" parent="Center/Card/Box" unique_id=298778591]
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 theme_override_font_sizes/font_size = 36
 text = "PAUSA"
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 
-
-[node name="Description" type="Label" parent="Center/Card/Box"]
+[node name="Description" type="Label" parent="Center/Card/Box" unique_id=788739588]
+custom_minimum_size = Vector2(590, 28)
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 theme_override_font_sizes/font_size = 20
 text = "RESUMO DA RUN"
 autowrap_mode = 2
-custom_minimum_size = Vector2(590, 28)
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 
-[node name="PauseList" type="VBoxContainer" parent="Center/Card/Box"]
+[node name="PauseList" type="VBoxContainer" parent="Center/Card/Box" unique_id=1375772079]
 layout_mode = 2
 theme_override_constants/separation = 7
 
-[node name="ResumeButton" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="ResumeButton" type="Button" parent="Center/Card/Box" unique_id=4620614]
 custom_minimum_size = Vector2(0, 58)
-text = "CONTINUAR"
+layout_mode = 2
 theme_type_variation = &"PrimaryButton"
+text = "CONTINUAR"
 
-
-[node name="RestartButton" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="RestartButton" type="Button" parent="Center/Card/Box" unique_id=439941282]
 custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
 text = "TENTAR NOVAMENTE"
 
-
-[node name="MenuButton" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="MenuButton" type="Button" parent="Center/Card/Box" unique_id=1943190365]
 custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
 text = "VOLTAR AO MENU"
 
-
-[node name="Hint" type="Label" parent="Center/Card/Box"]
+[node name="Hint" type="Label" parent="Center/Card/Box" unique_id=1133785976]
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 theme_override_font_sizes/font_size = 18
 text = "ESC  ·  CONTINUAR"
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-

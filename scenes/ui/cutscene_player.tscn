@@ -1,35 +1,37 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bu4n0dkf6mc05"]
 
-[ext_resource type="Script" path="res://scripts/narrative/cutscene_player.gd" id="player"]
-[ext_resource type="Theme" path="res://ui_theme.tres" id="theme"]
-[ext_resource type="FontFile" path="res://fonts/after_burner_neue/After Burner Neue.ttf" id="title"]
+[ext_resource type="Script" uid="uid://c0yv8slrmolrg" path="res://scripts/narrative/cutscene_player.gd" id="player"]
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="theme"]
+[ext_resource type="FontFile" uid="uid://bg0acbwc2gptg" path="res://fonts/after_burner_neue/After Burner Neue.ttf" id="title"]
 
 [sub_resource type="StyleBoxFlat" id="frame"]
 resource_local_to_scene = true
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
 bg_color = Color(0.05, 0.08, 0.13, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
-content_margin_left = 20.0
-content_margin_right = 20.0
-content_margin_top = 16.0
-content_margin_bottom = 16.0
 
-[node name="CutscenePlayer" type="CanvasLayer"]
+[node name="CutscenePlayer" type="CanvasLayer" unique_id=276952361]
 process_mode = 3
 layer = 16
 visible = false
 script = ExtResource("player")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1723067401]
+texture_filter = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-texture_filter = 1
 theme = ExtResource("theme")
 color = Color(0.018, 0.027, 0.05, 1)
 
-[node name="Layout" type="VBoxContainer" parent="Backdrop"]
+[node name="Layout" type="VBoxContainer" parent="Backdrop" unique_id=696949161]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 36.0
@@ -38,80 +40,96 @@ offset_right = -36.0
 offset_bottom = -24.0
 theme_override_constants/separation = 14
 
-[node name="Header" type="HBoxContainer" parent="Backdrop/Layout"]
+[node name="Header" type="HBoxContainer" parent="Backdrop/Layout" unique_id=957606127]
+layout_mode = 2
 
-[node name="Act" type="Label" parent="Backdrop/Layout/Header"]
+[node name="Act" type="Label" parent="Backdrop/Layout/Header" unique_id=623706793]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Badge" type="Label" parent="Backdrop/Layout/Header"]
+[node name="Badge" type="Label" parent="Backdrop/Layout/Header" unique_id=1015412456]
 unique_name_in_owner = true
+layout_mode = 2
 
-[node name="Title" type="Label" parent="Backdrop/Layout"]
+[node name="Title" type="Label" parent="Backdrop/Layout" unique_id=1542968823]
 unique_name_in_owner = true
+layout_mode = 2
 theme_override_fonts/font = ExtResource("title")
 theme_override_font_sizes/font_size = 32
 autowrap_mode = 3
 
-[node name="Frame" type="PanelContainer" parent="Backdrop/Layout"]
+[node name="Frame" type="PanelContainer" parent="Backdrop/Layout" unique_id=685730579]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("frame")
 
-[node name="Art" type="TextureRect" parent="Backdrop/Layout/Frame"]
+[node name="Art" type="TextureRect" parent="Backdrop/Layout/Frame" unique_id=2128653267]
 unique_name_in_owner = true
+layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Storyboard" type="HBoxContainer" parent="Backdrop/Layout/Frame"]
+[node name="Storyboard" type="HBoxContainer" parent="Backdrop/Layout/Frame" unique_id=110815676]
 unique_name_in_owner = true
+layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Portrait" type="TextureRect" parent="Backdrop/Layout/Frame/Storyboard"]
+[node name="Portrait" type="TextureRect" parent="Backdrop/Layout/Frame/Storyboard" unique_id=1327533575]
 unique_name_in_owner = true
+layout_mode = 2
 size_flags_horizontal = 3
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Caption" type="VBoxContainer" parent="Backdrop/Layout/Frame/Storyboard"]
+[node name="Caption" type="VBoxContainer" parent="Backdrop/Layout/Frame/Storyboard" unique_id=81979358]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.5
-alignment = 1
 theme_override_constants/separation = 18
+alignment = 1
 
-[node name="Heading" type="Label" parent="Backdrop/Layout/Frame/Storyboard/Caption"]
+[node name="Heading" type="Label" parent="Backdrop/Layout/Frame/Storyboard/Caption" unique_id=1417344643]
 unique_name_in_owner = true
+layout_mode = 2
 theme_override_font_sizes/font_size = 26
 autowrap_mode = 3
 
-[node name="Body" type="Label" parent="Backdrop/Layout/Frame/Storyboard/Caption"]
+[node name="Body" type="Label" parent="Backdrop/Layout/Frame/Storyboard/Caption" unique_id=314376441]
 unique_name_in_owner = true
+layout_mode = 2
 theme_override_font_sizes/font_size = 26
 autowrap_mode = 3
 
-[node name="Navigation" type="HBoxContainer" parent="Backdrop/Layout"]
+[node name="Navigation" type="HBoxContainer" parent="Backdrop/Layout" unique_id=507493689]
+layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Back" type="Button" parent="Backdrop/Layout/Navigation"]
+[node name="Back" type="Button" parent="Backdrop/Layout/Navigation" unique_id=473666153]
 unique_name_in_owner = true
+layout_mode = 2
 text = "Voltar"
 
-[node name="Skip" type="Button" parent="Backdrop/Layout/Navigation"]
+[node name="Skip" type="Button" parent="Backdrop/Layout/Navigation" unique_id=314621184]
 unique_name_in_owner = true
+layout_mode = 2
 text = "Pular"
 
-[node name="Hint" type="Label" parent="Backdrop/Layout/Navigation"]
+[node name="Hint" type="Label" parent="Backdrop/Layout/Navigation" unique_id=125276822]
+layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 18
 text = "Segure Espaço ou A para pular"
 horizontal_alignment = 1
 
-[node name="Next" type="Button" parent="Backdrop/Layout/Navigation"]
+[node name="Next" type="Button" parent="Backdrop/Layout/Navigation" unique_id=1787773528]
 unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "Avançar"
 
-[node name="Hold" type="Timer" parent="."]
+[node name="Hold" type="Timer" parent="." unique_id=869764175]
 wait_time = 0.65
 one_shot = true
 

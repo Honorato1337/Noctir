@@ -1,5 +1,6 @@
 extends Control
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const Vfx = preload("res://scripts/combat/pixel_effects.gd")
 const TITLE_FONT := preload("res://fonts/interface_title.tres")
 const ROVER_TEX := preload("res://assets/optimized/travel_rover.png")
@@ -223,15 +224,16 @@ func _draw() -> void:
 	var header_rect := Rect2(size.x * 0.5 - 320.0, 38.0, 640.0, 112.0)
 	draw_rect(header_rect, Color(0.025, 0.035, 0.075, 0.90))
 	draw_rect(header_rect, Color("4b648f"), false, 2.0)
-	var title_text: String = "TRAVESSIA DE " + game.planet().name if game.travel_kind == "rover" else "EM ÓRBITA"
+	var planet_title := I18n.t(game.planet().name)
+	var title_text: String = I18n.t("TRAVESSIA DE ") + planet_title if game.travel_kind == "rover" else I18n.t("EM ÓRBITA")
 	centered_text(TITLE_FONT, title_text, 90.0, 32, Color("8bd7ca"))
 
 	var destination: int = mini(game.room + 1, game.total_rooms() - 1)
-	var route: String = "ROVER / ARENA %02d > %02d" % [game.room + 1, destination + 1]
+	var route: String = I18n.tf("ROVER / ARENA %02d > %02d", [game.room + 1, destination + 1])
 	if game.travel_kind == "rocket":
-		route = "%s > %s / FOGUETE" % [game.planet().name, game.Planets.DATA[destination / game.ARENAS_PER_PLANET].name]
+		route = I18n.tf("%s > %s / FOGUETE", [planet_title, I18n.t(game.Planets.DATA[destination / game.ARENAS_PER_PLANET].name)])
 	if game.room == game.total_rooms() - 1:
-		route = "EXPEDIÇÃO CONCLUÍDA / RETORNO À ÓRBITA"
+		route = I18n.t("EXPEDIÇÃO CONCLUÍDA / RETORNO À ÓRBITA")
 	centered_text(game.font, route, 130.0, 22, Color("909edd"))
 
 	# Rodapé e barra de progresso
@@ -241,7 +243,7 @@ func _draw() -> void:
 	draw_rect(footer_rect, Color("4b648f"), false, 2.0)
 	draw_rect(bar, Color("12173d"))
 	draw_rect(Rect2(bar.position, Vector2(floorf(bar.size.x * progress / 4.0) * 4.0, bar.size.y)), Color("8bd7ca"))
-	centered_text(game.font, "PERCURSO TERRESTRE" if game.travel_kind == "rover" else "TRANSFERÊNCIA ORBITAL", size.y - 54.0, 22, Color("c1d9f2"))
+	centered_text(game.font, I18n.t("PERCURSO TERRESTRE" if game.travel_kind == "rover" else "TRANSFERÊNCIA ORBITAL"), size.y - 54.0, 22, Color("c1d9f2"))
 
 
 func rocket_position(progress: float) -> Vector2:

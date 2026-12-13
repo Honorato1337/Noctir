@@ -1,23 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cxmq53vy07n20"]
 
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2"]
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://c0xphnhe2ftft" path="res://assets/items/beacon_32x32.png" id="beacon"]
+[ext_resource type="Texture2D" uid="uid://d32t0dprmkubs" path="res://assets/items/bomb_32x32.png" id="bomb"]
+[ext_resource type="Script" uid="uid://18k4e6o3ssok" path="res://scripts/ui/shop_details.gd" id="details"]
+[ext_resource type="Texture2D" uid="uid://rnuh6qb5qre1" path="res://assets/items/medkit_32x32.png" id="medkit"]
+[ext_resource type="Texture2D" uid="uid://do78yx2bixnej" path="res://assets/items/mine_32x32.png" id="mine"]
+[ext_resource type="Texture2D" uid="uid://ct5g1lfs3t8xl" path="res://assets/items/overdrive_32x32.png" id="overdrive"]
+[ext_resource type="Texture2D" uid="uid://y7dc1dea28wm" path="res://assets/items/shield_32x32.png" id="shield"]
+[ext_resource type="Texture2D" uid="uid://dopqjp84fjrk8" path="res://assets/items/turret_32x32.png" id="turret"]
 
-
-[ext_resource type="Texture2D" path="res://assets/items/medkit_32x32.png" id="medkit"]
-
-[ext_resource type="Texture2D" path="res://assets/items/bomb_32x32.png" id="bomb"]
-
-[ext_resource type="Texture2D" path="res://assets/items/shield_32x32.png" id="shield"]
-
-[ext_resource type="Texture2D" path="res://assets/items/overdrive_32x32.png" id="overdrive"]
-[ext_resource type="Texture2D" path="res://assets/items/mine_32x32.png" id="mine"]
-[ext_resource type="Texture2D" path="res://assets/items/turret_32x32.png" id="turret"]
-[ext_resource type="Texture2D" path="res://assets/items/beacon_32x32.png" id="beacon"]
-
-[ext_resource type="Script" path="res://scripts/ui/shop_details.gd" id="details"]
-
-[node name="ShopScreen" type="Control"]
+[node name="ShopScreen" type="Control" unique_id=367772821]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,10 +20,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1")
-texture_filter = 1
 script = ExtResource("details")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1791642889]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,7 +33,7 @@ mouse_filter = 2
 color = Color(0.008, 0.016, 0.03, 1)
 script = ExtResource("2")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=204872839]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,366 +41,343 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-
-[node name="Card" type="PanelContainer" parent="Center"]
-layout_mode = 2
+[node name="Card" type="PanelContainer" parent="Center" unique_id=2096558719]
 custom_minimum_size = Vector2(1024, 0)
-
-[node name="Box" type="VBoxContainer" parent="Center/Card"]
 layout_mode = 2
-theme_override_constants/separation = 14
+
+[node name="Box" type="VBoxContainer" parent="Center/Card" unique_id=1667621749]
+layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Header" type="HBoxContainer" parent="Center/Card/Box"]
+[node name="Header" type="HBoxContainer" parent="Center/Card/Box" unique_id=355406963]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-
-[node name="Title" type="Label" parent="Center/Card/Box/Header"]
+[node name="Title" type="Label" parent="Center/Card/Box/Header" unique_id=434248844]
 layout_mode = 2
-mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 theme_override_font_sizes/font_size = 32
 text = "LOJA ORBITAL"
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-size_flags_horizontal = 3
 
-[node name="ShopTimer" type="Label" parent="Center/Card/Box/Header"]
+[node name="ShopTimer" type="Label" parent="Center/Card/Box/Header" unique_id=1555418036]
+custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
-custom_minimum_size = Vector2(90,0)
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
 theme_override_font_sizes/font_size = 28
-theme_override_colors/font_color = Color(1,0.82,0.45,1)
 text = "20s"
 horizontal_alignment = 1
 
-[node name="Wallet" type="Label" parent="Center/Card/Box/Header"]
+[node name="Wallet" type="Label" parent="Center/Card/Box/Header" unique_id=1815897478]
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
 theme_override_font_sizes/font_size = 22
 text = "MOEDAS   000"
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
 
-
-[node name="RerollButton" type="Button" parent="Center/Card/Box/Header"]
-layout_mode = 2
+[node name="RerollButton" type="Button" parent="Center/Card/Box/Header" unique_id=1409476714]
 custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
 text = "TROCAR / 12"
 
-[node name="ShopPhase" type="Label" parent="Center/Card/Box"]
+[node name="ShopPhase" type="Label" parent="Center/Card/Box" unique_id=799248263]
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 theme_override_font_sizes/font_size = 22
 text = "ARENA CONCLUÍDA  /  Prepare o traje para a próxima horda."
+
+[node name="Modules" type="HBoxContainer" parent="Center/Card/Box" unique_id=2012762058]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Choice1" type="Button" parent="Center/Card/Box/Modules" unique_id=1335945693]
+custom_minimum_size = Vector2(0, 116)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Modules/Choice1" unique_id=325497676]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Modules/Choice1/Margin" unique_id=744653906]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ModuleTitle1" type="Label" parent="Center/Card/Box/Modules/Choice1/Margin/Box" unique_id=485657329]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 26
+text = "MÓDULO"
+
+[node name="ModuleDesc1" type="Label" parent="Center/Card/Box/Modules/Choice1/Margin/Box" unique_id=1726016628]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+text = "Melhoria permanente
+para esta expedição."
+autowrap_mode = 2
+
+[node name="ModuleCost1" type="Label" parent="Center/Card/Box/Modules/Choice1/Margin/Box" unique_id=654722366]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "22 MOEDAS"
+
+[node name="Choice2" type="Button" parent="Center/Card/Box/Modules" unique_id=1017562694]
+custom_minimum_size = Vector2(0, 116)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Modules/Choice2" unique_id=1515345198]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Modules/Choice2/Margin" unique_id=1426824845]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ModuleTitle2" type="Label" parent="Center/Card/Box/Modules/Choice2/Margin/Box" unique_id=2092417753]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 26
+text = "MÓDULO"
+
+[node name="ModuleDesc2" type="Label" parent="Center/Card/Box/Modules/Choice2/Margin/Box" unique_id=1740311953]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+text = "Melhoria permanente
+para esta expedição."
+autowrap_mode = 2
+
+[node name="ModuleCost2" type="Label" parent="Center/Card/Box/Modules/Choice2/Margin/Box" unique_id=1071929605]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "22 MOEDAS"
+
+[node name="Choice3" type="Button" parent="Center/Card/Box/Modules" unique_id=1683795977]
+custom_minimum_size = Vector2(0, 116)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Modules/Choice3" unique_id=1340703790]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Modules/Choice3/Margin" unique_id=728530122]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ModuleTitle3" type="Label" parent="Center/Card/Box/Modules/Choice3/Margin/Box" unique_id=1420193866]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 26
+text = "MÓDULO"
+
+[node name="ModuleDesc3" type="Label" parent="Center/Card/Box/Modules/Choice3/Margin/Box" unique_id=1133548718]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 22
+text = "Melhoria permanente
+para esta expedição."
+autowrap_mode = 2
+
+[node name="ModuleCost3" type="Label" parent="Center/Card/Box/Modules/Choice3/Margin/Box" unique_id=845376469]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "22 MOEDAS"
+
+[node name="SupplyTitle" type="Label" parent="Center/Card/Box" unique_id=1766448098]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-
-
-[node name="Modules" type="HBoxContainer" parent="Center/Card/Box"]
-layout_mode = 2
-theme_override_constants/separation = 14
-theme_override_constants/separation = 12
-
-[node name="Choice1" type="Button" parent="Center/Card/Box/Modules"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 58)
-text = ""
-custom_minimum_size = Vector2(0, 116)
-size_flags_horizontal = 3
-mouse_default_cursor_shape = 2
-
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Modules/Choice1"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = 16.0
-offset_right = -18.0
-offset_bottom = -16.0
-mouse_filter = 2
-
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Modules/Choice1/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 14
-mouse_filter = 2
-theme_override_constants/separation = 12
-
-[node name="ModuleTitle1" type="Label" parent="Center/Card/Box/Modules/Choice1/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 26
-text = "MÓDULO"
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-
-
-[node name="ModuleDesc1" type="Label" parent="Center/Card/Box/Modules/Choice1/Margin/Box"]
-visible = false
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 22
-text = "Melhoria permanente\npara esta expedição."
-size_flags_vertical = 3
-autowrap_mode = 2
-
-[node name="ModuleCost1" type="Label" parent="Center/Card/Box/Modules/Choice1/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 22
-text = "22 MOEDAS"
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
-
-
-[node name="Choice2" type="Button" parent="Center/Card/Box/Modules"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 58)
-text = ""
-custom_minimum_size = Vector2(0, 116)
-size_flags_horizontal = 3
-mouse_default_cursor_shape = 2
-
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Modules/Choice2"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = 16.0
-offset_right = -18.0
-offset_bottom = -16.0
-mouse_filter = 2
-
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Modules/Choice2/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 14
-mouse_filter = 2
-theme_override_constants/separation = 12
-
-[node name="ModuleTitle2" type="Label" parent="Center/Card/Box/Modules/Choice2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 26
-text = "MÓDULO"
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-
-
-[node name="ModuleDesc2" type="Label" parent="Center/Card/Box/Modules/Choice2/Margin/Box"]
-visible = false
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 22
-text = "Melhoria permanente\npara esta expedição."
-size_flags_vertical = 3
-autowrap_mode = 2
-
-[node name="ModuleCost2" type="Label" parent="Center/Card/Box/Modules/Choice2/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 22
-text = "22 MOEDAS"
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
-
-
-[node name="Choice3" type="Button" parent="Center/Card/Box/Modules"]
-layout_mode = 2
-custom_minimum_size = Vector2(0, 58)
-text = ""
-custom_minimum_size = Vector2(0, 116)
-size_flags_horizontal = 3
-mouse_default_cursor_shape = 2
-
-[node name="Margin" type="MarginContainer" parent="Center/Card/Box/Modules/Choice3"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 18.0
-offset_top = 16.0
-offset_right = -18.0
-offset_bottom = -16.0
-mouse_filter = 2
-
-[node name="Box" type="VBoxContainer" parent="Center/Card/Box/Modules/Choice3/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 14
-mouse_filter = 2
-theme_override_constants/separation = 12
-
-[node name="ModuleTitle3" type="Label" parent="Center/Card/Box/Modules/Choice3/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 26
-text = "MÓDULO"
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-
-
-[node name="ModuleDesc3" type="Label" parent="Center/Card/Box/Modules/Choice3/Margin/Box"]
-visible = false
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 22
-text = "Melhoria permanente\npara esta expedição."
-size_flags_vertical = 3
-autowrap_mode = 2
-
-[node name="ModuleCost3" type="Label" parent="Center/Card/Box/Modules/Choice3/Margin/Box"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 22
-text = "22 MOEDAS"
-theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
-
-
-[node name="SupplyTitle" type="Label" parent="Center/Card/Box"]
-layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 22
 text = "SUPRIMENTOS"
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 
-
-[node name="Supplies" type="HBoxContainer" parent="Center/Card/Box"]
+[node name="Supplies" type="HBoxContainer" parent="Center/Card/Box" unique_id=266432457]
 layout_mode = 2
-theme_override_constants/separation = 14
 theme_override_constants/separation = 8
 
-[node name="RepairButton" type="Button" parent="Center/Card/Box/Supplies"]
-layout_mode = 2
+[node name="RepairButton" type="Button" parent="Center/Card/Box/Supplies" unique_id=1702438668]
 custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/icon_max_width = 32
 text = "Reparo +2  /  16"
-size_flags_horizontal = 3
 icon = ExtResource("medkit")
-theme_override_constants/icon_max_width = 32
-theme_override_constants/h_separation = 10
 
-[node name="BombButton" type="Button" parent="Center/Card/Box/Supplies"]
-layout_mode = 2
+[node name="BombButton" type="Button" parent="Center/Card/Box/Supplies" unique_id=39720977]
 custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/icon_max_width = 32
 text = "Bomba  /  20"
-size_flags_horizontal = 3
 icon = ExtResource("bomb")
-theme_override_constants/icon_max_width = 32
-theme_override_constants/h_separation = 10
 
-[node name="ShieldButton" type="Button" parent="Center/Card/Box/Supplies"]
-layout_mode = 2
+[node name="ShieldButton" type="Button" parent="Center/Card/Box/Supplies" unique_id=379244624]
 custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/icon_max_width = 32
 text = "Escudo  /  20"
-size_flags_horizontal = 3
 icon = ExtResource("shield")
-theme_override_constants/icon_max_width = 32
-theme_override_constants/h_separation = 10
 
-[node name="OverdriveButton" type="Button" parent="Center/Card/Box/Supplies"]
-layout_mode = 2
+[node name="OverdriveButton" type="Button" parent="Center/Card/Box/Supplies" unique_id=1133574375]
 custom_minimum_size = Vector2(0, 58)
-text = "Sobrecarga  /  20"
+layout_mode = 2
 size_flags_horizontal = 3
-icon = ExtResource("overdrive")
-theme_override_constants/icon_max_width = 32
 theme_override_constants/h_separation = 10
+theme_override_constants/icon_max_width = 32
+text = "Sobrecarga  /  20"
+icon = ExtResource("overdrive")
 
-[node name="GroundEquipment" type="HBoxContainer" parent="Center/Card/Box"]
+[node name="GroundEquipment" type="HBoxContainer" parent="Center/Card/Box" unique_id=1846367126]
+layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="MineButton" type="Button" parent="Center/Card/Box/GroundEquipment"]
-custom_minimum_size = Vector2(0,46)
+[node name="MineButton" type="Button" parent="Center/Card/Box/GroundEquipment" unique_id=1302008160]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/icon_max_width = 32
 text = "Mina orbital"
 icon = ExtResource("mine")
-theme_override_constants/icon_max_width = 32
 
-[node name="TurretButton" type="Button" parent="Center/Card/Box/GroundEquipment"]
-custom_minimum_size = Vector2(0,46)
+[node name="TurretButton" type="Button" parent="Center/Card/Box/GroundEquipment" unique_id=1562787225]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/icon_max_width = 32
 text = "Torreta"
 icon = ExtResource("turret")
-theme_override_constants/icon_max_width = 32
 
-[node name="BeaconButton" type="Button" parent="Center/Card/Box/GroundEquipment"]
-custom_minimum_size = Vector2(0,46)
+[node name="BeaconButton" type="Button" parent="Center/Card/Box/GroundEquipment" unique_id=1599465978]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/icon_max_width = 32
 text = "Baliza de contenção"
 icon = ExtResource("beacon")
-theme_override_constants/icon_max_width = 32
 
-[node name="Inventory" type="HBoxContainer" parent="Center/Card/Box"]
+[node name="Inventory" type="HBoxContainer" parent="Center/Card/Box" unique_id=381482280]
 layout_mode = 2
-theme_override_constants/separation = 14
 theme_override_constants/separation = 12
 
-[node name="InventoryTitle" type="Label" parent="Center/Card/Box/Inventory"]
+[node name="InventoryTitle" type="Label" parent="Center/Card/Box/Inventory" unique_id=1962464799]
+custom_minimum_size = Vector2(220, 64)
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 theme_override_font_sizes/font_size = 22
 text = "CARGA / [1] [2] [3]"
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-custom_minimum_size = Vector2(220, 64)
 vertical_alignment = 1
 
-[node name="StoreSlot1" type="ColorRect" parent="Center/Card/Box/Inventory"]
-layout_mode = 2
+[node name="StoreSlot1" type="ColorRect" parent="Center/Card/Box/Inventory" unique_id=1224617707]
 custom_minimum_size = Vector2(64, 64)
-color = Color(0, 0, 0, 1)
-mouse_filter = 2
-
-[node name="StoreIcon1" type="TextureRect" parent="Center/Card/Box/Inventory/StoreSlot1"]
-offset_left = 12.0
-offset_top = 12.0
-offset_right = 52.0
-offset_bottom = 52.0
-expand_mode = 1
-stretch_mode = 5
-mouse_filter = 2
-
-[node name="StoreSlot2" type="ColorRect" parent="Center/Card/Box/Inventory"]
 layout_mode = 2
-custom_minimum_size = Vector2(64, 64)
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
-mouse_filter = 2
 
-[node name="StoreIcon2" type="TextureRect" parent="Center/Card/Box/Inventory/StoreSlot2"]
+[node name="StoreIcon1" type="TextureRect" parent="Center/Card/Box/Inventory/StoreSlot1" unique_id=1407216028]
+layout_mode = 0
 offset_left = 12.0
 offset_top = 12.0
 offset_right = 52.0
 offset_bottom = 52.0
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
-[node name="StoreSlot3" type="ColorRect" parent="Center/Card/Box/Inventory"]
-custom_minimum_size = Vector2(64,64)
-color = Color(0,0,0,1)
+[node name="StoreSlot2" type="ColorRect" parent="Center/Card/Box/Inventory" unique_id=1324557632]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
 mouse_filter = 2
-[node name="StoreIcon3" type="TextureRect" parent="Center/Card/Box/Inventory/StoreSlot3"]
+color = Color(0, 0, 0, 1)
+
+[node name="StoreIcon2" type="TextureRect" parent="Center/Card/Box/Inventory/StoreSlot2" unique_id=1597262411]
+layout_mode = 0
 offset_left = 12.0
 offset_top = 12.0
 offset_right = 52.0
 offset_bottom = 52.0
+mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-mouse_filter = 2
 
-[node name="InventoryHint" type="Label" parent="Center/Card/Box/Inventory"]
+[node name="StoreSlot3" type="ColorRect" parent="Center/Card/Box/Inventory" unique_id=739236506]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="StoreIcon3" type="TextureRect" parent="Center/Card/Box/Inventory/StoreSlot3" unique_id=14726883]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 52.0
+offset_bottom = 52.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InventoryHint" type="Label" parent="Center/Card/Box/Inventory" unique_id=704083089]
 visible = false
 layout_mode = 2
-mouse_filter = 2
-theme_override_font_sizes/font_size = 22
-text = "Dois slots disponíveis.\nItens são usados durante o combate."
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "Dois slots disponíveis.
+Itens são usados durante o combate."
 vertical_alignment = 1
 
-[node name="Notice" type="Label" parent="Center/Card/Box"]
+[node name="Notice" type="Label" parent="Center/Card/Box" unique_id=1694771950]
+custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 theme_override_font_sizes/font_size = 22
 text = "Passe o mouse para ver os detalhes."
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
-custom_minimum_size = Vector2(0, 28)
 autowrap_mode = 2
 
-[node name="LeaveButton" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="LeaveButton" type="Button" parent="Center/Card/Box" unique_id=1831110840]
 custom_minimum_size = Vector2(0, 58)
-text = "CONTINUAR PARA A EXTRAÇÃO   >"
+layout_mode = 2
 theme_type_variation = &"PrimaryButton"
-
+text = "CONTINUAR PARA A EXTRAÇÃO   >"

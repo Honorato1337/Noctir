@@ -1,5 +1,6 @@
 extends RefCounted
 
+const I18n = preload("res://scripts/core/i18n.gd")
 # Base values before permanent and run upgrades.
 const DATA := {
 	"original":{"name":"VIGIA", "class":"PISTOLA", "cost":0, "interval":0.18, "damage":1.0, "pellets":1, "color":Color("8bd7ca"), "passive":"Sangue-frio: primeiro tiro após o dash causa +60% de dano.", "trade":"Precisa e versátil. Dano concentrado em um alvo."},
@@ -37,22 +38,27 @@ static func reach(key: String) -> int:
 
 
 static func short_passive(key: String) -> String:
-	if key == "chainsaw": return "Segure o ataque para cortar continuamente."
-	if key == "minigun": return "Gira antes de atirar. Segure para ganhar até +50% de cadência."
-	if key == "laser": return "Feixe instantâneo. O quarto atravessa um alvo."
-	return SHORT_PASSIVES[archetype(key)]
+	if key == "chainsaw": return I18n.t("Segure o ataque para cortar continuamente.")
+	if key == "minigun": return I18n.t("Gira antes de atirar. Segure para ganhar até +50% de cadência.")
+	if key == "laser": return I18n.t("Feixe instantâneo. O quarto atravessa um alvo.")
+	return I18n.t(SHORT_PASSIVES[archetype(key)])
 
 
 static func compact_stats(key: String) -> String:
 	var data: Dictionary = DATA[key]
 	var amount := "%.2f × %d" % [data.damage,data.pellets] if data.pellets > 1 else "%.2f" % data.damage
 	var distance := reach(key)
-	return "Base %s · %.2f/s\n%d px · %s\n%s" % [amount,1.0/data.interval,distance,"Golpe" if archetype(key) == "melee" else "∞",short_passive(key)]
+	return "Base %s · %.2f/s\n%d px · %s\n%s" % [amount, 1.0/data.interval, distance, I18n.t("Golpe") if archetype(key) == "melee" else "∞", short_passive(key)]
 
 static func stats(key: String) -> String:
 	var data: Dictionary = DATA[key]
 	var distance := reach(key)
-	return "Dano %.2f × %d / %.2f tiros/s\nAlcance aprox. %d px / munição ilimitada" % [data.damage, maxi(1, data.pellets), 1.0/data.interval, distance]
+	var tpl := "Dano %.2f × %d / %.2f tiros/s\nAlcance aprox. %d px / munição ilimitada"
+	if I18n.current() == "en":
+		tpl = "Damage %.2f × %d / %.2f shots/s\nRange approx. %d px / unlimited ammo"
+	elif I18n.current() == "es":
+		tpl = "Daño %.2f × %d / %.2f disp./s\nAlcance aprox. %d px / munición ilimitada"
+	return tpl % [data.damage, maxi(1, data.pellets), 1.0/data.interval, distance]
 
 const ART := {
 	"melee": {"strip": preload("res://assets/weapons/melee_32x32.png"), "frames": 1, "rotation": 0.0, "scale": 2.0, "muzzle": Vector2(0, 0)},

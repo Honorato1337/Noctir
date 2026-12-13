@@ -56,7 +56,7 @@ func show_details(control: Control) -> void:
 	if not control.tooltip_text.is_empty():
 		control.set_meta("specifications", control.tooltip_text)
 		control.tooltip_text = ""
-	description.text = control.get_meta("specifications", "")
+	description.text = preload("res://scripts/core/i18n.gd").t(str(control.get_meta("specifications", "")))
 	if description.text.is_empty():
 		details.hide()
 		return

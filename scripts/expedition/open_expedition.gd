@@ -1,5 +1,6 @@
 extends Node2D
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const Weapons = preload("res://scripts/combat/weapon_catalog.gd")
 const BEACON_TEX := preload("res://assets/items/beacon_32x32.png")
 const GATE := Rect2(960,1020,1280,48)
@@ -104,11 +105,26 @@ func setup() -> void:
 	for point: Vector2 in REQUIRED: create_prop(point,"nest",true)
 	for point: Vector2 in OPTIONAL: create_prop(point,"nest",false)
 	var layout = game.get_node("Arena")
-	for point: Vector2 in layout.ore_positions:
-		var clear: bool = not game.blocked(point,28) and layout.colony.ore_clear(point)
-		for nest in nests:
-			if nest.position.distance_to(point) < 80: clear = false
-		if clear: create_prop(point,"ore",false)
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var placed_ores: Array[Vector2] = []
+	var ore_target: int = maxi(18, layout.ore_positions.size())
+	var bounds: Rect2 = game.arena
+	for _i in ore_target:
+		for _attempt in 40:
+			var point := Vector2(rng.randf_range(bounds.position.x + 96.0, bounds.end.x - 96.0), rng.randf_range(bounds.position.y + 160.0, bounds.end.y - 140.0))
+			if game.blocked(point, 32) or not layout.colony.ore_clear(point) or point.distance_to(game.player.position) < 140.0:
+				continue
+			var clear := true
+			for nest in nests:
+				if nest.position.distance_to(point) < 96.0: clear = false; break
+			if not clear: continue
+			for prev: Vector2 in placed_ores:
+				if prev.distance_to(point) < 130.0: clear = false; break
+			if clear:
+				placed_ores.append(point)
+				create_prop(point, "ore", false)
+				break
 	game.message = "ESTRADA DE MARTE / SOBREVIVA E SIGA AO NORTE / [%s] RÁDIO" % game.controls.hint("radio")
 	game.message_time = 5
 
@@ -119,7 +135,7 @@ func create_prop(point: Vector2, kind: String, required: bool) -> Node2D:
 	prop.expedition = self
 	prop.kind = kind
 	prop.required = required
-	prop.resource_key = preload("res://scripts/expedition/resource_catalog.gd").ore_for(game.planet_index,targets.get_child_count())
+	prop.resource_key = preload("res://scripts/expedition/resource_catalog.gd").ore_for(game.planet_index, randi())
 	if game.blocked(point,32):
 		var layout = game.get_node("Arena")
 		point = layout.navigation.get_point_position(layout.nearest_open(point,layout.navigation))
@@ -138,11 +154,11 @@ func respawn_allowed(point: Vector2) -> bool:
 	return gate_open or point.y > GATE.end.y+24
 
 func objective() -> String:
-	if in_dungeon(): return "DUNGEON / VOLTE AO ELEVADOR PARA RETORNAR" if dungeons.cleared else "DUNGEON / EXPLORE E ELIMINE O GUARDIÃO"
+	if in_dungeon(): return I18n.t("DUNGEON / VOLTE AO ELEVADOR PARA RETORNAR" if dungeons.cleared else "DUNGEON / EXPLORE E ELIMINE O GUARDIÃO")
 	if boss_started:
-		return "DERROTE O BOSS FINAL" if is_instance_valid(final_boss) and not final_boss.is_queued_for_deletion() else "[E] CONCLUIR / MARCADOR FINAL"
-	if gate_open: return "SIGA AO NORTE / CONFRONTO FINAL"
-	return "NV %d (%d/%d XP) · NINHOS %d/7 · MINÉRIOS %s · [%s] RÁDIO" % [level,xp,xp_next,required_destroyed,"∞" if game.progression.developer_mode else str(minerals),game.controls.hint("radio")]
+		return I18n.t("DERROTE O BOSS FINAL") if is_instance_valid(final_boss) and not final_boss.is_queued_for_deletion() else I18n.t("[E] CONCLUIR / MARCADOR FINAL")
+	if gate_open: return I18n.t("SIGA AO NORTE / CONFRONTO FINAL")
+	return I18n.tf("NV %d (%d/%d XP) · NINHOS %d/7 · MINÉRIOS %s · [%s] RÁDIO", [level,xp,xp_next,required_destroyed,"∞" if game.progression.developer_mode else str(minerals),game.controls.hint("radio")])
 
 func local_enemies(at: Vector2, radius: float) -> int:
 	var count := 0
@@ -191,12 +207,12 @@ func _upgrade_stat_hint(key: String) -> String:
 	if not is_instance_valid(game.player):
 		return ""
 	match key:
-		"health": return "Vida atual: %d / %d" % [game.player.health, game.player.max_health]
-		"damage": return "Dano base: %.2fx" % game.player.damage
-		"speed": return "Velocidade: %d px/s" % int(game.player.speed)
-		"spread": return "Projéteis extras: +%d" % game.player.spread
-		"rate": return "Cadência: %.2f/s" % (1.0 / maxf(0.02, game.player.fire_interval()))
-		"time": return "Bônus de arena + cura (+1)"
+		"health": return I18n.tf("Vida atual: %d / %d", [game.player.health, game.player.max_health])
+		"damage": return I18n.tf("Dano base: %.2fx", [game.player.damage])
+		"speed": return I18n.tf("Velocidade: %d px/s", [int(game.player.speed)])
+		"spread": return I18n.tf("Projéteis extras: +%d", [game.player.spread])
+		"rate": return I18n.tf("Cadência: %.2f/s", [1.0 / maxf(0.02, game.player.fire_interval())])
+		"time": return I18n.t("Bônus de arena + cura (+1)")
 	return ""
 
 func open_level_choices() -> void:
@@ -231,7 +247,7 @@ func open_level_choices() -> void:
 	box.add_theme_constant_override("separation", 16)
 	center.add_child(box)
 	var title := Label.new()
-	title.text = "NÍVEL %d ALCANÇADO — ESCOLHA UMA EVOLUÇÃO [1-3]" % level
+	title.text = I18n.tf("NÍVEL %d ALCANÇADO — ESCOLHA UMA EVOLUÇÃO [1-3]", [level])
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", Color("8cff9b"))
@@ -267,13 +283,13 @@ func open_level_choices() -> void:
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		top.add_child(icon)
 		var heading := Label.new()
-		heading.text = "[%d] %s" % [index + 1, item.name]
+		heading.text = "[%d] %s" % [index + 1, I18n.t(item.name)]
 		heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		heading.add_theme_font_size_override("font_size", 19)
 		heading.add_theme_color_override("font_color", accent)
 		top.add_child(heading)
 		var desc := Label.new()
-		desc.text = item.desc
+		desc.text = I18n.t(item.desc)
 		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		desc.add_theme_font_size_override("font_size", 16)
@@ -286,7 +302,7 @@ func open_level_choices() -> void:
 		var btn := Button.new()
 		btn.name = "LevelChoice%d" % index
 		btn.custom_minimum_size = Vector2(0, 40)
-		btn.text = "ESCOLHER [%d]" % (index + 1)
+		btn.text = I18n.tf("ESCOLHER [%d]", [index + 1])
 		btn.pressed.connect(choose_level_upgrade.bind(item.key))
 		col.add_child(btn)
 		if index == 0:

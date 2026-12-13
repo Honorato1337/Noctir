@@ -1,4 +1,5 @@
 extends RefCounted
+const I18n = preload("res://scripts/core/i18n.gd")
 # Active-combat time drives scaling; menus and death prompts cannot advance waves.
 var game: Node2D
 var tier := 0
@@ -34,7 +35,7 @@ func start_wave() -> void:
 	game.player.immunity = maxf(game.player.immunity,1.5)
 
 func upcoming_rank() -> String:
-	return "BOSS" if (boss_number+1)%3 == 0 else "MINIBOSS"
+	return I18n.t("BOSS" if (boss_number+1)%3 == 0 else "MINIBOSS")
 
 func health_factor() -> float:
 	return pow(1.35,tier)*(1.0+tier*0.08)
@@ -79,4 +80,4 @@ func tick(delta: float) -> void:
 		game.open_shop()
 		game.shop_left = 10.0
 		game.update_shop_clock()
-		game.panel.find_child("LeaveButton",true,false).text = "INICIAR HORDA %d" % (wave+1)
+		game.panel.find_child("LeaveButton",true,false).text = I18n.t("INICIAR HORDA %d" % (wave+1))

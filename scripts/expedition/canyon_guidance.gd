@@ -1,4 +1,5 @@
 extends CanvasLayer
+const I18n = preload("res://scripts/core/i18n.gd")
 const Preview = preload("res://scripts/ui/ui_pixel_preview.gd")
 var game: Node2D
 var card: PanelContainer
@@ -28,7 +29,7 @@ func _ready() -> void:
 	text.add_theme_font_size_override("font_size",18)
 	line.add_child(text)
 	var hide_button := Button.new()
-	hide_button.text = "OCULTAR DICA"
+	hide_button.text = I18n.t("OCULTAR DICA")
 	hide_button.add_theme_font_size_override("font_size",16)
 	hide_button.pressed.connect(func(): dismissed |= topic; card.hide())
 	rows.add_child(hide_button)
@@ -63,12 +64,12 @@ func _process(delta: float) -> void:
 		match topic:
 			1:
 				image.texture = game.player.Weapons.icon("original")
-				text.text = "MINÉRIOS\nAtire nos cristais e recolha os recursos."
+				text.text = I18n.t("MINÉRIOS\nAtire nos cristais e recolha os recursos.")
 			2:
 				image.texture = game.player.Weapons.icon("original")
-				text.text = "NINHOS\nDestrua os 7 principais para abrir a passagem."
+				text.text = I18n.t("NINHOS\nDestrua os 7 principais para abrir a passagem.")
 			4:
 				image.texture = game.loot.ICONS.medkit
-				text.text = "[%s] COMUNICADOR\nPeça um item e aguarde a entrega no chão." % game.controls.hint("radio")
+				text.text = I18n.tf("[%s] COMUNICADOR\nPeça um item e aguarde a entrega no chão.", [game.controls.hint("radio")])
 	card.position = Vector2(20,maxf(240,get_viewport().get_visible_rect().size.y-255))
 	card.show()

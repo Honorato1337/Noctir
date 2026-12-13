@@ -21,7 +21,7 @@ func hurt(amount: float) -> void:
 	if health <= 0:
 		expedition.nest_destroyed = true
 		game.loot.coins += 12
-		game.fx.floating(position,"NINHO DESTRUÍDO / +12 MOEDAS",Color("ffaa6e"))
+		game.fx.floating(position,"+12",Color("ffaa6e"))
 		queue_free()
 	queue_redraw()
 

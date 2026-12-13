@@ -1,5 +1,6 @@
 extends Node
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const DEFAULT_KEYS := {"left": KEY_A, "right": KEY_D, "up": KEY_W, "down": KEY_S, "aim_left": KEY_LEFT, "aim_right": KEY_RIGHT, "aim_up": KEY_UP, "aim_down": KEY_DOWN, "fire": 0, "dash": KEY_SPACE, "rewind": KEY_Q, "interact": KEY_E, "pause": KEY_ESCAPE, "restart": KEY_R, "slot_one": KEY_1, "slot_two": KEY_2, "slot_three": KEY_3, "berserk": KEY_F, "switch_weapon": KEY_TAB, "radio": KEY_V, "inspect": KEY_I}
 const LABELS := {"left": "Andar: esquerda", "right": "Andar: direita", "up": "Andar: cima", "down": "Andar: baixo", "aim_left": "Tiro: esquerda", "aim_right": "Tiro: direita", "aim_up": "Tiro: cima", "aim_down": "Tiro: baixo", "fire": "Atirar / mouse", "dash": "Dash", "rewind": "Eco", "interact": "Extrair", "pause": "Pausa", "restart": "Reiniciar", "slot_one": "Item 1", "slot_two": "Item 2", "slot_three": "Equipamento", "berserk": "Berserk", "switch_weapon": "Trocar arma", "radio": "Comunicador experimental", "inspect": "Informações / inspeção"}
 const AIM_ASSIST_MAX_ANGLE := deg_to_rad(13.0)
@@ -22,7 +23,7 @@ func key_for(action: String) -> int:
 
 func key_text(action: String) -> String:
 	var code := key_for(action)
-	return OS.get_keycode_string(code) if code > 0 else ("MOUSE" if action == "fire" else "SEM TECLA")
+	return OS.get_keycode_string(code) if code > 0 else I18n.t("MOUSE" if action == "fire" else "SEM TECLA")
 
 func configure() -> void:
 	for action: String in DEFAULT_KEYS:
@@ -124,10 +125,17 @@ func _input(event: InputEvent) -> void:
 
 func hint(action: String) -> String:
 	if last_device == "joypad":
-		return {"dash": "A", "rewind": "LB", "berserk": "LT", "interact": "X", "pause": "START", "slot_one": "Y", "slot_two": "B", "slot_three": "RB", "switch_weapon": "R3", "radio": "SELECT", "inspect": "D-PAD CIMA"}.get(action, "RT")
+		return I18n.t({"dash": "A", "rewind": "LB", "berserk": "LT", "interact": "X", "pause": "START", "slot_one": "Y", "slot_two": "B", "slot_three": "RB", "switch_weapon": "R3", "radio": "SELECT", "inspect": "D-PAD CIMA"}.get(action, "RT"))
 	return key_text(action)
 
 func tutorial() -> String:
 	if last_device == "joypad":
-		return "ANALÓGICO ESQ: ANDAR / DIREITO: MIRAR E ATIRAR / A: DASH\nLB: ECO / LT: BERSERK / Y,B: ITENS / RB: EQUIPAMENTO / X: EXTRAIR / START: PAUSA"
-	return "[%s %s %s %s] ANDAR / MOUSE OU TECLAS DE TIRO / [%s] DASH\n[%s] ECO / [%s] BERSERK / [%s,%s] ITENS / [%s] EQUIPAMENTO / [%s] EXTRAIR / [%s] PAUSA" % [key_text("up"), key_text("left"), key_text("down"), key_text("right"), hint("dash"), hint("rewind"), hint("berserk"), hint("slot_one"), hint("slot_two"), hint("slot_three"), hint("interact"), hint("pause")]
+		return {
+			"en": "LEFT STICK: MOVE / RIGHT: AIM & FIRE / A: DASH\nLB: ECHO / LT: BERSERK / Y,B: ITEMS / RB: GEAR / X: EXTRACT / START: PAUSE",
+			"es": "STICK IZQ.: MOVER / DER.: APUNTAR Y DISPARAR / A: DASH\nLB: ECO / LT: BERSERK / Y,B: OBJETOS / RB: EQUIPO / X: EXTRAER / START: PAUSA",
+		}.get(I18n.current(), "ANALÓGICO ESQ: ANDAR / DIREITO: MIRAR E ATIRAR / A: DASH\nLB: ECO / LT: BERSERK / Y,B: ITENS / RB: EQUIPAMENTO / X: EXTRAIR / START: PAUSA")
+	var tpl: String = {
+		"en": "[%s %s %s %s] MOVE / MOUSE OR ARROW KEYS TO SHOOT / [%s] DASH\n[%s] ECHO / [%s] BERSERK / [%s,%s] ITEMS / [%s] GEAR / [%s] EXTRACT / [%s] PAUSE",
+		"es": "[%s %s %s %s] MOVER / RATÓN O FLECHAS DISPARAR / [%s] DASH\n[%s] ECO / [%s] BERSERK / [%s,%s] OBJETOS / [%s] EQUIPO / [%s] EXTRAER / [%s] PAUSA",
+	}.get(I18n.current(), "[%s %s %s %s] ANDAR / MOUSE OU TECLAS DE TIRO / [%s] DASH\n[%s] ECO / [%s] BERSERK / [%s,%s] ITENS / [%s] EQUIPAMENTO / [%s] EXTRAIR / [%s] PAUSA")
+	return tpl % [key_text("up"), key_text("left"), key_text("down"), key_text("right"), hint("dash"), hint("rewind"), hint("berserk"), hint("slot_one"), hint("slot_two"), hint("slot_three"), hint("interact"), hint("pause")]

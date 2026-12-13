@@ -1,5 +1,6 @@
 extends HBoxContainer
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const UI = preload("res://scripts/station/station_services.gd")
 
 var items: Array[Dictionary] = []
@@ -63,8 +64,8 @@ func set_items(entries: Array[Dictionary], empty: String = "Nenhum registro disp
 		selected = ""
 		set_process(false)
 		preview.hide()
-		heading.text = "SEM REGISTROS"
-		detail.text = empty
+		heading.text = I18n.t("SEM REGISTROS")
+		detail.text = I18n.t(empty)
 		status.hide()
 		action.hide()
 		return
@@ -75,7 +76,7 @@ func set_items(entries: Array[Dictionary], empty: String = "Nenhum registro disp
 	for item in items:
 		var button := Button.new()
 		button.name = item.key
-		button.text = item.title + ("\n" + str(item.state) if not str(item.get("state","")).is_empty() else "")
+		button.text = I18n.t(item.title) + ("\n" + I18n.t(str(item.state)) if not str(item.get("state","")).is_empty() else "")
 		button.icon = item.get("icon")
 		button.expand_icon = true
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -97,16 +98,16 @@ func inspect(key: String) -> void:
 		selected = key
 		var selected_button: Button = options.get_node(key)
 		selected_button.set_pressed_no_signal(true)
-		heading.text = item.get("heading",item.title)
+		heading.text = I18n.t(str(item.get("heading", item.title)))
 		detail.text = item.get("detail","")
-		status.text = item.get("summary","")
+		status.text = I18n.t(str(item.get("summary","")))
 		status.visible = not status.text.is_empty()
 		preview.texture = item.get("icon")
 		preview.visible = preview.texture != null
 		animation = item.get("animation")
 		animation_clock = 0.0
 		set_process(animation != null)
-		action.text = item.get("action","")
+		action.text = I18n.t(str(item.get("action","")))
 		action.visible = not action.text.is_empty()
 		action.disabled = item.get("disabled",false)
 		return

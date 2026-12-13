@@ -14,7 +14,8 @@ func run() -> void:
 	game.weather.set_physics_process(false)
 	var weather = game.weather
 	check(game.planet().name == "PLUTÃO" and game.get_node("Arena").sector_index == 4, "survival loads dedicated Pluto arena and visual theme")
-	check(game.arena.size == Vector2(2048,1344) and game.obstacles.size() == 8, "double-size arena has eight frozen rock formations")
+	var authored_floor: Rect2 = game.get_node("Arena/Floor").get_global_rect()
+	check(authored_floor.size == Vector2(2048,1344) and game.arena.encloses(authored_floor) and game.obstacles.size() == 8, "double-size arena has eight frozen rock formations")
 	check(not game.blocked(game.player.position,20), "central player spawn is clear")
 	for gate: Vector2 in game.get_node("Arena").spawn_gates():
 		check(not game.get_node("Arena").route(game.player.position,gate,46).is_empty(), "boss navigation connects center to entry gate")

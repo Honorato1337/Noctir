@@ -1,62 +1,92 @@
-[gd_resource type="SpriteFrames" load_steps=13 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dsxgy1gk0xi56"]
 
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_down_0.png" id="down_0"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_down_1.png" id="down_1"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_down_2.png" id="down_2"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_down_3.png" id="down_3"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_up_0.png" id="up_0"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_up_1.png" id="up_1"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_up_2.png" id="up_2"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_up_3.png" id="up_3"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_side_0.png" id="side_0"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_side_1.png" id="side_1"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_side_2.png" id="side_2"]
-[ext_resource type="Texture2D" path="res://assets/actors/astronauta/walk_side_3.png" id="side_3"]
+[ext_resource type="Texture2D" uid="uid://blrwa00fhwum4" path="res://assets/actors/astronauta/walk_down_0.png" id="down_0"]
+[ext_resource type="Texture2D" uid="uid://qq5srtg6h2jp" path="res://assets/actors/astronauta/walk_down_1.png" id="down_1"]
+[ext_resource type="Texture2D" uid="uid://cyo3ckgxkt2i1" path="res://assets/actors/astronauta/walk_down_2.png" id="down_2"]
+[ext_resource type="Texture2D" uid="uid://cf7j8mg0ob7dh" path="res://assets/actors/astronauta/walk_down_3.png" id="down_3"]
+[ext_resource type="Texture2D" uid="uid://dnd3jyi8ircnh" path="res://assets/actors/astronauta/walk_side_0.png" id="side_0"]
+[ext_resource type="Texture2D" uid="uid://ciaibjlvfhc0g" path="res://assets/actors/astronauta/walk_side_1.png" id="side_1"]
+[ext_resource type="Texture2D" uid="uid://vru57foylcpk" path="res://assets/actors/astronauta/walk_side_2.png" id="side_2"]
+[ext_resource type="Texture2D" uid="uid://c48tjflff3fa" path="res://assets/actors/astronauta/walk_side_3.png" id="side_3"]
+[ext_resource type="Texture2D" uid="uid://d021pxkhfnt60" path="res://assets/actors/astronauta/walk_up_0.png" id="up_0"]
+[ext_resource type="Texture2D" uid="uid://clnxtw3lanrj1" path="res://assets/actors/astronauta/walk_up_1.png" id="up_1"]
+[ext_resource type="Texture2D" uid="uid://grpbs71jqohq" path="res://assets/actors/astronauta/walk_up_2.png" id="up_2"]
+[ext_resource type="Texture2D" uid="uid://1toub3r4xoc7" path="res://assets/actors/astronauta/walk_up_3.png" id="up_3"]
 
 [resource]
 animations = [{
-"frames": [{"duration": 1.0, "texture": ExtResource("down_1")}],
-"loop": false,
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("down_1")
+}],
+"loop": 0,
 "name": &"idle",
 "speed": 9.0
 }, {
-"frames": [
-{"duration": 1.0, "texture": ExtResource("down_0")},
-{"duration": 1.0, "texture": ExtResource("down_1")},
-{"duration": 1.0, "texture": ExtResource("down_2")},
-{"duration": 1.0, "texture": ExtResource("down_3")}
-],
-"loop": true,
-"name": &"walk",
-"speed": 9.0
-}, {
-"frames": [{"duration": 1.0, "texture": ExtResource("up_1")}],
-"loop": false,
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("up_1")
+}],
+"loop": 0,
 "name": &"idle_back",
 "speed": 9.0
 }, {
-"frames": [
-{"duration": 1.0, "texture": ExtResource("up_0")},
-{"duration": 1.0, "texture": ExtResource("up_1")},
-{"duration": 1.0, "texture": ExtResource("up_2")},
-{"duration": 1.0, "texture": ExtResource("up_3")}
-],
-"loop": true,
-"name": &"walk_back",
-"speed": 9.0
-}, {
-"frames": [{"duration": 1.0, "texture": ExtResource("side_1")}],
-"loop": false,
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("side_1")
+}],
+"loop": 0,
 "name": &"idle_side",
 "speed": 9.0
 }, {
-"frames": [
-{"duration": 1.0, "texture": ExtResource("side_0")},
-{"duration": 1.0, "texture": ExtResource("side_1")},
-{"duration": 1.0, "texture": ExtResource("side_2")},
-{"duration": 1.0, "texture": ExtResource("side_3")}
-],
-"loop": true,
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("down_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("down_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("down_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("down_3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("up_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("up_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("up_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("up_3")
+}],
+"loop": 1,
+"name": &"walk_back",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("side_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("side_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("side_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("side_3")
+}],
+"loop": 1,
 "name": &"walk_side",
 "speed": 9.0
 }]

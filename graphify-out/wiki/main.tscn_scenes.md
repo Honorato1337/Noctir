@@ -1,6 +1,6 @@
 # main.tscn (scenes)
 
-> God node · 115 connections · `scenes/main.tscn`
+> God node · 116 connections · `scenes/main.tscn`
 
 **Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
@@ -10,8 +10,8 @@
 - [game.gd (scripts/core)](game.gd_scripts-core.md) `EXTRACTED`
 - loot_system.gd (scripts/combat) `EXTRACTED`
 - combat_fx.gd (scripts/combat) `EXTRACTED`
-- extraction_rover.gd (scripts/expedition) `EXTRACTED`
 - planet_encounters.gd (scripts/world) `EXTRACTED`
+- extraction_rover.gd (scripts/expedition) `EXTRACTED`
 - arena_weather.gd (scripts/world) `EXTRACTED`
 - deployables.gd (scripts/combat) `EXTRACTED`
 - game_audio.gd (scripts/core) `EXTRACTED`
@@ -55,6 +55,7 @@
 - test:station_expansion `EXTRACTED`
 - test:performance_budget `EXTRACTED`
 - test:platform_controls `EXTRACTED`
+- test:verify_i18n_en_es `EXTRACTED`
 - test:economy `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:jupiter_boss_art `EXTRACTED`
@@ -69,8 +70,7 @@
 - test:art_revision_travel `EXTRACTED`
 - test:density `EXTRACTED`
 - test:loop_director `EXTRACTED`
-- test:save_safety `EXTRACTED`
-- *…and 62 more `tests_target` connection(s) not listed (lowest-degree first to go)*
+- *…and 63 more `tests_target` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

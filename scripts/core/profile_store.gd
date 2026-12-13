@@ -1,5 +1,6 @@
 extends RefCounted
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const VERSION := 2
 var temporary := false
 var notice := ""
@@ -33,13 +34,13 @@ func load_file(path: String) -> Dictionary:
 			var backup := inspect(path + suffix)
 			if backup.error == OK:
 				recovery_source = path + suffix
-				notice = "Perfil recuperado de um backup. O arquivo anterior será preservado."
+				notice = I18n.t("Perfil recuperado de um backup. O arquivo anterior será preservado.")
 				return backup
 	if main.error == ERR_FILE_NOT_FOUND and not FileAccess.file_exists(path + ".bak1") and not FileAccess.file_exists(path + ".bak2"):
 		return main # First launch is a normal new profile, not a damaged profile.
 	temporary = true
 	last_error = main.error
-	notice = "Save de uma versão mais nova. Sessão temporária; arquivo preservado." if main.get("future", false) else "Não foi possível recuperar o perfil. Sessão temporária; arquivos preservados."
+	notice = I18n.t("Save de uma versão mais nova. Sessão temporária; arquivo preservado." if main.get("future", false) else "Não foi possível recuperar o perfil. Sessão temporária; arquivos preservados.")
 	return main
 
 func copy_atomic(source: String, destination: String) -> Error:
@@ -59,7 +60,7 @@ func write_file(path: String, config: ConfigFile) -> Error:
 	var old := inspect(path)
 	if old.get("future", false):
 		temporary = true
-		notice = "Save de uma versão mais nova. Arquivo preservado."
+		notice = I18n.t("Save de uma versão mais nova. Arquivo preservado.")
 		return fail(path, ERR_UNAVAILABLE)
 	if old.error != OK and old.error != ERR_FILE_NOT_FOUND and recovery_source.is_empty():
 		return fail(path, old.error)

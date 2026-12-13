@@ -1,6 +1,6 @@
 # station_services.gd (scripts/station)
 
-> God node · 26 connections · `scripts/station/station_services.gd`
+> God node · 28 connections · `scripts/station/station_services.gd`
 
 **Community:** [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md)
 
@@ -20,20 +20,22 @@
 
 ### preloads
 - [game.gd (scripts/core)](game.gd_scripts-core.md) `EXTRACTED`
+- [i18n.gd (scripts/core)](i18n.gd_scripts-core.md) `EXTRACTED`
 - ui_theme.tres `EXTRACTED`
 - weapon_catalog.gd (scripts/combat) `EXTRACTED`
 - resource_catalog.gd (scripts/expedition) `EXTRACTED`
 - fabrication.gd (scripts/station) `EXTRACTED`
 - arsenal_panel.gd (scripts/station) `EXTRACTED`
 - station_dialogue.gd (scripts/station) `EXTRACTED`
-- station_robot_portrait.gd (scripts/station) `EXTRACTED`
 - fabrication_panel.gd (scripts/station) `EXTRACTED`
+- station_robot_portrait.gd (scripts/station) `EXTRACTED`
 - traveler_diary.gd (scripts/narrative) `EXTRACTED`
 - menu_visuals.gd (scripts/ui) `EXTRACTED`
-- destination_art.gd (scripts/world) `EXTRACTED`
 - menu_inspector.gd (scripts/ui) `EXTRACTED`
+- destination_art.gd (scripts/world) `EXTRACTED`
 
 ### tests_target
+- test:verify_i18n_en_es `EXTRACTED`
 - test:verify_traveler_diary `EXTRACTED`
 - test:arsenal_visual `EXTRACTED`
 - test:verify_p1_polish `EXTRACTED`

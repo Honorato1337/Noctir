@@ -1,5 +1,6 @@
 extends Node2D
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const MAX_FIELDS := 96
 const MAX_MOB_FIELDS := 24
 var game: Node2D
@@ -78,7 +79,7 @@ func super_attack(boss: Node2D, pattern: int) -> void:
 				var count := mini(6 + boss.super_phase * 2, game.boss_summon_budget)
 				game.pending += ceili(count*game.wave_factor())
 				game.boss_summon_budget -= count
-				game.fx.floating(boss.position, "ENXAME +%d" % count, Color("ffb676"))
+				game.fx.floating(boss.position, I18n.tf("ENXAME +%d", [count]), Color("ffb676"))
 			for i in 4 + boss.super_phase:
 				var point: Vector2 = target + Vector2.RIGHT.rotated(i * TAU / (4 + boss.super_phase) + boss.age) * (0 if i == 0 else 90 + i * 14)
 				add_field("blast", point, 50 + boss.super_phase * 6, 1.05 + i * .12, .28, boss)

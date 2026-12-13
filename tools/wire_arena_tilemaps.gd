@@ -470,6 +470,8 @@ func run() -> void:
 			anchor = root.get_node_or_null("Floor")
 
 		var logic := _ensure_node(root, anchor, "MapaLogico", func(): return TileMapLayer.new()) as TileMapLayer
+		logic.hide()
+		logic.position = Vector2(-32, -32)
 		logic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		logic.tile_set = logic_ts
 		logic.modulate = Color(1, 1, 1, 0.35)
@@ -478,6 +480,7 @@ func run() -> void:
 		dual.set_script(dg_script)
 		dual.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		dual.position = Vector2(-16, -16)
+		dual.set("rebuild_on_load", true)
 		dual.tile_set = ts
 
 		var terreno := _ensure_node(root, dual, "TilesTerreno", func(): return TileMapLayer.new()) as TileMapLayer

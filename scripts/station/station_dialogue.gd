@@ -1,5 +1,6 @@
 extends Control
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const Portrait = preload("res://scripts/station/station_robot_portrait.gd")
 const M8_REPORTS := [
 	"RELATÓRIO MARTE: contaminação biológica classe IV. Parasitas e decompositores tomaram as colônias rochosas.",
@@ -27,7 +28,7 @@ func _ready() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation",12)
 	margin.add_child(box)
-	game.StationServices.label(box,"M8 / ARMEIRO" if is_armorer else "ZEKA / ÚLTIMO TURNO",26,accent)
+	game.StationServices.label(box,I18n.t("M8 / ARMEIRO" if is_armorer else "ZEKA / ÚLTIMO TURNO"),26,accent)
 	var scene := HBoxContainer.new()
 	scene.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scene.add_theme_constant_override("separation",28)
@@ -46,23 +47,23 @@ func _ready() -> void:
 	scene.add_child(actions)
 	var story: Label
 	if is_armorer:
-		game.StationServices.button(actions,"ABRIR EQUIPAMENTOS",func(): game.StationServices.arsenal(game),"OpenEquipmentButton").grab_focus()
-		game.StationServices.button(actions,"IR À BANCADA",func(): game.StationServices.workshop(game),"OpenWorkbenchButton")
-		game.StationServices.button(actions,"RELATÓRIO TÁTICO",func():
+		game.StationServices.button(actions,I18n.t("ABRIR EQUIPAMENTOS"),func(): game.StationServices.arsenal(game),"OpenEquipmentButton").grab_focus()
+		game.StationServices.button(actions,I18n.t("IR À BANCADA"),func(): game.StationServices.workshop(game),"OpenWorkbenchButton")
+		game.StationServices.button(actions,I18n.t("RELATÓRIO TÁTICO"),func():
 			game.play_sfx("voice_m8")
 			report_index = (report_index + 1) % M8_REPORTS.size()
-			story.text = M8_REPORTS[report_index],"TacticalReportButton")
+			story.text = I18n.t(M8_REPORTS[report_index]),"TacticalReportButton")
 	else:
 		for spec in [["PUXAR CONVERSA","talk"],["OUVIR UM RUMOR","rumor"],["FAZER UM BRINDE","toast"]]:
-			game.StationServices.button(actions,spec[0],game.bartender_story.bind(spec[1]),spec[1].capitalize()+"Button")
+			game.StationServices.button(actions,I18n.t(spec[0]),game.bartender_story.bind(spec[1]),spec[1].capitalize()+"Button")
 	var card: VBoxContainer = game.StationServices.card(box,accent)
 	game.StationServices.label(card,"M8" if is_armorer else "ZEKA",18,accent)
-	var line := "Põe a arma no balcão. O que voltou inteiro ainda dá serviço." if is_armorer else "Você voltou. Eu guardei seu copo — direto dos estoques antigos da Missão Horizonte."
+	var line := I18n.t("Põe a arma no balcão. O que voltou inteiro ainda dá serviço." if is_armorer else "Você voltou. Eu guardei seu copo — direto dos estoques antigos da Missão Horizonte.")
 	story = game.StationServices.label(card,line,22)
 	story.name = "ArmorerLine" if is_armorer else "BarStory"
 	story.custom_minimum_size.y = 90
 	story.autowrap_mode = TextServer.AUTOWRAP_WORD
-	game.StationServices.button(box,"VOLTAR À ESTAÇÃO",game.show_station,"BackButton")
+	game.StationServices.button(box,I18n.t("VOLTAR À ESTAÇÃO"),game.show_station,"BackButton")
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),Color("111a22") if is_armorer else Color("21171b"))

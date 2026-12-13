@@ -18,7 +18,8 @@ func run() -> void:
 	game.panel.find_child("HardButton",true,false).pressed.emit()
 	game.player.set_physics_process(false)
 	check(game.run_mode == "endless" and game.survival.wave == 1 and game.pending == 34, "hard mode starts finite first wave")
-	check(game.arena.size == Vector2(2048,1344), "double area retained")
+	var authored_floor: Rect2 = game.get_node("Arena/Floor").get_global_rect()
+	check(authored_floor.size == Vector2(2048,1344) and game.arena.encloses(authored_floor), "double area retained")
 	game._physics_process(1)
 	check(game.enemies.get_child_count() > 0 and game.pending < 34, "wave budget decreases as enemies spawn")
 	game.pending = 0

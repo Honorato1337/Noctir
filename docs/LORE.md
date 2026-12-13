@@ -1,7 +1,7 @@
 # Bíblia Narrativa e Lore Oficial — One More Orbit
 
 > **Roteiro oficial:** Ana Souza e Jackeline Jansen (Rio Branco, Acre, 2026).  
-> Este documento consolida o cânone narrativo de **One More Orbit** para manter código, bestiário, diálogos da Estação Última Órbita (`Andrezam`, `M8`, `Zeka`), 9 Diários + 15 Documentos de Urano, cutscenes em HQ e material de pitch da incubação 100% alinhados.  
+> Este documento consolida o cânone narrativo de **One More Orbit** para manter código, bestiário, diálogos da Estação Última Órbita (`Andrezam`, `M8`, `Zeka`), 10 páginas do Diário + 20 Documentos de Urano e Mercúrio, cutscenes em HQ e material de pitch da incubação 100% alinhados.
 > *Nota:* quando o arquivo completo `Roteiro_das_Cutscenes.md` for adicionado ao repositório, ele ficará em `docs/ROTEIRO_CUTSCENES.md` como referência cena a cena.
 
 ---

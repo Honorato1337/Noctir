@@ -1,5 +1,6 @@
 extends Node
 
+const I18n = preload("res://scripts/core/i18n.gd")
 # One objective and at most one SpaceCoin for the entire run.
 const KINDS := ["bosses", "superbosses", "survivor"]
 const GOALS := {"bosses": 6, "superbosses": 2, "survivor": 4}
@@ -100,30 +101,30 @@ func _process(delta: float) -> void:
 	if retry_clock <= 0: claim_reward()
 
 func unavailable_text() -> String:
-	if game.practice_mode: return "SEM CONTRATO / MODO TESTE"
-	if game.run_difficulty == "easy": return "SEM CONTRATO / DIFICULDADE FÁCIL"
-	return "SEM CONTRATO DISPONÍVEL PARA ESTA EXPEDIÇÃO"
+	if game.practice_mode: return I18n.t("SEM CONTRATO / MODO TESTE")
+	if game.run_difficulty == "easy": return I18n.t("SEM CONTRATO / DIFICULDADE FÁCIL")
+	return I18n.t("SEM CONTRATO DISPONÍVEL PARA ESTA EXPEDIÇÃO")
 
 func details_text() -> String:
 	if save_pending:
-		return status_text() + "\nTentando gravar novamente. Verifique o armazenamento.\nNão feche o jogo enquanto o pagamento estiver pendente."
-	return status_text() + "\nSofrer dano é permitido. Morrer reinicia apenas a sequência SEM MORRER.\nRecompensa garantida após gravação; não exige vencer a expedição."
+		return status_text() + I18n.t("\nTentando gravar novamente. Verifique o armazenamento.\nNão feche o jogo enquanto o pagamento estiver pendente.")
+	return status_text() + I18n.t("\nSofrer dano é permitido. Morrer reinicia apenas a sequência SEM MORRER.\nRecompensa garantida após gravação; não exige vencer a expedição.")
 
 func result_text() -> String:
 	if kind.is_empty(): return unavailable_text()
 	var unpaid: bool = save_pending or (is_instance_valid(game.run_rewards) and int(game.run_rewards.pending.get("space_coins",0)) > 0)
-	var outcome := "PAGAMENTO PENDENTE / +0 SPACECOIN" if unpaid else ("CONCLUÍDO / +1 SPACECOIN" if completed else "INCOMPLETO / +0 SPACECOIN")
-	return "CONTRATO %s / %d/%d" % [outcome, progress, target]
+	var outcome := I18n.t("PAGAMENTO PENDENTE / +0 SPACECOIN" if unpaid else ("CONCLUÍDO / +1 SPACECOIN" if completed else "INCOMPLETO / +0 SPACECOIN"))
+	return "%s %s / %d/%d" % [I18n.t("CONTRATO"), outcome, progress, target]
 
 func status_text(compact: bool = false) -> String:
 	if kind.is_empty():
 		return unavailable_text()
 	if save_pending:
-		return "CONTRATO / %d/%d / PAGAMENTO PENDENTE" % [progress, target]
+		return I18n.t("CONTRATO / %d/%d / PAGAMENTO PENDENTE" % [progress, target])
 	if completed:
-		if game.run_active: return "MISSÃO CUMPRIDA / CRÉDITO NO FIM"
-		return "CONTRATO CUMPRIDO / +1 SC" if compact else "CONTRATO CUMPRIDO / +1 SPACECOIN / LIMITE DA RUN"
+		if game.run_active: return I18n.t("MISSÃO CUMPRIDA / CRÉDITO NO FIM")
+		return I18n.t("CONTRATO CUMPRIDO / +1 SC" if compact else "CONTRATO CUMPRIDO / +1 SPACECOIN / LIMITE DA RUN")
 	if compact:
 		var label: String = {"bosses":"MINIBOSSES/BOSSES", "superbosses":"BOSS FINAL" if game.station_expedition else "BOSSES", "survivor":"SEM MORRER"}.get(kind, "OBJETIVO")
-		return "CONTRATO • %s %d/%d / +1 SC" % [label, progress, target]
-	return "CONTRATO • %s %d/%d / +1 SPACECOIN" % [LABELS.get(kind, "MINIBOSSES"), progress, target]
+		return "%s • %s %d/%d / +1 SC" % [I18n.t("CONTRATO"), I18n.t(label), progress, target]
+	return "%s • %s %d/%d / +1 SPACECOIN" % [I18n.t("CONTRATO"), I18n.t(LABELS.get(kind, "MINIBOSSES")), progress, target]

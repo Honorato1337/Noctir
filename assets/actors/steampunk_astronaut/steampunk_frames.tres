@@ -1,17 +1,63 @@
-[gd_resource type="SpriteFrames" load_steps=13 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://cx4u3e1e6ttsp"]
 
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/idle_0.png" id="idle_0"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/idle_1.png" id="idle_1"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/idle_2.png" id="idle_2"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/idle_3.png" id="idle_3"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/walk_0.png" id="walk_0"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/walk_1.png" id="walk_1"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/walk_2.png" id="walk_2"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/walk_3.png" id="walk_3"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/walk_4.png" id="walk_4"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/walk_5.png" id="walk_5"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/walk_6.png" id="walk_6"]
-[ext_resource type="Texture2D" path="res://assets/actors/steampunk_astronaut/walk_7.png" id="walk_7"]
+[ext_resource type="Texture2D" uid="uid://cx18t68xvny7r" path="res://assets/actors/steampunk_astronaut/idle_0.png" id="idle_0"]
+[ext_resource type="Texture2D" uid="uid://bsr0tgse71q5c" path="res://assets/actors/steampunk_astronaut/idle_1.png" id="idle_1"]
+[ext_resource type="Texture2D" uid="uid://bjd52hxlw771a" path="res://assets/actors/steampunk_astronaut/idle_2.png" id="idle_2"]
+[ext_resource type="Texture2D" uid="uid://wumfmc0842j2" path="res://assets/actors/steampunk_astronaut/idle_3.png" id="idle_3"]
+[ext_resource type="Texture2D" uid="uid://jhugtj1grbei" path="res://assets/actors/steampunk_astronaut/walk_0.png" id="walk_0"]
+[ext_resource type="Texture2D" uid="uid://bwipp1ps702e2" path="res://assets/actors/steampunk_astronaut/walk_1.png" id="walk_1"]
+[ext_resource type="Texture2D" uid="uid://c6khccpgq1lh7" path="res://assets/actors/steampunk_astronaut/walk_2.png" id="walk_2"]
+[ext_resource type="Texture2D" uid="uid://dscy2er3x357c" path="res://assets/actors/steampunk_astronaut/walk_3.png" id="walk_3"]
+[ext_resource type="Texture2D" uid="uid://c2k8f4b3v0xh4" path="res://assets/actors/steampunk_astronaut/walk_4.png" id="walk_4"]
+[ext_resource type="Texture2D" uid="uid://bmdtxjwdncmle" path="res://assets/actors/steampunk_astronaut/walk_5.png" id="walk_5"]
+[ext_resource type="Texture2D" uid="uid://c11jhsocl8ggn" path="res://assets/actors/steampunk_astronaut/walk_6.png" id="walk_6"]
+[ext_resource type="Texture2D" uid="uid://d2o1wh1ua4vg2" path="res://assets/actors/steampunk_astronaut/walk_7.png" id="walk_7"]
 
 [resource]
-animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("idle_0")}, {"duration": 1.0, "texture": ExtResource("idle_1")}, {"duration": 1.0, "texture": ExtResource("idle_2")}, {"duration": 1.0, "texture": ExtResource("idle_3")}], "loop": true, "name": &"idle", "speed": 6.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("walk_0")}, {"duration": 1.0, "texture": ExtResource("walk_1")}, {"duration": 1.0, "texture": ExtResource("walk_2")}, {"duration": 1.0, "texture": ExtResource("walk_3")}, {"duration": 1.0, "texture": ExtResource("walk_4")}, {"duration": 1.0, "texture": ExtResource("walk_5")}, {"duration": 1.0, "texture": ExtResource("walk_6")}, {"duration": 1.0, "texture": ExtResource("walk_7")}], "loop": true, "name": &"walk", "speed": 12.0}]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("walk_0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("walk_7")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 12.0
+}]

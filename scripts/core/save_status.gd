@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const HELMET = preload("res://assets/ui/save_helmet_32x32.png")
 const INDICATOR_TIME := 0.85
 
@@ -41,19 +42,19 @@ func _ready() -> void:
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	status.add_theme_font_size_override("font_size", 18)
 	row.add_child(status)
-	compact_notice = add_button(self, "PROGRESSO NÃO SALVO / ESC", game.pause_run)
+	compact_notice = add_button(self, I18n.t("PROGRESSO NÃO SALVO / ESC"), game.pause_run)
 	compact_notice.theme = banner.theme
 	compact_notice.position = Vector2(16, 88)
 	exit_dialog = ConfirmationDialog.new()
 	exit_dialog.theme = banner.theme
 	exit_dialog.get_label().autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	exit_dialog.get_label().custom_minimum_size.x = 600
-	exit_dialog.title = "Progresso ainda não salvo"
-	exit_dialog.ok_button_text = "CONTINUAR JOGANDO"
+	exit_dialog.title = I18n.t("Progresso ainda não salvo")
+	exit_dialog.ok_button_text = I18n.t("CONTINUAR JOGANDO")
 	exit_dialog.get_cancel_button().hide()
 	exit_dialog.confirmed.connect(resume_game)
 	exit_dialog.canceled.connect(resume_game)
-	exit_dialog.add_button("SAIR MESMO ASSIM", true, "discard")
+	exit_dialog.add_button(I18n.t("SAIR MESMO ASSIM"), true, "discard")
 	exit_dialog.custom_action.connect(func(action: StringName):
 		if action == &"discard": game.force_quit())
 	add_child(exit_dialog)
@@ -70,10 +71,10 @@ func add_button(parent: Node, text: String, action: Callable) -> Button:
 
 func message() -> String:
 	if game.progression.store.temporary:
-		return "SESSÃO TEMPORÁRIA / progresso não será salvo. Arquivos anteriores preservados."
-	if game.has_pending_rewards(): return "RECOMPENSAS PENDENTES / o jogo tentará salvar novamente."
-	if game.progression.last_save_error != OK: return "FALHA AO SALVAR / compras não confirmadas foram revertidas."
-	return game.progression.store.notice
+		return I18n.t("SESSÃO TEMPORÁRIA / progresso não será salvo. Arquivos anteriores preservados.")
+	if game.has_pending_rewards(): return I18n.t("RECOMPENSAS PENDENTES / o jogo tentará salvar novamente.")
+	if game.progression.last_save_error != OK: return I18n.t("FALHA AO SALVAR / compras não confirmadas foram revertidas.")
+	return I18n.t(game.progression.store.notice)
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(game): return
@@ -85,7 +86,7 @@ func _process(delta: float) -> void:
 	var active: bool = game.state in ["playing", "cleared", "exit", "station"]
 	banner.visible = not status.text.is_empty() and not active and game.state != "paused"
 	compact_notice.visible = not status.text.is_empty() and active
-	compact_notice.text = "SESSÃO TEMPORÁRIA / ESC" if game.progression.store.temporary else ("PERFIL RECUPERADO / ESC" if game.progression.last_save_error == OK and not game.has_pending_rewards() else "PROGRESSO NÃO SALVO / ESC")
+	compact_notice.text = I18n.t("SESSÃO TEMPORÁRIA / ESC") if game.progression.store.temporary else (I18n.t("PERFIL RECUPERADO / ESC") if game.progression.last_save_error == OK and not game.has_pending_rewards() else I18n.t("PROGRESSO NÃO SALVO / ESC"))
 	retry_clock -= delta
 	if not game.smoke_mode and not game.progression.store.temporary and retry_clock <= 0 and game.has_pending_rewards():
 		retry_clock = 2.0
@@ -93,7 +94,7 @@ func _process(delta: float) -> void:
 
 func add_pause_status(box: Node) -> void:
 	var text := message()
-	if game.run_active: text = "O progresso desta run será gravado ao encerrá-la."
+	if game.run_active: text = I18n.t("O progresso desta run será gravado ao encerrá-la.")
 	if text.is_empty(): return
 	var label := Label.new()
 	label.name = "SaveStatus"
@@ -113,7 +114,9 @@ func resume_game() -> void:
 	resume_after_exit = false
 
 func confirm_exit() -> void:
-	exit_dialog.dialog_text = "A gravação automática não foi concluída. Sair agora pode perder alterações desta sessão."
+	exit_dialog.title = I18n.t("Progresso ainda não salvo")
+	exit_dialog.ok_button_text = I18n.t("CONTINUAR JOGANDO")
+	exit_dialog.dialog_text = I18n.t("A gravação automática não foi concluída. Sair agora pode perder alterações desta sessão.")
 	exit_dialog.popup_centered(Vector2i(650, 180))
 
 func offer_temporary_session() -> void:

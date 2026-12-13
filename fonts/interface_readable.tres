@@ -1,10 +1,10 @@
-[gd_resource type="FontVariation" load_steps=3 format=3]
+[gd_resource type="FontVariation" format=3 uid="uid://b47yq6fh4lkk6"]
 
-[ext_resource type="FontFile" path="res://fonts/w95fa/W95F.otf" id="w95"]
-[ext_resource type="FontFile" path="res://fonts/pixelify_sans/PixelifySans.ttf" id="pixel"]
+[ext_resource type="FontFile" uid="uid://vavjfa0msxpm" path="res://fonts/pixelify_sans/PixelifySans.ttf" id="pixel"]
+[ext_resource type="FontFile" uid="uid://baf1qkkm7ac5q" path="res://fonts/w95fa/W95F.otf" id="w95"]
 
 [resource]
+fallbacks = Array[Font]([ExtResource("pixel")])
 base_font = ExtResource("w95")
-fallbacks = [ExtResource("pixel")]
 spacing_glyph = 1
 spacing_space = 2

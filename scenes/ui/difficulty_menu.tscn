@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://brbr7rws35ts0"]
 
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2"]
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
 
-
-[node name="DifficultyMenu" type="Control"]
+[node name="DifficultyMenu" type="Control" unique_id=1273801525]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,9 +12,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1")
-texture_filter = 1
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1824369704]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +24,7 @@ mouse_filter = 2
 color = Color(0.008, 0.016, 0.03, 1)
 script = ExtResource("2")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=801446355]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,63 +32,65 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-
-[node name="Card" type="PanelContainer" parent="Center"]
-layout_mode = 2
+[node name="Card" type="PanelContainer" parent="Center" unique_id=1154651869]
 custom_minimum_size = Vector2(880, 0)
-
-[node name="Box" type="VBoxContainer" parent="Center/Card"]
 layout_mode = 2
-theme_override_constants/separation = 14
+
+[node name="Box" type="VBoxContainer" parent="Center/Card" unique_id=2104045587]
+layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Center/Card/Box"]
+[node name="Title" type="Label" parent="Center/Card/Box" unique_id=1031322175]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
 theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 36
 text = "INICIAR EXPEDIÇÃO"
 
-[node name="ModeSelector" type="OptionButton" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="ModeSelector" type="OptionButton" parent="Center/Card/Box" unique_id=364579501]
 custom_minimum_size = Vector2(0, 48)
-item_count = 2
+layout_mode = 2
 selected = 0
+item_count = 2
 popup/item_0/text = "EXPEDIÇÃO / 13 ARENAS"
 popup/item_0/id = 0
 popup/item_1/text = "SOBREVIVÊNCIA / INFINITO"
 popup/item_1/id = 1
 
-[node name="Description" type="Label" parent="Center/Card/Box"]
+[node name="Description" type="Label" parent="Center/Card/Box" unique_id=1198759941]
 layout_mode = 2
 text = "Escolha a dificuldade desta run. Você terá 3 chances por run."
 
-[node name="Choices" type="HBoxContainer" parent="Center/Card/Box"]
+[node name="Choices" type="HBoxContainer" parent="Center/Card/Box" unique_id=563177642]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="EasyButton" type="Button" parent="Center/Card/Box/Choices"]
-size_flags_horizontal = 3
-layout_mode = 2
+[node name="EasyButton" type="Button" parent="Center/Card/Box/Choices" unique_id=1213382698]
 custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
 text = "FÁCIL"
-theme_override_font_sizes/font_size = 22
-[node name="MediumButton" type="Button" parent="Center/Card/Box/Choices"]
-size_flags_horizontal = 3
-layout_mode = 2
+
+[node name="MediumButton" type="Button" parent="Center/Card/Box/Choices" unique_id=661203862]
 custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
 text = "MÉDIO"
-theme_override_font_sizes/font_size = 22
-[node name="HardButton" type="Button" parent="Center/Card/Box/Choices"]
-size_flags_horizontal = 3
-layout_mode = 2
+
+[node name="HardButton" type="Button" parent="Center/Card/Box/Choices" unique_id=1682726924]
 custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
 text = "DIFÍCIL"
-theme_override_font_sizes/font_size = 22
-[node name="Note" type="Label" parent="Center/Card/Box"]
+
+[node name="Note" type="Label" parent="Center/Card/Box" unique_id=452974434]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "Multiplicador aplicado aos Coins da loja permanente."
-theme_override_font_sizes/font_size = 22
-[node name="BackButton" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Center/Card/Box" unique_id=1637728831]
 custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
 text = "< VOLTAR AO MENU"

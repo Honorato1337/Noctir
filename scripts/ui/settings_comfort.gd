@@ -1,5 +1,7 @@
 extends RefCounted
 
+const I18n = preload("res://scripts/core/i18n.gd")
+
 
 static func attach(game: Node2D) -> void:
 	if not is_instance_valid(game) or not is_instance_valid(game.panel) or not is_instance_valid(game.preferences):
@@ -66,6 +68,40 @@ static func attach(game: Node2D) -> void:
 		)
 		video.add_child(damage_check)
 
+		var lang_row := HBoxContainer.new()
+		lang_row.name = "LanguageRow"
+		var lang_label := Label.new()
+		lang_label.name = "LanguageLabel"
+		lang_label.text = I18n.t("IDIOMA")
+		lang_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		lang_label.add_theme_font_size_override("font_size", 20)
+		var lang_select := OptionButton.new()
+		lang_select.name = "LanguageSelect"
+		lang_select.custom_minimum_size = Vector2(210, 40)
+		lang_select.tooltip_text = I18n.t("Altera o idioma do jogo instantaneamente.")
+		for code: String in I18n.LOCALES:
+			lang_select.add_item(I18n.LOCALE_NAMES[code])
+		lang_select.select(maxi(0, I18n.LOCALES.find(I18n.normalize(game.preferences.language))))
+		lang_select.item_selected.connect(func(idx: int) -> void:
+			if not is_instance_valid(game) or not is_instance_valid(game.preferences):
+				return
+			var chosen: String = I18n.LOCALES[clampi(idx, 0, I18n.LOCALES.size() - 1)]
+			game.preferences.language = chosen
+			game.preferences.language_chosen = true
+			game.preferences.apply_language()
+			game.play_sfx("ui_click")
+			if is_instance_valid(game.preferences_timer):
+				game.preferences_timer.start()
+			game.refresh_audio_settings()
+			game.refresh_developer_settings()
+			game.refresh_key_buttons()
+			if is_instance_valid(game.panel):
+				I18n.translate_node(game.panel)
+		)
+		lang_row.add_child(lang_label)
+		lang_row.add_child(lang_select)
+		video.add_child(lang_row)
+
 	var controls_tab := game.panel.find_child("Controles", true, false) as VBoxContainer
 	if is_instance_valid(controls_tab) and not controls_tab.has_node("AimAssistCheck"):
 		var aim_check := CheckButton.new()
@@ -90,3 +126,4 @@ static func attach(game: Node2D) -> void:
 		if is_instance_valid(scroll):
 			scroll.custom_minimum_size.y = 205
 	preload("res://scripts/narrative/story_panels.gd").attach_credits_tab(game)
+	I18n.translate_node(game.panel)

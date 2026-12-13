@@ -1,6 +1,7 @@
 extends Node2D
 
 const Names = preload("res://scripts/combat/enemy_names.gd")
+const I18n = preload("res://scripts/core/i18n.gd")
 const PIRANHA_FRAMES := preload("res://assets/mobs_marte/piranha/piranha_frames.tres")
 const HIT_FLASH_SHADER := preload("res://scripts/combat/hit_flash.gdshader")
 
@@ -421,7 +422,7 @@ func hurt(amount: float) -> void:
 		game.fx.sparks(position, Color("91eaff"), 8, 140)
 		if shield <= 0:
 			game.fx.explosion(position, Color("91eaff"), 70)
-			game.fx.floating(position + Vector2(-65, -65), "ESCUDO QUEBRADO", Color("91eaff"))
+			game.fx.floating(position + Vector2(-65, -65), I18n.t("ESCUDO QUEBRADO"), Color("91eaff"))
 			game.play_sfx("shield", position)
 		if amount <= 0:
 			hit_flash = .1
@@ -697,7 +698,7 @@ func smash_dash_obstacles(step_vec: Vector2) -> void:
 
 func display_name() -> String:
 	if mars_piranha:
-		return "PIRANHA MARCIANA"
+		return I18n.t("PIRANHA MARCIANA")
 	return Names.name_for(kind, boss, superboss, god, jupiter_role)
 
 func _biome_sfx_pitch() -> float:

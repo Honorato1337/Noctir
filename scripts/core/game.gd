@@ -1,5 +1,6 @@
 extends Node2D
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const Vfx = preload("res://scripts/combat/pixel_effects.gd")
 const Planets = preload("res://scripts/world/planets.gd")
 const Economy = preload("res://scripts/core/economy.gd")
@@ -218,6 +219,7 @@ func _ready() -> void:
 	if not smoke_mode:
 		progression.load_profile()
 		preferences.load_settings()
+	preferences.apply_language()
 	preferences.apply_audio()
 	$MenuMusic.bus = &"Music"
 	$PlanetMusic.bus = &"Music"
@@ -830,7 +832,7 @@ func reroll_shop() -> bool:
 	return true
 
 func shop_notice(text: String) -> void:
-	panel.find_child("Notice", true, false).text = text
+	panel.find_child("Notice", true, false).text = I18n.t(text)
 	if "insuficientes" in text or "cheios" in text:
 		play_sfx("error")
 
@@ -900,6 +902,7 @@ func refresh_shop() -> void:
 	reroll.disabled = shop_rerolls >= 2 or loot.coins < reroll_cost or not shop_purchased.has(false)
 	reroll.tooltip_text = "Troca apenas os módulos não comprados. Até duas trocas pagas; o desconto depende da sorte."
 	panel.find_child("LeaveButton", true, false).text = ("VIAJAR DE " if extraction_boarded else "SEGUIR PARA O ") + extraction_name()
+	I18n.translate_node(panel)
 	panel.refresh_details()
 
 func slot_name(index: int) -> String:
@@ -970,12 +973,12 @@ func upgrade_compatible(key: String) -> bool:
 
 func upgrade_comparison(key: String) -> String:
 	match key:
-		"spread": return "Disparos: +2 projéteis; dano por projétil ×0,85.\nCorpo a corpo não é afetado. Pares extras: %d → %d" % [player.spread, mini(3,player.spread+1)]
-		"rate": return "Todas as armas: intervalo base %.3fs → %.3fs\nMovimento %.0f → %.0f px/s" % [player.interval,maxf(.07,player.interval*.8),player.speed,player.speed*.95]
-		"damage": return "Todas as armas: dano base %.2f → %.2f" % [player.damage,player.damage*1.35]
-		"health": return "Personagem: vida máxima %d → %d; recupera vida." % [player.max_health,player.max_health+1]
-		"speed": return "Personagem: movimento %.0f → %.0f px/s; dash %.2f → %.2fs" % [player.speed,player.speed*1.18,player.dash_recharge,maxf(.6,player.dash_recharge*.85)]
-		"time": return "Indisponível: o cronômetro experimental apenas mede a duração." if experimental_mode else "Expedição: tempo adicional %.0f → %.0fs; recupera 1 de vida." % [time_bonus,time_bonus+8]
+		"spread": return I18n.t("Disparos: +2 projéteis; dano por projétil ×0,85.\nCorpo a corpo não é afetado. Pares extras: %d → %d" % [player.spread, mini(3,player.spread+1)])
+		"rate": return I18n.t("Todas as armas: intervalo base %.3fs → %.3fs\nMovimento %.0f → %.0f px/s" % [player.interval,maxf(.07,player.interval*.8),player.speed,player.speed*.95])
+		"damage": return I18n.t("Todas as armas: dano base %.2f → %.2f" % [player.damage,player.damage*1.35])
+		"health": return I18n.t("Personagem: vida máxima %d → %d; recupera vida." % [player.max_health,player.max_health+1])
+		"speed": return I18n.t("Personagem: movimento %.0f → %.0f px/s; dash %.2f → %.2fs" % [player.speed,player.speed*1.18,player.dash_recharge,maxf(.6,player.dash_recharge*.85)])
+		"time": return I18n.t("Indisponível: o cronômetro experimental apenas mede a duração." if experimental_mode else "Expedição: tempo adicional %.0f → %.0fs; recupera 1 de vida." % [time_bonus,time_bonus+8])
 	return ""
 
 func apply_upgrade(key: String) -> void:
@@ -1044,6 +1047,7 @@ func finish(won: bool, reason: String, result_sound: bool = true) -> void:
 		workshop.text = "BANCADA"
 		for connection in workshop.pressed.get_connections(): workshop.pressed.disconnect(connection.callable)
 		workshop.pressed.connect(func(): show_station(); open_station_service("upgrades"))
+	I18n.translate_node(panel)
 
 func refresh_contract_result() -> void:
 	if state != "ended" or not is_instance_valid(panel) or practice_mode: return
@@ -1068,6 +1072,7 @@ func refresh_contract_result() -> void:
 		label.text += "\nBÔNUS DE 1ª EXPEDIÇÃO: +30 COINS • +1 SPACECOIN • DIAGRAMA ESPINGARDA"
 	if progression.last_save_error != OK:
 		label.text += "\nFalha ao salvar. Verifique o armazenamento antes de sair."
+	I18n.translate_node(panel)
 
 func settle_run(outcome: String = "abandon") -> void:
 	if not run_active:
@@ -1260,7 +1265,7 @@ func bartender_story(kind: String) -> void:
 	var next := rng.randi_range(0,tales.size()-2)
 	if next >= previous and previous >= 0: next += 1
 	bar_stories[kind] = next
-	panel.find_child("BarStory",true,false).text = tales[next]
+	panel.find_child("BarStory",true,false).text = I18n.t(tales[next])
 	play_sfx("voice_zeka")
 
 func choose_launch_mode(mode: String) -> void:
@@ -1293,6 +1298,7 @@ func show_difficulty_menu(rocket_mode: String = "") -> void:
 			difficulty_back = func(): StationServices.launch_modes(self)
 		panel.find_child("BackButton",true,false).text = "VOLTAR AOS PLANETAS" if experimental else "VOLTAR AOS MODOS"
 	bind_button("BackButton", difficulty_back)
+	I18n.translate_node(panel)
 
 func select_game_mode(index: int, experimental: bool = false) -> void:
 	panel.find_child("ModeSelector", true, false).select(index)
@@ -1311,11 +1317,12 @@ func select_game_mode(index: int, experimental: bool = false) -> void:
 		button.text = "%s\n%d%% DOS COINS" % [DIFFICULTIES[key].name,roundi(float(DIFFICULTIES[key].reward)*100)]
 		button.set_meta("detail",explanations[key])
 		if not button.has_meta("detail_bound"):
-			var show_detail := func(): hint.text = button.get_meta("detail")
+			var show_detail := func(): hint.text = I18n.t(button.get_meta("detail"))
 			button.mouse_entered.connect(show_detail)
 			button.focus_entered.connect(show_detail)
 			button.set_meta("detail_bound",true)
 	hint.text = explanations.medium
+	I18n.translate_node(panel)
 
 func update_menu_clock() -> void:
 	pass # The minimal menu intentionally has only three actions and the version.
@@ -1390,6 +1397,7 @@ func show_settings() -> void:
 	panel.find_child("Tabs", true, false).tab_changed.connect(settings_tab_changed)
 	refresh_audio_settings()
 	preload("res://scripts/ui/settings_comfort.gd").attach(self)
+	I18n.translate_node(panel)
 
 func open_performance_reports() -> void:
 	var path := ProjectSettings.globalize_path("user://performance")
@@ -1401,7 +1409,7 @@ func refresh_developer_settings() -> void:
 	panel.find_child("UnlockDeveloperButton",true,false).visible = not developer_unlocked
 	panel.find_child("DeveloperTestsButton",true,false).visible = developer_unlocked
 	panel.find_child("LockDeveloperButton",true,false).visible = developer_unlocked
-	panel.find_child("DeveloperNotice",true,false).text = "JOGO COMPLETO / TODAS AS MOEDAS INFINITAS / PERFIL TEMPORÁRIO." if developer_unlocked else "Área restrita ao desenvolvedor. Digite a senha para acessar os testes."
+	panel.find_child("DeveloperNotice",true,false).text = I18n.t("JOGO COMPLETO / TODAS AS MOEDAS INFINITAS / PERFIL TEMPORÁRIO." if developer_unlocked else "Área restrita ao desenvolvedor. Digite a senha para acessar os testes.")
 
 func unlock_developer() -> void:
 	if state != "settings" or not is_instance_valid(panel): return
@@ -1409,7 +1417,7 @@ func unlock_developer() -> void:
 	var valid := password.text.sha256_text() == DEVELOPER_PASSWORD_HASH
 	password.clear()
 	if not valid:
-		panel.find_child("DeveloperNotice",true,false).text = "Senha incorreta."
+		panel.find_child("DeveloperNotice",true,false).text = I18n.t("Senha incorreta.")
 		play_sfx("error")
 		password.grab_focus()
 		return
@@ -1446,7 +1454,7 @@ func refresh_audio_settings() -> void:
 		var node_name: String = {"music": "Music", "sfx": "Sfx", "ui": "Ui"}[channel]
 		panel.find_child(node_name + "Value", true, false).text = "%d%%" % int(preferences.get(channel + "_volume"))
 	panel.find_child("VolumeValue", true, false).text = "%d%%" % int(preferences.volume)
-	panel.find_child("MuteButton", true, false).text = "MUDO: ATIVADO" if preferences.muted else "MUDO: DESATIVADO"
+	panel.find_child("MuteButton", true, false).text = I18n.t("MUDO: ATIVADO" if preferences.muted else "MUDO: DESATIVADO")
 	panel.find_child("TestSoundButton", true, false).disabled = preferences.muted or preferences.volume <= 0 or preferences.sfx_volume <= 0
 
 func test_volume() -> void:
@@ -1462,7 +1470,7 @@ func save_preferences() -> bool:
 		preferences_timer.stop()
 	if not smoke_mode and preferences.save_settings() != OK:
 		if state == "settings" and is_instance_valid(panel):
-			panel.find_child("SettingsNotice", true, false).text = "Não foi possível salvar. Ajustes mantidos nesta sessão."
+			panel.find_child("SettingsNotice", true, false).text = I18n.t("Não foi possível salvar. Ajustes mantidos nesta sessão.")
 		return false
 	return true
 
@@ -1492,11 +1500,11 @@ func equip_player_weapon(key: String) -> bool:
 		preload("res://scripts/station/fabrication_panel.gd").open(self,"weapon_"+key)
 		return false
 	if not progression.equip_weapon(key, not smoke_mode):
-		panel.find_child("PermanentNotice",true,false).text = "Compra recusada: SpaceCoin insuficiente ou falha ao salvar."
+		panel.find_child("PermanentNotice",true,false).text = I18n.t("Compra recusada: SpaceCoin insuficiente ou falha ao salvar.")
 		play_sfx("error")
 		return false
 	refresh_permanent_shop()
-	panel.find_child("PermanentNotice",true,false).text = "%s equipada para a próxima run." % player.Weapons.DATA[key].name
+	panel.find_child("PermanentNotice",true,false).text = I18n.t("%s equipada para a próxima run." % I18n.t(player.Weapons.DATA[key].name))
 	play_sfx("purchase")
 	return true
 
@@ -1521,15 +1529,16 @@ func set_permanent_tab(tab: String) -> void:
 		"prestige": "CICLO %d • Inimigos ganham 18%% de vida por ciclo." % progression.prestige_cycles,
 		"skins": "Aparências cosméticas. Sua escolha fica salva para as próximas runs."
 	}[tab]
+	I18n.translate_node(panel)
 
 func equip_player_skin(key: String) -> bool:
 	if state != "permanent": return false
 	if not progression.equip_skin(key,not smoke_mode):
-		panel.find_child("PermanentNotice",true,false).text = "Prestígio insuficiente ou falha ao salvar."
+		panel.find_child("PermanentNotice",true,false).text = I18n.t("Prestígio insuficiente ou falha ao salvar.")
 		play_sfx("error")
 		return false
 	refresh_permanent_shop()
-	panel.find_child("PermanentNotice",true,false).text = "Aparência equipada."
+	panel.find_child("PermanentNotice",true,false).text = I18n.t("Aparência equipada.")
 	play_sfx("purchase")
 	return true
 
@@ -1542,11 +1551,11 @@ func perform_prestige() -> bool:
 	if state != "permanent":
 		return false
 	if not progression.reset_for_prestige(not smoke_mode):
-		panel.find_child("PermanentNotice", true, false).text = "Reset recusado: requisitos incompletos ou falha ao salvar."
+		panel.find_child("PermanentNotice", true, false).text = I18n.t("Reset recusado: requisitos incompletos ou falha ao salvar.")
 		play_sfx("error")
 		return false
 	refresh_permanent_shop()
-	panel.find_child("PermanentNotice", true, false).text = "+1 PRESTÍGIO • Atributos zerados. Um novo ciclo começa."
+	panel.find_child("PermanentNotice", true, false).text = I18n.t("+1 PRESTÍGIO • Atributos zerados. Um novo ciclo começa.")
 	play_sfx("purchase")
 	return true
 
@@ -1554,18 +1563,26 @@ func buy_permanent(index: int) -> bool:
 	if state != "permanent":
 		return false
 	if not progression.buy(index, not smoke_mode):
-		panel.find_child("PermanentNotice", true, false).text = "Compra recusada: saldo insuficiente, nível máximo ou falha ao salvar."
+		panel.find_child("PermanentNotice", true, false).text = I18n.t("Compra recusada: saldo insuficiente, nível máximo ou falha ao salvar.")
 		return false
 	refresh_permanent_shop()
-	panel.find_child("PermanentNotice", true, false).text = "Melhoria adquirida para a próxima run."
+	panel.find_child("PermanentNotice", true, false).text = I18n.t("Melhoria adquirida para a próxima run.")
 	play_sfx("purchase")
 	return true
 
 func show_controls() -> void:
 	show_screen("controls")
 	var movement: Label = panel.get_node("Center/Card/Box/Instructions/Movement/Keys")
-	movement.text = "[%s %s %s %s] Mover\n[Mouse / teclas de tiro] Atirar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nJoystick: dois analógicos\nCelular: dois direcionais de toque" % [controls.key_text("up"), controls.key_text("left"), controls.key_text("down"), controls.key_text("right"), controls.hint("dash"), controls.hint("berserk"), controls.hint("pause")]
-	panel.get_node("Center/Card/Box/Instructions/Equipment/Keys").text = "[%s] Eco: voltar 5s\n[%s / %s] Consumíveis\n[%s] Equipamento no chão\n[%s] Embarcar no rover\n\nEco: uma carga por arena.\n3 chances por run inteira." % [controls.hint("rewind"), controls.hint("slot_one"), controls.hint("slot_two"), controls.hint("slot_three"), controls.hint("interact")]
+	var mov_tpl: String = {
+		"en": "[%s %s %s %s] Move\n[Mouse / arrow keys] Shoot\n[%s] Dash / [%s] Berserk\n[%s] Pause\n\nController: dual analog sticks\nMobile: dual touch sticks",
+		"es": "[%s %s %s %s] Mover\n[Ratón / flechas] Disparar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nMando: dos sticks analógicos\nMóvil: dos controles táctiles",
+	}.get(I18n.current(), "[%s %s %s %s] Mover\n[Mouse / teclas de tiro] Atirar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nJoystick: dois analógicos\nCelular: dois direcionais de toque")
+	movement.text = mov_tpl % [controls.key_text("up"), controls.key_text("left"), controls.key_text("down"), controls.key_text("right"), controls.hint("dash"), controls.hint("berserk"), controls.hint("pause")]
+	var eq_tpl: String = {
+		"en": "[%s] Echo: rewind 5s\n[%s / %s] Consumables\n[%s] Ground gear\n[%s] Board rover\n\nEcho: one charge per arena.\n3 chances per full run.",
+		"es": "[%s] Eco: retrocede 5s\n[%s / %s] Consumibles\n[%s] Equipo en suelo\n[%s] Subir al rover\n\nEco: una carga por arena.\n3 oportunidades por run.",
+	}.get(I18n.current(), "[%s] Eco: voltar 5s\n[%s / %s] Consumíveis\n[%s] Equipamento no chão\n[%s] Embarcar no rover\n\nEco: uma carga por arena.\n3 chances por run inteira.")
+	panel.get_node("Center/Card/Box/Instructions/Equipment/Keys").text = eq_tpl % [controls.hint("rewind"), controls.hint("slot_one"), controls.hint("slot_two"), controls.hint("slot_three"), controls.hint("interact")]
 	bind_button("BackButton", show_menu)
 
 func close_panel() -> void:
@@ -1588,6 +1605,7 @@ func show_screen(screen_name: String) -> void:
 	panel = SCREENS[screen_name].instantiate()
 	$UI/ScreenHost.add_child(panel)
 	preload("res://scripts/ui/menu_visuals.gd").apply(panel)
+	I18n.translate_node(panel)
 	var focus_names := {"menu": "StartButton", "controls": "BackButton", "pause": "ResumeButton", "shop": "LeaveButton", "result": "RestartButton", "permanent": "BackButton", "settings": "VolumeSlider", "test": "BackButton", "difficulty": "MediumButton", "death": "ContinueButton"}
 	if focus_names.has(screen_name):
 		panel.find_child(focus_names[screen_name], true, false).grab_focus()
@@ -1811,7 +1829,7 @@ func handle_player_death() -> void:
 	state = "death"
 	player.velocity = Vector2.ZERO
 	show_screen("death")
-	panel.find_child("Chances", true, false).text = "%d CHANCES RESTANTES NA RUN" % run_chances_left
+	panel.find_child("Chances", true, false).text = I18n.t("%d CHANCES RESTANTES NA RUN" % run_chances_left)
 	bind_button("ContinueButton", continue_after_death)
 	bind_button("MenuButton", show_station if experimental_mode else show_menu)
 
@@ -1897,7 +1915,7 @@ func refresh_key_buttons() -> void:
 
 func begin_rebind(action: String) -> void:
 	remap_action = action
-	panel.find_child("SettingsNotice", true, false).text = "%s: pressione a nova tecla. Esc cancela." % controls.LABELS[action]
+	panel.find_child("SettingsNotice", true, false).text = I18n.t("%s: pressione a nova tecla. Esc cancela." % I18n.t(controls.LABELS[action]))
 
 func _input(event: InputEvent) -> void:
 	if state != "settings" or remap_action.is_empty(): return
@@ -1908,7 +1926,7 @@ func _input(event: InputEvent) -> void:
 			preferences_timer.start()
 		remap_action = ""
 		refresh_key_buttons()
-		panel.find_child("SettingsNotice", true, false).text = "Teclas atualizadas. Selecionar um preset restaura as teclas padrão."
+		panel.find_child("SettingsNotice", true, false).text = I18n.t("Teclas atualizadas. Selecionar um preset restaura as teclas padrão.")
 		get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1943,6 +1961,7 @@ func pause_run() -> void:
 		panel.find_child("RestartButton",true,false).text = "RECOMEÇAR TREINO"
 	if previous != "station": panel.find_child("MenuButton",true,false).text = "VOLTAR À ESTAÇÃO"
 	if previous == "station": panel.find_child("RestartButton",true,false).hide()
+	I18n.translate_node(panel)
 
 func build_pause_summary(previous: String) -> void:
 	var description: Label = panel.find_child("Description", true, false)

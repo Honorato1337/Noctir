@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://oqix3jyoc7vi"]
 
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2"]
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
 
-
-[node name="DeathMenu" type="Control"]
+[node name="DeathMenu" type="Control" unique_id=1612153099]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,9 +12,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1")
-texture_filter = 1
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=222153446]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +24,7 @@ mouse_filter = 2
 color = Color(0.008, 0.016, 0.03, 1)
 script = ExtResource("2")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=819299726]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,63 +32,52 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-
-[node name="Card" type="PanelContainer" parent="Center"]
-layout_mode = 2
+[node name="Card" type="PanelContainer" parent="Center" unique_id=498818712]
 custom_minimum_size = Vector2(640, 0)
-
-[node name="Box" type="VBoxContainer" parent="Center/Card"]
 layout_mode = 2
-theme_override_constants/separation = 14
+
+[node name="Box" type="VBoxContainer" parent="Center/Card" unique_id=961479813]
+layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Tag" type="Label" parent="Center/Card/Box"]
+[node name="Tag" type="Label" parent="Center/Card/Box" unique_id=682704146]
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 theme_override_font_sizes/font_size = 22
 text = "SINAL INTERROMPIDO"
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 
-
-[node name="Title" type="Label" parent="Center/Card/Box"]
+[node name="Title" type="Label" parent="Center/Card/Box" unique_id=1381248057]
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 theme_override_font_sizes/font_size = 36
 text = "VOCÊ CAIU"
-theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 
-
-[node name="Description" type="Label" parent="Center/Card/Box"]
+[node name="Description" type="Label" parent="Center/Card/Box" unique_id=251272296]
+custom_minimum_size = Vector2(590, 64)
 layout_mode = 2
-mouse_filter = 2
 theme_override_font_sizes/font_size = 22
 text = "Volte com vida cheia e 3 s de proteção."
 autowrap_mode = 2
-custom_minimum_size = Vector2(590, 64)
 
-[node name="ContinueButton" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="ContinueButton" type="Button" parent="Center/Card/Box" unique_id=492088920]
 custom_minimum_size = Vector2(0, 58)
-text = "USAR UMA CHANCE"
+layout_mode = 2
 theme_type_variation = &"PrimaryButton"
+text = "USAR UMA CHANCE"
 
-
-[node name="Chances" type="Label" parent="Center/Card/Box"]
+[node name="Chances" type="Label" parent="Center/Card/Box" unique_id=2035178530]
 layout_mode = 2
-text = "2 DE 3 CHANCES RESTANTES NA RUN"
-theme_override_font_sizes/font_size = 22
 theme_override_colors/font_color = Color(1, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "2 DE 3 CHANCES RESTANTES NA RUN"
 
-[node name="MenuButton" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="MenuButton" type="Button" parent="Center/Card/Box" unique_id=832246150]
 custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
 text = "VOLTAR AO MENU"
 
-
-[node name="Hint" type="Label" parent="Center/Card/Box"]
+[node name="Hint" type="Label" parent="Center/Card/Box" unique_id=919467000]
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
 theme_override_font_sizes/font_size = 22
 text = "Encerrar guarda o progresso do Loop."
-theme_override_colors/font_color = Color(0.55, 0.67, 0.72, 1)
-

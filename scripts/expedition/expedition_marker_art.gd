@@ -11,23 +11,22 @@ func _ready() -> void:
 func _draw() -> void:
 	match kind:
 		"gate":
-			draw_rect(Rect2(0, 6, 1280, 46), Color(0.05, 0.03, 0.09, 0.58))
-			draw_rect(Rect2(0, 0, 1280, 48), Color("140f1c"))
-			draw_rect(Rect2(4, 4, 1272, 40), Color("362839"))
-			draw_rect(Rect2(4, 4, 1272, 6), Color("5b465b"))
-			for x in range(12, 1268, 32):
-				draw_rect(Rect2(x, 8, 12, 6), Color("e8a65c" if (x / 32) % 2 == 0 else "221828"))
-			# Feixe de contenção em camadas + emissores pixel-art a cada 64px
-			draw_rect(Rect2(16, 18, 1248, 14), Color(0.95, 0.25, 0.22, 0.35))
-			draw_rect(Rect2(16, 22, 1248, 6), Color("ff695a"))
-			draw_rect(Rect2(16, 24, 1248, 2), Color("ffd2a8"))
+			draw_line(Vector2(12, 28), Vector2(1268, 28), Color(0.05, 0.03, 0.09, 0.58), 26.0, true)
+			draw_circle(Vector2(16, 24), 14.0, Color("140f1c"))
+			draw_circle(Vector2(1264, 24), 14.0, Color("140f1c"))
+			draw_line(Vector2(16, 24), Vector2(1264, 24), Color("140f1c"), 24.0)
+			draw_line(Vector2(16, 24), Vector2(1264, 24), Color("362839"), 16.0)
+			# Feixe de contenção em camadas + pilones orgânicos a cada 64px
+			draw_line(Vector2(16, 24), Vector2(1264, 24), Color(0.95, 0.25, 0.22, 0.35), 14.0)
+			draw_line(Vector2(16, 24), Vector2(1264, 24), Color("ff695a"), 6.0)
+			draw_line(Vector2(16, 24), Vector2(1264, 24), Color("ffd2a8"), 2.0)
 			for x in range(0, 1281, 64):
 				if MARKERS_TEX:
-					draw_texture_rect_region(MARKERS_TEX, Rect2(x - 16, -2, 32, 52), Rect2(0, 0, 48, 48))
+					draw_texture_rect_region(MARKERS_TEX, Rect2(x - 24, -4, 48, 56), Rect2(0, 0, 48, 48))
 				else:
-					draw_rect(Rect2(x - 10, -4, 20, 56), Color("140f1c"))
-					draw_rect(Rect2(x - 6, 0, 12, 48), Color("4a3d4e"))
-					draw_rect(Rect2(x - 4, 20, 8, 8), Color("ff9166"))
+					draw_circle(Vector2(x, 24), 14.0, Color("140f1c"))
+					draw_circle(Vector2(x, 22), 10.0, Color("4a3d4e"))
+					draw_circle(Vector2(x, 22), 5.0, Color("ff9166"))
 		"fork":
 			var tip := direction * 84
 			var wing1 := tip - direction.rotated(0.65) * 30

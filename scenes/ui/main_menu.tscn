@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
 [ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
-[ext_resource type="FontVariation" path="res://fonts/interface_title.tres" id="3"]
+[ext_resource type="FontVariation" uid="uid://c2p11ekakmih8" path="res://fonts/interface_title.tres" id="3"]
 [ext_resource type="Script" uid="uid://ccllf0rgo742x" path="res://scripts/ui/main_menu_visual.gd" id="visual"]
 
 [node name="MainMenu" type="Control" unique_id=477946585]

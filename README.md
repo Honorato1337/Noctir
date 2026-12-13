@@ -12,7 +12,7 @@
 
 > **Versão atual no código-fonte (`v0.4.5`) · Última release publicada (`v0.4.4`):**
 > - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
-> - **Novidades na `v0.4.5`:** Estação Última Órbita remodelada no estilo *Space Rig* octagonal (com **Andrezam**, **M8** e **Zeka**), astronauta em 4 direções (12 frames) com sombra alpha dinâmica, **9 Diários do Viajante (folha amarelada) + 15 Documentos de Urano (pergaminho)** no `ACERVO`, HUD tática PC com status de tempo/moedas/chances, áudio otimizado (`morte1.mp3` trimado) e abismos planetários em pixel art. Confira [EXPORTACAO.md](docs/EXPORTACAO.md) e [PITCH_INCUBACAO.md](docs/PITCH_INCUBACAO.md).
+> - **Novidades na `v0.4.5`:** Estação Última Órbita remodelada no estilo *Space Rig* octagonal (com **Andrezam**, **M8** e **Zeka**), astronauta em 4 direções (12 frames) com sombra alpha dinâmica, **10 páginas dos Diários do Viajante (folha amarelada) + 20 Documentos de Urano e Mercúrio (pergaminho)** no `ACERVO`, HUD tática PC com status de tempo/moedas/chances, áudio otimizado (`morte1.mp3` trimado) e abismos planetários em pixel art. Confira [EXPORTACAO.md](docs/EXPORTACAO.md) e [PITCH_INCUBACAO.md](docs/PITCH_INCUBACAO.md).
 
 ![Confronto no Nexo contra Argos](docs/media/gallery/06-nexo-argos.png)
 
@@ -27,7 +27,7 @@ Ao despertar na **Estação Última Órbita**, o silêncio da humanidade é queb
 - **M8** *(Armeiro)* — arsenal tático de 6 classes com passivas únicas e relatórios de ameaça planetária.
 - **Zeka** *(Bar Último Turno)* — guardião das memórias da órbita, rumores antigos e sinais distantes da Terra.
 
-A campanha segue a sequência planetária oficial (**sem cutscenes automáticas** — a história é desbloqueada em campo por meio de **9 páginas dos Diários do Viajante e 15 Documentos de Urano** dropados por inimigos e lidos em `Estação → Acervo`):
+A campanha segue a sequência planetária oficial (**sem cutscenes automáticas** — a história é desbloqueada em campo por meio de **10 páginas dos Diários do Viajante e 20 Documentos de Urano e Mercúrio** dropados por inimigos e lidos em `Estação → Acervo`):
 1. **Ato 1 — Marte (Arenas 1–4):** colônia ferrugem tomada por enxames orgânicos (*Gosma Rubra*, *Devorador de Sucata*, *Mandíbula Ferrugem*).
 2. **Ato 2, Parte 1 — Júpiter (Arenas 5–8):** plataformas de tempestade e autômatos biomecânicos (*Cubos da Tormenta*, *Núcleo da Tormenta*, *Titã de Íons*).
 3. **Ato 2, Parte 2 — Netuno (Arenas 9–12):** selamento glacial antigo e predadores abissais (*Espinho Boreal*, *Lanceiro Boreal*, *Cervo Abissal*).
@@ -143,3 +143,5 @@ Consulte o guia completo em [docs/EXPORTACAO.md](docs/EXPORTACAO.md).
 
 ## 🎨 Arte, Áudio e Créditos
 Os sprites originais do astronauta (`assets/actors/astronauta/`), Guanapo, chefes de Júpiter (`mobs_jupiter2`, `mobs_jupiter3`), Argos (`mob_final`), tilesets base dos planetas (`*_tiles.png`) e trilhas musicais foram criados pelos autores do projeto e preservados integralmente, complementados por novos tilesets Dual-Grid/Terrains, construções 2.5D e iluminação leve em `gl_compatibility`.
+
+Textos do Acervo por Jackie (Documentos) e Anna (Diários do Viajante).

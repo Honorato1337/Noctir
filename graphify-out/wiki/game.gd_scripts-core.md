@@ -1,6 +1,6 @@
 # game.gd (scripts/core)
 
-> God node · 70 connections · `scripts/core/game.gd`
+> God node · 71 connections · `scripts/core/game.gd`
 
 **Community:** [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md)
 
@@ -29,13 +29,15 @@
 
 ### preloads
 - [progression.gd (scripts/core)](progression.gd_scripts-core.md) `EXTRACTED`
+- [i18n.gd (scripts/core)](i18n.gd_scripts-core.md) `EXTRACTED`
 - [station_services.gd (scripts/station)](station_services.gd_scripts-station.md) `EXTRACTED`
 - open_expedition.gd (scripts/expedition) `EXTRACTED`
 - planets.gd (scripts/world) `EXTRACTED`
 - alien_throne.tscn (scenes/world) `EXTRACTED`
+- user_settings.gd (scripts/core) `EXTRACTED`
 - arena.tscn (scenes/world) `EXTRACTED`
 - mars_experimental.tscn (scenes/world) `EXTRACTED`
-- user_settings.gd (scripts/core) `EXTRACTED`
+- story_panels.gd (scripts/narrative) `EXTRACTED`
 - main_menu.tscn (scenes/ui) `EXTRACTED`
 - permanent_shop.tscn (scenes/ui) `EXTRACTED`
 - jupiter_docks.tscn (scenes/world) `EXTRACTED`
@@ -46,9 +48,7 @@
 - mars_quarry.tscn (scenes/world) `EXTRACTED`
 - mars_reactor.tscn (scenes/world) `EXTRACTED`
 - pixel_effects.gd (scripts/combat) `EXTRACTED`
-- enemy.tscn (scenes/actors) `EXTRACTED`
-- neptune_frostfields.tscn (scenes/world) `EXTRACTED`
-- *…and 36 more `preloads` connection(s) not listed (lowest-degree first to go)*
+- *…and 37 more `preloads` connection(s) not listed (lowest-degree first to go)*
 
 ### tracks_target
 - Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades) `INFERRED`

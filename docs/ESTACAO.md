@@ -9,7 +9,7 @@ O menu apresenta o titulo sem o retrato do astronauta. O foguete da doca utiliza
 - Oficina, a noroeste: **Andrezam**, ferreiro robótico de ombros largos, barba de cabos, avental e martelo. Conversa interativa sobre trabalho, Missão Horizonte e o traje; atende personagem (atributos, habilidades, Prestígio e skins), fabricação e calibração de armas.
 - Arsenal, a noroeste/norte: **M8**, intendente preciso, de antena, visor e caixa de inventário. Compra e seleção de seis classes por SpaceCoin, relatórios táticos e passivas visíveis.
 - Bar, a leste: **Zeka**, robô hospitaleiro de chapéu, colete, copo e pandeiro. Conversar, ouvir rumores e brindar; sorteio sem repetição consecutiva na mesma categoria. Falas originais, sem letras de músicas. Nenhum custo ou bônus de combate obrigatório.
-- Anexo Acervo, a sudoeste: consulta a recursos minerais, diagramas, **9 páginas do Diário do Viajante** e **15 Documentos de Urano**.
+- Anexo Acervo, a sudoeste: consulta a recursos minerais, diagramas, **10 páginas do Diário do Viajante** e **20 Documentos de Urano e Mercúrio**.
 - Doca, ao norte: carta com quatro destinos ilustrados (**Marte, Júpiter, Netuno e Nexo**), modo Clássico ou Experimental, seguida da dificuldade. Plutão permanece como opção separada de sobrevivência infinita.
 
 Use os controles de movimento existentes e E (ou o botao de interacao configurado) perto de cada atendimento. O botao CONVERSAR/EMBARCAR permite a mesma acao pela interface. Dash funciona na estacao e na coleta/saida apos o combate. Tiros, Eco e Berserk continuam restritos ao combate. Pausa e controles por toque sao suportados; nao houve teste em aparelho Android.

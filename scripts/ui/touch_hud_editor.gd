@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const TouchControls = preload("res://scripts/ui/touch_controls.gd")
 
 class PreviewCanvas extends Control:
@@ -24,7 +25,7 @@ class PreviewCanvas extends Control:
 			var col := Color(0.49, 0.95, 1.0, op) if selected else Color(0.44, 0.90, 0.82, 0.82 * op)
 			draw_circle(pt, rad, Color(0.06, 0.12, 0.20, (0.78 if selected else 0.58) * op))
 			draw_arc(pt, rad, 0.0, TAU, 32, col, 3.0 if selected else 2.0)
-			var lbl: String = TouchControls.CONTROL_LABELS.get(key, key)
+			var lbl: String = I18n.t(TouchControls.CONTROL_LABELS.get(key, key))
 			if font != null:
 				var fsz := clampi(roundi(16.0 * sc), 12, 22)
 				var w := font.get_string_size(lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
@@ -85,20 +86,20 @@ func _ready() -> void:
 	top_bar.add_child(row)
 
 	var title := Label.new()
-	title.text = "ARRASTE OS BOTÕES • HUD CELULAR"
+	title.text = I18n.t("ARRASTE OS BOTÕES • HUD CELULAR")
 	title.add_theme_font_size_override("font_size", 18)
 	title.add_theme_color_override("font_color", Color("7ef2ff"))
 	row.add_child(title)
 
 	preset_select = OptionButton.new()
 	for label_txt: String in ["LAYOUT: ERGONÔMICO", "LAYOUT: COMPACTO", "LAYOUT: CANHOTO", "LAYOUT: PERSONALIZADO"]:
-		preset_select.add_item(label_txt)
+		preset_select.add_item(I18n.t(label_txt))
 	preset_select.select(clampi(game.preferences.touch_preset, 0, 3))
 	preset_select.item_selected.connect(_on_preset_selected)
 	row.add_child(preset_select)
 
 	scale_value = Label.new()
-	scale_value.text = "TAM %d%%" % roundi(game.preferences.touch_scale * 100.0)
+	scale_value.text = I18n.t("TAM %d%%" % roundi(game.preferences.touch_scale * 100.0))
 	row.add_child(scale_value)
 	scale_slider = HSlider.new()
 	scale_slider.custom_minimum_size = Vector2(110, 28)
@@ -110,7 +111,7 @@ func _ready() -> void:
 	row.add_child(scale_slider)
 
 	opacity_value = Label.new()
-	opacity_value.text = "OPAC %d%%" % roundi(game.preferences.touch_opacity * 100.0)
+	opacity_value.text = I18n.t("OPAC %d%%" % roundi(game.preferences.touch_opacity * 100.0))
 	row.add_child(opacity_value)
 	opacity_slider = HSlider.new()
 	opacity_slider.custom_minimum_size = Vector2(110, 28)
@@ -122,12 +123,12 @@ func _ready() -> void:
 	row.add_child(opacity_slider)
 
 	var reset_btn := Button.new()
-	reset_btn.text = "PADRÃO"
+	reset_btn.text = I18n.t("PADRÃO")
 	reset_btn.pressed.connect(_on_reset)
 	row.add_child(reset_btn)
 
 	var close_btn := Button.new()
-	close_btn.text = "SALVAR E FECHAR"
+	close_btn.text = I18n.t("SALVAR E FECHAR")
 	close_btn.pressed.connect(save_and_close)
 	row.add_child(close_btn)
 
@@ -149,13 +150,13 @@ func _on_preset_selected(index: int) -> void:
 
 func _on_scale_changed(value: float) -> void:
 	game.preferences.touch_scale = clampf(value, 0.75, 1.45)
-	scale_value.text = "TAM %d%%" % roundi(game.preferences.touch_scale * 100.0)
+	scale_value.text = I18n.t("TAM %d%%" % roundi(game.preferences.touch_scale * 100.0))
 	canvas.queue_redraw()
 
 
 func _on_opacity_changed(value: float) -> void:
 	game.preferences.touch_opacity = clampf(value, 0.30, 1.0)
-	opacity_value.text = "OPAC %d%%" % roundi(game.preferences.touch_opacity * 100.0)
+	opacity_value.text = I18n.t("OPAC %d%%" % roundi(game.preferences.touch_opacity * 100.0))
 	canvas.queue_redraw()
 
 

@@ -27,7 +27,7 @@ func _draw() -> void:
 	var sector: int = get_parent().sector_index
 	var dual := get_parent().get_node_or_null("TilesDualGrid") as TileMapLayer
 	var organic := ("organic_perimeter" in get_parent()) and bool(get_parent().organic_perimeter)
-	if organic and is_instance_valid(dual) and not dual.get_used_cells().is_empty():
+	if organic and is_instance_valid(dual) and (dual.rebuild_on_load or not dual.get_used_cells().is_empty()):
 		var abyss: Color = ABYSS_TINTS[clampi(sector, 0, ABYSS_TINTS.size() - 1)]
 		draw_rect(bounds.grow(256.0), abyss)
 		var pebble := abyss.lightened(0.08)

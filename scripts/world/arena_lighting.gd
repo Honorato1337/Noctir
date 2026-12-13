@@ -180,8 +180,8 @@ func setup_station(target_game: Node2D, _station_node: Node2D) -> void:
 		player_halo = _make_halo(game.player.position, Color(0.45, 0.92, 1.0, 0.45), 3.2, 0.2, 0.06)
 
 	var station_lights := [
-		{"at": Vector2(176, 336), "color": Color("44cee3"), "scale": 4.2}, # Bancada Andrezam
-		{"at": Vector2(320, 344), "color": Color("9b8ce6"), "scale": 4.0}, # Armeiro M8
+		{"at": Vector2(204, 340), "color": Color("44cee3"), "scale": 4.2}, # Bancada Andrezam (irmãos)
+		{"at": Vector2(288, 340), "color": Color("9b8ce6"), "scale": 4.0}, # Armeiro M8 (irmãos)
 		{"at": Vector2(920, 412), "color": Color("ffb566"), "scale": 5.0}, # Bar Último Turno Zeka
 		{"at": Vector2(576, 200), "color": Color("7ef2ff"), "scale": 5.2}, # Doca / Foguete
 		{"at": Vector2(176, 568), "color": Color("74b8d4"), "scale": 3.8}, # Acervo

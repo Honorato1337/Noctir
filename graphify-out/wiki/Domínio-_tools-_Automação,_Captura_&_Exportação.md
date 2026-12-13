@@ -1,6 +1,6 @@
 # Domínio: tools/ (Automação, Captura & Exportação)
 
-> God node · 46 connections · `tools/export_game.py`
+> God node · 52 connections · `tools/export_game.py`
 
 **Community:** [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md)
 
@@ -27,7 +27,7 @@
 - tool:generate_32x32_pixel_art.py `EXTRACTED`
 - tool:generate_gungeon_art.py `EXTRACTED`
 - tool:generate_polish_art.py `EXTRACTED`
-- *…and 26 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
+- *…and 32 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

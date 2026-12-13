@@ -2,6 +2,7 @@
 extends Control
 const Skins = preload("res://scripts/core/skin_catalog.gd")
 const BACKDROP_TEX: Texture2D = preload("res://assets/ui/main_menu_backdrop.png")
+const CREST_TEX: Texture2D = preload("res://assets/ui/organic/menu_crest_32x32.png")
 var clock := 0.0
 var redraw_clock := 0.0
 
@@ -41,10 +42,14 @@ func _draw() -> void:
 		return
 	for step in [[0.38, 0.24], [0.46, 0.14], [0.54, 0.08]]:
 		draw_rect(Rect2(Vector2.ZERO,Vector2(size.x*float(step[0]),size.y)),Color(0.03,0.05,0.1,float(step[1])))
+	if CREST_TEX:
+		var crest_bob := roundf(sin(clock * 1.5) * 3.0)
+		var crest_pos := Vector2(size.x * 0.26 - 32.0, maxf(18.0, size.y * 0.08 - 10.0) + crest_bob).snapped(Vector2(2, 2))
+		draw_texture_rect(CREST_TEX, Rect2(crest_pos, Vector2(64, 64)), false)
 	var platform := Vector2(size.x*.7,size.y*.84).snapped(Vector2(4,4))
-	draw_rect(Rect2(platform+Vector2(-136,0),Vector2(340,28)),Color("12173d"))
-	draw_rect(Rect2(platform+Vector2(-136,0),Vector2(340,8)),Color("6b74b2"))
-	for i in 10: draw_rect(Rect2(platform+Vector2(-124+i*32,12),Vector2(12,4)),Color("53a1ad"))
+	for i in 9:
+		var col := Color("6ee6d2") if i % 3 != 1 else Color("f2c96b")
+		draw_rect(Rect2(platform+Vector2(-112+i*34,12),Vector2(14,4)),col)
 	var hero: Texture2D = Skins.DATA.astronaut.frames.get_frame_texture(&"idle",0)
 	var scale_px := 7
 	var hero_size := hero.get_size()*scale_px

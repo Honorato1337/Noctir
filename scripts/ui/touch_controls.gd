@@ -1,5 +1,6 @@
 extends Control
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const ABILITY_ICONS = {"berserk": preload("res://assets/items/berserk_32x32.png"), "rewind": preload("res://assets/items/echo_32x32.png")}
 const SlotFrame = preload("res://scripts/ui/pixel_slot.gd")
 const CONTROL_ORDER := ["left_stick", "right_stick", "dash", "rewind", "berserk", "interact", "radio", "pause", "slot_one", "slot_two", "slot_three"]
@@ -230,9 +231,9 @@ func _draw() -> void:
 	if game.state != "station":
 		draw_circle(rc + right_offset, 24.0 * sc, Color(0.49, 0.95, 1.0, (0.95 if "aim" in active_actions else 0.72) * op))
 
-	var labels := {"dash": "DASH", "rewind": "ECO", "berserk": "FÚRIA", "interact": "ROVER", "radio": "RÁDIO", "pause": "II", "slot_one": "1", "slot_two": "2", "slot_three": "3"}
+	var labels := {"dash": I18n.t("DASH"), "rewind": I18n.t("ECO"), "berserk": I18n.t("FÚRIA"), "interact": I18n.t("ROVER"), "radio": I18n.t("RÁDIO"), "pause": "II", "slot_one": "1", "slot_two": "2", "slot_three": "3"}
 	if game.state == "station":
-		labels.interact = "USAR"
+		labels.interact = I18n.t("USAR")
 	var btns := buttons()
 	var font_sz := clampi(roundi(21.0 * sc), 14, 28)
 	for action: String in btns:

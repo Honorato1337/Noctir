@@ -2,8 +2,8 @@ extends CanvasLayer
 
 const WORLD_SIZE := Vector2(3200.0, 6400.0)
 const BOX_SIZE := Vector2(118.0, 192.0)
-const MAP_OFFSET := Vector2(8.0, 22.0)
-const MAP_SIZE := Vector2(102.0, 162.0)
+const MAP_OFFSET := Vector2(8.0, 8.0)
+const MAP_SIZE := Vector2(102.0, 176.0)
 
 var game: Node2D
 var expedition: Node2D
@@ -22,8 +22,6 @@ class RadarDisplay extends Control:
 		# Painel escuro estilo interface do HUD
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.06, 0.12, 0.82))
 		draw_rect(Rect2(Vector2.ZERO, size), Color("53a1ad"), false, 2.0)
-		if game.font != null:
-			draw_string(game.font, Vector2(8, 15), "RADAR · MARTE", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("8bd7ca"))
 		var map_rect := Rect2(MAP_OFFSET, MAP_SIZE)
 		draw_rect(map_rect, Color(0.08, 0.05, 0.09, 0.90))
 		draw_rect(map_rect, Color(0.24, 0.34, 0.42, 0.7), false, 1.0)

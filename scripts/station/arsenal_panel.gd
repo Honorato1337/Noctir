@@ -1,5 +1,6 @@
 extends VBoxContainer
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const Weapons = preload("res://scripts/combat/weapon_catalog.gd")
 const PixelPreview = preload("res://scripts/ui/ui_pixel_preview.gd")
 const FitLabel = preload("res://scripts/ui/ui_fit_label.gd")
@@ -111,17 +112,17 @@ func build() -> void:
 		rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		rows.add_theme_constant_override("separation",4)
 		margin.add_child(rows)
-		var heading := words(rows,"RESERVA" if slot == "sidearm" else "PRINCIPAL",16,1,MUTED)
+		var heading := words(rows,I18n.t("RESERVA" if slot == "sidearm" else "PRINCIPAL"),16,1,MUTED)
 		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var key := equipped(slot)
 		preview(rows,Weapons.icon(key) if Weapons.DATA.has(key) else null,Vector2(0,32))
-		var caption := words(rows,str(Weapons.DATA[key].class) if Weapons.DATA.has(key) else "VAZIO",18,1)
+		var caption := words(rows,I18n.t(str(Weapons.DATA[key].class)) if Weapons.DATA.has(key) else I18n.t("VAZIO"),18,1)
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		button.tooltip_text = "Selecionar arma reserva" if slot == "sidearm" else "Selecionar arma principal"
+		button.tooltip_text = I18n.t("Selecionar arma reserva" if slot == "sidearm" else "Selecionar arma principal")
 	var future := surface(loadout)
-	words(future,"ARMADURA",16,1,MUTED)
+	words(future,I18n.t("ARMADURA"),16,1,MUTED)
 	var armor := Button.new()
-	armor.text = "ESCOLHER ARMADURA" if game.progression.armor_id.is_empty() else str(preload("res://scripts/station/fabrication.gd").recipes()[game.progression.armor_id].name)
+	armor.text = I18n.t("ESCOLHER ARMADURA" if game.progression.armor_id.is_empty() else str(preload("res://scripts/station/fabrication.gd").recipes()[game.progression.armor_id].name))
 	armor.add_theme_font_size_override("font_size",16)
 	armor.custom_minimum_size.y = 54
 	armor.pressed.connect(func(): preload("res://scripts/station/fabrication_panel.gd").open(game,"armor_laminate"))
@@ -132,7 +133,7 @@ func build() -> void:
 	selection.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	selection.add_theme_constant_override("separation",12)
 	layout.add_child(selection)
-	choice_title = words(selection,"PRINCIPAL",20,1,ACCENT)
+	choice_title = words(selection,I18n.t("PRINCIPAL"),20,1,ACCENT)
 	choices = GridContainer.new()
 	choices.name = "WeaponChoices"
 	choices.columns = 2
@@ -140,7 +141,7 @@ func build() -> void:
 	choices.add_theme_constant_override("v_separation",10)
 	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	selection.add_child(choices)
-	words(selection,"Selecione para inspecionar.",16,1,MUTED)
+	words(selection,I18n.t("Selecione para inspecionar."),16,1,MUTED)
 	inspector = surface(layout,268)
 	inspector.name = "WeaponInspector"
 	inspector.add_theme_constant_override("separation",5)
@@ -159,7 +160,7 @@ func select_slot(slot: String, take_focus: bool = false) -> void:
 	selected_slot = slot
 	var current := equipped()
 	candidate = current if Weapons.DATA.has(current) and compatible(current) else ("original" if slot == "sidearm" else "shotgun")
-	choice_title.text = ("CALIBRAR / " if maintenance else "")+("RESERVA" if slot == "sidearm" else "PRINCIPAL")
+	choice_title.text = I18n.t(("CALIBRAR / " if maintenance else "")+("RESERVA" if slot == "sidearm" else "PRINCIPAL"))
 	for key: String in slot_buttons: slot_buttons[key].add_theme_stylebox_override("normal",box_style(key == selected_slot))
 	for child in choices.get_children(): choices.remove_child(child); child.queue_free()
 	for key: String in Weapons.DATA:
@@ -176,7 +177,7 @@ func select_slot(slot: String, take_focus: bool = false) -> void:
 		button.focus_entered.connect(inspect.bind(key))
 		button.pressed.connect(inspect.bind(key))
 		button.gui_input.connect(choice_input.bind(key))
-		button.tooltip_text = "Inspecionar "+str(data.name)+("" if maintenance else "\nDuplo clique para equipar uma arma adquirida.")
+		button.tooltip_text = I18n.tf("Inspecionar %s", [I18n.t(str(data.name))]) + ("" if maintenance else "\n" + I18n.t("Duplo clique para equipar uma arma adquirida."))
 		choices.add_child(button)
 		var margin := MarginContainer.new()
 		margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -188,11 +189,11 @@ func select_slot(slot: String, take_focus: bool = false) -> void:
 		box.add_theme_constant_override("separation",8)
 		margin.add_child(box)
 		preview(box,Weapons.icon(key),Vector2(0,48))
-		var title := words(box,str(data.name),20,2)
+		var title := words(box,I18n.t(str(data.name)),20,2)
 		title.custom_minimum_size.y = 48
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var owned: bool = key in game.progression.owned_weapons
-		var status := "EQUIPADA" if key == current else ("" if owned else "DIAGRAMA / BANCADA")
+		var status := I18n.t("EQUIPADA") if key == current else ("" if owned else I18n.t("DIAGRAMA / BANCADA"))
 		var badge := words(box,status,16,1,ACCENT if owned else Color("ffaa8e"))
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inspect(candidate)
@@ -228,8 +229,8 @@ func inspect(key: String) -> void:
 	var data: Dictionary = Weapons.DATA[key]
 	var level: int = game.progression.weapon_levels.get(key,0)
 	preview(inspector,Weapons.icon(key),Vector2(0,88))
-	words(inspector,"%s · CAL. %d/3" % [str(data.class),level],16,2,ACCENT)
-	var title := words(inspector,str(data.name),22,1)
+	words(inspector,I18n.t("%s · CAL. %d/3" % [I18n.t(str(data.class)),level]),16,2,ACCENT)
+	var title := words(inspector,I18n.t(str(data.name)),22,1)
 	title.name = "InspectedWeaponName"
 	var stats := GridContainer.new()
 	stats.columns = 2
@@ -242,17 +243,17 @@ func inspect(key: String) -> void:
 	var damage := calibrated_damage(key)
 	var pellets := maxi(1,int(data.pellets))
 	var damage_text := String.num(damage,2)+(" × %d" % pellets if pellets > 1 else "")
-	stat(stats,"Dano",damage_text,comparison(damage*pellets,calibrated_damage(old)*maxi(1,int(Weapons.DATA[old].pellets))) if has_old and old != key else "por disparo")
-	stat(stats,"Cadência","%.2f /s" % (1/float(data.interval)),comparison(1/float(data.interval),1/float(Weapons.DATA[old].interval)) if has_old and old != key else "")
-	stat(stats,"Alcance","%d px" % range_for(key),comparison(range_for(key),range_for(old)) if has_old and old != key else "")
-	stat(stats,"Ataque" if Weapons.archetype(key) == "melee" else "Munição","Golpe" if Weapons.archetype(key) == "melee" else "∞","")
-	words(inspector,str(data.trade) if key in ["laser", "chainsaw"] else str(SHORT[Weapons.archetype(key)]),17,2)
+	stat(stats,I18n.t("Dano"),damage_text,comparison(damage*pellets,calibrated_damage(old)*maxi(1,int(Weapons.DATA[old].pellets))) if has_old and old != key else I18n.t("por disparo"))
+	stat(stats,I18n.t("Cadência"),"%.2f /s" % (1/float(data.interval)),comparison(1/float(data.interval),1/float(Weapons.DATA[old].interval)) if has_old and old != key else "")
+	stat(stats,I18n.t("Alcance"),"%d px" % range_for(key),comparison(range_for(key),range_for(old)) if has_old and old != key else "")
+	stat(stats,I18n.t("Ataque" if Weapons.archetype(key) == "melee" else "Munição"),I18n.t("Golpe") if Weapons.archetype(key) == "melee" else "∞","")
+	words(inspector,I18n.t(str(data.trade) if key in ["laser", "chainsaw"] else str(SHORT[Weapons.archetype(key)])),17,2)
 	var passive := words(inspector,Weapons.short_passive(key),17,3,MUTED)
-	passive.tooltip_text = str(data.passive)+"\n"+str(data.trade)
+	passive.tooltip_text = I18n.t(str(data.passive))+"\n"+I18n.t(str(data.trade))
 	passive.mouse_filter = Control.MOUSE_FILTER_PASS
-	inspector.tooltip_text = "Valores da arma com calibração. Melhorias do traje e da tentativa são aplicadas no combate."
+	inspector.tooltip_text = I18n.t("Valores da arma com calibração. Melhorias do traje e da tentativa são aplicadas no combate.")
 	if maintenance:
-		var next := "CALIBRAÇÃO MÁXIMA" if level >= 3 else "Dano %.2f → %.2f" % [damage,float(data.damage)*(1+(level+1)*.06)]
+		var next := I18n.t("CALIBRAÇÃO MÁXIMA") if level >= 3 else I18n.t("Dano %.2f → %.2f" % [damage,float(data.damage)*(1+(level+1)*.06)])
 		words(inspector,next,16,2,ACCENT)
 	confirm_button = Button.new()
 	confirm_button.name = "ConfirmWeaponAction"
@@ -261,11 +262,11 @@ func inspect(key: String) -> void:
 	confirm_button.pressed.connect(confirm)
 	inspector.add_child(confirm_button)
 	if maintenance:
-		confirm_button.text = "ABRIR BANCADA"
+		confirm_button.text = I18n.t("ABRIR BANCADA")
 		confirm_button.disabled = false
 	else:
 		var owned: bool = key in game.progression.owned_weapons
-		confirm_button.text = "EQUIPADA" if key == old else ("EQUIPAR" if owned else "VER FABRICAÇÃO")
+		confirm_button.text = I18n.t("EQUIPADA" if key == old else ("EQUIPAR" if owned else "VER FABRICAÇÃO"))
 		confirm_button.disabled = key == old
 	action_feedback = words(inspector,"",16,2,ACCENT)
 	action_feedback.hide()
@@ -300,5 +301,5 @@ func confirm() -> void:
 		next.inspect(key)
 		next.focus_candidate.call_deferred()
 	elif is_instance_valid(action_feedback):
-		action_feedback.text = "Compra não confirmada. Verifique o saldo e o salvamento."
+		action_feedback.text = I18n.t("Compra não confirmada. Verifique o saldo e o salvamento.")
 		action_feedback.show()

@@ -1,6 +1,22 @@
-[gd_resource type="SpriteFrames" format=3]
-[ext_resource type="Texture2D" path="res://assets/mobs_netuno/mob_netuno1/pixil-frame-0.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/mobs_netuno/mob_netuno1/pixil-frame-1.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/mobs_netuno/mob_netuno1/pixil-frame-2.png" id="3"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bgb4ly1ow3cj7"]
+
+[ext_resource type="Texture2D" uid="uid://bx6r5b2txeict" path="res://assets/mobs_netuno/mob_netuno1/pixil-frame-0.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://ccmxhuu3rma1a" path="res://assets/mobs_netuno/mob_netuno1/pixil-frame-1.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dchpyajcap0jo" path="res://assets/mobs_netuno/mob_netuno1/pixil-frame-2.png" id="3"]
+
 [resource]
-animations = [{"frames": [{"duration": 1.0, "texture": ExtResource("1")},{"duration": 1.0, "texture": ExtResource("2")},{"duration": 1.0, "texture": ExtResource("3")}], "loop": true, "name": &"walk", "speed": 7.0}]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 7.0
+}]

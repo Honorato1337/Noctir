@@ -1,8 +1,7 @@
 extends Node2D
 
-const ORES_TEX := preload("res://assets/environment/expedition/ores_32x32.png")
+const Resources = preload("res://scripts/expedition/resource_catalog.gd")
 const NESTS_TEX := preload("res://assets/environment/expedition/nests_64x64.png")
-const ORE_VARIANT := {"ferrite": 0, "cryolite": 0, "frostcarbon": 0, "quartz": 1, "azurite": 1, "glacialite": 1, "hematite": 2, "olivine": 2, "fulgurite": 2, "magnetite": 2, "nexite": 3, "prism": 3}
 
 var game: Node2D
 var expedition: Node2D
@@ -50,7 +49,7 @@ func hurt(amount: float) -> void:
 			expedition.destroyed_nests += 1
 			if required: expedition.required_destroyed += 1
 			game.loot.coins += 12
-			game.fx.floating(position,"NINHO DESTRUÍDO / +12 MOEDAS",Color("ffaa6e"))
+			game.fx.floating(position,"+12",Color("ffaa6e"))
 			game.fx.explosion(position, Color("ffaa6e"), 36)
 			game.fx.trigger_hitstop(0.035)
 		else:
@@ -72,10 +71,12 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	if kind == "ore":
-		var col: int = int(ORE_VARIANT.get(resource_key, 0))
-		var row: int = 1 if health < max_health * 0.7 else 0
-		var tint := Color(1.65, 1.65, 1.65, 1.0) if impact_time > 0 else Color.WHITE
-		draw_texture_rect_region(ORES_TEX, Rect2(-22, -26, 44, 44), Rect2(col * 32, row * 32, 32, 32), tint)
+		var tex: Texture2D = Resources.icon(resource_key)
+		var damaged := health < max_health * 0.7
+		var tint := Color(1.65, 1.65, 1.65, 1.0) if impact_time > 0 else (Color(0.92, 0.88, 0.85, 1.0) if damaged else Color.WHITE)
+		var rect := Rect2(-20, -24, 40, 40) if not damaged else Rect2(-18, -22, 36, 36)
+		draw_circle(Vector2(0, 12), 16.0, Color(0.03, 0.04, 0.08, 0.42))
+		draw_texture_rect(tex, rect, false, tint)
 	else:
 		var col := 0 if required else 1
 		var frame := 1 if sin(clock * 4.0 + position.x) > 0.1 else 0

@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b2nqi485m0t1w"]
 
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="2"]
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
 
-
-[node name="SettingsMenu" type="Control"]
+[node name="SettingsMenu" type="Control" unique_id=1250841012]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,9 +12,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1")
-texture_filter = 1
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=297674547]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +24,7 @@ mouse_filter = 2
 color = Color(0.008, 0.016, 0.03, 1)
 script = ExtResource("2")
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=1076592537]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,216 +32,253 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-
-[node name="Card" type="PanelContainer" parent="Center"]
-layout_mode = 2
+[node name="Card" type="PanelContainer" parent="Center" unique_id=1480221146]
 custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
 
-[node name="Box" type="VBoxContainer" parent="Center/Card"]
+[node name="Box" type="VBoxContainer" parent="Center/Card" unique_id=1762014591]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Center/Card/Box"]
+[node name="Title" type="Label" parent="Center/Card/Box" unique_id=379759436]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
+theme_override_font_sizes/font_size = 32
 text = "CONFIGURAÇÕES"
 
-[node name="Description" type="Label" parent="Center/Card/Box"]
+[node name="Description" type="Label" parent="Center/Card/Box" unique_id=729992216]
 layout_mode = 2
 text = "Áudio, vídeo e controles."
 
-[node name="Tabs" type="TabContainer" parent="Center/Card/Box"]
-layout_mode = 2
+[node name="Tabs" type="TabContainer" parent="Center/Card/Box" unique_id=817559911]
 custom_minimum_size = Vector2(952, 380)
-[node name="Áudio" type="VBoxContainer" parent="Center/Card/Box/Tabs"]
+layout_mode = 2
+current_tab = 0
+
+[node name="Áudio" type="VBoxContainer" parent="Center/Card/Box/Tabs" unique_id=2132222779]
 layout_mode = 2
 theme_override_constants/separation = 6
-[node name="VolumeHeader" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio"]
+metadata/_tab_index = 0
+
+[node name="VolumeHeader" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio" unique_id=308343447]
 layout_mode = 2
-[node name="Label" type="Label" parent="Center/Card/Box/Tabs/Áudio/VolumeHeader"]
+
+[node name="Label" type="Label" parent="Center/Card/Box/Tabs/Áudio/VolumeHeader" unique_id=1531180815]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
 text = "GERAL"
-theme_override_font_sizes/font_size = 22
-[node name="VolumeValue" type="Label" parent="Center/Card/Box/Tabs/Áudio/VolumeHeader"]
+
+[node name="VolumeValue" type="Label" parent="Center/Card/Box/Tabs/Áudio/VolumeHeader" unique_id=1676866854]
 layout_mode = 2
 text = "100%"
-[node name="VolumeSlider" type="HSlider" parent="Center/Card/Box/Tabs/Áudio"]
-layout_mode = 2
+
+[node name="VolumeSlider" type="HSlider" parent="Center/Card/Box/Tabs/Áudio" unique_id=688424541]
 custom_minimum_size = Vector2(0, 42)
-max_value = 100.0
-step = 1.0
-value = 100.0
-[node name="MusicHeader" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio"]
 layout_mode = 2
-[node name="Label" type="Label" parent="Center/Card/Box/Tabs/Áudio/MusicHeader"]
+value = 100.0
+
+[node name="MusicHeader" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio" unique_id=1420470661]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Card/Box/Tabs/Áudio/MusicHeader" unique_id=268929322]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
 text = "MÚSICAS"
-theme_override_font_sizes/font_size = 22
-[node name="MusicValue" type="Label" parent="Center/Card/Box/Tabs/Áudio/MusicHeader"]
+
+[node name="MusicValue" type="Label" parent="Center/Card/Box/Tabs/Áudio/MusicHeader" unique_id=1375373131]
 layout_mode = 2
 text = "100%"
-[node name="MusicSlider" type="HSlider" parent="Center/Card/Box/Tabs/Áudio"]
-layout_mode = 2
+
+[node name="MusicSlider" type="HSlider" parent="Center/Card/Box/Tabs/Áudio" unique_id=994632117]
 custom_minimum_size = Vector2(0, 42)
-max_value = 100.0
-step = 1.0
-value = 100.0
-[node name="SfxHeader" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio"]
 layout_mode = 2
-[node name="Label" type="Label" parent="Center/Card/Box/Tabs/Áudio/SfxHeader"]
+value = 100.0
+
+[node name="SfxHeader" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio" unique_id=1211119989]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Card/Box/Tabs/Áudio/SfxHeader" unique_id=1087002101]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
 text = "EFEITOS"
-theme_override_font_sizes/font_size = 22
-[node name="SfxValue" type="Label" parent="Center/Card/Box/Tabs/Áudio/SfxHeader"]
+
+[node name="SfxValue" type="Label" parent="Center/Card/Box/Tabs/Áudio/SfxHeader" unique_id=1647783855]
 layout_mode = 2
 text = "100%"
-[node name="SfxSlider" type="HSlider" parent="Center/Card/Box/Tabs/Áudio"]
-layout_mode = 2
+
+[node name="SfxSlider" type="HSlider" parent="Center/Card/Box/Tabs/Áudio" unique_id=1240190843]
 custom_minimum_size = Vector2(0, 42)
-max_value = 100.0
-step = 1.0
-value = 100.0
-[node name="UiHeader" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio"]
 layout_mode = 2
-[node name="Label" type="Label" parent="Center/Card/Box/Tabs/Áudio/UiHeader"]
+value = 100.0
+
+[node name="UiHeader" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio" unique_id=1527094312]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Card/Box/Tabs/Áudio/UiHeader" unique_id=1898234845]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
 text = "INTERFACE"
-theme_override_font_sizes/font_size = 22
-[node name="UiValue" type="Label" parent="Center/Card/Box/Tabs/Áudio/UiHeader"]
+
+[node name="UiValue" type="Label" parent="Center/Card/Box/Tabs/Áudio/UiHeader" unique_id=140475578]
 layout_mode = 2
 text = "100%"
-[node name="UiSlider" type="HSlider" parent="Center/Card/Box/Tabs/Áudio"]
-layout_mode = 2
+
+[node name="UiSlider" type="HSlider" parent="Center/Card/Box/Tabs/Áudio" unique_id=745885396]
 custom_minimum_size = Vector2(0, 42)
-max_value = 100.0
-step = 1.0
-value = 100.0
-[node name="AudioButtons" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio"]
 layout_mode = 2
-[node name="MuteButton" type="Button" parent="Center/Card/Box/Tabs/Áudio/AudioButtons"]
+value = 100.0
+
+[node name="AudioButtons" type="HBoxContainer" parent="Center/Card/Box/Tabs/Áudio" unique_id=1983142311]
+layout_mode = 2
+
+[node name="MuteButton" type="Button" parent="Center/Card/Box/Tabs/Áudio/AudioButtons" unique_id=337683338]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-custom_minimum_size = Vector2(0, 48)
 toggle_mode = true
 text = "MUDO: DESATIVADO"
-[node name="TestSoundButton" type="Button" parent="Center/Card/Box/Tabs/Áudio/AudioButtons"]
+
+[node name="TestSoundButton" type="Button" parent="Center/Card/Box/Tabs/Áudio/AudioButtons" unique_id=1961438487]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "TESTAR EFEITOS"
-[node name="Vídeo" type="VBoxContainer" parent="Center/Card/Box/Tabs"]
+
+[node name="Vídeo" type="VBoxContainer" parent="Center/Card/Box/Tabs" unique_id=1656151987]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 18
-[node name="Info" type="Label" parent="Center/Card/Box/Tabs/Vídeo"]
+metadata/_tab_index = 1
+
+[node name="Info" type="Label" parent="Center/Card/Box/Tabs/Vídeo" unique_id=306190874]
 layout_mode = 2
-text = "TELA / COMPUTADOR"
 theme_override_font_sizes/font_size = 28
-[node name="ResolutionLabel" type="Label" parent="Center/Card/Box/Tabs/Vídeo"]
+text = "TELA / COMPUTADOR"
+
+[node name="ResolutionLabel" type="Label" parent="Center/Card/Box/Tabs/Vídeo" unique_id=1481546004]
 layout_mode = 2
 text = "RESOLUÇÃO"
-[node name="Resolution" type="OptionButton" parent="Center/Card/Box/Tabs/Vídeo"]
-layout_mode = 2
+
+[node name="Resolution" type="OptionButton" parent="Center/Card/Box/Tabs/Vídeo" unique_id=1270938085]
 custom_minimum_size = Vector2(0, 52)
-[node name="Fullscreen" type="CheckButton" parent="Center/Card/Box/Tabs/Vídeo"]
 layout_mode = 2
+
+[node name="Fullscreen" type="CheckButton" parent="Center/Card/Box/Tabs/Vídeo" unique_id=1652971668]
 custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
 text = "TELA CHEIA"
-[node name="VideoNotice" type="Label" parent="Center/Card/Box/Tabs/Vídeo"]
+
+[node name="VideoNotice" type="Label" parent="Center/Card/Box/Tabs/Vídeo" unique_id=43756093]
 layout_mode = 2
 text = "No celular, a tela é ajustada automaticamente em paisagem."
 autowrap_mode = 2
-[node name="Controles" type="VBoxContainer" parent="Center/Card/Box/Tabs"]
+
+[node name="Controles" type="VBoxContainer" parent="Center/Card/Box/Tabs" unique_id=1388278573]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 8
-[node name="Options" type="HBoxContainer" parent="Center/Card/Box/Tabs/Controles"]
+metadata/_tab_index = 2
+
+[node name="Options" type="HBoxContainer" parent="Center/Card/Box/Tabs/Controles" unique_id=1354402936]
 layout_mode = 2
 theme_override_constants/separation = 12
-[node name="KeyboardPreset" type="OptionButton" parent="Center/Card/Box/Tabs/Controles/Options"]
-layout_mode = 2
-size_flags_horizontal = 3
+
+[node name="KeyboardPreset" type="OptionButton" parent="Center/Card/Box/Tabs/Controles/Options" unique_id=533204284]
 custom_minimum_size = Vector2(0, 44)
-[node name="TouchMode" type="OptionButton" parent="Center/Card/Box/Tabs/Controles/Options"]
 layout_mode = 2
 size_flags_horizontal = 3
-[node name="CustomizeTouchButton" type="Button" parent="Center/Card/Box/Tabs/Controles/Options"]
+
+[node name="TouchMode" type="OptionButton" parent="Center/Card/Box/Tabs/Controles/Options" unique_id=1181218079]
 layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CustomizeTouchButton" type="Button" parent="Center/Card/Box/Tabs/Controles/Options" unique_id=566769000]
 custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
 text = "PERSONALIZAR HUD"
-[node name="ControllerInfo" type="Label" parent="Center/Card/Box/Tabs/Controles"]
+
+[node name="ControllerInfo" type="Label" parent="Center/Card/Box/Tabs/Controles" unique_id=273423064]
 layout_mode = 2
-text = "JOYSTICK: analógico esquerdo move / direito mira e atira.\nA: Dash / LB: Eco / LT: Berserk / Y,B: itens / RB: equipamento / X: extrair / Start: pausa"
-autowrap_mode = 2
 theme_override_font_sizes/font_size = 22
-[node name="Scroll" type="ScrollContainer" parent="Center/Card/Box/Tabs/Controles"]
-layout_mode = 2
+text = "JOYSTICK: analógico esquerdo move / direito mira e atira.
+A: Dash / LB: Eco / LT: Berserk / Y,B: itens / RB: equipamento / X: extrair / Start: pausa"
+autowrap_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Card/Box/Tabs/Controles" unique_id=299567230]
 custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
 size_flags_vertical = 3
-horizontal_scroll_mode = 0
 follow_focus = true
-[node name="Bindings" type="GridContainer" parent="Center/Card/Box/Tabs/Controles/Scroll"]
+horizontal_scroll_mode = 0
+
+[node name="Bindings" type="GridContainer" parent="Center/Card/Box/Tabs/Controles/Scroll" unique_id=1375717257]
 layout_mode = 2
 size_flags_horizontal = 3
-columns = 4
 theme_override_constants/h_separation = 14
 theme_override_constants/v_separation = 8
-[node name="Desenvolvedor" type="VBoxContainer" parent="Center/Card/Box/Tabs"]
+columns = 4
+
+[node name="Desenvolvedor" type="VBoxContainer" parent="Center/Card/Box/Tabs" unique_id=1715632497]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 18
+metadata/_tab_index = 3
 
-[node name="Title" type="Label" parent="Center/Card/Box/Tabs/Desenvolvedor"]
+[node name="Title" type="Label" parent="Center/Card/Box/Tabs/Desenvolvedor" unique_id=1743829447]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "ACESSO DO DESENVOLVEDOR"
 
-[node name="DeveloperNotice" type="Label" parent="Center/Card/Box/Tabs/Desenvolvedor"]
+[node name="DeveloperNotice" type="Label" parent="Center/Card/Box/Tabs/Desenvolvedor" unique_id=1778820438]
 layout_mode = 2
-autowrap_mode = 2
 text = "Digite a senha para abrir os testes."
+autowrap_mode = 2
 
-[node name="DeveloperPassword" type="LineEdit" parent="Center/Card/Box/Tabs/Desenvolvedor"]
-layout_mode = 2
+[node name="DeveloperPassword" type="LineEdit" parent="Center/Card/Box/Tabs/Desenvolvedor" unique_id=2090621437]
 custom_minimum_size = Vector2(0, 54)
-secret = true
-max_length = 64
-placeholder_text = "Senha"
-theme_override_font_sizes/font_size = 22
-
-[node name="UnlockDeveloperButton" type="Button" parent="Center/Card/Box/Tabs/Desenvolvedor"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
+placeholder_text = "Senha"
+max_length = 64
+secret = true
+
+[node name="UnlockDeveloperButton" type="Button" parent="Center/Card/Box/Tabs/Desenvolvedor" unique_id=209184078]
 custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
 text = "DESBLOQUEAR"
 
-[node name="DeveloperTestsButton" type="Button" parent="Center/Card/Box/Tabs/Desenvolvedor"]
+[node name="DeveloperTestsButton" type="Button" parent="Center/Card/Box/Tabs/Desenvolvedor" unique_id=1013243717]
 visible = false
-layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
 text = "ABRIR TESTES DE ARENAS"
 
-[node name="LockDeveloperButton" type="Button" parent="Center/Card/Box/Tabs/Desenvolvedor"]
+[node name="LockDeveloperButton" type="Button" parent="Center/Card/Box/Tabs/Desenvolvedor" unique_id=613148619]
 visible = false
-layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
 text = "BLOQUEAR ACESSO"
 
-[node name="SessionHint" type="Label" parent="Center/Card/Box/Tabs/Desenvolvedor"]
+[node name="SessionHint" type="Label" parent="Center/Card/Box/Tabs/Desenvolvedor" unique_id=1578469927]
 layout_mode = 2
-autowrap_mode = 2
 text = "O acesso é bloqueado novamente ao fechar o jogo."
+autowrap_mode = 2
 
-[node name="SettingsNotice" type="Label" parent="Center/Card/Box"]
+[node name="SettingsNotice" type="Label" parent="Center/Card/Box" unique_id=422741601]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
 text = "Os ajustes são salvos automaticamente."
 autowrap_mode = 2
-theme_override_font_sizes/font_size = 22
-[node name="BackButton" type="Button" parent="Center/Card/Box"]
-layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Center/Card/Box" unique_id=884587708]
 custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "VOLTAR AO MENU"
-[node name="PreviewSound" type="AudioStreamPlayer" parent="."]
+
+[node name="PreviewSound" type="AudioStreamPlayer" parent="." unique_id=877203794]
 volume_db = -8.0
 bus = &"SFX"

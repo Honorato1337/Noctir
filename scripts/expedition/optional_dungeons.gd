@@ -1,5 +1,6 @@
 extends Node2D
 
+const I18n = preload("res://scripts/core/i18n.gd")
 const ENTRIES := [Vector2(620, 4600), Vector2(2580, 3200), Vector2(620, 1850)]
 const NAMES := ["ESGOTO HAB-03 / SUBSOLO", "GALERIA DA MINA INUNDADA", "DUTOS DO LABORATÓRIO"]
 const AMBUSH_Y := [2060.0, 1340.0, 760.0]
@@ -97,13 +98,20 @@ func _spawn_dungeon_ores(layout: Node2D) -> void:
 				if not has_approach:
 					continue
 				candidates.append(pt)
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	for i in range(candidates.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var swap: Vector2 = candidates[i]
+		candidates[i] = candidates[j]
+		candidates[j] = swap
 	var limit := mini(22, candidates.size())
 	for resource_index in limit:
 		var prop := preload("res://scripts/expedition/expedition_prop.gd").new()
 		prop.game = game
 		prop.kind = "ore"
 		prop.dungeon_ore = true
-		prop.resource_key = preload("res://scripts/expedition/resource_catalog.gd").ore_for(game.planet_index, resource_index)
+		prop.resource_key = preload("res://scripts/expedition/resource_catalog.gd").ore_for(game.planet_index, rng.randi())
 		prop.position = candidates[resource_index]
 		targets.add_child(prop)
 
@@ -171,7 +179,7 @@ func enter(entry_index: int) -> bool:
 	game.player.immunity = maxf(game.player.immunity, 1.2)
 	game.configure_camera()
 	game.target_grid_frame = -1
-	game.message = NAMES[index] + " / ESCURIDÃO E AMEAÇA ELEVADA / ENCONTRE O GUARDIÃO"
+	game.message = I18n.t(NAMES[index]) + I18n.t(" / ESCURIDÃO E AMEAÇA ELEVADA / ENCONTRE O GUARDIÃO")
 	game.message_time = 4.5
 	expedition.queue_redraw()
 	queue_redraw()
@@ -207,7 +215,7 @@ func leave() -> void:
 	game.portal = saved.portal
 	game.boss_ref = saved.boss_ref
 	game.pending = saved.pending
-	game.player.position = saved.player
+	game.player.teleport_to(saved.player)
 	game.loot.drops.assign(saved.drops)
 	game.terrain_layout = original_arena
 	game.player.history.clear()
@@ -244,12 +252,12 @@ func tick(delta: float) -> void:
 		var entry_index := nearest_entry()
 		hint.text = ""
 		if entry_index >= 0:
-			hint.text = "ESGOTO EXPLORADO NESTA RUN" if entry_index in used else "[%s] DESCER AO ESGOTO / %s" % [game.controls.hint("interact"), NAMES[entry_index]]
+			hint.text = "" if entry_index in used else "[%s]" % game.controls.hint("interact")
 			if Input.is_action_just_pressed("interact") and game.combat_input_allowed("interact") and not expedition.radio.menu_open:
 				enter(entry_index)
 		return
 	var at_exit: bool = game.player.position.distance_to(game.portal) < 100
-	hint.text = "[%s] SUBIR DE VOLTA AO CANYON" % game.controls.hint("interact") if at_exit else ("ESGOTO LIMPO / RECOLHA OS ESPÓLIOS" if cleared else "ESGOTO / AVANCE PARA O NORTE E DERROTE O GUARDIÃO")
+	hint.text = "[%s]" % game.controls.hint("interact") if at_exit else ""
 	if at_exit and Input.is_action_just_pressed("interact") and game.combat_input_allowed("interact"):
 		leave()
 		return

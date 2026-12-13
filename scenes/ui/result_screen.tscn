@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dm4pxpb850h4c"]
 
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1"]
+[ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
 [ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
 
 [node name="ResultScreen" type="Control" unique_id=1670272179]
@@ -145,28 +145,28 @@ text = "+0 COINS PERMANENTES / SALDO 0
 Progresso para o próximo coin: 0/100 pontos"
 autowrap_mode = 2
 
-[node name="Actions" type="HBoxContainer" parent="Center/Card/Box"]
+[node name="Actions" type="HBoxContainer" parent="Center/Card/Box" unique_id=589195119]
 layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="RestartButton" type="Button" parent="Center/Card/Box/Actions" unique_id=548557242]
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"PrimaryButton"
+theme_override_font_sizes/font_size = 17
 text = "MAIS UMA RUN"
 
 [node name="PermanentShopButton" type="Button" parent="Center/Card/Box/Actions" unique_id=1250615983]
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
 text = "MELHORIAS"
 
 [node name="MenuButton" type="Button" parent="Center/Card/Box/Actions" unique_id=1477384354]
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 17
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
 text = "VOLTAR AO MENU"
