@@ -1,9 +1,10 @@
 # Ferramentas de Automação e Build
 
-> 41 nodes · cohesion 0.05
+> 42 nodes · cohesion 0.06
 
 ## Key Concepts
 
+- **docs/HANDOFF_AGENTES.md** (96 connections) — `docs/HANDOFF_AGENTES.md`
 - **Domínio: tools/ (Automação, Captura & Exportação)** (54 connections) — `tools/export_game.py`
 - **tool:build_tilesets.gd** (2 connections) — `tools/build_tilesets.gd`
 - **tool:capture_item_shop.gd** (2 connections) — `tools/capture_item_shop.gd`
@@ -28,22 +29,26 @@
 - **tool:export_ports.py** (1 connections) — `tools/export_ports.py`
 - **tool:fetch_windows_template.ps1** (1 connections) — `tools/fetch_windows_template.ps1`
 - **tool:generate_expedition_assets.py** (1 connections) — `tools/generate_expedition_assets.py`
-- **tool:generate_organic_sprites_and_storms.py** (1 connections) — `tools/generate_organic_sprites_and_storms.py`
-- *... and 16 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (15 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (2 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (2 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (2 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (2 shared connections)
-- [Core, Orquestração e Persistência (game_cursor)](Core,_Orquestração_e_Persistência_game_cursor.md) (2 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (1 shared connections)
+- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (13 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (13 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (13 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (10 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (9 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (9 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (8 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (6 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (6 shared connections)
+- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (5 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (5 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (4 shared connections)
 
 ## Source Files
 
+- `docs/HANDOFF_AGENTES.md`
 - `tools/build_station_pixel_art.py`
 - `tools/build_tilesets.gd`
 - `tools/capture_item_shop.gd`
@@ -63,12 +68,11 @@
 - `tools/generate_gungeon_art.py`
 - `tools/generate_organic_sprites_and_storms.py`
 - `tools/generate_organic_ui.py`
-- `tools/generate_polish_art.py`
 
 ## Audit Trail
 
-- EXTRACTED: 68 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 150 (97%)
+- INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

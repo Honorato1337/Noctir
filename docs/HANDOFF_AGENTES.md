@@ -17,6 +17,16 @@ Nenhuma implementação em andamento.
 
 ## EM REVISÃO
 
+### [HANDOFF] Tiro manual, loja e composição de Marte Experimental · 13/12/2026
+
+- Codex · `codex/polimento-urgencia` · código-fonte após a v0.4.10, sem exportação.
+- O disparo por aproximação exige escolha em Acessibilidade, inclusive com uma mão. Configurações antigas passam ao manual porque a versão anterior salvava o automático como padrão. A nova escolha persiste. O editor destaca sobreposições e as posições dos botões acompanham a escala.
+- A loja mostra a cadência e o dano da arma equipada. Na sobrevivência, o Estabilizador só cura e fica indisponível com vida cheia. Mantidos os prazos de extração de 15 s e de loja de 20 s na campanha e 10 s na sobrevivência.
+- Marte Experimental mantém 40 sprites autorais, 15 destroços sólidos e 11 decorativos sobre o piso. Os 119 depósitos formam 34 jazidas fixas com recursos variáveis. As rotas centrais e a arena do chefe ficam livres de minério.
+- Arquivos em `scripts/core`, `scripts/combat`, `scripts/ui`, `scripts/expedition`, `scenes/world/mars_experimental.tscn`, `tools/fix_mars_decorations.gd`, guias de controles e Marte. Regressões em `tests/accessibility.gd`, `tests/economy.gd` e `tests/mars_colony.gd`.
+- Godot 4.8 headless · 27 suítes aprovadas, incluindo a suíte mínima, urgência, sobrevivência, economia, acessibilidade, controles, HUD, campanha experimental, colisão e navegação. Persistem mensagens anteriores de imagem vazia e recursos em uso ao encerrar.
+- Revisão em aparelho pendente. Conferir o alcance dos dois direcionais com uma mão, a leitura de Dash e Eco a 145% e a distinção visual entre sucata decorativa e obstáculos na área de pouso.
+
 ### [HANDOFF] Polimento de acessibilidade e urgência · 13/12/2026
 
 - Codex · `codex/polimento-urgencia` · alterações no código-fonte após a v0.4.10.
