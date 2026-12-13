@@ -6,6 +6,18 @@
 [ext_resource type="Script" uid="uid://bdvc27alifqbm" path="res://scripts/world/pixel_cover.gd" id="3_cover"]
 [ext_resource type="TileSet" uid="uid://bn4nt4jmm28cu" path="res://assets/environment/planet_tiles/mars_tileset.tres" id="4_ys62r"]
 [ext_resource type="Script" uid="uid://6w2qej6jle8x" path="res://scripts/world/dual_grid_layer.gd" id="5_i1mfe"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/lata(1).png" id="human_15"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/latavazando.png" id="human_17"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pc_quebrado.png" id="human_18"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedra.png" id="human_19"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte0.png" id="human_31"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte1.png" id="human_32"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/Sagueecarne.png" id="human_36"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/TerraMarte0.png" id="human_37"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/TerraMarte1.png" id="human_38"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/TerraMarte2.png" id="human_39"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/ursofodido.png" id="human_44"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/ursofodidodecapitado.png" id="human_45"]
 
 [node name="Arena" type="Node2D" unique_id=30676017]
 script = ExtResource("1")
@@ -51,6 +63,57 @@ tile_set = ExtResource("4_ys62r")
 
 [node name="PropsManuais" type="Node2D" parent="." unique_id=1447761121]
 texture_filter = 1
+
+[node name="lata(1)" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(432, 1104)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("human_15")
+
+[node name="latavazando" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(688, 592)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("human_17")
+
+[node name="pc_quebrado" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(912, 592)
+scale = Vector2(0.03125, 0.03125)
+texture = ExtResource("human_18")
+
+[node name="pedra" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1776, 848)
+texture = ExtResource("human_19")
+
+[node name="PedraMarte0" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(688, 1168)
+texture = ExtResource("human_31")
+
+[node name="PedraMarte1" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(976, 272)
+texture = ExtResource("human_32")
+
+[node name="Sagueecarne" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1168, 848)
+texture = ExtResource("human_36")
+
+[node name="TerraMarte0" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1264, 272)
+texture = ExtResource("human_37")
+
+[node name="TerraMarte1" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1360, 1072)
+texture = ExtResource("human_38")
+
+[node name="TerraMarte2" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(592, 208)
+texture = ExtResource("human_39")
+
+[node name="ursofodido" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(752, 816)
+texture = ExtResource("human_44")
+
+[node name="ursofodidodecapitado" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1488, 304)
+texture = ExtResource("human_45")
 
 [node name="Border" type="Line2D" parent="." unique_id=1669205288]
 visible = false

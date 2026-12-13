@@ -85,7 +85,8 @@ func apply_to(game: Node2D) -> void:
 						if g_name == "SpawnGates" and organic_perimeter and not organic_shape.is_empty():
 							guard_points.append(OrganicArena.clamp_inside(organic_shape, g_pos, margin))
 		for cell: Vector2i in decor.get_used_cells():
-			if not (decor.get_cell_atlas_coords(cell) in SOLID_DECOR_CELLS):
+			# Only the shared props atlas defines solid cells. Mars decals reuse its coordinates.
+			if decor.get_cell_source_id(cell) != 1 or decor.get_cell_atlas_coords(cell) not in SOLID_DECOR_CELLS:
 				continue
 			var center := decor.to_global(decor.map_to_local(cell))
 			var rect := Rect2(center - Vector2(11, 11), Vector2(22, 22))

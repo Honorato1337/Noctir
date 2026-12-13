@@ -6,6 +6,22 @@
 [ext_resource type="TileSet" uid="uid://iglfc4r756nk" path="res://assets/environment/planet_tiles/dual_grid_logic_tileset.tres" id="3_vlxgt"]
 [ext_resource type="TileSet" uid="uid://bn4nt4jmm28cu" path="res://assets/environment/planet_tiles/mars_tileset.tres" id="4_x6lbi"]
 [ext_resource type="Script" uid="uid://6w2qej6jle8x" path="res://scripts/world/dual_grid_layer.gd" id="5_sr1e8"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/Cogumelo1.png" id="human_7"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/Cogumelo2.png" id="human_8"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/espinhos.png" id="human_9"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/Lapide1.png" id="human_10"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/Lapide2.png" id="human_11"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/lapidecruz.png" id="human_12"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/latavazando.png" id="human_17"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pc_quebrado.png" id="human_18"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte2.png" id="human_33"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte3.png" id="human_34"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte4.png" id="human_35"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/Sagueecarne.png" id="human_36"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/TerraMarte3.png" id="human_40"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/TerraMarte4.png" id="human_41"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/troncoarvore.png" id="human_42"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/troncoarvorecortado.png" id="human_43"]
 
 [node name="Arena" type="Node2D" unique_id=906144446]
 script = ExtResource("1")
@@ -51,6 +67,72 @@ tile_set = ExtResource("4_x6lbi")
 
 [node name="PropsManuais" type="Node2D" parent="." unique_id=81073862]
 texture_filter = 1
+
+[node name="Cogumelo1" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1232, 1168)
+texture = ExtResource("human_7")
+
+[node name="Cogumelo2" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(656, 816)
+texture = ExtResource("human_8")
+
+[node name="espinhos" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1232, 976)
+texture = ExtResource("human_9")
+
+[node name="Lapide1" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(720, 1104)
+texture = ExtResource("human_10")
+
+[node name="Lapide2" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1552, 976)
+texture = ExtResource("human_11")
+
+[node name="lapidecruz" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1584, 528)
+texture = ExtResource("human_12")
+
+[node name="latavazando" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1200, 368)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("human_17")
+
+[node name="pc_quebrado" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(400, 624)
+scale = Vector2(0.03125, 0.03125)
+texture = ExtResource("human_18")
+
+[node name="PedraMarte2" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1808, 912)
+texture = ExtResource("human_33")
+
+[node name="PedraMarte3" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(208, 496)
+texture = ExtResource("human_34")
+
+[node name="PedraMarte4" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1360, 208)
+texture = ExtResource("human_35")
+
+[node name="Sagueecarne" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(720, 144)
+texture = ExtResource("human_36")
+
+[node name="TerraMarte3" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1680, 304)
+texture = ExtResource("human_40")
+
+[node name="TerraMarte4" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1808, 1072)
+texture = ExtResource("human_41")
+
+[node name="troncoarvore" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(784, 560)
+texture = ExtResource("human_42")
+
+[node name="troncoarvorecortado" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1232, 176)
+texture = ExtResource("human_43")
 
 [node name="Border" type="Line2D" parent="." unique_id=1656769114]
 visible = false

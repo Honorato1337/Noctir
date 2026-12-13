@@ -4,7 +4,31 @@ func _initialize() -> void: call_deferred("run")
 func check(ok: bool, detail: String) -> void:
 	print(("PASS: " if ok else "FAIL: ")+detail)
 	if not ok: failures += 1
+func check_mars_art() -> void:
+	var used := {}
+	for key in ["quarry", "hangars", "reactor", "experimental"]:
+		var arena := (load("res://scenes/world/mars_%s.tscn" % key) as PackedScene).instantiate()
+		var decor := arena.get_node("TilesDecoracao") as TileMapLayer
+		var props := arena.get_node("PropsManuais") as Node2D
+		var count := 0
+		for sprite in props.get_children():
+			if sprite is Sprite2D and sprite.texture.resource_path.begins_with("res://assets/assets-human/"):
+				used[sprite.texture.resource_path] = true
+				count += 1
+				check(sprite.visible and sprite.get_rect().size.length() * sprite.scale.x <= 46.0
+					and decor.get_cell_source_id(decor.local_to_map(sprite.position)) == -1,
+					key + " fits authored sprite in free cell: " + sprite.name)
+		check(count > 0 and props.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST,
+			key + " shows authored props with nearest filtering")
+		for cell in decor.get_used_cells():
+			var source := decor.tile_set.get_source(decor.get_cell_source_id(cell)) as TileSetAtlasSource
+			if source.texture.resource_path.begins_with("res://assets/assets-human/"):
+				used[source.texture.resource_path] = true
+		arena.free()
+	check(used.size() == 37, "four Mars scenes use all 37 authored textures from the Mars TileSet")
+
 func run() -> void:
+	check_mars_art()
 	create_timer(120).timeout.connect(func(): push_error("EXPERIMENTAL TIMEOUT"); quit(1))
 	var game = load("res://scenes/main.tscn").instantiate()
 	game.smoke_mode = true

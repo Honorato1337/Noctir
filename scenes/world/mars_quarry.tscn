@@ -6,6 +6,26 @@
 [ext_resource type="TileSet" uid="uid://iglfc4r756nk" path="res://assets/environment/planet_tiles/dual_grid_logic_tileset.tres" id="3_fsw5u"]
 [ext_resource type="TileSet" uid="uid://bn4nt4jmm28cu" path="res://assets/environment/planet_tiles/mars_tileset.tres" id="4_ixqkr"]
 [ext_resource type="Script" uid="uid://6w2qej6jle8x" path="res://scripts/world/dual_grid_layer.gd" id="5_ttgbu"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedra.png" id="human_19"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay1.png" id="human_20"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay2.png" id="human_21"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay3.png" id="human_22"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay4.png" id="human_23"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay5.png" id="human_24"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay6.png" id="human_25"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay7(1).png" id="human_26"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay7.png" id="human_27"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay8.png" id="human_28"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay9_destroço.png" id="human_29"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/pedragay10.png" id="human_30"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte0.png" id="human_31"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte1.png" id="human_32"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte2.png" id="human_33"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte3.png" id="human_34"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/PedraMarte4.png" id="human_35"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/TerraMarte0.png" id="human_37"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/TerraMarte2.png" id="human_39"]
+[ext_resource type="Texture2D" path="res://assets/assets-human/TerraMarte4.png" id="human_41"]
 
 [node name="Arena" type="Node2D" unique_id=1258390986]
 script = ExtResource("1")
@@ -51,6 +71,97 @@ tile_set = ExtResource("4_ixqkr")
 
 [node name="PropsManuais" type="Node2D" parent="." unique_id=1136487343]
 texture_filter = 1
+
+[node name="pedra" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(464, 368)
+texture = ExtResource("human_19")
+
+[node name="pedragay1" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(528, 1136)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("human_20")
+
+[node name="pedragay2" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1328, 272)
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("human_21")
+
+[node name="pedragay3" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(912, 560)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("human_22")
+
+[node name="pedragay4" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(816, 976)
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("human_23")
+
+[node name="pedragay5" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(816, 176)
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("human_24")
+
+[node name="pedragay6" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1264, 944)
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("human_25")
+
+[node name="pedragay7(1)" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1584, 816)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("human_26")
+
+[node name="pedragay7" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1136, 336)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("human_27")
+
+[node name="pedragay8" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1424, 1136)
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("human_28")
+
+[node name="pedragay9_destroço" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1648, 976)
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("human_29")
+
+[node name="pedragay10" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(976, 432)
+scale = Vector2(0.0625, 0.0625)
+texture = ExtResource("human_30")
+
+[node name="PedraMarte0" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(976, 1136)
+texture = ExtResource("human_31")
+
+[node name="PedraMarte1" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(432, 240)
+texture = ExtResource("human_32")
+
+[node name="PedraMarte2" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1904, 560)
+texture = ExtResource("human_33")
+
+[node name="PedraMarte3" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(1616, 400)
+texture = ExtResource("human_34")
+
+[node name="PedraMarte4" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(368, 560)
+texture = ExtResource("human_35")
+
+[node name="TerraMarte0" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(880, 848)
+texture = ExtResource("human_37")
+
+[node name="TerraMarte2" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(816, 1200)
+texture = ExtResource("human_39")
+
+[node name="TerraMarte4" type="Sprite2D" parent="PropsManuais"]
+position = Vector2(816, 464)
+texture = ExtResource("human_41")
 
 [node name="Border" type="Line2D" parent="." unique_id=961230657]
 visible = false
