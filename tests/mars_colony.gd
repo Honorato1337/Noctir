@@ -32,8 +32,20 @@ func run() -> void:
 	for rect in debris_rects:
 		if not game.obstacles.has(rect) or not game.blocked(rect.get_center(), 16):
 			debris_blocks = false
-	check(debris_blocks, "colony debris retains its own collision, including props at the painted rim")
+	check(debris_blocks, "colony debris retains its own collision")
 	check(canyon.get_node("MesaRemains").get_child_count() == 11, "mesa retains its eleven debris sprites")
+	var scenery: Array[Vector2] = []
+	for rect in debris_rects: scenery.append(rect.get_center())
+	for group in ["MesaRemains", "PropsManuais"]:
+		for sprite in canyon.get_node(group).get_children():
+			scenery.append(sprite.position)
+	var grounded := true
+	for point in scenery:
+		if canyon.terrain_blocked(point, 36): grounded = false
+	check(grounded, "Scenery rests on the painted floor, clear of the abyss")
+	var markers = expedition.REQUIRED + expedition.OPTIONAL + expedition.FORKS + expedition.dungeons.ENTRIES
+	var lanes_clear := true
+	var grouped := true
 	var targets_clear := true
 	var targets_reachable := true
 	var ores := 0
@@ -41,11 +53,23 @@ func run() -> void:
 		if game.blocked(prop.position,prop.radius): targets_clear = false
 		if prop.kind == "ore":
 			ores += 1
-			if prop.position.y < expedition.GATE.position.y and prop.position.x < 4000: continue
+			var point: Vector2 = prop.position
+			if point.y <= expedition.GATE.end.y or absf(point.x - expedition.EXIT.x) < 150: lanes_clear = false
+			for marker in markers:
+				if point.distance_to(marker) < 120: lanes_clear = false
+			for decoration in scenery:
+				if point.distance_to(decoration) < 80: lanes_clear = false
+			var neighbors := 0
+			for other in canyon.ore_positions:
+				if other == point: continue
+				if point.distance_to(other) < 76: grouped = false
+				if point.distance_to(other) <= 112: neighbors += 1
+			if not canyon.ore_positions.has(point) or neighbors == 0: grouped = false
 		if canyon.route(start,prop.position).is_empty(): targets_reachable = false
 	check(targets_clear,"all fixed targets clear of cliffs and obstacles")
 	check(targets_reachable,"all pre-boss targets reachable")
-	check(ores > 50,"edge deposits and optional ore fields remain plentiful")
+	check(ores == 119 and grouped, "All 119 deposits form distinct seams without isolated rocks")
+	check(lanes_clear, "Ore leaves the main lane, boss, scenery, nests and forks clear")
 	check(canyon.route(start,expedition.EXIT).is_empty(),"human ruins cannot bypass closed boss gate")
 	for nest in expedition.nests:
 		if nest.required: nest.hurt(1000)

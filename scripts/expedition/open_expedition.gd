@@ -105,26 +105,8 @@ func setup() -> void:
 	for point: Vector2 in REQUIRED: create_prop(point,"nest",true)
 	for point: Vector2 in OPTIONAL: create_prop(point,"nest",false)
 	var layout = game.get_node("Arena")
-	var rng := RandomNumberGenerator.new()
-	rng.randomize()
-	var placed_ores: Array[Vector2] = []
-	var ore_target: int = maxi(18, layout.ore_positions.size())
-	var bounds: Rect2 = game.arena
-	for _i in ore_target:
-		for _attempt in 40:
-			var point := Vector2(rng.randf_range(bounds.position.x + 96.0, bounds.end.x - 96.0), rng.randf_range(bounds.position.y + 160.0, bounds.end.y - 140.0))
-			if game.blocked(point, 32) or not layout.colony.ore_clear(point) or point.distance_to(game.player.position) < 140.0:
-				continue
-			var clear := true
-			for nest in nests:
-				if nest.position.distance_to(point) < 96.0: clear = false; break
-			if not clear: continue
-			for prev: Vector2 in placed_ores:
-				if prev.distance_to(point) < 130.0: clear = false; break
-			if clear:
-				placed_ores.append(point)
-				create_prop(point, "ore", false)
-				break
+	for point: Vector2 in layout.ore_positions:
+		create_prop(point, "ore", false)
 	game.message = "ESTRADA DE MARTE / SOBREVIVA E SIGA AO NORTE / [%s] RÁDIO" % game.controls.hint("radio")
 	game.message_time = 5
 

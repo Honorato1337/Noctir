@@ -25,10 +25,58 @@ var boundary_cells: Dictionary = {}
 var interior_cells: Dictionary = {}
 var edges: Array[Vector2] = []
 var rubble: Array[Vector2] = []
-var mesa_relics: Array[Dictionary] = []
+# Faded, walkable scrap on the painted floor. Solid wrecks live in MarsColony.
+const MESA_RELICS := [
+	Vector3i(1216, 5956, 2), Vector3i(1288, 5988, 5), Vector3i(1368, 5980, 0),
+	Vector3i(1124, 4252, 3), Vector3i(1160, 4320, 6),
+	Vector3i(1856, 3752, 1), Vector3i(1784, 3720, 4),
+	Vector3i(1160, 2648, 7), Vector3i(1136, 2728, 2),
+	Vector3i(2008, 872, 5), Vector3i(1920, 832, 0),
+]
 var tile: Texture2D
 var colony: Node2D
-var ore_positions: Array[Vector2] = []
+# One seam per row. The map painter and the expedition use the same positions.
+var ore_positions: Array[Vector2] = [
+	# West wall
+	Vector2(1220, 5520), Vector2(1308, 5584), Vector2(1180, 5596),
+	Vector2(1296, 5300), Vector2(1292, 5204), Vector2(1388, 5296), Vector2(1296, 5396),
+	Vector2(1184, 5000), Vector2(1164, 5084), Vector2(1092, 4980),
+	Vector2(1284, 4428), Vector2(1376, 4412), Vector2(1316, 4516), Vector2(1200, 4468),
+	Vector2(1220, 3832), Vector2(1136, 3864), Vector2(1180, 3748),
+	Vector2(1316, 3564), Vector2(1356, 3472), Vector2(1416, 3588), Vector2(1296, 3656),
+	Vector2(1192, 3312), Vector2(1292, 3304), Vector2(1208, 3396),
+	Vector2(1204, 2928), Vector2(1116, 2884), Vector2(1240, 2840), Vector2(1300, 2964),
+	Vector2(1324, 2656), Vector2(1428, 2644), Vector2(1344, 2760),
+	Vector2(1176, 2420), Vector2(1212, 2500), Vector2(1100, 2460), Vector2(1132, 2328),
+	Vector2(1256, 2120), Vector2(1220, 2216), Vector2(1160, 2084),
+	Vector2(1168, 1564), Vector2(1204, 1652), Vector2(1088, 1596), Vector2(1136, 1484),
+	Vector2(1360, 1280), Vector2(1420, 1208), Vector2(1432, 1348),
+	# East wall
+	Vector2(1896, 5840), Vector2(1864, 5756), Vector2(1984, 5792), Vector2(1948, 5932),
+	Vector2(1840, 5400), Vector2(1816, 5296), Vector2(1928, 5372), Vector2(1872, 5476),
+	Vector2(1920, 4612), Vector2(1992, 4552), Vector2(1988, 4676),
+	Vector2(1844, 4352), Vector2(1884, 4448), Vector2(1768, 4388), Vector2(1784, 4272),
+	Vector2(1968, 4128), Vector2(1956, 4232), Vector2(1864, 4124),
+	Vector2(1912, 3424), Vector2(1916, 3320), Vector2(2020, 3420), Vector2(1908, 3512),
+	Vector2(1824, 3100), Vector2(1884, 3160), Vector2(1768, 3176),
+	Vector2(1972, 2632), Vector2(1868, 2664), Vector2(1944, 2528), Vector2(2040, 2580),
+	Vector2(1808, 2456), Vector2(1776, 2376), Vector2(1904, 2408), Vector2(1832, 2540),
+	Vector2(1872, 2060), Vector2(1948, 2120), Vector2(1820, 2132),
+	Vector2(1972, 1632), Vector2(2048, 1564), Vector2(2032, 1696), Vector2(1908, 1700),
+	Vector2(1888, 1308), Vector2(1816, 1352), Vector2(1840, 1224),
+	# Shelter
+	Vector2(408, 4564), Vector2(488, 4620), Vector2(360, 4632), Vector2(336, 4512),
+	Vector2(724, 4732), Vector2(740, 4648), Vector2(820, 4744),
+	Vector2(952, 4416), Vector2(1020, 4472), Vector2(900, 4488), Vector2(856, 4380),
+	# Mine
+	Vector2(2324, 3048), Vector2(2236, 3072), Vector2(2292, 2952),
+	Vector2(2512, 3004), Vector2(2608, 3052), Vector2(2480, 3100), Vector2(2432, 2972),
+	Vector2(2724, 3120), Vector2(2808, 3112), Vector2(2728, 3220),
+	Vector2(2072, 2960), Vector2(2096, 3048), Vector2(1976, 2992), Vector2(2020, 2872),
+	# Antenna
+	Vector2(420, 1736), Vector2(488, 1812), Vector2(356, 1820),
+	Vector2(772, 1992), Vector2(792, 1900), Vector2(864, 2016),
+]
 
 
 func curved(points: Array) -> Array:
@@ -118,35 +166,12 @@ func _init() -> void:
 					edges.append(first.snapped(Vector2(2, 2)))
 					edges.append(last.snapped(Vector2(2, 2)))
 
-	build_mesa_relics()
-
 	# Keep floor clutter light and gentle (~60% less noise than the old canyon).
 	for y in range(256, 6144, 160):
 		for x in range(160, 3040, 160):
 			var point := Vector2(x + posmod(x * 7 + y * 3, 91), y + posmod(x * 3 + y, 77))
 			if contains(point) and posmod(x + y, 7) == 0:
 				rubble.append(point.snapped(Vector2(4, 4)))
-
-	# Distribute ore deposits along the corridor shoulders and near dungeon forecourts.
-	for index in range(0, edges.size(), 10):
-		var midpoint := (edges[index] + edges[index + 1]) * 0.5
-		var normal := (edges[index + 1] - edges[index]).normalized().orthogonal()
-		for side in [-1, 1]:
-			var point: Vector2 = (midpoint + normal * 96 * side).snapped(Vector2(4, 4))
-			if point.y > 1060 and point.y < 5720 and not terrain_blocked(point, 28):
-				var crowded := false
-				for existing in ore_positions:
-					if existing.distance_to(point) < 95:
-						crowded = true
-						break
-				if not crowded:
-					ore_positions.append(point)
-
-	for center in [Vector2(620, 4600), Vector2(2580, 3200), Vector2(620, 1850)]:
-		for index in 8:
-			var point: Vector2 = (center + Vector2.from_angle(index * TAU / 8) * Vector2(140, 130)).snapped(Vector2(4, 4))
-			if not terrain_blocked(point, 28):
-				ore_positions.append(point)
 
 
 func contains(point: Vector2) -> bool:
@@ -163,39 +188,6 @@ func contains_exact(point: Vector2) -> bool:
 		if area_bounds[index].has_point(point) and Geometry2D.is_point_in_polygon(point, areas[index]):
 			return true
 	return false
-
-
-func build_mesa_relics() -> void:
-	# Keep the former building slots reserved so the debris retains its positions and variants.
-	var occupied_slots: Array[Vector2] = []
-	var spacing := maxi(2, edges.size() / 160)
-	for edge_index in range(0, edges.size(), spacing):
-		var first: Vector2 = edges[edge_index]
-		var last: Vector2 = edges[edge_index + 1]
-		var tangent := (last - first).normalized()
-		if tangent.is_zero_approx():
-			continue
-		var normal := tangent.orthogonal()
-		var midpoint := (first + last) * 0.5
-		var outward := normal if not contains(midpoint + normal * 12) else -normal
-		var former_building_slot := occupied_slots.size() % 3 != 2
-		var offset_dist := 148.0 if former_building_slot else 108.0
-		var at := (midpoint + outward * offset_dist).snapped(Vector2(4, 4))
-		if not Rect2(-120, -120, 3440, 6640).has_point(at) or contains(at):
-			continue
-		var min_gap := 240.0 if former_building_slot else 150.0
-		var crowded := false
-		for occupied in occupied_slots:
-			if occupied.distance_squared_to(at) < min_gap * min_gap:
-				crowded = true
-				break
-		if crowded:
-			continue
-		if not former_building_slot:
-			mesa_relics.append({"position": at, "kind": posmod(occupied_slots.size(), 8)})
-		occupied_slots.append(at)
-		if occupied_slots.size() >= 34:
-			return
 
 
 # Use the painted floor when it exists. The procedural outline still serves the map generator.
@@ -282,10 +274,10 @@ func build_draw_chunks() -> void:
 	relic_parent.name = "MesaRemains"
 	relic_parent.modulate = Color(0.64, 0.52, 0.62, 0.88)
 	add_child(relic_parent)
-	for relic in mesa_relics:
+	for relic in MESA_RELICS:
 		var prop = preload("res://scripts/expedition/canyon_remnant.gd").new()
-		prop.position = relic.position
-		prop.kind = int(relic.kind)
+		prop.position = Vector2(relic.x, relic.y)
+		prop.kind = relic.z
 		relic_parent.add_child(prop)
 
 

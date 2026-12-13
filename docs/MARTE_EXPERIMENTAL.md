@@ -1,16 +1,16 @@
 # Marte experimental — cânion ampliado
 
-Entrada: **Iniciar expedição → Doca / Destinos → Marte experimental**. A rota normal continua disponível. O mapa experimental usa dificuldade Média, três chances, munição ilimitada e os equipamentos atuais.
+Entrada: **Iniciar expedição → Doca / Destinos → Marte experimental**. A rota normal continua disponível. O mapa experimental usa a dificuldade escolhida, três chances, munição ilimitada e os equipamentos atuais.
 
 ## Mapa e objetivos
 
-O desenho fornecido orienta um cânion alongado com caminhos curvos, áreas abertas, duas rotas que se reencontram e três ramificações opcionais. A área de referência mede **7680×8448 unidades**. O jogador começa ao sul e avança para o confronto final ao norte. As bifurcações possuem sinalização ciano; a seta próxima ao astronauta aponta ao ninho principal mais próximo.
+O cânion ocupa uma área de **3200×6400 unidades** com três desvios opcionais. O jogador começa ao sul e avança para o confronto final ao norte. As bifurcações possuem sinalização ciano; a seta próxima ao astronauta aponta ao ninho principal mais próximo.
 
 Existem **20 ninhos fixos**: sete principais e treze opcionais. Destruir os sete principais e limpar os inimigos próximos à passagem libera a área do boss. Não é necessário destruir os ninhos opcionais para concluir. O boss reutiliza o sistema e os recursos existentes. Depois de vencê-lo e limpar a região final, pressione **E** no marcador.
 
 Cada ninho próximo do jogador tem orçamento de seis criaturas, com aviso de 0,9s e intervalo de 2,5s. Ninhos distantes ficam inativos. Hordas periódicas continuam durante a busca dos ninhos principais: primeira após 12s, depois a cada 22s, com até seis entradas por evento. Avisos simultâneos e inimigos móveis respeitam limites globais. Ninhos e depósitos são alvos estáticos separados, sem consumir vagas das hordas.
 
-Depósitos de minério estão espalhados pelos corredores: possuem oito pontos de vida e podem ser quebrados com tiros ou ataques existentes. Cada depósito deixa três fragmentos coletáveis, convertidos em recursos da tentativa e contados no HUD. Não há nova carteira permanente. Destruir um ninho concede doze moedas temporárias. O jogador começa com quarenta; a ramificação oeste contém uma recompensa de vinte, recebida uma vez.
+Os **119 depósitos** formam **34 jazidas** de três ou quatro minérios junto às paredes e nos desvios. As posições são fixas e o tipo de recurso varia a cada partida. O eixo central, as entradas das masmorras e a arena do chefe ficam livres de minério. Cada depósito tem oito pontos de vida e solta materiais conforme a dificuldade. Destruir um ninho concede doze moedas temporárias. O jogador começa com quarenta; a ramificação oeste contém uma recompensa de vinte, recebida uma vez.
 
 Entulho, pedras e marcas no solo reaproveitam a família visual de Marte. As formas de contorno definem tanto o desenho quanto a colisão; a navegação considera os mesmos limites e a passagem fechada. Entulho decorativo não bloqueia movimento. Ninhos permanecem imóveis, inclusive sob tiros com empurrão.
 
@@ -18,9 +18,9 @@ O cronômetro mede duração, sem derrota automática. A reconstrução após mo
 
 ## Vestígios da ocupação humana
 
-O refinamento aprovado preserva a escala e reorganiza o cânion em curvas e clareiras assimétricas. Os marcos incluem cargueira abandonada, frente de lavra com escavadeira, pátio de transferência, reservatório com estufas desativadas, colônia residencial, plataforma de evacuação, abrigo de suprimentos, mina secundária e estação de comunicação.
+Os 40 sprites autorais da cena formam pequenos conjuntos. Barris e sucata marcam o pouso e o pátio de transferência. Cogumelos crescem entre troncos junto à estufa e à comporta. Lápides e objetos pessoais formam memoriais no abrigo, na mina e perto da antena.
 
-Bagagens, capacete, cadeira caída, mural de turnos, armários e fotografia sugerem o cotidiano dos antigos habitantes. A causa do abandono permanece aberta ao roteiro. São rascunhos nativos na paleta existente, sem substituir as artes finais ou adicionar NPCs e missões. Os corpos sólidos das estruturas alimentam também a colisão e a navegação. Trilhos, estufas baixas, cabos e pequenos objetos são decoração no chão.
+Os 15 destroços sólidos usam as mesmas coordenadas no desenho e na colisão. Outros 11 destroços decorativos ficam no piso, em grupos de dois ou três, e permitem passagem. A rota de saída do pouso e as áreas de aproximação dos nove marcos permanecem livres.
 
 Os ninhos ficam próximos das instalações, com jazidas agrupadas e depósitos menores junto aos paredões. Entulho se concentra nas bordas para liberar o centro das clareiras. A caixa de suprimentos está no braço oeste; a mina secundária fica a leste e a antena a nordeste. A plataforma final é chão transitável para o boss, sem estrutura sólida cobrindo o ponto de aparecimento.
 

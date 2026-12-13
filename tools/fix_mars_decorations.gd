@@ -113,74 +113,63 @@ const SCENE_PLANS := {
 		{"file": "Sagueecarne.png", "pos": Vector2(1430, 1080)},
 	],
 	"mars_experimental.tscn": [
-		# South approach flanking trunks, rocks & emergency supply barrels
-		{"file": "lata(1).png", "pos": Vector2(1140, 5600)},
-		{"file": "latavazando.png", "pos": Vector2(1260, 5600)},
-		{"file": "troncoarvore.png", "pos": Vector2(1980, 5620)},
-		{"file": "troncoarvorecortado.png", "pos": Vector2(2090, 5540)},
-		{"file": "pedra.png", "pos": Vector2(1020, 5500)},
-		{"file": "Cogumelo1.png", "pos": Vector2(1960, 5450)},
-		{"file": "Cogumelo2.png", "pos": Vector2(2040, 5430)},
-		# West memorial clearing (around y=4880)
-		{"file": "Lapide1.png", "pos": Vector2(1000, 4880)},
-		{"file": "lapidecruz.png", "pos": Vector2(1120, 4880)},
-		{"file": "Lapide2.png", "pos": Vector2(1240, 4880)},
-		{"file": "ursofodido.png", "pos": Vector2(1080, 4960)},
-		# Cache-adjacent wreck & barrel pocket (y=4380)
-		{"file": "lata(1).png", "pos": Vector2(2020, 4380)},
-		{"file": "latavazando.png", "pos": Vector2(2140, 4380)},
-		{"file": "pc_quebrado.png", "pos": Vector2(1960, 4260)},
-		{"file": "pedragay5.png", "pos": Vector2(880, 4460)},
-		# Mid-canyon fungal groves (compact, clustered along edges)
-		{"file": "Cogumelo1.png", "pos": Vector2(1120, 4050)},
-		{"file": "Cogumelo2.png", "pos": Vector2(1200, 4020)},
-		{"file": "troncoarvorecortado.png", "pos": Vector2(2020, 3680)},
-		# East memorial clearing (around y=3540)
-		{"file": "Lapide1.png", "pos": Vector2(1960, 3520)},
-		{"file": "lapidecruz.png", "pos": Vector2(2080, 3520)},
-		{"file": "Lapide2.png", "pos": Vector2(2200, 3520)},
-		{"file": "espinhos.png", "pos": Vector2(2080, 3420)},
-		# Central canyon supply pocket (west side y=2960)
-		{"file": "lata(1).png", "pos": Vector2(1020, 2960)},
-		{"file": "latavazando.png", "pos": Vector2(1140, 2960)},
-		{"file": "troncoarvore.png", "pos": Vector2(1080, 2840)},
-		{"file": "Cogumelo1.png", "pos": Vector2(1960, 2500)},
-		{"file": "Cogumelo2.png", "pos": Vector2(2050, 2480)},
-		{"file": "pedragay10.png", "pos": Vector2(1980, 2240)},
-		# Upper memorial pocket (west clearing y=2200)
-		{"file": "Lapide1.png", "pos": Vector2(1040, 2200)},
-		{"file": "Lapide2.png", "pos": Vector2(1160, 2200)},
-		{"file": "ursofodidodecapitado.png", "pos": Vector2(1100, 2120)},
-		# North canyon barrel depot before gate (y=1680)
-		{"file": "lata(1).png", "pos": Vector2(2040, 1680)},
-		{"file": "latavazando.png", "pos": Vector2(2160, 1680)},
-		{"file": "troncoarvorecortado.png", "pos": Vector2(1100, 1620)},
-		{"file": "Cogumelo1.png", "pos": Vector2(2020, 1340)},
-		{"file": "Cogumelo2.png", "pos": Vector2(2110, 1320)},
-		# Arena North beyond gate (Argos approach flank)
-		{"file": "troncoarvorecortado.png", "pos": Vector2(1240, 780)},
-		{"file": "pedra.png", "pos": Vector2(1960, 780)},
-		{"file": "lata(1).png", "pos": Vector2(1140, 620)},
-		{"file": "latavazando.png", "pos": Vector2(2060, 620)},
+		# Pouso
+		{"file": "lata(1).png", "pos": Vector2(1200, 5816)},
+		{"file": "latavazando.png", "pos": Vector2(1276, 5840)},
+		{"file": "troncoarvore.png", "pos": Vector2(1944, 5640)},
+		{"file": "troncoarvorecortado.png", "pos": Vector2(2004, 5552)},
+		{"file": "pedra.png", "pos": Vector2(1876, 5620)},
+		{"file": "Cogumelo1.png", "pos": Vector2(1924, 5572)},
+		{"file": "Cogumelo2.png", "pos": Vector2(2004, 5636)},
+		# Memorial do abrigo
+		{"file": "Lapide1.png", "pos": Vector2(1148, 4824)},
+		{"file": "lapidecruz.png", "pos": Vector2(1224, 4808)},
+		{"file": "Lapide2.png", "pos": Vector2(1300, 4832)},
+		{"file": "ursofodido.png", "pos": Vector2(1204, 4868)},
+		# Depósito do pátio
+		{"file": "lata(1).png", "pos": Vector2(1200, 4100)},
+		{"file": "latavazando.png", "pos": Vector2(1280, 4128)},
+		{"file": "pc_quebrado.png", "pos": Vector2(1156, 4032)},
+		{"file": "pedragay5.png", "pos": Vector2(1148, 4144)},
+		# Estufa
+		{"file": "Cogumelo1.png", "pos": Vector2(1912, 3616)},
+		{"file": "Cogumelo2.png", "pos": Vector2(1956, 3640)},
+		{"file": "troncoarvorecortado.png", "pos": Vector2(1972, 3576)},
+		# Memorial da mina
+		{"file": "Lapide1.png", "pos": Vector2(2448, 3368)},
+		{"file": "lapidecruz.png", "pos": Vector2(2524, 3344)},
+		{"file": "Lapide2.png", "pos": Vector2(2600, 3360)},
+		{"file": "espinhos.png", "pos": Vector2(2384, 3352)},
+		# Frente de lavra
+		{"file": "lata(1).png", "pos": Vector2(1932, 5024)},
+		{"file": "latavazando.png", "pos": Vector2(2004, 5056)},
+		{"file": "troncoarvore.png", "pos": Vector2(1936, 5100)},
+		# Jardim da colônia
+		{"file": "Cogumelo1.png", "pos": Vector2(1888, 2260)},
+		{"file": "Cogumelo2.png", "pos": Vector2(1956, 2284)},
+		{"file": "pedragay10.png", "pos": Vector2(1996, 2232)},
+		# Memorial do sinal
+		{"file": "Lapide1.png", "pos": Vector2(444, 1948)},
+		{"file": "Lapide2.png", "pos": Vector2(520, 1972)},
+		{"file": "ursofodidodecapitado.png", "pos": Vector2(464, 2000)},
+		# Posto de comunicação
+		{"file": "lata(1).png", "pos": Vector2(772, 1660)},
+		{"file": "latavazando.png", "pos": Vector2(864, 1724)},
+		# Vegetação junto à comporta
+		{"file": "troncoarvorecortado.png", "pos": Vector2(1160, 1224)},
+		{"file": "Cogumelo1.png", "pos": Vector2(1228, 1236)},
+		{"file": "Cogumelo2.png", "pos": Vector2(1196, 1280)},
+		# Evacuação
+		{"file": "troncoarvorecortado.png", "pos": Vector2(1980, 708)},
+		{"file": "pedra.png", "pos": Vector2(1916, 736)},
+		{"file": "lata(1).png", "pos": Vector2(1180, 648)},
+		{"file": "latavazando.png", "pos": Vector2(1256, 672)},
 	],
 }
 
 
 func _initialize() -> void:
 	call_deferred("_run")
-
-
-func _experimental_guards() -> Array[Vector2]:
-	var pts: Array[Vector2] = [
-		Vector2(1600, 520), # EXIT
-		Vector2(620, 4600), # CACHE
-		Vector2(1600, 5200), Vector2(1480, 4550), Vector2(1720, 3950),
-		Vector2(1480, 3300), Vector2(1720, 2650), Vector2(1480, 2000), Vector2(1600, 1420),
-		Vector2(1200, 4600), Vector2(2000, 3200), Vector2(1200, 1850),
-	]
-	for x in range(960, 2241, 160):
-		pts.append(Vector2(x, 1044)) # GATE line
-	return pts
 
 
 func _is_safe_pos(pos: Vector2, is_solid: bool, decor: TileMapLayer, logic: TileMapLayer, organic: Dictionary, obstacles: Array[Rect2], guards: Array[Vector2], placed: Array[Dictionary]) -> bool:
@@ -270,8 +259,6 @@ func _run() -> void:
 					guards.append(ch.position)
 					if not organic.is_empty():
 						guards.append(OrganicArena.clamp_inside(organic, ch.position, sg_margin))
-		if scene_name == "mars_experimental.tscn":
-			guards.append_array(_experimental_guards())
 
 		for child in props.get_children():
 			props.remove_child(child)
@@ -284,7 +271,8 @@ func _run() -> void:
 			var fname: String = spec.file
 			var target_pos: Vector2 = spec.pos
 			var is_solid := fname in SOLID_PROP_FILES
-			var safe_pos := _find_safe_pos(target_pos, is_solid, decor, logic, organic, obstacles, guards, placed)
+			# Experimental clusters are authored against the painted floor and validated by mars_colony.
+			var safe_pos := target_pos if scene_name == "mars_experimental.tscn" else _find_safe_pos(target_pos, is_solid, decor, logic, organic, obstacles, guards, placed)
 			if safe_pos != target_pos:
 				nudged += 1
 			var sp := Sprite2D.new()
