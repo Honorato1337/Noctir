@@ -23,7 +23,7 @@ Atualização do código-fonte em 02/11/2026: menu com Iniciar expedição, Conf
 - Eco, dash, Berserk, contratos, melhorias permanentes, Prestígio e skins.
 - Quinze segundos para coletar e extrair; perder o prazo remove os itens e um terço das moedas. Loja da campanha com vinte segundos; sobrevivência com dez.
 - Minibosses de Júpiter usam as artes `mob_jupiter2` e `mob_jupiter3`. O menu tem Sair e as descrições de equipamento aparecem em caixas.
-- Versão atual no código-fonte e na release (`v0.4.7` / Godot `4.8.stable`): **`0.4.7`** (`project.godot` e `export_presets.cfg`, Windows, Linux, macOS, Android APK assinado `versionCode=29` e Web `gh-pages`), além do vídeo `docs/media/gameplay-boss-final-argos.mp4` e das 12 capturas atualizadas em `docs/media/gallery/`. *(Referência anterior preservada para continuidade: Windows `0.3.3` e Android `0.3.0`.)*
+- Versão atual no código-fonte e na release (`v0.4.8` / Godot `4.8.stable`): **`0.4.8`** (`project.godot` e `export_presets.cfg`, Windows, Linux, macOS, Android APK assinado `versionCode=30` e Web `gh-pages`), incluindo o menu de Acessibilidade multiplataforma/mobile, vídeo `docs/media/gameplay-boss-final-argos.mp4` e as 12 capturas atualizadas em `docs/media/gallery/`. *(Referência anterior preservada para continuidade: Windows `0.3.3` e Android `0.3.0`.)*
 - Backup de assinatura: preserve a pasta local `.export-signing/` (ignorada pelo Git) em local privado para assinar futuras atualizações do APK Android sem obrigar o usuário a desinstalar versões anteriores.
 - A página do itch.io foi trabalhada como rascunho, conforme pedido. Verifique o painel da conta antes de qualquer publicação; o estado do site não faz parte do Git.
 
@@ -74,4 +74,4 @@ Há uma transcrição privada desta conversa preparada em `builds/transferencia/
 
 ## Mensagem pronta para um novo chat
 
-> Este é o projeto One More Orbit, repositório Honorato1337/Noctir (`0.4.7`, Godot 4.8 Standard). Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md, docs/LORE.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. Continue a partir desse estado e aguarde minha próxima solicitação.
+> Este é o projeto One More Orbit, repositório Honorato1337/Noctir (`0.4.8`, Godot 4.8 Standard). Leia README.md, docs/CONTINUAR_EM_OUTRO_PC.md, docs/LORE.md e docs/PERFORMANCE.md antes de alterar algo. Use o projeto nesta pasta. Preserve os sprites autorais e a fonte w95fa na interface. Continue a partir desse estado e aguarde minha próxima solicitação.

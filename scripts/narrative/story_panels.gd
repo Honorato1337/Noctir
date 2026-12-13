@@ -209,7 +209,7 @@ static func show_credits(game: Node2D) -> CanvasLayer:
 	box.add_child(title)
 
 	var sub := Label.new()
-	sub.text = I18n.t("1º LUGAR GAME JAM+  •  FASE DE INCUBAÇÃO 2026  •  VERSÃO 0.4.7")
+	sub.text = I18n.t("1º LUGAR GAME JAM+  •  FASE DE INCUBAÇÃO 2026  •  VERSÃO 0.4.8")
 	sub.add_theme_font_size_override("font_size", 16)
 	sub.add_theme_color_override("font_color", Color("78fae6"))
 	box.add_child(sub)
@@ -279,7 +279,7 @@ static func attach_credits_tab(game: Node2D) -> void:
 	tab.add_child(heading)
 
 	var info := Label.new()
-	info.text = I18n.t("Vencedor em 1º lugar na Game Jam+ • Build de Incubação v0.4.7\nDesenvolvido em Godot 4.8 Standard (GDScript / gl_compatibility).\n\nEquipe Noctir (Honorato1337): Programação, Game Design, Pixel Art, Narrativa e Áudio.\nCampanha oficial: Marte (Ato I) → Júpiter (Ato II) → Netuno (Ato II) → Nexo de Argos (Ato III).")
+	info.text = I18n.t("Vencedor em 1º lugar na Game Jam+ • Build de Incubação v0.4.8\nDesenvolvido em Godot 4.8 Standard (GDScript / gl_compatibility).\n\nEquipe Noctir (Honorato1337): Programação, Game Design, Pixel Art, Narrativa e Áudio.\nCampanha oficial: Marte (Ato I) → Júpiter (Ato II) → Netuno (Ato II) → Nexo de Argos (Ato III).")
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD
 	info.add_theme_font_size_override("font_size", 17)
 	info.add_theme_color_override("font_color", Color("dce8f5"))

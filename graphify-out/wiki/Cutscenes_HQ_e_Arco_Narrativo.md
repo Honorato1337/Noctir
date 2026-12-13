@@ -31,17 +31,16 @@
 ## Relationships
 
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (12 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (11 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (10 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (10 shared connections)
+- [Combate, Jogador, Inimigos e Armas (progression)](Combate,_Jogador,_Inimigos_e_Armas_progression.md) (10 shared connections)
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (10 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (9 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (9 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (6 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (5 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (5 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (9 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (README.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_README.md.md) (7 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (6 shared connections)
 - [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (5 shared connections)
-- [Combate, Jogador, Inimigos e Armas (enemy)](Combate,_Jogador,_Inimigos_e_Armas_enemy.md) (4 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_TASK-006.md) (1 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (5 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (4 shared connections)
 
 ## Source Files
 

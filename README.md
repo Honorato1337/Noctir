@@ -10,9 +10,10 @@
 
 ---
 
-> **Versão atual no código-fonte e na release (`v0.4.7`):**
-> - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.7) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
-> - **Novidades na `v0.4.6` / `v0.4.7`:** migração para **Godot 4.8 Standard** com `physics_interpolation=true`, localização completa **Português / English / Español** (incluindo os 60 textos narrativos das **10 páginas do Diário do Viajante** e **20 Documentos de Urano e Mercúrio**), Estação Última Órbita orgânica com bancada unificada dos irmãos **Andrezam + M8**, **Zeka** autoral (`zeka_bar_backdrop.png`) e foguete clássico na doca, **5 novas armas autorais** (`chainsaw`, `laser` com 4º feixe ciano perfurante, `minigun`, `redesigned`, `sheriff`), **torreta de 14 quadros**, **Piranha** em Marte, `PropsManuais` (`assets/assets-human/`), **12 novos sprites autorais de minérios** com spawn aleatório no mapa, além da **revisão cruzada completa Antigravity ↔ Codex Astra (`medium`)**, novas capturas `1920×1080` e vídeo do boss final. Confira [EXPORTACAO.md](docs/EXPORTACAO.md) e [PITCH_INCUBACAO.md](docs/PITCH_INCUBACAO.md).
+> **Versão atual no código-fonte e na release (`v0.4.8`):**
+> - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.8) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
+> - **Novidades na `v0.4.8`:** nova tela de **Acessibilidade** (no menu inicial e na pausa) com escala de texto até `200%`, alto contraste para jogador e projéteis hostis, redução de clarões, bloqueio de tremor de câmera, redução/desativação de partículas, modo **uma mão com ataque automático** (esquerda/direita), direcional **Fixo / Flutuante / 8 direções**, botão `TROCAR`, atração dobrada de coleta (`magnet`) e tradução PT/EN/ES, preservando 100% do ritmo e dos cronômetros obrigatórios da loja (`20s` / `10s`).
+> - **Destaques consolidados (`v0.4.6` / `v0.4.7`):** migração para **Godot 4.8 Standard** com `physics_interpolation=true`, localização completa **Português / English / Español**, Estação Última Órbita orgânica com bancada unificada dos irmãos **Andrezam + M8**, **Zeka** autoral (`zeka_bar_backdrop.png`), **5 novas armas autorais**, **torreta de 14 quadros**, **Piranha**, **12 novos sprites autorais de minérios** com spawn aleatório, novas capturas `1920×1080` e vídeo do boss final. Confira [CONFIGURACOES_E_CONTROLES.md](docs/CONFIGURACOES_E_CONTROLES.md) e [EXPORTACAO.md](docs/EXPORTACAO.md).
 
 ![Confronto no Nexo contra Argos](docs/media/gallery/06-nexo-argos.png)
 

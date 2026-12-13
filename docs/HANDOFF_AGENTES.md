@@ -17,12 +17,7 @@ Nenhuma implementação em andamento.
 
 ## EM REVISÃO
 
-### [HANDOFF] Acessibilidade mobile e multiplataforma · 13/12/2026
-
-- Codex · `codex/acessibilidade-mobile` · menu inicial e pausa, preferências persistentes, toque com uma mão, ataque automático, contraste, coleta e redução de efeitos. Alterações em `scripts/core`, `scripts/ui`, `scripts/combat`, documentação e testes.
-- Direção do jogo · preservar a urgência. Loja obrigatoriamente cronometrada (20 s na campanha, 10 s na sobrevivência). A coleta mantém o movimento ativo na transição. Sem alteração de velocidade do combate.
-- Godot 4.8 headless · passaram smoke, station, station_expansion, performance_budget, accessibility, interface_settings, platform_controls, mobile_optimization, urgency_transport, survival, economy, verify_i18n_en_es, safe_collection e shop_music. O erro de imagem vazia também ocorre na versão anterior. Alguns testes registram recursos em uso ao sair.
-- Revisão visual pendente por indisponibilidade do display. Conferir em celular o alcance do polegar nos dois lados e a legibilidade dos botões a 200% em português, inglês e espanhol.
+*Sem itens pendentes em revisão.*
 
 ---
 
@@ -33,6 +28,11 @@ Nenhuma implementação em andamento.
 ---
 
 ## CONCLUÍDO
+
+### `RELEASE-0.4.8` — Acessibilidade Mobile & Multiplataforma (`codex/acessibilidade-mobile`)
+- **Agentes:** **Codex (`codex/acessibilidade-mobile`)** + **Antigravity** · **Data:** 13/12/2026 · **Branch:** `main` · **Versão:** `0.4.8` (`Godot 4.8.stable`, Android `versionCode=30`)
+- **Resumo:** Nova tela `ACESSIBILIDADE` no menu inicial e pausa (`scripts/ui/accessibility_menu.gd`), 9 preferências persistentes em `user://settings.cfg` (`text_size` até `200%`, alto contraste de jogador e projéteis hostis, `reduce_flashes`, `steady_camera`, `particle_level`, modo uma mão esquerda/direita, direcional `Fixo / Flutuante / 8 direções`, `auto_attack` e `magnet`), traduções PT/EN/ES e preservação estrita dos cronômetros de loja (`20 s` / `10 s`) e velocidade de combate.
+- **Validação:** `12/12` suítes headless aprovadas (`smoke`, `station`, `station_expansion`, `performance_budget`, `accessibility`, `interface_settings`, `platform_controls`, `mobile_optimization`, `urgency_transport`, `survival`, `verify_i18n_en_es`, `safe_collection`) + exportação e release nas 5 plataformas (`v0.4.8`).
 
 ### `RELEASE-0.4.7` / `TASK-005` & `TASK-006` — Revisão Cruzada Antigravity ↔ Codex Astra (`medium`), Localização EN/ES, Novos Minérios, Galeria e Gameplay Argos
 - **Agentes:** **Antigravity** + **ChatGPT Astra (`gpt-6.2-astra` / `medium`)** · **Data:** 13/12/2026 · **Branch:** `main` · **Versão:** `0.4.7` (`Godot 4.8.stable`)

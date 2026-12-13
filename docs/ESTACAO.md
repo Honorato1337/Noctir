@@ -46,7 +46,7 @@ Estrutura original em 2D inspirada na organização da referência fornecida: á
 
 Minigames e salas adicionais ficam para depois. A estação foca em preparação, progressão e narrativa. Não altera os cenários, pedras ou colisões dos planetas.
 
-O numero mostrado no codigo-fonte atual e `0.4.7` (Godot `4.8 Standard`, mesma versão da release multiplataforma `v0.4.7`). Referencia anterior de continuidade: Windows 0.3.3; APK 0.3.0.
+O numero mostrado no codigo-fonte atual e `0.4.8` (Godot `4.8 Standard`, mesma versão da release multiplataforma `v0.4.8`). Referencia anterior de continuidade: Windows 0.3.3; APK 0.3.0.
 
 ## Verificacao
 

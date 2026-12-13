@@ -1,12 +1,13 @@
 # Ferramentas de Automação e Build
 
-> 43 nodes · cohesion 0.06
+> 44 nodes · cohesion 0.05
 
 ## Key Concepts
 
-- **docs/HANDOFF_AGENTES.md** (87 connections) — `docs/HANDOFF_AGENTES.md`
+- **docs/HANDOFF_AGENTES.md** (88 connections) — `docs/HANDOFF_AGENTES.md`
 - **Domínio: tools/ (Automação, Captura & Exportação)** (53 connections) — `tools/export_game.py`
-- **planet_encounters.gd (scripts/world)** (7 connections) — `scripts/world/planet_encounters.gd`
+- **tool:capture_mechanics.gd** (3 connections) — `tools/capture_mechanics.gd`
+- **tool:capture_showcase.gd** (3 connections) — `tools/capture_showcase.gd`
 - **tool:build_tilesets.gd** (2 connections) — `tools/build_tilesets.gd`
 - **tool:capture_item_shop.gd** (2 connections) — `tools/capture_item_shop.gd`
 - **tool:capture_neptune_super.gd** (2 connections) — `tools/capture_neptune_super.gd`
@@ -28,32 +29,32 @@
 - **tool:export_all.py** (1 connections) — `tools/export_all.py`
 - **tool:export_playtest_windows.ps1** (1 connections) — `tools/export_playtest_windows.ps1`
 - **tool:export_ports.py** (1 connections) — `tools/export_ports.py`
-- **tool:fetch_windows_template.ps1** (1 connections) — `tools/fetch_windows_template.ps1`
-- *... and 18 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
 - [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (13 shared connections)
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (11 shared connections)
 - [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (10 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (10 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (9 shared connections)
 - [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (9 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (9 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (9 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (8 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (8 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (7 shared connections)
 - [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (7 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (6 shared connections)
+- [Combate, Jogador, Inimigos e Armas (progression)](Combate,_Jogador,_Inimigos_e_Armas_progression.md) (6 shared connections)
 - [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (5 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (4 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_TASK-006.md) (3 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12) (README.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_README.md.md) (3 shared connections)
 
 ## Source Files
 
 - `docs/HANDOFF_AGENTES.md`
-- `scripts/world/planet_encounters.gd`
 - `tools/build_station_pixel_art.py`
 - `tools/build_tilesets.gd`
 - `tools/capture_item_shop.gd`
+- `tools/capture_mechanics.gd`
 - `tools/capture_neptune_super.gd`
+- `tools/capture_showcase.gd`
 - `tools/capture_station_v3.gd`
 - `tools/capture_training.gd`
 - `tools/check_pixel_font.gd`
@@ -67,11 +68,10 @@
 - `tools/generate_32x32_pixel_art.py`
 - `tools/generate_expedition_assets.py`
 - `tools/generate_gungeon_art.py`
-- `tools/generate_organic_sprites_and_storms.py`
 
 ## Audit Trail
 
-- EXTRACTED: 146 (97%)
+- EXTRACTED: 145 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

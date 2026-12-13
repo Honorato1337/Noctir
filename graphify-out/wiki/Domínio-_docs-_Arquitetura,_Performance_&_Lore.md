@@ -2,7 +2,7 @@
 
 > God node · 35 connections · `AGENTS.md`
 
-**Community:** [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md)
+**Community:** [Governança, Lore e Auditoria de Entrega (17/12) (README.md)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_README.md.md)
 
 ## Connections by Relation
 
@@ -12,8 +12,8 @@
 - docs/ANALISE_COMPLETA_INCUBACAO.md `EXTRACTED`
 - docs/LORE.md `EXTRACTED`
 - docs/INCUBACAO_ROADMAP.md `EXTRACTED`
-- docs/CONTINUAR_EM_OUTRO_PC.md `EXTRACTED`
 - README.md `EXTRACTED`
+- docs/CONTINUAR_EM_OUTRO_PC.md `EXTRACTED`
 - docs/EDITAR_NO_GODOT.md `EXTRACTED`
 - docs/HISTORICO_IMPLEMENTACAO.md `EXTRACTED`
 - docs/MARTE_EXPERIMENTAL.md `EXTRACTED`
