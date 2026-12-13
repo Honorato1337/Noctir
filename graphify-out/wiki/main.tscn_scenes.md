@@ -34,11 +34,11 @@
 ### preloads
 - tool:capture_gallery.gd `EXTRACTED`
 - tool:capture_loop.gd `EXTRACTED`
-- tool:capture_station.gd `EXTRACTED`
 - tool:capture_v045_media.gd `EXTRACTED`
 - tool:record_showcase.gd `EXTRACTED`
 - tool:capture_chaos.gd `EXTRACTED`
 - tool:capture_repository.gd `EXTRACTED`
+- tool:capture_station.gd `EXTRACTED`
 - tool:capture_mechanics.gd `EXTRACTED`
 - tool:capture_showcase.gd `EXTRACTED`
 - tool:capture_item_shop.gd `EXTRACTED`
@@ -56,6 +56,7 @@
 - test:performance_budget `EXTRACTED`
 - test:platform_controls `EXTRACTED`
 - test:economy `EXTRACTED`
+- test:infinite_deployables `EXTRACTED`
 - test:jupiter_boss_art `EXTRACTED`
 - test:neptune `EXTRACTED`
 - test:open_expedition `EXTRACTED`
@@ -67,7 +68,6 @@
 - test:verify_ux_boot_perf `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
 - test:density `EXTRACTED`
-- test:infinite_deployables `EXTRACTED`
 - test:loop_director `EXTRACTED`
 - test:save_safety `EXTRACTED`
 - *…and 62 more `tests_target` connection(s) not listed (lowest-degree first to go)*

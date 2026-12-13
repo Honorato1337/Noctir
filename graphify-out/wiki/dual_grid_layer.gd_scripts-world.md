@@ -1,6 +1,6 @@
 # dual_grid_layer.gd (scripts/world)
 
-> God node · 20 connections · `scripts/world/dual_grid_layer.gd`
+> God node · 21 connections · `scripts/world/dual_grid_layer.gd`
 
 **Community:** [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md)
 
@@ -32,6 +32,7 @@
 - docs/EDITAR_MAPAS_E_ASEPRITE.md `EXTRACTED`
 
 ### preloads
+- [arena_layout.gd (scripts/world)](arena_layout.gd_scripts-world.md) `EXTRACTED`
 - tool:wire_arena_tilemaps.gd `EXTRACTED`
 
 ---

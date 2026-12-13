@@ -1,78 +1,78 @@
 # Governança, Lore e Auditoria de Entrega (17/12)
 
-> 29 nodes · cohesion 0.14
+> 30 nodes · cohesion 0.14
 
 ## Key Concepts
 
 - **Domínio: docs/ (Arquitetura, Performance & Lore)** (35 connections) — `AGENTS.md`
+- **AGENTS.md** (33 connections) — `AGENTS.md`
 - **docs/INCUBACAO_ROADMAP.md** (23 connections) — `docs/INCUBACAO_ROADMAP.md`
 - **docs/CONTINUAR_EM_OUTRO_PC.md** (19 connections) — `docs/CONTINUAR_EM_OUTRO_PC.md`
 - **README.md** (19 connections) — `README.md`
-- **docs/HISTORICO_IMPLEMENTACAO.md** (17 connections) — `docs/HISTORICO_IMPLEMENTACAO.md`
-- **docs/COMBATE_E_LOJA.md** (13 connections) — `docs/COMBATE_E_LOJA.md`
-- **planets.gd (scripts/world)** (13 connections) — `scripts/world/planets.gd`
-- **combat_fx.gd (scripts/combat)** (9 connections) — `scripts/combat/combat_fx.gd`
+- **docs/ESTACAO.md** (13 connections) — `docs/ESTACAO.md`
+- **TASK-006 (15–17/12): Builds Finais (EXE, Linux AppImage, APK 0.4.0) e Galeria Oficial** (10 connections) — `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - **test:performance_budget** (8 connections) — `tests/performance_budget.gd`
 - **tool:bake_runtime_art.gd** (8 connections) — `tools/bake_runtime_art.gd`
 - **Orçamento de Desempenho (600 PC / 96 Mobile Partículas & HUD 30Hz)** (7 connections) — `docs/PERFORMANCE.md`
 - **docs/EXPORTACAO.md** (7 connections) — `docs/EXPORTACAO.md`
-- **economy.gd (scripts/core)** (7 connections) — `scripts/core/economy.gd`
 - **docs/PERFORMANCE.md** (6 connections) — `docs/PERFORMANCE.md`
-- **projectile.gd (scripts/combat)** (6 connections) — `scripts/combat/projectile.gd`
-- **planet_encounters.gd (scripts/world)** (6 connections) — `scripts/world/planet_encounters.gd`
-- **test:economy** (6 connections) — `tests/economy.gd`
-- **test:density** (5 connections) — `tests/density.gd`
-- **test:route_contracts** (4 connections) — `tests/route_contracts.gd`
+- **test:jupiter_boss_art** (6 connections) — `tests/jupiter_boss_art.gd`
+- **test:station** (6 connections) — `tests/station.gd`
+- **tool:capture_gallery.gd** (5 connections) — `tools/capture_gallery.gd`
+- **test:mobile_optimization** (4 connections) — `tests/mobile_optimization.gd`
+- **test:safe_collection** (4 connections) — `tests/safe_collection.gd`
+- **tool:capture_station.gd** (4 connections) — `tools/capture_station.gd`
 - **docs/GUIA_DA_JAM.md** (3 connections) — `docs/GUIA_DA_JAM.md`
 - **docs/PITCH_INCUBACAO.md** (2 connections) — `docs/PITCH_INCUBACAO.md`
+- **project.godot** (2 connections) — `project.godot`
+- **tool:export_game.py** (2 connections) — `tools/export_game.py`
 - **docs/CENARIOS_PIXEL_ART.md** (1 connections) — `docs/CENARIOS_PIXEL_ART.md`
 - **docs/COLETA_E_PISOS.md** (1 connections) — `docs/COLETA_E_PISOS.md`
 - **docs/CONFIGURACOES_E_CONTROLES.md** (1 connections) — `docs/CONFIGURACOES_E_CONTROLES.md`
-- **docs/DIFICULDADES.md** (1 connections) — `docs/DIFICULDADES.md`
-- *... and 4 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (21 shared connections)
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (15 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (15 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (14 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (11 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (9 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (9 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (7 shared connections)
-- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (5 shared connections)
-- [Cenas de Arenas (Campanha)](Cenas_de_Arenas_Campanha.md) (5 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12) (TASK-006)](Governança,_Lore_e_Auditoria_de_Entrega_17-12_TASK-006.md) (4 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (20 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (14 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (13 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (13 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (13 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (10 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (8 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/PROGRESSAO_PERMANENTE.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-PROGRESSAO_PERMANENTE.md.md) (6 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (6 shared connections)
+- [Combate, Jogador, Inimigos e Armas (enemy)](Combate,_Jogador,_Inimigos_e_Armas_enemy.md) (5 shared connections)
+- [Core, Orquestração e Persistência](Core,_Orquestração_e_Persistência.md) (3 shared connections)
 - [Cenas de Atores](Cenas_de_Atores.md) (3 shared connections)
 
 ## Source Files
 
 - `AGENTS.md`
 - `README.md`
+- `docs/ANALISE_COMPLETA_INCUBACAO.md`
 - `docs/CENARIOS_PIXEL_ART.md`
 - `docs/COLETA_E_PISOS.md`
-- `docs/COMBATE_E_LOJA.md`
 - `docs/CONFIGURACOES_E_CONTROLES.md`
 - `docs/CONTINUAR_EM_OUTRO_PC.md`
 - `docs/DIFICULDADES.md`
+- `docs/ESTACAO.md`
 - `docs/EVENTOS_PLANETARIOS.md`
 - `docs/EXPORTACAO.md`
 - `docs/GRAVACAO.md`
 - `docs/GUIA_DA_JAM.md`
-- `docs/HISTORICO_IMPLEMENTACAO.md`
 - `docs/INCUBACAO_ROADMAP.md`
 - `docs/PARTICULAS_E_EXTRACAO.md`
 - `docs/PERFORMANCE.md`
 - `docs/PITCH_INCUBACAO.md`
 - `docs/PLANO_DE_AUDIO.md`
-- `scripts/combat/combat_fx.gd`
-- `scripts/combat/projectile.gd`
+- `project.godot`
+- `tests/jupiter_boss_art.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 166 (94%)
-- INFERRED: 10 (6%)
+- EXTRACTED: 156 (89%)
+- INFERRED: 19 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---

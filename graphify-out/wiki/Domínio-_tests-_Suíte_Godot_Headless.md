@@ -13,6 +13,7 @@
 - test:performance_budget `EXTRACTED`
 - test:platform_controls `EXTRACTED`
 - test:economy `EXTRACTED`
+- test:infinite_deployables `EXTRACTED`
 - test:jupiter_boss_art `EXTRACTED`
 - test:neptune `EXTRACTED`
 - test:open_expedition `EXTRACTED`
@@ -25,7 +26,6 @@
 - test:arsenal_visual `EXTRACTED`
 - test:art_revision_travel `EXTRACTED`
 - test:density `EXTRACTED`
-- test:infinite_deployables `EXTRACTED`
 - test:loop_director `EXTRACTED`
 - *…and 68 more `belongs_to_domain` connection(s) not listed (lowest-degree first to go)*
 

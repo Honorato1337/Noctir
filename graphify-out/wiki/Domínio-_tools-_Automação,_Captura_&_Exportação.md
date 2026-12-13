@@ -11,11 +11,11 @@
 - tool:wire_arena_tilemaps.gd `EXTRACTED`
 - tool:capture_gallery.gd `EXTRACTED`
 - tool:capture_loop.gd `EXTRACTED`
-- tool:capture_station.gd `EXTRACTED`
 - tool:capture_v045_media.gd `EXTRACTED`
 - tool:record_showcase.gd `EXTRACTED`
 - tool:capture_chaos.gd `EXTRACTED`
 - tool:capture_repository.gd `EXTRACTED`
+- tool:capture_station.gd `EXTRACTED`
 - tool:capture_mechanics.gd `EXTRACTED`
 - tool:capture_showcase.gd `EXTRACTED`
 - tool:build_tilesets.gd `EXTRACTED`

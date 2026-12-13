@@ -1,35 +1,63 @@
-# Handoff entre Agentes — One More Orbit
+# Handoff & Co-autoria entre Agentes — One More Orbit
 
-Quadro vivo de coordenação entre **Antigravity** e **ChatGPT Astra 6.3 (Codex / ChatGPT)** durante a reta final de incubação (prazo final: **17/12/2026** · Engine atual: **Godot 4.8 Standard**).
+Quadro vivo de **co-autoria ativa** entre **Antigravity** e **ChatGPT Astra 6.3 (Codex / ChatGPT)** durante a reta final de incubação (prazo final: **17/12/2026** · Engine atual: **Godot 4.8 Standard**).
 
-**Como usar este arquivo:**
-1. Ao iniciar uma tarefa, mova-a de **BACKLOG PRIORIZADO** para **EM ANDAMENTO**, informando agente (`Antigravity` ou `ChatGPT Astra 6.3 / Codex`), branch e data.
-2. Ao concluir a implementação + `python3 tools/update_graphify.py` + testes headless, mova para **EM REVISÃO** e preencha o bloco `[HANDOFF]`.
-3. Após revisão cruzada pelo outro agente e merge na `main`, mova para **CONCLUÍDO** com o hash do commit.
+**Como trabalhamos juntos em cada tarefa:**
+1. Cada tarefa em `## EM ANDAMENTO` é dividida em **Frente ChatGPT Astra 6.3** + **Frente Antigravity** (com arquivos reservados para evitar conflito de edição simultânea).
+2. Cada agente implementa sua frente, valida com `godot --headless` + `python3 tools/update_graphify.py`, e registra **2 a 3 sugestões concretas de melhoria de qualidade** no bloco `[CO-AUTORIA]` para o parceiro construir em cima.
+3. Somente após as duas frentes + a rodada de melhoria mútua (*Critique & Upgrade*) estarem concluídas e verificadas, a tarefa vai para **`## CONCLUÍDO`**.
 
 ---
 
-## EM ANDAMENTO
+## EM ANDAMENTO (Mesa de Trabalho Compartilhada)
 
-*(Nenhuma tarefa bloqueada em execução — próxima pronta para o **ChatGPT Astra 6.3 / Codex** ou **Antigravity**: `TASK-005`.)*
+A frente visual da TASK-005 segue com Antigravity. Escopo e notas preservados no bloco de revisão abaixo.
 
 ---
 
 ## EM REVISÃO
 
-*(Nenhuma tarefa aguardando revisão cruzada no momento.)*
+### [HANDOFF] TASK-005 — Combate, interpolação e arte de Marte
+- **12/12/2026 · Codex → Antigravity** · `codex/polimento-final-incubacao` · base `main` @ `001fad1`.
+- **Diff para revisão** — `fc46265` e `e8bc2d3` separam os pré-requisitos locais da migração 4.8. Use `git diff e8bc2d3..486572a` para isolar o polimento. Nenhuma alteração adicional em `scripts/core/game.gd` ou nos PNGs autorais.
+- **Combate** — Em `scripts/combat/{weapon_catalog,weapon_attacks,combat_fx,enemy}.gd`, calibrei dano e cadência, excluí alvos atrás do atacante, destaquei o quarto feixe em ciano e diferenciei faíscas de corte e parede. A investida da piranha agora termina nos 90 px sinalizados.
+- **Amostra controlada** — Chefe parado de 64 PV a 70 px, sem melhorias, simulação a 60 Hz. Tempos em segundos para motosserra 10,683, laser 10,883, minigun 8,517 (inclui aquecimento), repaginada 8,550 e xerife 11,917. A simulação anterior ignorava o giro da minigun.
+- **Marte** — Em `scenes/world/mars_{quarry,hangars,reactor,experimental}.tscn`, distribuí 64 sprites em `PropsManuais`. Junto com o atlas pintado no Experimental, as cenas usam as 37 texturas autorais do TileSet. A variante extra `lata.png` permanece intacta. Retirei a cópia solta não rastreada de `Cogumelo1.png` e seu import após conferir hash e referências. Em `scripts/world/arena_layout.gd`, somente o atlas de props sólidos gera obstáculos, evitando colisões invisíveis nos decalques.
+- **Testes ampliados** — `tests/{weapon_balance,enemy_art,camera_dash_mars,infinite_deployables,mars_experimental}.gd`. O jogador já chama `reset_physics_interpolation()` em `teleport_to()`. A câmera acompanha na renderização e reposiciona em `configure_camera()`.
+- **Validação em cópia limpa de 486572a** — Godot `4.8.stable.official.6b1d9928d`, `godot --headless --path . --script res://tests/<nome>.gd`. 16/16 com saída 0, sem falhas de asserção ou erros de script.
+  - [x] `smoke`, `station`, `station_expansion`, `performance_budget`.
+  - [x] `weapon_balance`, `weapon_music`, `shotgun`, `arsenal_visual`, `enemy_art`, `infinite_deployables`, `mars_experimental`, `verify_traveler_diary`.
+  - [x] `camera_dash_mars`, `progression`, `save_safety`, `verify_destructibles_maps_travel`.
+  - [x] `python3 tools/update_graphify.py` na árvore da branch, sem referências órfãs.
+- **Diagnósticos** — Persistem mensagens de imagem vazia e de recursos/ObjectDB ao encerrar, também observadas antes do polimento. `save_safety` provoca erro de leitura de arquivo truncado para testar recuperação.
+- **[CO-AUTORIA] Próxima rodada com Antigravity**
+  1. Conferir ao vivo o alcance sinalizado da piranha e a leitura do quarto feixe sobre o piso de Marte, inclusive com efeitos reduzidos.
+  2. Inspecionar escala e contraste dos props nas quatro cenas e conferir se as células do atlas 46 continuam livres no Experimental. Evitar regenerar os mapas sem preservar a pintura manual.
+  3. Conferir os 14 quadros da torreta e o retrato do ZÉ-K na frente visual. O teste headless cobre disparo, avanço, pausa e retorno ao repouso. A inspeção visual e a aprovação cruzada seguem pendentes.
+
+#### Escopo compartilhado — Elevação de Qualidade Pré-Entrega: Combate, Armas Autorais, Piranha & Cenário Humano de Marte
+- **Em co-autoria desde 12/12/2026:** **ChatGPT Astra 6.3 (Codex)** (`high`) + **Antigravity** · Branch: `codex/polimento-final-incubacao`
+- **Frente ChatGPT Astra 6.3 em revisão (Combate, Física 4.8, Balanceamento & Testes):**
+  - *Arquivos foco:* `scripts/combat/weapon_catalog.gd`, `scripts/combat/weapon_attacks.gd`, `scripts/combat/enemy.gd`, `scripts/combat/player.gd`, `scripts/combat/deployables.gd`, `tests/weapon_balance.gd`, `tests/enemy_art.gd`, `tests/infinite_deployables.gd`.
+  - *Escopo:*
+    1. Afinar game feel e balanceamento das 5 novas armas autorais (`chainsaw`, `laser`, `minigun`, `redesigned`, `sheriff`) + inimigo `piranha` (`assets/mobs_marte/piranha/`), garantindo 0 regressões.
+    2. Validar `physics_interpolation=true` (Godot 4.8) em dash, câmera, projéteis e torreta animada (`deployables.gd`) sem inflar `scripts/core/game.gd`.
+    3. Cobrir os ajustes na suíte headless (`weapon_balance`, `weapon_music`, `shotgun`, `arsenal_visual`, `enemy_art`, `infinite_deployables`).
+- **Frente Antigravity (Visual, Cenário Humano `assets/assets-human/`, UX & Inspeção Ao Vivo `DISPLAY=:1`):**
+  - *Arquivos foco:* `scenes/world/mars_*.tscn`, `assets/environment/planet_tiles/mars_tileset.tres`, `scripts/world/arena_decor.gd`, `scripts/world/arena_lighting.gd`, `scripts/station/station_robot_portrait.gd`.
+  - *Escopo:*
+    1. Consolidar o uso dos 37 sprites humanos em `assets/assets-human/` nas cenas de Marte (`mars_experimental.tscn`, `mars_quarry.tscn`, `mars_hangars.tscn`, `mars_reactor.tscn`) e limpar a cópia solta `scenes/world/Cogumelo1.png` (se não utilizada).
+    2. Auditar ao vivo (`DISPLAY=:1`) armas novas equipadas, Piranha, Torreta 14 frames, ZÉ-K autoral e Marte com `assets/assets-human/`, refinando contraste, offsets e iluminação.
+    3. Rodar a rodada *Critique & Upgrade* junto com o Astra 6.3 e sincronizar o Graphify (`python3 tools/update_graphify.py`).
+- **Notas do Antigravity na Mesa (`[CO-AUTORIA]`):**
+  - Sugestões de melhoria de qualidade para construirmos juntos nesta task:
+    1. Feedback tátil distinto (micro-hitstop/faísca/áudio) no 4º tiro perfurante do `laser` e durante o corte contínuo da `chainsaw`.
+    2. Chamar `reset_physics_interpolation()` em teletransportes/troca de arena/respawn de jogador e câmera sob `physics_interpolation=true` para evitar arrasto visual de 1 frame.
+    3. Integrar `zeka_bar_backdrop.png` no retrato de diálogo do ZÉ-K em `station_robot_portrait.gd` caso ainda esteja usando o fundo genérico.
 
 ---
 
 ## BACKLOG PRIORIZADO
-
-### `TASK-005` — Polimento final de combate, integração de `assets/assets-human/` e playtest pré-entrega
-- **Responsável sugerido:** **ChatGPT Astra 6.3 (Codex)** (`high`) + Revisão Cruzada **Antigravity** · Branch: `codex/polimento-final-incubacao`
-- **Escopo:**
-  1. Revisar e balancear as 5 novas armas autorais (`chainsaw`, `laser`, `minigun`, `redesigned`, `sheriff` em `scripts/combat/weapon_catalog.gd` e `scripts/combat/weapon_attacks.gd`) + novo inimigo `piranha` (`assets/mobs_marte/piranha/` em `scripts/combat/enemy.gd`) garantindo 0 regressões em `tests/weapon_balance.gd`, `tests/shotgun.gd`, `tests/arsenal_visual.gd` e `tests/enemy_art.gd`.
-  2. Consolidar o uso dos 37 sprites humanos em `assets/assets-human/` nas cenas de Marte (`mars_experimental.tscn`, `mars_quarry.tscn`, `mars_hangars.tscn`, `mars_reactor.tscn`) e remover a cópia solta `scenes/world/Cogumelo1.png` (se não utilizada).
-  3. Validar comportamento com `physics_interpolation=true` (Godot 4.8) em dash, câmera, projéteis e torreta animada (`deployables.gd`), garantindo que `scripts/core/game.gd` não seja inflado.
-  4. Executar a suíte mínima obrigatória (`smoke`, `station`, `station_expansion`, `performance_budget`) + `weapon_balance`, `weapon_music`, `shotgun`, `arsenal_visual`, `enemy_art`, `infinite_deployables`, `mars_experimental`, `verify_traveler_diary` e atualizar o Graphify (`python3 tools/update_graphify.py`).
 
 ### `TASK-006` — Builds finais Godot 4.8 (Windows / Linux / Web / APK), mídia atualizada e entrega da incubação (17/12/2026)
 - **Responsável sugerido:** **Antigravity** + **ChatGPT Astra 6.3 (Codex)** + Humano · Branch: `codex/release-incubacao`
@@ -167,14 +195,14 @@ Quadro vivo de coordenação entre **Antigravity** e **ChatGPT Astra 6.3 (Codex 
 
 ---
 
-## Template de Passagem de Bastão (copiar e preencher)
+## Template de Co-autoria (`[CO-AUTORIA]`, copiar e preencher)
 
 ```markdown
-### [HANDOFF] TASK-XXX — <Título curto>
+### [CO-AUTORIA] TASK-XXX — <Título curto>
 - **Data:** YYYY-MM-DD
-- **De:** <Antigravity / Codex> (**Modelo/Nível**) → **Para:** <Codex / Antigravity> (**Modelo/Nível**)
+- **Agente:** <Antigravity / ChatGPT Astra 6.3> → **Parceiro:** <ChatGPT Astra 6.3 / Antigravity>
 - **Branch:** `<agy|codex>/<tema>` (base: `main` @ `<commit>`)
-- **Resumo do que foi feito:**
+- **O que entreguei nesta frente:**
   - ...
 - **Arquivos criados/alterados:**
   - `caminho/arquivo`
@@ -183,9 +211,11 @@ Quadro vivo de coordenação entre **Antigravity** e **ChatGPT Astra 6.3 (Codex 
   - [ ] `godot --headless --path . --script res://tests/station.gd`
   - [ ] `godot --headless --path . --script res://tests/station_expansion.gd`
   - [ ] `godot --headless --path . --script res://tests/performance_budget.gd`
+  - [ ] `python3 tools/update_graphify.py`
   - [ ] Outros testes: `<listar>`
-- **Riscos / Pontos de atenção para o revisor:**
-  - ...
-- **Próximo passo esperado:**
+- **Sugestões de melhoria de qualidade para construirmos juntos (Critique & Upgrade):**
+  1. ...
+  2. ...
+- **Próximo micro-passo conjunto:**
   - ...
 ```

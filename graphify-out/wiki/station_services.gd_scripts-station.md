@@ -21,13 +21,13 @@
 ### preloads
 - [game.gd (scripts/core)](game.gd_scripts-core.md) `EXTRACTED`
 - ui_theme.tres `EXTRACTED`
+- weapon_catalog.gd (scripts/combat) `EXTRACTED`
 - resource_catalog.gd (scripts/expedition) `EXTRACTED`
 - fabrication.gd (scripts/station) `EXTRACTED`
-- weapon_catalog.gd (scripts/combat) `EXTRACTED`
 - arsenal_panel.gd (scripts/station) `EXTRACTED`
 - station_dialogue.gd (scripts/station) `EXTRACTED`
-- fabrication_panel.gd (scripts/station) `EXTRACTED`
 - station_robot_portrait.gd (scripts/station) `EXTRACTED`
+- fabrication_panel.gd (scripts/station) `EXTRACTED`
 - traveler_diary.gd (scripts/narrative) `EXTRACTED`
 - menu_visuals.gd (scripts/ui) `EXTRACTED`
 - destination_art.gd (scripts/world) `EXTRACTED`

@@ -2,7 +2,7 @@
 
 > God node · 45 connections · `scripts/core/progression.gd`
 
-**Community:** [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md)
+**Community:** [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md)
 
 ## Connections by Relation
 
@@ -30,9 +30,9 @@
 - [game.gd (scripts/core)](game.gd_scripts-core.md) `EXTRACTED`
 - cutscene_catalog.gd (scripts/narrative) `EXTRACTED`
 - cutscene_player.gd (scripts/narrative) `EXTRACTED`
+- weapon_catalog.gd (scripts/combat) `EXTRACTED`
 - resource_catalog.gd (scripts/expedition) `EXTRACTED`
 - fabrication.gd (scripts/station) `EXTRACTED`
-- weapon_catalog.gd (scripts/combat) `EXTRACTED`
 - skin_catalog.gd (scripts/core) `EXTRACTED`
 - tool:capture_gallery.gd `EXTRACTED`
 - tool:capture_v045_media.gd `EXTRACTED`
@@ -48,11 +48,11 @@
 ### tests_target
 - test:cutscenes `EXTRACTED`
 - test:station_expansion `EXTRACTED`
+- test:infinite_deployables `EXTRACTED`
 - test:progression `EXTRACTED`
 - test:shotgun `EXTRACTED`
 - test:spacecoin_prestige `EXTRACTED`
 - test:verify_traveler_diary `EXTRACTED`
-- test:infinite_deployables `EXTRACTED`
 - test:save_safety `EXTRACTED`
 - test:abilities_chances `EXTRACTED`
 - test:arsenal_visual_stub `EXTRACTED`

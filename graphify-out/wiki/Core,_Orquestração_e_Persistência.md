@@ -1,13 +1,12 @@
 # Core, Orquestração e Persistência
 
-> 21 nodes · cohesion 0.12
+> 20 nodes · cohesion 0.13
 
 ## Key Concepts
 
 - **Domínio: scripts/core (Orquestração & Saves)** (15 connections) — `scripts/core/game.gd`
 - **user_settings.gd (scripts/core)** (10 connections) — `scripts/core/user_settings.gd`
 - **docs/SALVAMENTO_SEGURO.md** (7 connections) — `docs/SALVAMENTO_SEGURO.md`
-- **test:platform_controls** (7 connections) — `tests/platform_controls.gd`
 - **Persistência Atômica & Rollback (.tmp, .bak, SHA-256)** (6 connections) — `docs/SALVAMENTO_SEGURO.md`
 - **game_cursor.gd (scripts/core)** (5 connections) — `scripts/core/game_cursor.gd`
 - **menu_visuals.gd (scripts/ui)** (5 connections) — `scripts/ui/menu_visuals.gd`
@@ -28,14 +27,15 @@
 
 ## Relationships
 
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (15 shared connections)
 - [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (14 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (7 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (10 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (9 shared connections)
 - [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (6 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (5 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (4 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (2 shared connections)
-- [Cenas de Atores](Cenas_de_Atores.md) (1 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (3 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (3 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/PROGRESSAO_PERMANENTE.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-PROGRESSAO_PERMANENTE.md.md) (1 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,15 +55,14 @@
 - `scripts/ui/menu_visuals.gd`
 - `tests/interface_settings.gd`
 - `tests/performance_recorder.gd`
-- `tests/platform_controls.gd`
 - `tests/save_safety.gd`
 - `tests/verify_p2_comfort.gd`
 - `tools/record_showcase.gd`
 
 ## Audit Trail
 
-- EXTRACTED: 72 (90%)
-- INFERRED: 8 (10%)
+- EXTRACTED: 67 (91%)
+- INFERRED: 7 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---
