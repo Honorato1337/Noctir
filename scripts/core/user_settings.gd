@@ -37,7 +37,7 @@ const ACCESS_DEFAULTS := {
 	"text_size": 1,
 	"one_hand": 0,
 	"stick_mode": 1,
-	"auto_attack": 1,
+	"auto_attack": 0,
 	"magnet": 1,
 	"contrast": 1,
 	"reduce_flashes": 1,
@@ -114,7 +114,9 @@ func load_settings() -> Error:
 	prologue_seen = saved_prologue if saved_prologue is bool else false
 	for key in ACCESS_OPTIONS:
 		var default_val: int = ACCESS_DEFAULTS.get(key, 0)
-		var value: Variant = config.get_value("accessibility", key, default_val)
+		# Earlier builds saved automatic fire even when the player never chose it.
+		var field: String = "auto_attack_opt_in" if key == "auto_attack" else key
+		var value: Variant = config.get_value("accessibility", field, default_val)
 		access[key] = value if value is int and value >= 0 and value < ACCESS_OPTIONS[key] else default_val
 	var saved_shake: Variant = config.get_value("comfort", "shake_intensity", 1.0)
 	if (saved_shake is float or saved_shake is int) and is_finite(float(saved_shake)):
@@ -180,7 +182,8 @@ func save_settings() -> Error:
 	config.set_value("comfort", "show_damage_numbers", show_damage_numbers)
 	config.set_value("comfort", "aim_assist", aim_assist)
 	for key in ACCESS_OPTIONS:
-		config.set_value("accessibility", key, access[key])
+		var field: String = "auto_attack_opt_in" if key == "auto_attack" else key
+		config.set_value("accessibility", field, access[key])
 	config.set_value("language", "code", language if language in ["pt", "en", "es"] else "pt")
 	config.set_value("language", "chosen", language_chosen)
 	for action: String in keybinds:

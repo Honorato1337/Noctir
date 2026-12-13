@@ -23,6 +23,7 @@ class PreviewCanvas extends Control:
 			var rad: float = (68.0 if is_stick else 38.0) * sc
 			var selected: bool = editor.dragging_key == key
 			var col := Color(0.49, 0.95, 1.0, op) if selected else Color(0.44, 0.90, 0.82, 0.82 * op)
+			if editor.conflicts.has(key): col = Color("ff786e")
 			draw_circle(pt, rad, Color(0.06, 0.12, 0.20, (0.78 if selected else 0.58) * op))
 			draw_arc(pt, rad, 0.0, TAU, 32, col, 3.0 if selected else 2.0)
 			var lbl: String = I18n.t(TouchControls.CONTROL_LABELS.get(key, key))
@@ -36,6 +37,9 @@ var canvas: PreviewCanvas
 var positions: Dictionary = {}
 var dragging_key := ""
 var drag_offset := Vector2.ZERO
+var conflicts := {}
+var title: Label
+var normal_title: String
 var preset_select: OptionButton
 var scale_slider: HSlider
 var scale_value: Label
@@ -85,7 +89,7 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 12)
 	top_bar.add_child(row)
 
-	var title := Label.new()
+	title = Label.new()
 	title.text = I18n.t("ARRASTE OS BOTÕES • HUD CELULAR")
 	title.add_theme_font_size_override("font_size", 18)
 	title.add_theme_color_override("font_color", Color("7ef2ff"))
@@ -101,6 +105,7 @@ func _ready() -> void:
 		preset_select.hide()
 		title.text = I18n.t("Esquerda" if game.preferences.access.one_hand == 1 else "Direita").to_upper()
 
+	normal_title = title.text
 	scale_value = Label.new()
 	scale_value.text = I18n.t("TAM %d%%" % roundi(game.touch_controls.hud_scale() * 100.0))
 	row.add_child(scale_value)
@@ -141,7 +146,23 @@ func _ready() -> void:
 func _load_positions() -> void:
 	var vs := canvas.size if canvas.size.x > 10.0 else get_viewport().get_visible_rect().size
 	positions = game.touch_controls.resolved_layout(vs)
+	conflicts.clear()
+	for i in TouchControls.CONTROL_ORDER.size():
+		var first: String = TouchControls.CONTROL_ORDER[i]
+		for j in range(i + 1, TouchControls.CONTROL_ORDER.size()):
+			var second: String = TouchControls.CONTROL_ORDER[j]
+			# Buttons take priority over the outer touch halo of a stick.
+			if positions[first].distance_to(positions[second]) < _radius(first) + _radius(second):
+				conflicts[first] = true
+				conflicts[second] = true
+	title.text = normal_title if conflicts.is_empty() else I18n.t("Controles sobrepostos")
+	title.add_theme_color_override("font_color", Color("7ef2ff") if conflicts.is_empty() else Color("ff786e"))
 	canvas.queue_redraw()
+
+
+func _radius(key: String) -> float:
+	if key in ["left_stick", "right_stick"]: return game.touch_controls.stick_radius()
+	return game.touch_controls.button_radius() + 6.0
 
 
 func _on_preset_selected(index: int) -> void:
@@ -154,7 +175,7 @@ func _on_preset_selected(index: int) -> void:
 func _on_scale_changed(value: float) -> void:
 	game.preferences.touch_scale = clampf(value, 0.75, 1.45)
 	scale_value.text = I18n.t("TAM %d%%" % roundi(game.touch_controls.hud_scale() * 100.0))
-	canvas.queue_redraw()
+	_load_positions()
 
 
 func _on_opacity_changed(value: float) -> void:

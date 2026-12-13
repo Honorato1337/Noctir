@@ -5,13 +5,13 @@
 Abra **Acessibilidade** no menu inicial ou na pausa. Toque em cada opção para avançar pelos valores. **Voltar** salva as escolhas e retorna à tela anterior.
 
 - Amplie os botões do menu inicial e da pausa e as opções de acessibilidade até 200%. Destaque o personagem e os disparos inimigos, reduza clarões e partículas ou bloqueie o tremor da câmera.
-- No toque, escolha a mão esquerda ou direita para reunir ações perto do direcional e ativar o ataque automático. A mira manual continua disponível. O direcional pode ser fixo, partir do ponto de toque dentro da área de movimento ou usar oito direções.
-- O ataque automático também pode ser ligado separadamente em qualquer dispositivo. A assistência de coleta dobra o alcance de atração de recursos e documentos.
+- O disparo começa em modo manual. No toque, escolha a mão esquerda ou direita para reunir movimento, mira e ações no mesmo lado da tela. O direcional pode ser fixo, partir do ponto de toque dentro da área de movimento ou usar oito direções.
+- Para disparar por aproximação, ative **Ataque automático em qualquer dispositivo** em **Acessibilidade**. Versões anteriores gravavam essa opção ligada por padrão. Quem já usava a assistência precisa reativá-la uma vez. A assistência de coleta dobra o alcance de atração de recursos e documentos.
 - O ritmo da partida continua o mesmo. A loja fecha em 20 segundos na campanha e em 10 na sobrevivência. Compras e trocas de ofertas mantêm o prazo original.
 
 ### Controle com uma mão
 
-Escolha a mão em **Acessibilidade** e abra **Configurações → Controles → Personalizar HUD**. Arraste os controles e selecione **Salvar e fechar**. As posições são independentes para mão esquerda, mão direita e uso com duas mãos. Tamanho e opacidade são compartilhados. O modo de uma mão limita o tamanho a 110%.
+Escolha a mão em **Acessibilidade** e abra **Configurações → Controles → Personalizar HUD**. Arraste os controles e selecione **Salvar e fechar**. As posições são independentes para mão esquerda, mão direita e uso com duas mãos. Tamanho e opacidade são compartilhados. O modo de uma mão limita o tamanho a 110%. O editor destaca em vermelho os controles sobrepostos e permite salvar o posicionamento escolhido.
 
 ### Treino e embarque
 
@@ -33,7 +33,7 @@ O preset padrão move com WASD e permite tiro com setas ou mouse. O segundo move
 
 ## Joystick
 
-- Analógico esquerdo: movimento; direito: mira e disparo automático. Zona morta de 22%.
+- Mova o analógico esquerdo para andar e incline o direito para mirar e disparar. Zona morta de 22%.
 - RT: atirar na direção atual; LT: Berserk.
 - A: dash; LB: Eco; X: extrair.
 - Y e B: consumíveis; RB: equipamento de chão; Start: pausa.

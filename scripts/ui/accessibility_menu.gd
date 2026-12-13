@@ -11,7 +11,7 @@ const GROUPS := {
 		"particle_level": ["Partículas de impacto", ["100%", "25%", "0%"]],
 	},
 	"Movimento e ataque": {
-		"one_hand": ["Uma mão com ataque automático", ["Desligado", "Esquerda", "Direita"]],
+		"one_hand": ["Controles para uma mão", ["Desligado", "Esquerda", "Direita"]],
 		"stick_mode": ["Direcional de toque", ["Fixo", "Flutuante", "8 direções"]],
 		"auto_attack": ["Ataque automático em qualquer dispositivo", TOGGLE],
 	},

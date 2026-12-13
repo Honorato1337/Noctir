@@ -121,7 +121,7 @@ func assisted_aim(origin: Vector2, raw_dir: Vector2) -> Vector2:
 	return dir.lerp(best_dir, AIM_ASSIST_STRENGTH).normalized() if found else dir
 
 func auto_attack_enabled() -> bool:
-	return game.preferences.access.auto_attack == 1 or (touch_enabled() and game.preferences.access.one_hand != 0)
+	return game.preferences.access.auto_attack == 1
 
 func auto_target(origin: Vector2, reach: float, delta: float) -> Node2D:
 	# Limit line-of-sight searches to ten per second even in dense waves.

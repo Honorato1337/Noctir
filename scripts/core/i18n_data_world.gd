@@ -2,6 +2,11 @@ extends RefCounted
 
 # Catálogo de Estação, Combate, Armas, Inimigos, Planetas, Expedição e Padrões Dinâmicos (PT -> EN / ES).
 const CATALOG: Dictionary = {
+	"Controles para uma mão": {"en": "One-handed controls", "es": "Controles para una mano"},
+	"Controles sobrepostos": {"en": "Overlapping controls", "es": "Controles superpuestos"},
+	"Vida cheia": {"en": "Full health", "es": "Vida completa"},
+	"Sem efeito": {"en": "No effect", "es": "Sin efecto"},
+	"Arma equipada": {"en": "Equipped weapon", "es": "Arma equipada"},
 	"Use o direcional para chegar à marca.": {"en": "Use the stick to reach the marker.", "es": "Usa el mando para llegar a la marca."},
 	"Arraste o controle de mira em direção ao alvo.": {"en": "Drag the aiming stick toward the target.", "es": "Arrastra el control de apuntado hacia el objetivo."},
 	"Toque em DASH para avançar rapidamente.": {"en": "Tap DASH to dash forward.", "es": "Toca DASH para avanzar rápidamente."},

@@ -64,7 +64,7 @@ func stick_radius() -> float:
 	return 68.0 * hud_scale()
 
 
-static func default_layout_for(preset: int, view_size: Vector2) -> Dictionary:
+static func default_layout_for(preset: int, view_size: Vector2, scale_factor: float = 1.0) -> Dictionary:
 	var w := maxf(640.0, view_size.x)
 	var h := maxf(360.0, view_size.y)
 	# Preset 0: Ergonomico (Arco natural do polegar direito + sticks confortaveis)
@@ -96,7 +96,25 @@ static func default_layout_for(preset: int, view_size: Vector2) -> Dictionary:
 		layout.slot_one = Vector2(w * 0.5 - 92.0, h - 56.0)
 		layout.slot_two = Vector2(w * 0.5, h - 56.0)
 		layout.slot_three = Vector2(w * 0.5 + 92.0, h - 56.0)
-	elif preset == 2:
+	# Spread the arc as buttons grow, keeping room for the three central slots.
+	if scale_factor > 1.0:
+		var expanded := {
+			"left_stick": Vector2(154, h - 130),
+			"right_stick": Vector2(w - 152, h - 130),
+			"dash": Vector2(w - 66, h - 318),
+			"rewind": Vector2(w - 182, h - 400),
+			"berserk": Vector2(w - 314, h - 368),
+			"interact": Vector2(w - 332, h - 234),
+			"switch_weapon": Vector2(232, h - 316) if preset == 1 else Vector2(w - 316, h - 90),
+			"radio": Vector2(78, h - 316),
+			"slot_one": Vector2(w * 0.5 - 130, h - 70),
+			"slot_two": Vector2(w * 0.5, h - 70),
+			"slot_three": Vector2(w * 0.5 + 130, h - 70),
+		}
+		var weight := clampf((scale_factor - 1.0) / 0.45, 0.0, 1.0)
+		for key in expanded:
+			layout[key] = layout[key].lerp(expanded[key], weight)
+	if preset == 2:
 		# Canhoto: espelha sticks e arco de acoes horizontalmente
 		for k: String in layout.keys():
 			if k in ["slot_one", "slot_two", "slot_three"]:
@@ -128,13 +146,22 @@ func resolved_layout(view_size: Vector2 = Vector2.ZERO) -> Dictionary:
 			"radio": Vector2(468.0, vs.y - 60.0),
 			"pause": Vector2(70.0, vs.y - 368.0),
 		}
+		if not game.controls.auto_attack_enabled():
+			# Keep the aiming stick within reach on the chosen side.
+			points.left_stick = Vector2(94, vs.y - 116)
+			points.right_stick = Vector2(286, vs.y - 116)
+			points.berserk = Vector2(174, vs.y - 368)
+			points.slot_one = Vector2(428, vs.y - 60)
+			points.slot_two = Vector2(428, vs.y - 162)
+			points.slot_three = Vector2(530, vs.y - 162)
+			points.radio = Vector2(530, vs.y - 60)
 		if game.preferences.access.one_hand == 2:
 			for key in points:
 				points[key].x = vs.x - points[key].x
 		result_layout = points
 	else:
 		var preset := hud_preset()
-		result_layout = default_layout_for(0 if preset == 3 else preset, vs)
+		result_layout = default_layout_for(0 if preset == 3 else preset, vs, hud_scale())
 	if is_instance_valid(game) and (game.preferences.access.one_hand or hud_preset() == 3):
 		var offsets: Dictionary = game.preferences.active_offsets()
 		for key in offsets:
@@ -237,12 +264,14 @@ func _input(event: InputEvent) -> void:
 				Input.action_press(best_action)
 				get_viewport().set_input_as_handled()
 				return
-			if left_id < 0 and point.distance_to(left_center()) < stick_hit_r:
+			var move_distance := point.distance_to(left_center())
+			var aim_distance := point.distance_to(right_center())
+			if left_id < 0 and move_distance < stick_hit_r and (game.state == "station" or right_id >= 0 or move_distance <= aim_distance):
 				floating_origin = point
 				left_id = event.index
 				fingers[event.index] = "move"
 				handled = true
-			elif game.state != "station" and right_id < 0 and point.distance_to(right_center()) < stick_hit_r:
+			elif game.state != "station" and right_id < 0 and aim_distance < stick_hit_r:
 				right_id = event.index
 				fingers[event.index] = "aim"
 				handled = true

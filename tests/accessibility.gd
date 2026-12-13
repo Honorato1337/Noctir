@@ -25,13 +25,15 @@ func run() -> void:
 	var prefs = game.preferences
 	prefs.save_path = "user://access-test-%d.cfg" % OS.get_process_id()
 	var fresh := Settings.new()
-	check(fresh.access.contrast == 1 and fresh.access.reduce_flashes == 1 and fresh.access.steady_camera == 1 and fresh.access.auto_attack == 1 and fresh.access.magnet == 1 and fresh.access.particle_level == 1 and fresh.access.text_size == 1 and fresh.access.stick_mode == 1, "Accessibility options start active by default")
+	check(fresh.access.contrast == 1 and fresh.access.reduce_flashes == 1 and fresh.access.steady_camera == 1 and fresh.access.auto_attack == 0 and fresh.access.magnet == 1 and fresh.access.particle_level == 1 and fresh.access.text_size == 1 and fresh.access.stick_mode == 1, "Manual fire by default alongside visual and collection assists")
 	var legacy := ConfigFile.new()
+	legacy.set_value("accessibility", "auto_attack", 1)
 	legacy.set_value("accessibility", "untimed_shop", 1)
 	legacy.set_value("accessibility", "pace", 2)
 	legacy.set_value("accessibility", "text_size", 99)
 	legacy.save(prefs.save_path)
 	prefs.load_settings()
+	check(prefs.access.auto_attack == 0, "Legacy automatic default requires a new opt-in")
 	check(is_equal_approx(prefs.text_scale(), 1.25) and not prefs.access.has("untimed_shop") and not prefs.access.has("pace"), "Ignore obsolete timing options and invalid scale")
 	game.panel.find_child("AccessibilityButton", true, false).pressed.emit()
 	var overlay = game.panel.get_node("Accessibility")
@@ -53,19 +55,43 @@ func run() -> void:
 	prefs.touch_mode = 1
 	prefs.access.auto_attack = 0
 	var touch = game.touch_controls
-	check(game.controls.auto_attack_enabled() and touch.left_center().x > touch.size.x / 2, "Right hand layout enables auto attack")
+	check(not game.controls.auto_attack_enabled() and touch.left_center().x > touch.size.x / 2 and touch.right_center().x > touch.size.x / 2, "Right hand keeps manual aim and movement together")
 	var dummy := Node2D.new()
 	game.enemies.add_child(dummy)
 	dummy.position = game.player.position + Vector2.RIGHT * 48
 	game.player.cooldown = 0
 	game.player._physics_process(0.016)
+	check(game.player.cooldown <= 0, "Nearby target alone cannot trigger a shot")
+	prefs.access.auto_attack = 1
+	game.player._physics_process(0.016)
 	check(game.player.cooldown > 0 and game.player.aim.x > 0.95, "Automatic attack fires at a nearby target")
 	dummy.free()
+	prefs.access.auto_attack = 0
 	prefs.access.one_hand = 1
 	check(touch.left_center().x < touch.size.x / 2, "Left hand layout mirrors movement")
 	var editor = preload("res://scripts/ui/touch_hud_editor.gd").open(game)
 	await layout_ready("editor")
 	var vs: Vector2 = editor.canvas.size
+	var old_scale: float = prefs.touch_scale
+	var old_preset: int = prefs.touch_preset
+	prefs.access.one_hand = 0
+	for preset in 3:
+		prefs.touch_preset = preset
+		for factor in [0.75, 1.0, 1.1, 1.25, 1.35, 1.45]:
+			prefs.touch_scale = factor
+			editor._load_positions()
+			check(editor.conflicts.is_empty(), "Preset %d at %.2f has no conflicting controls %s" % [preset, factor, editor.conflicts])
+	for hand in [1, 2]:
+		prefs.access.one_hand = hand
+		for automatic in [0, 1]:
+			prefs.access.auto_attack = automatic
+			editor._load_positions()
+			check(editor.conflicts.is_empty(), "One-handed layout %d, automatic fire %d, has no overlaps %s" % [hand, automatic, editor.conflicts])
+	prefs.access.auto_attack = 0
+	prefs.access.one_hand = 1
+	prefs.touch_scale = old_scale
+	prefs.touch_preset = old_preset
+	editor._load_positions()
 	check(touch.buttons().pause.x < vs.x / 2, "Pause is within the selected hand's side")
 	prefs.touch_preset = 3
 	prefs.touch_custom_offsets.dash = Vector2(0.7, 0.6)
@@ -74,6 +100,9 @@ func run() -> void:
 	press.position = editor.positions.dash
 	editor._on_canvas_input(press)
 	var drag := InputEventScreenDrag.new()
+	drag.position = editor.positions.rewind
+	editor._on_canvas_input(drag)
+	check(editor.conflicts.has("dash") and editor.conflicts.has("rewind"), "Editor highlights both overlapping buttons")
 	drag.position = vs * Vector2(0.2, 0.4)
 	editor._on_canvas_input(drag)
 	editor.save_and_close()
