@@ -155,9 +155,9 @@ const CATALOG: Dictionary = {
 		"en": "REWARDS PENDING SAVE",
 		"es": "RECOMPENSAS PENDIENTES DE GUARDADO",
 	},
-	"\nBÔNUS DE 1ª EXPEDIÇÃO: +30 COINS • +1 SPACECOIN • DIAGRAMA ESPINGARDA": {
-		"en": "\n1ST EXPEDITION BONUS: +30 COINS • +1 SPACECOIN • SHOTGUN BLUEPRINT",
-		"es": "\nBONO DE 1.ª EXPEDICIÓN: +30 COINS • +1 SPACECOIN • PLANO DE ESCOPETA",
+	"\nBÔNUS DE 1ª EXPEDIÇÃO: +30 COINS • +1 SPACECOIN": {
+		"en": "\n1ST EXPEDITION BONUS: +30 COINS • +1 SPACECOIN",
+		"es": "\nBONO DE 1.ª EXPEDICIÓN: +30 COINS • +1 SPACECOIN",
 	},
 	"\nFalha ao salvar. Verifique o armazenamento antes de sair.": {
 		"en": "\nSave failed. Check your storage before quitting.",
@@ -262,8 +262,8 @@ const CATALOG: Dictionary = {
 		"en": "Gentle aim nudge toward nearby targets on touch or gamepad.",
 		"es": "Ajuste suave de puntería hacia objetivos cercanos en táctil o mando.",
 	},
-	"MOVER: WASD / TIRO: SETAS": {"en": "MOVE: WASD / FIRE: ARROWS", "es": "MOVER: WASD / DISPARO: FLECHAS"},
-	"MOVER: SETAS / TIRO: WASD": {"en": "MOVE: ARROWS / FIRE: WASD", "es": "MOVER: FLECHAS / DISPARO: WASD"},
+	"MOVER: W-A-S-D / TIRO: SETAS": {"en": "MOVE: W-A-S-D / FIRE: ARROWS", "es": "MOVER: W-A-S-D / DISPARO: FLECHAS"},
+	"MOVER: SETAS / TIRO: W-A-S-D": {"en": "MOVE: ARROWS / FIRE: W-A-S-D", "es": "MOVER: FLECHAS / DISPARO: W-A-S-D"},
 	"TOQUE: AUTOMÁTICO": {"en": "TOUCH: AUTO", "es": "TÁCTIL: AUTOMÁTICO"},
 	"TOQUE: ATIVADO": {"en": "TOUCH: ON", "es": "TÁCTIL: ACTIVADO"},
 	"TOQUE: DESATIVADO": {"en": "TOUCH: OFF", "es": "TÁCTIL: DESACTIVADO"},
@@ -349,9 +349,9 @@ const CATALOG: Dictionary = {
 		"es": "Elimina la horda y al guardián. Compra mejoras. Ve a la extracción.",
 	},
 	"MOVIMENTO E COMBATE": {"en": "MOVEMENT & COMBAT", "es": "MOVIMIENTO Y COMBATE"},
-	"[W A S D]   Mover\n[Mouse]   Mirar e atirar\n[Setas]   Atirar em quatro direções\n[Espaço]   Dash com invulnerabilidade\n[F]   Berserk: uma vez por run\n[Esc]   Pausar": {
-		"en": "[W A S D]   Move\n[Mouse]   Aim and shoot\n[Arrows]   Shoot in four directions\n[Space]   Invulnerable dash\n[F]   Berserk: once per run\n[Esc]   Pause",
-		"es": "[W A S D]   Mover\n[Ratón]   Apuntar y disparar\n[Flechas]   Disparar en cuatro direcciones\n[Espacio]   Dash con invulnerabilidad\n[F]   Berserk: una vez por run\n[Esc]   Pausar",
+	"[W-A-S-D]   Mover\n[Mouse]   Mirar e atirar\n[Setas]   Atirar em quatro direções\n[Espaço]   Dash com invulnerabilidade\n[F]   Berserk: uma vez por run\n[Esc]   Pausar": {
+		"en": "[W-A-S-D]   Move\n[Mouse]   Aim and shoot\n[Arrows]   Shoot in four directions\n[Space]   Invulnerable dash\n[F]   Berserk: once per run\n[Esc]   Pause",
+		"es": "[W-A-S-D]   Mover\n[Ratón]   Apuntar y disparar\n[Flechas]   Disparar en cuatro direcciones\n[Espacio]   Dash con invulnerabilidad\n[F]   Berserk: una vez por run\n[Esc]   Pausar",
 	},
 	"EQUIPAMENTO E ECO": {"en": "GEAR & ECHO", "es": "EQUIPO Y ECO"},
 	"[Q]   Voltar 5s e criar um eco\n[1] [2]   Usar consumíveis\n[3]   Colocar equipamento no chão\n[E]   Extrair perto do portal\n\nO eco repete seus tiros.\nUma carga de eco por arena.\n3 chances por run. A terceira morte encerra.": {
@@ -726,18 +726,18 @@ const CATALOG: Dictionary = {
 		"en": "The mothership Horizon went silent after crossing the outer belt. With no direct route back to Earth, Last Orbit Station is the final operational outpost in the sector.",
 		"es": "La nave nodriza Horizonte guardó silencio tras cruzar el cinturón exterior. Sin ruta directa de regreso a la Tierra, la Estación Última Órbita es el último puesto operativo del sector.",
 	},
-	"Três autômatos mantêm o convés vivo: Andrezam na Bancada, M8 no Armeiro e Zeka no bar Último Turno. Eles precisam de você para recuperar minérios, diagramas, páginas do Diário do Viajante e pergaminhos de Urano.": {
-		"en": "Three automatons keep the deck alive: Andrezam at the Workbench, M8 at the Armory, and Zeka at the Last Shift bar. They need you to recover ores, blueprints, Traveler's Diary pages, and Uranus scrolls.",
-		"es": "Tres autómatas mantienen la cubierta viva: Andrezam en el Banco, M8 en la Armería y Zeka en el bar Último Turno. Te necesitan para recuperar menas, planos, páginas del Diario del Viajero y pergaminos de Urano.",
+	"Dois autômatos mantêm o convés vivo: o armeiro cuida do Arsenal e da Bancada, e Zeka atende no bar Último Turno. Eles precisam de você para recuperar minérios, páginas do Diário do Viajante e pergaminhos de Urano.": {
+		"en": "Two automatons keep the deck alive: the armorer runs the Armory and Workbench, and Zeka tends the Last Shift bar. They need you to recover ores, Traveler's Diary pages, and Uranus scrolls.",
+		"es": "Dos autómatas mantienen la cubierta viva: el armero se encarga de la Armería y el Banco, y Zeka atiende el bar Último Turno. Te necesitan para recuperar menas, páginas del Diario del Viajero y pergaminos de Urano.",
 	},
 	"Rota oficial da campanha: Marte (Ato I) → Júpiter (Ato II) → Netuno (Ato II) → Nexo de Argos (Ato III). Sobreviva às hordas, extraia com segurança e fortaleça seu traje entre órbitas.": {
 		"en": "Official campaign route: Mars (Act I) → Jupiter (Act II) → Neptune (Act II) → Nexus of Argos (Act III). Survive the hordes, extract safely, and upgrade your suit between orbits.",
 		"es": "Ruta oficial de la campaña: Marte (Acto I) → Júpiter (Acto II) → Neptuno (Acto II) → Nexo de Argos (Acto III). Sobrevive a las hordas, extrae con seguridad y mejora tu traje entre órbitas.",
 	},
 	"EPÍLOGO // ÓRBITA ESTABILIZADA": {"en": "EPILOGUE // ORBIT STABILIZED", "es": "EPÍLOGO // ÓRBITA ESTABILIZADA"},
-	"Com o setor liberado e os dados da Missão Horizonte transmitidos à Estação Última Órbita, Andrezam, M8 e Zeka celebram seu retorno — mas o sinal profundo de Argos continua ecoando além do Nexo.": {
-		"en": "With the sector cleared and Mission Horizon data transmitted to Last Orbit Station, Andrezam, M8, and Zeka celebrate your return — yet Argos's deep signal keeps echoing beyond the Nexus.",
-		"es": "Con el sector despejado y los datos de Misión Horizonte transmitidos a la Estación Última Órbita, Andrezam, M8 y Zeka celebran tu regreso — pero la señal profunda de Argos sigue resonando más allá del Nexo.",
+	"Com o setor liberado e os dados da Missão Horizonte transmitidos à Estação Última Órbita, o armeiro e Zeka celebram seu retorno — mas o sinal profundo de Argos continua ecoando além do Nexo.": {
+		"en": "With the sector cleared and Mission Horizon data transmitted to Last Orbit Station, the armorer and Zeka celebrate your return — yet Argos's deep signal keeps echoing beyond the Nexus.",
+		"es": "Con el sector despejado y los datos de Misión Horizonte transmitidos a la Estación Última Órbita, el armero y Zeka celebran tu regreso — pero la señal profunda de Argos sigue resonando más allá del Nexo.",
 	},
 	"VER CRÉDITOS": {"en": "VIEW CREDITS", "es": "VER CRÉDITOS"},
 	"FASE DE INCUBAÇÃO 2026  •  VERSÃO 0.4.11": {
@@ -797,9 +797,9 @@ const CATALOG: Dictionary = {
 	"FASE": {"en": "PHASE", "es": "FASE"},
 	"ESCOLHER SLOT DO ITEM": {"en": "CHOOSE ITEM SLOT", "es": "ELEGIR RANURA DEL OBJETO"},
 	"TROCAR EQUIPAMENTO": {"en": "SWAP GEAR", "es": "CAMBIAR EQUIPO"},
-	"BÔNUS DE 1ª EXPEDIÇÃO: +30 COINS • +1 SPACECOIN • DIAGRAMA ESPINGARDA": {
-		"en": "1ST EXPEDITION BONUS: +30 COINS • +1 SPACECOIN • SHOTGUN BLUEPRINT",
-		"es": "BONO DE 1.ª EXPEDICIÓN: +30 COINS • +1 SPACECOIN • PLANO ESCOPETA",
+	"BÔNUS DE 1ª EXPEDIÇÃO: +30 COINS • +1 SPACECOIN": {
+		"en": "1ST EXPEDITION BONUS: +30 COINS • +1 SPACECOIN",
+		"es": "BONO DE 1.ª EXPEDICIÓN: +30 COINS • +1 SPACECOIN",
 	},
 	"Falha ao salvar. Verifique o armazenamento antes de sair.": {
 		"en": "Save failed. Check storage before exiting.",

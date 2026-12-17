@@ -69,14 +69,13 @@ static func show_prologue(game: Node2D, replay := true) -> CanvasLayer:
 
 	var title := Label.new()
 	title.text = I18n.t("PRÓLOGO: MISSÃO HORIZONTE")
-	title.add_theme_font_override("font", TITLE_FONT)
 	title.add_theme_font_size_override("font_size", 32)
 	title.add_theme_color_override("font_color", Color("ffe58a"))
 	box.add_child(title)
 
 	var paragraphs := [
 		"A nave-mãe Horizonte silenciou depois de cruzar o cinturão externo. Sem rota direta de volta à Terra, a Estação Última Órbita é o último posto operacional no setor.",
-		"Três autômatos mantêm o convés vivo: Andrezam na Bancada, M8 no Armeiro e Zeka no bar Último Turno. Eles precisam de você para recuperar minérios, diagramas, páginas do Diário do Viajante e pergaminhos de Urano.",
+		"Dois autômatos mantêm o convés vivo: o armeiro cuida do Arsenal e da Bancada, e Zeka atende no bar Último Turno. Eles precisam de você para recuperar minérios, páginas do Diário do Viajante e pergaminhos de Urano.",
 		"Rota oficial da campanha: Marte (Ato I) → Júpiter (Ato II) → Netuno (Ato II) → Nexo de Argos (Ato III). Sobreviva às hordas, extraia com segurança e fortaleça seu traje entre órbitas."
 	]
 	for text: String in paragraphs:
@@ -139,7 +138,7 @@ static func attach_victory_extras(game: Node2D, won: bool) -> void:
 		heading.add_theme_color_override("font_color", Color("ffe58a"))
 		v.add_child(heading)
 		var body := Label.new()
-		body.text = I18n.t("Com o setor liberado e os dados da Missão Horizonte transmitidos à Estação Última Órbita, Andrezam, M8 e Zeka celebram seu retorno — mas o sinal profundo de Argos continua ecoando além do Nexo.")
+		body.text = I18n.t("Com o setor liberado e os dados da Missão Horizonte transmitidos à Estação Última Órbita, o armeiro e Zeka celebram seu retorno — mas o sinal profundo de Argos continua ecoando além do Nexo.")
 		body.autowrap_mode = TextServer.AUTOWRAP_WORD
 		body.add_theme_font_size_override("font_size", 16)
 		body.add_theme_color_override("font_color", Color("dce8f5"))
@@ -148,16 +147,18 @@ static func attach_victory_extras(game: Node2D, won: bool) -> void:
 		var reward := box.find_child("RewardValue", true, false)
 		if is_instance_valid(reward):
 			box.move_child(card, reward.get_index() + 1)
-	if not box.has_node("CreditsButton"):
+	var actions := box.get_node("Actions") as HBoxContainer
+	if not actions.has_node("CreditsButton"):
 		var credits_btn := Button.new()
 		credits_btn.name = "CreditsButton"
 		credits_btn.text = I18n.t("VER CRÉDITOS")
-		credits_btn.custom_minimum_size = Vector2(0, 40)
+		credits_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		credits_btn.add_theme_font_size_override("font_size", 17)
 		credits_btn.pressed.connect(func() -> void:
 			game.play_sfx("ui_click")
 			show_credits(game)
 		)
-		box.add_child(credits_btn)
+		actions.add_child(credits_btn)
 
 static func show_credits(game: Node2D) -> CanvasLayer:
 	if not is_instance_valid(game):

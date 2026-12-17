@@ -16,7 +16,7 @@ As treze arenas seguem **horda → miniboss e reforços → loja → extração*
 - Minibosses têm vida e cadência crescentes. Sua segunda fase aumenta a quantidade de projéteis radiais. Cada planeta mantém o comportamento visual do seu tipo de inimigo.
 - A janela inicial vai de 105 a 171 segundos, mais módulos de tempo. A entrada do miniboss acrescenta 20 segundos.
 
-Os inimigos ficaram mais rápidos, os disparos hostis passaram para 225 px/s e o intervalo de invulnerabilidade depois de sofrer dano caiu para 0,65 segundo. A arma inicial também recebeu cadência de 0,18 segundo para viabilizar o combate de multidão. Esses valores são uma primeira passagem de balanceamento; dificuldade e duração precisam de partidas humanas.
+Os inimigos ficaram mais rápidos, os disparos hostis passaram para 225 px/s e o intervalo de invulnerabilidade depois de sofrer dano passou para 0,85 segundo. A arma inicial também recebeu cadência de 0,18 segundo para viabilizar o combate de multidão. Esses valores são uma primeira passagem de balanceamento; dificuldade e duração precisam de partidas humanas.
 
 ## Bosses de fim de planeta
 
@@ -55,7 +55,7 @@ Os coins da **loja permanente do menu** são outra carteira: vêm da pontuação
 
 ## Loja
 
-O cronômetro fica parado enquanto a loja está aberta. Cada fase oferece três módulos distintos sorteados, compráveis uma vez por visita. Os efeitos duram até o fim da tentativa. A intenção é escolher entre uma melhoria, uma compra de sobrevivência ou poupar para as próximas arenas.
+A loja fecha automaticamente em 20 segundos na campanha e em 10 segundos na sobrevivência. Compras e trocas de ofertas mantêm o prazo original. Os ícones identificam cada atributo e a moeda indica o preço. Cada fase oferece três módulos distintos sorteados, compráveis uma vez por visita. Os efeitos duram até o fim da tentativa. A intenção é escolher entre uma melhoria, uma compra de sobrevivência ou poupar para as próximas arenas.
 
 | Módulo | Preço base |
 | --- | --- |

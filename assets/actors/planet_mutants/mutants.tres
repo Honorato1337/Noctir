@@ -1,0 +1,196 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/actors/planet_mutants/spitter.png" id="spitter"]
+[ext_resource type="Texture2D" path="res://assets/actors/planet_mutants/ember.png" id="ember"]
+[ext_resource type="Texture2D" path="res://assets/actors/planet_mutants/gorilla.png" id="gorilla"]
+[ext_resource type="Texture2D" path="res://assets/actors/planet_mutants/mantis.png" id="mantis"]
+[ext_resource type="Texture2D" path="res://assets/actors/planet_mutants/sludge.png" id="sludge"]
+
+[sub_resource type="AtlasTexture" id="spitter_0"]
+atlas = ExtResource("spitter")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="spitter_1"]
+atlas = ExtResource("spitter")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="spitter_2"]
+atlas = ExtResource("spitter")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="spitter_3"]
+atlas = ExtResource("spitter")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="spitter_4"]
+atlas = ExtResource("spitter")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="spitter_5"]
+atlas = ExtResource("spitter")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="ember_0"]
+atlas = ExtResource("ember")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="ember_1"]
+atlas = ExtResource("ember")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="ember_2"]
+atlas = ExtResource("ember")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="ember_3"]
+atlas = ExtResource("ember")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="gorilla_0"]
+atlas = ExtResource("gorilla")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="gorilla_1"]
+atlas = ExtResource("gorilla")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="gorilla_2"]
+atlas = ExtResource("gorilla")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="gorilla_3"]
+atlas = ExtResource("gorilla")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="mantis_0"]
+atlas = ExtResource("mantis")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="mantis_1"]
+atlas = ExtResource("mantis")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="mantis_2"]
+atlas = ExtResource("mantis")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="sludge_0"]
+atlas = ExtResource("sludge")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="sludge_1"]
+atlas = ExtResource("sludge")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="sludge_2"]
+atlas = ExtResource("sludge")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="sludge_3"]
+atlas = ExtResource("sludge")
+region = Rect2(120, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="sludge_4"]
+atlas = ExtResource("sludge")
+region = Rect2(160, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="sludge_5"]
+atlas = ExtResource("sludge")
+region = Rect2(200, 0, 40, 40)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("spitter_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("spitter_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("spitter_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("spitter_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("spitter_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("spitter_5")
+}],
+"loop": true,
+"name": &"spitter",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("ember_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("ember_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("ember_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("ember_3")
+}],
+"loop": true,
+"name": &"ember",
+"speed": 3.3333333333333335
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("gorilla_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("gorilla_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("gorilla_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("gorilla_3")
+}],
+"loop": true,
+"name": &"gorilla",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("mantis_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("mantis_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("mantis_2")
+}],
+"loop": true,
+"name": &"mantis",
+"speed": 3.3333333333333335
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("sludge_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("sludge_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("sludge_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("sludge_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("sludge_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("sludge_5")
+}],
+"loop": true,
+"name": &"sludge",
+"speed": 10.0
+}]

@@ -48,12 +48,12 @@ func _draw() -> void:
 	# Indicador compacto apenas com a tecla de interação [E] acima do veículo
 	var key_hint: String = game.controls.hint("interact") if is_instance_valid(game.controls) else "E"
 	var bob := sin(clock * 6.0) * 5.0
-	var title_font: Font = preload("res://fonts/interface_title.tres")
+	var hint_font: Font = game.font
 	var cap := Rect2(at + Vector2(-22.0, -156.0 + bob), Vector2(44.0, 42.0))
 	draw_style_box(_cap_style(ring_col), cap)
 	var key_txt := key_hint.substr(0, 2)
-	var kw: float = title_font.get_string_size(key_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
-	draw_string(title_font, cap.position + Vector2((cap.size.x - kw) * 0.5, 29.0), key_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("fff7d6") if near else ring_col)
+	var kw: float = hint_font.get_string_size(key_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+	draw_string(hint_font, cap.position + Vector2((cap.size.x - kw) * 0.5, 29.0), key_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("fff7d6") if near else ring_col)
 	var chev_y := cap.end.y + 4.0
 	draw_line(Vector2(at.x - 9, chev_y), Vector2(at.x, chev_y + 8), ring_col, 3.0)
 	draw_line(Vector2(at.x + 9, chev_y), Vector2(at.x, chev_y + 8), ring_col, 3.0)

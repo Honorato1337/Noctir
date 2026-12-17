@@ -1,6 +1,6 @@
 # main.tscn (scenes)
 
-> God node · 118 connections · `scenes/main.tscn`
+> God node · 120 connections · `scenes/main.tscn`
 
 **Community:** [Suíte de Testes Headless](Suíte_de_Testes_Headless.md)
 
@@ -52,15 +52,17 @@
 
 ### tests_target
 - test:cutscenes `EXTRACTED`
+- test:planet_mutants `EXTRACTED`
 - test:smoke `EXTRACTED`
-- test:station_expansion `EXTRACTED`
 - test:performance_budget `EXTRACTED`
+- test:station_expansion `EXTRACTED`
 - test:platform_controls `EXTRACTED`
 - test:verify_i18n_en_es `EXTRACTED`
 - test:accessibility `EXTRACTED`
 - test:economy `EXTRACTED`
 - test:infinite_deployables `EXTRACTED`
 - test:jupiter_boss_art `EXTRACTED`
+- test:mobile_optimization `EXTRACTED`
 - test:neptune `EXTRACTED`
 - test:open_expedition `EXTRACTED`
 - test:progression `EXTRACTED`
@@ -69,9 +71,7 @@
 - test:station `EXTRACTED`
 - test:verify_traveler_diary `EXTRACTED`
 - test:verify_ux_boot_perf `EXTRACTED`
-- test:art_revision_travel `EXTRACTED`
-- test:density `EXTRACTED`
-- *…and 64 more `tests_target` connection(s) not listed (lowest-degree first to go)*
+- *…and 66 more `tests_target` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

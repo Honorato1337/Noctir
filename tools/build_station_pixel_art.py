@@ -501,7 +501,7 @@ def draw_brothers_workshop_area(img: Image.Image) -> None:
     fill_rect(img, rx + 71, ry + 15, 6, 3, C["wood_md"])
     hline(img, rx + 78, rx + 86, ry + 13, C["ice"])
 
-    # 2. Unified shared counter (cut out by station_counters.gd so both brothers stand behind it)
+    # 2. Unified shared counter (cut out by the counter sprites in station.tscn so both brothers stand behind it)
     x, y, w, h = 72, 160, 102, 21
     fill_rect(img, x + 2, y + h, w - 4, 2, C["outline"])
     rounded_box(img, x, y, w, h, C["slate_dk"], C["outline"])
@@ -656,7 +656,7 @@ def draw_bar_area(img: Image.Image) -> None:
     ImageDraw.Draw(img).ellipse([510, 170, 514, 174], fill=C["copper"])
 
     # 4. Bar counter (visual rect 422,198,76,20 -> world 844,396,152,40)
-    # Cut out by station_counters.gd so ZÉ-K stands behind it!
+    # Cut out by the counter sprites in station.tscn so ZÉ-K stands behind it!
     bx, by, bw, bh = 422, 198, 76, 20
     fill_rect(img, bx + 2, by + bh, bw - 4, 2, C["outline"])
     rounded_box(img, bx, by, bw, bh, C["wood_dk"], C["outline"])

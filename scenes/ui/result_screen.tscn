@@ -33,12 +33,12 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Card" type="PanelContainer" parent="Center" unique_id=1729730947]
-custom_minimum_size = Vector2(800, 0)
+custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 
 [node name="Box" type="VBoxContainer" parent="Center/Card" unique_id=921520556]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 8
 
 [node name="Status" type="Label" parent="Center/Card/Box" unique_id=1615149852]
 layout_mode = 2
@@ -66,7 +66,7 @@ theme_override_constants/separation = 24
 [node name="Score" type="VBoxContainer" parent="Center/Card/Box/Stats" unique_id=1701816492]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 14
+theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="Center/Card/Box/Stats/Score" unique_id=739866737]
 layout_mode = 2
@@ -83,7 +83,7 @@ text = "00000"
 [node name="Best" type="VBoxContainer" parent="Center/Card/Box/Stats" unique_id=1167881458]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 14
+theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="Center/Card/Box/Stats/Best" unique_id=1591113059]
 layout_mode = 2
@@ -100,7 +100,7 @@ text = "00000"
 [node name="Kills" type="VBoxContainer" parent="Center/Card/Box/Stats" unique_id=479240640]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 14
+theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="Center/Card/Box/Stats/Kills" unique_id=2140729761]
 layout_mode = 2
@@ -117,7 +117,7 @@ text = "00000"
 [node name="Arena" type="VBoxContainer" parent="Center/Card/Box/Stats" unique_id=626871194]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 14
+theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="Center/Card/Box/Stats/Arena" unique_id=814089146]
 layout_mode = 2

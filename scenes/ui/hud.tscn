@@ -284,7 +284,7 @@ offset_left = 12.0
 offset_right = 1012.0
 offset_bottom = 50.0
 theme_override_font_sizes/font_size = 22
-text = "[WASD] ANDAR    [MOUSE / SETAS] ATIRAR    [ESPAÇO] DASH    [F] BERSERK
+text = "[W-A-S-D] ANDAR    [MOUSE / SETAS] ATIRAR    [ESPAÇO] DASH    [F] BERSERK
 [Q] ECO: VOLTA 5s    [1 / 2] ITENS    [3] EQUIPAMENTO NO CHÃO    [E] EXTRAIR    [ESC] PAUSA"
 horizontal_alignment = 1
 vertical_alignment = 1

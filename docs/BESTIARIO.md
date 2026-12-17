@@ -6,6 +6,20 @@ Nomes definidos a partir das artes atuais. As imagens abaixo são os PNGs origin
 
 Classificação na interface: os antigos chefes são **minibosses**; os antigos superchefes são **bosses**. O boss final do Nexo continua sendo Argos. Esta alteração é de nomenclatura: vida, ataques, recompensas e ordem dos encontros permanecem iguais. Os identificadores internos `boss` e `superboss` foram preservados para compatibilidade.
 
+## Cinco mutantes das hordas
+
+| Animação original | Espécie e origem | Ataque e resposta |
+| --- | --- | --- |
+| ![Verde](../assets/actors/planet_mutants/spitter.png) | **Cuspidor de Ferrugem** · Marte | Três tiros em leque depois de 0,55 s. Mude de direção quando as linhas verdes aparecerem. |
+| ![Vermelho](../assets/actors/planet_mutants/ember.png) | **Veio Rubro** · Marte | Até três explosões alinhadas. A primeira marca acende após 0,85 s e as seguintes em intervalos de 0,2 s. Saia pela lateral. |
+| ![Roxo](../assets/actors/planet_mutants/gorilla.png) | **Gorila de Íons** · Júpiter | Oito disparos radiais após 0,72 s. Afaste-se e passe entre duas linhas. |
+| ![Branco](../assets/actors/planet_mutants/mantis.png) | **Louva-Gelo** · Netuno | Corte de 112 px após 0,52 s. Passe para trás dele ou use uma parede. |
+| ![Turquesa](../assets/actors/planet_mutants/sludge.png) | **Lodo Glacial** · Netuno | Marca o chão por 1 s. O gelo causa dano e reduz a velocidade em 38% durante 1,7 s dentro da zona. Saia antes de ela fechar. |
+
+Os mutantes ocupam vagas da onda normal e também aparecem nas misturas do Nexo e de Plutão. Eles causam dano pelos ataques anunciados, sem dano extra de contato. As zonas somem quando o responsável morre.
+
+Para editar as animações no Godot, abra `scenes/actors/enemy.tscn`, selecione **MutantVisual** e abra **Sprite Frames**. As cinco animações estão em `assets/actors/planet_mutants/mutants.tres`. Alcance, aviso, intervalo e escala de movimento ficam em `scripts/combat/planet_mutant.gd`. A validação usa `tests/planet_mutants.gd`.
+
 ## Gosma Rubra
 
 <img src="../assets/mobs_marte/mob_marte1/pixil-frame-0.png" width="106" alt="Gosma Rubra">

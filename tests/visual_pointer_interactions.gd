@@ -46,11 +46,11 @@ func run() -> void:
 	await frames()
 	check(game.state == "station","F1–F5 do not open services remotely")
 	var service_states := {"shop":"station_arsenal","upgrades":"station_workshop","bar":"station_bar","archive":"station_archive","launch":"launch_modes"}
-	for service in game.station.SERVICES:
-		game.player.position = service.at
+	for service in game.station.service_points.get_children():
+		game.player.position = service.position
 		await frames()
 		await click(game.station.use_button)
-		check(game.state == service_states[service.id],"real mouse opens nearby service "+service.id)
+		check(game.state == service_states[service.service_id],"real mouse opens nearby service "+service.service_id)
 		if game.state == "station_arsenal":
 			await click(game.panel.find_child("OpenEquipmentButton",true,false))
 			var arsenal = game.panel.find_child("ArsenalPanel",true,false)

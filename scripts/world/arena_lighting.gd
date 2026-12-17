@@ -164,7 +164,7 @@ func setup_dungeon(target_game: Node2D, dungeon_node: Node2D) -> void:
 	_sync_visibility()
 
 
-func setup_station(target_game: Node2D, _station_node: Node2D) -> void:
+func setup_station(target_game: Node2D) -> void:
 	game = target_game
 	mode = "station"
 	light_sources.clear()
@@ -179,17 +179,11 @@ func setup_station(target_game: Node2D, _station_node: Node2D) -> void:
 	if is_instance_valid(game.player):
 		player_halo = _make_halo(game.player.position, Color(0.45, 0.92, 1.0, 0.45), 3.2, 0.2, 0.06)
 
-	var station_lights := [
-		{"at": Vector2(204, 340), "color": Color("44cee3"), "scale": 4.2}, # Bancada Andrezam (irmãos)
-		{"at": Vector2(288, 340), "color": Color("9b8ce6"), "scale": 4.0}, # Armeiro M8 (irmãos)
-		{"at": Vector2(920, 412), "color": Color("ffb566"), "scale": 5.0}, # Bar Último Turno Zeka
-		{"at": Vector2(576, 200), "color": Color("7ef2ff"), "scale": 5.2}, # Doca / Foguete
-		{"at": Vector2(176, 568), "color": Color("74b8d4"), "scale": 3.8}, # Acervo
-	]
-	for i in station_lights.size():
-		var item: Dictionary = station_lights[i]
-		light_sources.append(item.at)
-		_make_halo(item.at, Color(item.color, 0.56), float(item.scale), float(i) * 1.1, 0.10)
+	var markers := find_children("*", "Marker2D", false)
+	for i in markers.size():
+		var marker := markers[i] as Marker2D
+		light_sources.append(marker.position)
+		_make_halo(marker.position, marker.get_meta("halo_color"), marker.get_meta("halo_scale"), float(i) * 1.1, 0.10)
 	_sync_visibility()
 
 

@@ -52,6 +52,7 @@ const MINIGUN_FULL_SPEED := 1.45
 const MINIGUN_SPINDOWN := 0.32
 var minigun_spin_time := 0.0
 var minigun_frame_position := 0.0
+var evolution := preload("res://scripts/combat/echo_evolutions.gd").new()
 var weapon_id := "original"
 var shotgun_owned := false
 var echo_weapon_id := "original"
@@ -352,7 +353,8 @@ func _physics_process(delta: float) -> void:
 		queue_redraw()
 		return
 	# Store every physics frame: exact fire events must survive into the echo.
-	history.append({"t": clock, "pos": position, "health": health, "shots": shots, "damage": last_shot_damage, "shot_number":shot_number, "berserk":berserk_time > 0, "visual_frame": visual.frame, "visual_animation":visual.animation, "weapon_frame": weapon_frame(), "weapon_flash": weapon_animation > 0.4, "weapon_id": weapon_id, "flip_h": visual.flip_h, "aim": aim})
+	evolution.tick(self)
+	history.append({"spin":minigun_spin_time, "t": clock, "pos": position, "health": health, "shots": shots, "damage": last_shot_damage, "shot_number":shot_number, "berserk":berserk_time > 0, "visual_frame": visual.frame, "visual_animation":visual.animation, "weapon_frame": weapon_frame(), "weapon_flash": weapon_animation > 0.4, "weapon_id": weapon_id, "flip_h": visual.flip_h, "aim": aim})
 	while not history.is_empty() and clock - float(history[0].t) > 5.0:
 		history.pop_front()
 	if game.combat_input_allowed("rewind") and Input.is_action_just_pressed("rewind"):
@@ -369,10 +371,12 @@ func _physics_process(delta: float) -> void:
 			echo_weapon_id = str(frame.get("weapon_id", "original"))
 			echo_flip_h = bool(frame.get("flip_h",false))
 			echo_aim = frame.get("aim", aim)
+			if echo_weapon_id == "minigun" and weapon_id == "minigun" and "rate" in game.chosen_upgrades:
+				minigun_spin_time = maxf(minigun_spin_time, float(frame.get("spin",0)))
 			for direction in frame.shots:
 				if bool(frame.get("berserk",false)): game.shoot(echo_pos,direction,float(frame.damage),false,true)
 				elif echo_weapon_id in ["laser", "chainsaw"]:
-					WeaponAttacks.cast(game, echo_pos, direction, echo_weapon_id, float(frame.damage), int(frame.get("shot_number", 0)))
+					WeaponAttacks.cast(game, echo_pos, direction, echo_weapon_id, float(frame.damage), int(frame.get("shot_number", 0)), true)
 				elif Weapons.archetype(echo_weapon_id) == "melee": melee_attack(echo_pos,direction,true,float(frame.damage))
 				else: spawn_weapon_shot(echo_pos,direction,float(frame.damage),true,echo_weapon_id,int(frame.get("shot_number",0)))
 	queue_redraw()
@@ -486,6 +490,11 @@ func spawn_weapon_shot(origin: Vector2, direction: Vector2, amount: float, is_ec
 	if behavior == "shotgun":
 		bullet.life = 0.45
 		bullet.knockback = 22.0
+		if key == "shotgun" and is_echo and "spread" in game.chosen_upgrades:
+			bullet.pull_origin = origin
+	if key == "original" and "speed" in game.chosen_upgrades:
+		bullet.return_shot = is_echo
+		bullet.mark_shot = not is_echo and precision_ready
 	if behavior == "rifle" and sequence % 4 == 0: bullet.pierces = 1
 	return bullet
 
@@ -536,12 +545,14 @@ func fire_berserk() -> Array[Vector2]:
 func rewind() -> void:
 	if game.state != "playing" or not rewind_ready or history.size() < 60 or (game.run_mode == "endless" and game.echo_cd > 0):
 		return
+	evolution.used = true
 	game.play_sfx("echo", position)
 	var first: Dictionary = history[0]
 	teleport_to(first.pos)
 	game.configure_camera()
 	health = maxi(health, int(first.health))
-	echo_frames = history.duplicate(true)
+	echo_frames = history
+	history = []
 	echo_clock = float(first.t)
 	echo_pos = first.pos
 	echo_frame = int(first.get("visual_frame", 0))
@@ -569,7 +580,7 @@ func hurt(amount: int, cause: String = "", origin := Vector2.INF) -> void:
 	game.contracts.record("hurt")
 	health -= amount
 	game.play_sfx("player_hurt")
-	immunity = 0.65
+	immunity = 0.85
 	visual_squash = Vector2(1.22, 0.80)
 	game.fx.trigger_hurt_flash(0.65)
 	game.fx.explosion(position, Color("ff707d"), 28)
@@ -604,6 +615,7 @@ func _draw() -> void:
 		var points := PackedVector2Array([base - side, tip, base + side, base - side])
 		draw_colored_polygon(PackedVector2Array([base - side, tip, base + side]), Color("ff796b"))
 		draw_polyline(points, Color("180f20"), 2.0)
+	if game.state == "playing": evolution.draw(self)
 	if not echo_frames.is_empty() and game.state == "playing":
 		var center := echo_pos - position
 		for index in 4:

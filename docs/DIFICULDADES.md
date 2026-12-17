@@ -7,7 +7,7 @@ Iniciar Expedição abre a escolha de modo. A escolha vale pela run inteira; rei
 | Coins permanentes por pontuação | 25% | 100% | 150% |
 | Contrato por run | Desativado | Até 1 SpaceCoin | Até 1 SpaceCoin |
 | Quantidade de inimigos e reforços | 70% | 100% | 130% |
-| Vida dos inimigos e minibosses | 70% | 100% | 135% |
+| Vida dos inimigos e minibosses | 63% | 90% | 122% |
 | Movimento dos inimigos | 85% | 100% | 115% |
 | Velocidade de projéteis inimigos | 85% | 100% | 120% |
 | Tempo inicial por arena | 120% | 100% | 95% |

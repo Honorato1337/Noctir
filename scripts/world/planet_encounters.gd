@@ -18,7 +18,7 @@ func clear_owner(owner: Node) -> void:
 		if fields[index].owner == owner:
 			fields.remove_at(index)
 
-func add_field(kind: String, at: Vector2, radius: float, warning: float, duration: float, owner: Node, power: float = 0) -> bool:
+func add_field(kind: String, at: Vector2, radius: float, warning: float, duration: float, owner: Node, power: float = 0, source_name := "") -> bool:
 	if fields.size() >= (32 if game.mobile_optimized() else MAX_FIELDS):
 		return false
 	var mob_fields := 0
@@ -50,7 +50,7 @@ func add_field(kind: String, at: Vector2, radius: float, warning: float, duratio
 		if not opening_found:
 			return false
 	# Warnings are fixed to their final position; they never track the player.
-	fields.append({"kind": kind, "pos": point, "radius": radius, "warning": warning, "age": 0.0, "duration": duration, "owner": owner, "mob": not owner.boss, "power": power, "gap": gap_angle, "triggered": false})
+	fields.append({"kind": kind, "cause": source_name if source_name else DAMAGE_LABELS.get(kind, "Área de perigo"), "pos": point, "radius": radius, "warning": warning, "age": 0.0, "duration": duration, "owner": owner, "mob": not owner.boss, "power": power, "gap": gap_angle, "triggered": false})
 	queue_redraw()
 	return true
 
@@ -145,12 +145,12 @@ func _physics_process(delta: float) -> void:
 		var distance: float = game.player.position.distance_to(field.pos)
 		if field.kind == "cage":
 			if absf(distance - field.radius) < 14 and absf(angle_difference((game.player.position - field.pos).angle(), field.gap)) > .48:
-				game.player.hurt(game.enemy_damage(), DAMAGE_LABELS.get(field.kind, "Área de perigo"), field.pos)
+				game.player.hurt(game.enemy_damage(), field.cause, field.pos)
 		elif field.kind == "gravity":
 			if distance < 29:
-				game.player.hurt(game.enemy_damage(), DAMAGE_LABELS.get(field.kind, "Área de perigo"), field.pos)
+				game.player.hurt(game.enemy_damage(), field.cause, field.pos)
 		elif distance < field.radius:
-			game.player.hurt(game.enemy_damage(), DAMAGE_LABELS.get(field.kind, "Área de perigo"), field.pos)
+			game.player.hurt(game.enemy_damage(), field.cause, field.pos)
 	queue_redraw()
 
 func field_color(kind: String) -> Color:

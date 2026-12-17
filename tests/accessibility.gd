@@ -143,6 +143,11 @@ func run() -> void:
 		var choice := game.panel.find_child("Choice%d" % index) as Button
 		var price := game.panel.find_child("ModuleCost%d" % index) as Label
 		check(choice.get_global_rect().encloses(price.get_global_rect()), "Price fits card %d" % index)
+		check(choice.find_child("UpgradeIcon").texture != null and choice.find_child("PriceIcon").texture != null, "Upgrade and currency visible on card %d" % index)
+	for row in [game.panel.find_child("Supplies"), game.panel.find_child("GroundEquipment")]:
+		for button: Button in row.get_children():
+			var amount := button.find_child("SupplyPrice") as Label
+			check(amount.text.is_valid_int() and button.get_global_rect().encloses(amount.get_global_rect()), "Supply price fits " + button.name)
 	game._physics_process(15)
 	check(game.shop_left == 5 and game.panel.find_child("ShopTimer", true, false).text == "05s" and Engine.time_scale == 1.0, "Campaign clock counts down at normal speed with assistance")
 	game._physics_process(5)

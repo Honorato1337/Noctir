@@ -5,13 +5,14 @@ const TRACE_STEP := 4.0
 const WALL_CLEARANCE := 3.0
 
 
-static func cast(game: Node2D, origin: Vector2, aim: Vector2, key: String, amount: float, sequence: int) -> void:
+static func cast(game: Node2D, origin: Vector2, aim: Vector2, key: String, amount: float, sequence: int, echo := false) -> void:
 	if aim.is_zero_approx():
 		return
 	var direction := aim.normalized()
 	var laser := key == "laser"
 	var distance := float(Weapons.reach(key))
 	var wall := false
+	if echo and not laser: game.player.evolution.leave_blade(game,origin)
 	for step in range(1, ceili(distance / TRACE_STEP) + 1):
 		var offset := minf(step * TRACE_STEP, distance)
 		var point := origin + direction * offset
@@ -47,6 +48,7 @@ static func cast(game: Node2D, origin: Vector2, aim: Vector2, key: String, amoun
 		if laser and target.is_in_group("expedition_static"):
 			target.hurt_from_projectile(amount)
 		else:
+			if laser: game.player.evolution.laser_hit(game,target,echo,amount)
 			target.hurt(amount)
 		hits_left -= 1
 		if hits_left == 0:

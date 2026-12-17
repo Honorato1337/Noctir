@@ -2,7 +2,6 @@ extends Control
 
 const I18n = preload("res://scripts/core/i18n.gd")
 const Vfx = preload("res://scripts/combat/pixel_effects.gd")
-const TITLE_FONT := preload("res://fonts/interface_title.tres")
 const ROVER_TEX := preload("res://assets/optimized/travel_rover.png")
 const ROCKET_TEX := preload("res://assets/optimized/travel_rocket.png")
 const MESA_BUILDINGS_TEX := preload("res://assets/environment/expedition/mesa_buildings_96x96.png")
@@ -226,7 +225,7 @@ func _draw() -> void:
 	draw_rect(header_rect, Color("4b648f"), false, 2.0)
 	var planet_title := I18n.t(game.planet().name)
 	var title_text: String = I18n.t("TRAVESSIA DE ") + planet_title if game.travel_kind == "rover" else I18n.t("EM ÓRBITA")
-	centered_text(TITLE_FONT, title_text, 90.0, 32, Color("8bd7ca"))
+	centered_text(game.font, title_text, 90.0, 32, Color("8bd7ca"))
 
 	var destination: int = mini(game.room + 1, game.total_rooms() - 1)
 	var route: String = I18n.tf("ROVER / ARENA %02d > %02d", [game.room + 1, destination + 1])

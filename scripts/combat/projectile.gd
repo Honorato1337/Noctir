@@ -5,12 +5,16 @@ const ATLAS_TEX: Texture2D = preload("res://assets/effects/projectiles_16x16.png
 var velocity := Vector2.ZERO
 var damage := 1.0
 var hostile := false
+var source_name := ""
 var frost := false
 var echo := false
 var life := 2.5
 @export var radius := 4.0
 @export var use_placeholder_graphics := true
 var game: Node2D
+var pull_origin := Vector2.INF
+var mark_shot := false
+var return_shot := false
 var knockback := 0.0
 var pierces := 0
 var hit_ids: Array[int] = []
@@ -31,7 +35,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if hostile:
 		if position.distance_squared_to(game.player.position) < (radius + 13) * (radius + 13):
-			game.player.hurt(maxi(1, ceili(damage)), "Estilhaço de gelo" if frost else "Disparo inimigo", game.player.position - velocity)
+			var cause := source_name if not source_name.is_empty() else ("Estilhaço de gelo" if frost else "Disparo inimigo")
+			game.player.hurt(maxi(1, ceili(damage)), cause, game.player.position - velocity)
 			queue_free()
 	else:
 		for enemy in game.projectile_targets(position):
@@ -42,9 +47,18 @@ func _physics_process(delta: float) -> void:
 				if enemy.is_in_group("expedition_static"):
 					enemy.hurt_from_projectile(damage)
 				else:
+					if mark_shot:
+						enemy.set_meta("return_until",game.player.clock + 5.0)
+						game.fx.sparks(enemy.position,Color("79ffdf"),4,45)
+					elif return_shot and float(enemy.get_meta("return_until",-1)) >= game.player.clock:
+						pierces = 1
+						return_shot = false
+						enemy.remove_meta("return_until")
 					enemy.hurt(damage)
 				hit_ids.append(enemy.get_instance_id())
-				if knockback > 0 and not enemy.is_queued_for_deletion() and not enemy.is_in_group("expedition_static"): game.move_actor(enemy,velocity.normalized()*knockback*(0.2 if enemy.boss else 1.0),enemy.radius)
+				if pull_origin.is_finite() and not enemy.is_queued_for_deletion() and not enemy.is_in_group("expedition_static"):
+					if not enemy.boss: game.move_actor(enemy,(pull_origin-enemy.position).limit_length(knockback),enemy.radius)
+				elif knockback > 0 and not enemy.is_queued_for_deletion() and not enemy.is_in_group("expedition_static"): game.move_actor(enemy,velocity.normalized()*knockback*(0.2 if enemy.boss else 1.0),enemy.radius)
 				if pierces > 0: pierces -= 1
 				else: queue_free()
 				break

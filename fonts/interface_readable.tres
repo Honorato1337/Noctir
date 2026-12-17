@@ -4,7 +4,10 @@
 [ext_resource type="FontFile" uid="uid://baf1qkkm7ac5q" path="res://fonts/w95fa/W95F.otf" id="w95"]
 
 [resource]
-fallbacks = Array[Font]([ExtResource("pixel")])
-base_font = ExtResource("w95")
+fallbacks = Array[Font]([ExtResource("w95")])
+base_font = ExtResource("pixel")
+opentype_features = {
+&"liga": 0
+}
 spacing_glyph = 1
 spacing_space = 2

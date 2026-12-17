@@ -19,7 +19,7 @@ const TALES := {
 		"Júpiter: carne e metal fundidos na tempestade por influência alienígena. Não luta contra tudo de frente: usa o vento e as paredes a seu favor.",
 		"Netuno: os arquivos do governo de Urano sobre aquelas feras do gelo nunca foram abertos ao público. Quando o chão congelar, sai no dash.",
 		"Nexo: o sinal de lá repete sempre a mesma nota... mas ontem captei um ruído distante diferente no rádio. Por um segundo, pareceu voz humana.",
-		"Andrezam diz que seu traje aguenta impactos que quebrariam qualquer piloto comum. Eu só sirvo o copo e agradeço por você voltar."
+		"O ferreiro diz que seu traje aguenta impactos que quebrariam qualquer piloto comum. Eu só sirvo o copo e agradeço por você voltar."
 	],
 	"toast":[
 		"Um brinde a quem volta. Sessenta anos de silêncio e ainda estamos aqui — sem pressa, lá fora já tem relógio demais.",
@@ -27,12 +27,12 @@ const TALES := {
 		"Bati três vezes no balcão. Superstição? Não, sensor de pressão velho. Mas se ainda houver gente viva na Terra, que chegue até lá."
 	]
 }
-const ANDRE_LINES := [
+const WORKBENCH_LINES := [
 	"Traje da Missão Horizonte. Peças antigas, mas a sua resistência continua fora de qualquer curva normal.",
 	"Sessenta anos de ferrugem orbital desde Urano não apagam um bom chassi. Traga minério e mantenha o aço firme.",
 	"A solda interna do seu peitoral não consta nos catálogos comuns — parece obra de um Projeto Híbrido selado antes da evacuação.",
 	"A solda aguenta Marte, Júpiter e o gelo de Netuno até o salto final ao Nexo. O resto depende do piloto dentro do capacete.",
-	"Eu, M8 e Zeka guardamos os registros no Acervo para o dia em que alguém acordasse da cápsula. Cada página recuperada conta."
+	"Eu e Zeka guardamos os registros no Acervo para o dia em que alguém acordasse da cápsula. Cada página recuperada conta."
 ]
 
 static func label(box: Node, text: String, size: int = 22, color: Color = Color("d5dce5")) -> Label:
@@ -183,36 +183,35 @@ static func destinations(game: Node2D) -> void:
 static func arsenal(game: Node2D, maintenance: bool = false) -> void:
 	var content := screen(game,"station_workshop" if maintenance else "station_arsenal","OFICINA / ARMAS" if maintenance else "ARSENAL","Selecione um slot para escolher o equipamento.",game.show_station)
 	if not maintenance:
-		button(content,I18n.t("FALAR COM M8"),func(): armorer(game),"ArmorerTalkButton")
+		button(content,I18n.t("FALAR COM O ARMEIRO"),func(): armorer(game),"ArmorerTalkButton")
 	var board := preload("res://scripts/station/arsenal_panel.gd").new()
 	board.game = game
 	board.maintenance = maintenance
 	content.add_child(board)
 static func workshop(game: Node2D) -> void:
 	if is_instance_valid(game.run_rewards): game.run_rewards.unseen_workbench = false
-	game.play_sfx("voice_andrezam")
-	var content := screen(game,"station_workshop","BANCADA / OFICINA DE ANDREZAM","Prepare a próxima expedição.",game.show_station)
+	game.play_sfx("voice_m8")
+	var content := screen(game,"station_workshop","BANCADA / OFICINA","Prepare a próxima expedição.",game.show_station)
 	var smith := card(content,Color("8bd7ca"))
 	var smith_row := HBoxContainer.new()
 	smith_row.add_theme_constant_override("separation",14)
 	smith.add_child(smith_row)
 	var portrait := Portrait.new()
-	portrait.kind = 0
-	portrait.custom_minimum_size = Vector2(96,84)
+	portrait.kind = 1
 	smith_row.add_child(portrait)
 	var smith_col := VBoxContainer.new()
 	smith_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	smith_col.add_theme_constant_override("separation",6)
 	smith_row.add_child(smith_col)
-	var line_idx: Array[int] = [posmod(int(game.elapsed)+game.progression.coins,ANDRE_LINES.size())]
-	label(smith_col,"ANDREZAM",20,Color("8bd7ca"))
-	var smith_line := label(smith_col,I18n.t(ANDRE_LINES[line_idx[0]]),18)
-	smith_line.name = "AndrezamLine"
+	var line_idx: Array[int] = [posmod(int(game.elapsed)+game.progression.coins,WORKBENCH_LINES.size())]
+	label(smith_col,I18n.t("FERREIRO"),20,Color("8bd7ca"))
+	var smith_line := label(smith_col,I18n.t(WORKBENCH_LINES[line_idx[0]]),18)
+	smith_line.name = "WorkbenchLine"
 	smith_line.autowrap_mode = TextServer.AUTOWRAP_WORD
-	button(smith_col,I18n.t("CONVERSAR COM ANDREZAM"),func():
-		game.play_sfx("voice_andrezam")
-		line_idx[0] = (line_idx[0] + 1) % ANDRE_LINES.size()
-		smith_line.text = I18n.t(ANDRE_LINES[line_idx[0]]),"AndrezamTalkButton")
+	button(smith_col,I18n.t("CONVERSAR COM O FERREIRO"),func():
+		game.play_sfx("voice_m8")
+		line_idx[0] = (line_idx[0] + 1) % WORKBENCH_LINES.size()
+		smith_line.text = I18n.t(WORKBENCH_LINES[line_idx[0]]),"WorkbenchTalkButton")
 	var rows := GridContainer.new()
 	rows.columns = 2
 	rows.add_theme_constant_override("h_separation",16)
@@ -221,7 +220,7 @@ static func workshop(game: Node2D) -> void:
 	var expedition := card(rows,Color("ffaa8e"))
 	label(expedition,I18n.t("EXPEDIÇÃO"),24,Color("ffaa8e"))
 	label(expedition,I18n.t("Módulos de Marte Experimental, armaduras e equipamentos."),18)
-	button(expedition,I18n.t("ABRIR DIAGRAMAS"),func(): preload("res://scripts/station/fabrication_panel.gd").open(game,"mars_dampener"),"FabricationButton")
+	button(expedition,I18n.t("VER RECEITAS"),func(): preload("res://scripts/station/fabrication_panel.gd").open(game,"mars_dampener"),"FabricationButton")
 	var pilot := card(rows,Color("8bd7ca"))
 	label(pilot,I18n.t("ASTRONAUTA"),24,Color("8bd7ca"))
 	label(pilot,I18n.t("Atributos iniciais, habilidades, aparência e prestígio."),18)
@@ -258,7 +257,7 @@ static func archive(game: Node2D) -> void:
 	content.add_child(catalog)
 	catalog.detail.name = "ArchiveDocument"
 	var group := ButtonGroup.new()
-	for section: String in ["RECURSOS", "DIAGRAMAS", "DIÁRIOS DO VIAJANTE", "DOCUMENTOS"]:
+	for section: String in ["RECURSOS", "DIÁRIOS DO VIAJANTE", "DOCUMENTOS"]:
 		var tab_name := "DiariosTab" if section == "DIÁRIOS DO VIAJANTE" else ("DocumentosTab" if section == "DOCUMENTOS" else section.capitalize()+"Tab")
 		var tab := button(tabs,I18n.t(section),func(): load_archive_section(game,catalog,section),tab_name)
 		tab.toggle_mode = true
@@ -273,7 +272,6 @@ static func archive(game: Node2D) -> void:
 static func load_archive_section(game: Node2D, catalog: Control, section: String) -> void:
 	var entries: Array[Dictionary] = []
 	var resources = preload("res://scripts/expedition/resource_catalog.gd")
-	var recipes = preload("res://scripts/station/fabrication.gd")
 	match section:
 		"RECURSOS":
 			for key: String in resources.NAMES:
@@ -281,13 +279,6 @@ static func load_archive_section(game: Node2D, catalog: Control, section: String
 				var total := "∞" if game.developer_unlocked else str(count)
 				var origin := I18n.t("Encontrado em depósitos." if key not in ["scrap","biomass"] else "Recuperado de inimigos e dungeons.")
 				entries.append({"key":key,"title":I18n.t(resources.NAMES[key]),"icon":resources.icon(key),"state":total,"detail":origin,"summary":I18n.t("NO ACERVO  "+total)})
-		"DIAGRAMAS":
-			for key: String in game.progression.blueprints:
-				if not recipes.recipes().has(key): continue
-				var data: Dictionary = recipes.recipes()[key]
-				entries.append({"key":key,"title":I18n.t(data.name),"icon":recipes.icon(key),"detail":I18n.t(data.effect),
-					"state":I18n.t("CONCLUÍDO" if recipes.complete(game.progression,key) else "RECUPERADO"),
-					"action":I18n.t("ABRIR NA BANCADA"),"callback":func(): load("res://scripts/station/fabrication_panel.gd").open(game,key)})
 		"DIÁRIOS DO VIAJANTE":
 			var diary_script = preload("res://scripts/narrative/traveler_diary.gd")
 			for id: String in diary_script.all_ids():

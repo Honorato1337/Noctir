@@ -1,17 +1,16 @@
 # Cenas de Arenas (Campanha)
 
-> 38 nodes · cohesion 0.20
+> 31 nodes · cohesion 0.26
 
 ## Key Concepts
 
 - **arena_layout.gd (scripts/world)** (25 connections) — `scripts/world/arena_layout.gd`
 - **dual_grid_layer.gd (scripts/world)** (21 connections) — `scripts/world/dual_grid_layer.gd`
-- **Domínio: scripts/world (Planetas, Arenas & Clima)** (18 connections) — `scripts/world/planets.gd`
+- **Domínio: scenes/world (Cenas de Arenas e Estação)** (18 connections) — `scenes/world/arena.tscn`
 - **arena_decor.gd (scripts/world)** (18 connections) — `scripts/world/arena_decor.gd`
 - **pixel_cover.gd (scripts/world)** (18 connections) — `scripts/world/pixel_cover.gd`
 - **assets/environment/planet_tiles/dual_grid_logic_tileset.tres** (17 connections) — `assets/environment/planet_tiles/dual_grid_logic_tileset.tres`
-- **Domínio: scenes/world (Cenas de Arenas e Estação)** (17 connections) — `scenes/world/arena.tscn`
-- **Planeta 1: Marte — Colônia Ferrugem (Arenas 1–4 / Experimental)** (12 connections) — `scripts/world/planets.gd`
+- **Planeta 1: Marte — Colônia Ferrugem (Arenas 1–4 / Experimental)** (15 connections) — `scripts/world/planets.gd`
 - **alien_throne.tscn (scenes/world)** (11 connections) — `scenes/world/alien_throne.tscn`
 - **arena.tscn (scenes/world)** (10 connections) — `scenes/world/arena.tscn`
 - **mars_experimental.tscn (scenes/world)** (10 connections) — `scenes/world/mars_experimental.tscn`
@@ -23,27 +22,28 @@
 - **mars_hangars.tscn (scenes/world)** (9 connections) — `scenes/world/mars_hangars.tscn`
 - **mars_quarry.tscn (scenes/world)** (9 connections) — `scenes/world/mars_quarry.tscn`
 - **mars_reactor.tscn (scenes/world)** (9 connections) — `scenes/world/mars_reactor.tscn`
-- **arena_lighting.gd (scripts/world)** (9 connections) — `scripts/world/arena_lighting.gd`
-- **endless_arena.tscn (scenes/world)** (8 connections) — `scenes/world/endless_arena.tscn`
-- **neptune_frostfields.tscn (scenes/world)** (8 connections) — `scenes/world/neptune_frostfields.tscn`
-- **neptune_outpost.tscn (scenes/world)** (8 connections) — `scenes/world/neptune_outpost.tscn`
-- **neptune_storm_core.tscn (scenes/world)** (8 connections) — `scenes/world/neptune_storm_core.tscn`
-- **neptune_windways.tscn (scenes/world)** (8 connections) — `scenes/world/neptune_windways.tscn`
-- *... and 13 more nodes in this community*
+- **neptune_frostfields.tscn (scenes/world)** (9 connections) — `scenes/world/neptune_frostfields.tscn`
+- **neptune_outpost.tscn (scenes/world)** (9 connections) — `scenes/world/neptune_outpost.tscn`
+- **neptune_storm_core.tscn (scenes/world)** (9 connections) — `scenes/world/neptune_storm_core.tscn`
+- **neptune_windways.tscn (scenes/world)** (9 connections) — `scenes/world/neptune_windways.tscn`
+- **pluto_survival.tscn (scenes/world)** (9 connections) — `scenes/world/pluto_survival.tscn`
+- **tool:wire_arena_tilemaps.gd** (8 connections) — `tools/wire_arena_tilemaps.gd`
+- **endless_arena.tscn (scenes/world)** (7 connections) — `scenes/world/endless_arena.tscn`
+- *... and 6 more nodes in this community*
 
 ## Relationships
 
-- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (16 shared connections)
-- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (13 shared connections)
-- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (12 shared connections)
-- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (11 shared connections)
-- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (9 shared connections)
-- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (3 shared connections)
-- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (3 shared connections)
-- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (3 shared connections)
-- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (2 shared connections)
-- [Core, Orquestração e Persistência (docs/COMBATE_E_LOJA.md)](Core,_Orquestração_e_Persistência_docs-COMBATE_E_LOJA.md.md) (1 shared connections)
-- [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md) (1 shared connections)
+- [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md) (15 shared connections)
+- [Marte Experimental, Cânion e Dungeons](Marte_Experimental,_Cânion_e_Dungeons.md) (11 shared connections)
+- [Planetas, Arenas e Terrenos](Planetas,_Arenas_e_Terrenos.md) (11 shared connections)
+- [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md) (10 shared connections)
+- [Combate, Jogador, Inimigos e Armas](Combate,_Jogador,_Inimigos_e_Armas.md) (7 shared connections)
+- [Cutscenes HQ e Arco Narrativo](Cutscenes_HQ_e_Arco_Narrativo.md) (6 shared connections)
+- [Combate, Jogador, Inimigos e Armas (docs/HISTORICO_IMPLEMENTACAO.md)](Combate,_Jogador,_Inimigos_e_Armas_docs-HISTORICO_IMPLEMENTACAO.md.md) (6 shared connections)
+- [Governança, Lore e Auditoria de Entrega (17/12)](Governança,_Lore_e_Auditoria_de_Entrega_17-12.md) (2 shared connections)
+- [Suíte de Testes Headless (docs/ARENAS.md)](Suíte_de_Testes_Headless_docs-ARENAS.md.md) (2 shared connections)
+- [Ferramentas de Automação e Build](Ferramentas_de_Automação_e_Build.md) (2 shared connections)
+- [Suíte de Testes Headless](Suíte_de_Testes_Headless.md) (1 shared connections)
 
 ## Source Files
 
@@ -70,8 +70,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 212 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 195 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

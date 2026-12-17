@@ -12,7 +12,7 @@ var details: VBoxContainer
 var layout: GridContainer
 var note: Label
 static func open(game: Node2D,key: String = "weapon_shotgun") -> void:
-	var content = game.StationServices.screen(game,"station_workshop","BANCADA / FABRICAÇÃO","Diagramas e materiais recuperados ao encerrar suas runs.",game.show_station)
+	var content = game.StationServices.screen(game,"station_workshop","BANCADA / FABRICAÇÃO","Use os materiais recuperados nas expedições.",game.show_station)
 	var board = load("res://scripts/station/fabrication_panel.gd").new()
 	board.name = "FabricationPanel"
 	board.game = game
@@ -80,15 +80,16 @@ func refresh() -> void:
 		content.add_child(captions)
 		words(captions,I18n.t(str(data.name)),16)
 		var caption := words(captions,recipe_status(key),14)
-		caption.modulate = Color("8bd7ca") if key in game.progression.blueprints else Color("9daebe")
+		caption.modulate = Color("8bd7ca") if Recipes.can_build(game.progression,key) else Color("9daebe")
 	if Recipes.recipes()[selected].kind != kind:
 		for key: String in Recipes.recipes():
 			if Recipes.recipes()[key].kind == kind: selected = key; break
 	inspect(selected)
 func recipe_status(key: String) -> String:
 	if Recipes.complete(game.progression,key): return I18n.t("CONCLUÍDO")
-	if key not in game.progression.blueprints: return I18n.t("SEM DIAGRAMA")
-	return I18n.t("PRONTO PARA FABRICAR" if Recipes.can_build(game.progression,key) else "FALTAM REQUISITOS")
+	var data: Dictionary = Recipes.recipes()[key]
+	if data.kind == "calibration" and data.target not in game.progression.owned_weapons: return I18n.t("Fabrique a arma primeiro.")
+	return I18n.t("PRONTO PARA FABRICAR" if Recipes.can_build(game.progression,key) else "Faltam materiais")
 func inspect(key: String) -> void:
 	selected = key
 	var recipe: Button = choices.get_node_or_null("Recipe_"+key)
@@ -118,4 +119,4 @@ func inspect(key: String) -> void:
 		refresh()
 		note.text = I18n.t("FABRICAÇÃO CONCLUÍDA" if success else "Não foi possível concluir. Materiais preservados.")
 		game.play_sfx("purchase" if success else "error"))
-	note = words(details,I18n.t("Diagramas são raros: explore dungeons e enfrente minibosses/bosses."),16)
+	note = words(details,"",16)

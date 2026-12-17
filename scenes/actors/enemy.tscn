@@ -12,6 +12,8 @@
 [ext_resource type="SpriteFrames" path="res://assets/mobs_netuno/mob_netuno3/super_frames.tres" id="neptune_super"]
 [ext_resource type="SpriteFrames" path="res://assets/mobs_marte/mob_marte3/super_frames.tres" id="super_mars"]
 
+[ext_resource type="SpriteFrames" path="res://assets/actors/planet_mutants/mutants.tres" id="mutants"]
+
 [node name="Enemy" type="Node2D" unique_id=1066978335]
 physics_interpolation_mode = 1
 script = ExtResource("1")
@@ -94,3 +96,10 @@ texture_filter = 1
 scale = Vector2(2.9, 2.9)
 sprite_frames = ExtResource("jupiter_super")
 animation = &"walk"
+
+[node name="MutantVisual" type="AnimatedSprite2D" parent="."]
+physics_interpolation_mode = 2
+visible = false
+texture_filter = 1
+sprite_frames = ExtResource("mutants")
+animation = &"spitter"

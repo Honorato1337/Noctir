@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0fc43samcb7p"]
 
 [ext_resource type="Script" uid="uid://chvtnceveuvx2" path="res://scripts/core/game.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/world/arena.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://besbr38xm3clw" path="res://scenes/world/arena.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dfkyrr4ux6sk1" path="res://scenes/ui/hud.tscn" id="3"]
 [ext_resource type="PackedScene" uid="uid://c6us772r8tcd2" path="res://scenes/ui/main_menu.tscn" id="4"]
 [ext_resource type="Script" uid="uid://cfmrig6txn0c1" path="res://scripts/combat/loot_system.gd" id="5_loot"]
@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://c5qnm00l835ca" path="res://assets/audio/menu/processed/soundmenu1.ogg" id="7_music"]
 [ext_resource type="Script" uid="uid://c3l8yrhb823l5" path="res://scripts/core/game_audio.gd" id="8_audio"]
 [ext_resource type="Script" uid="uid://cvbrjwcm70wtf" path="res://scripts/core/run_contracts.gd" id="contracts"]
-[ext_resource type="PackedScene" path="res://scenes/ui/cutscene_player.tscn" id="cutscenes"]
+[ext_resource type="PackedScene" uid="uid://bu4n0dkf6mc05" path="res://scenes/ui/cutscene_player.tscn" id="cutscenes"]
 [ext_resource type="Script" uid="uid://1x80wyot04c7" path="res://scripts/combat/deployables.gd" id="deployables"]
 [ext_resource type="Script" uid="uid://cilbo4w2hefya" path="res://scripts/world/planet_encounters.gd" id="encounters"]
 [ext_resource type="Script" uid="uid://b4gcw4qxotw7j" path="res://scripts/expedition/extraction_rover.gd" id="rover"]

@@ -35,7 +35,7 @@ static func complete(profile: RefCounted,key: String) -> bool:
 	if data.kind == "calibration": return int(profile.weapon_levels.get(data.target,0)) >= 3
 	return int(profile.crafted.get(key,0)) > 0
 static func can_build(profile: RefCounted,key: String) -> bool:
-	if profile.run_in_progress or not recipes().has(key) or key not in profile.blueprints or complete(profile,key): return false
+	if profile.run_in_progress or not recipes().has(key) or complete(profile,key): return false
 	var data: Dictionary = recipes()[key]
 	if data.kind == "calibration" and data.target not in profile.owned_weapons: return false
 	for material in cost(profile,key):

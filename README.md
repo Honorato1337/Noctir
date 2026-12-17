@@ -10,7 +10,11 @@
 
 ---
 
-> **Versão atual no código-fonte e na release (`v0.4.11`):**
+> **Código-fonte 0.4.12 · O Eco e as hordas**
+>
+> O Eco marca o ponto de retorno. Combine Vigia e Propulsor, Escopeta Ferrugem e Prisma, Laser e Reator, Motosserra e Plasma ou Minigun e Reator. Procure o sinal verde nas arenas 2, 6 e 10 ou a cada terceira horda em Plutão para direcionar a primeira oferta da loja. Veja [as regras e os testes](docs/ECO_0412.md).
+>
+> **Versão anterior 0.4.11**
 > - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.11) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).
 > - **Novidades na `v0.4.11`:** aumento significativo nas taxas de drop dos itens narrativos (**Diários do Viajante** e **Documentos de Urano/Mercúrio**: `14%` em mobs comuns, `35%` antes do primeiro registro, `65%` em dungeons de esgoto, `85%` em chefes e `100%` garantido em superchefes), polimento de tiro manual padrão + separação de controles touch ampliados e presets independentes por mão (`codex/polimento-urgencia`), atributos da arma equipada visíveis na loja, alerta de perigo com prioridade sobre banner de chefe, indicador direcional de dano e limpeza dos créditos internos.
 > - **Destaques recentes (`v0.4.7` – `v0.4.10`):** correções de toque no Android + botão dedicado de troca de arma, colisão sólida em latas/lápides e jazidas laterais organizadas em Marte Experimental, tela de **Acessibilidade**, **Godot 4.8 Standard**, localização **PT / EN / ES**, Estação Última Órbita orgânica, 5 novas armas autorais, **12 novos sprites autorais de minérios**, galeria `1920×1080` e vídeo do boss final. Confira [CONFIGURACOES_E_CONTROLES.md](docs/CONFIGURACOES_E_CONTROLES.md) e [EXPORTACAO.md](docs/EXPORTACAO.md).
@@ -25,9 +29,8 @@
 
 Em um futuro no limite do colapso, as cúpulas submersas de **Urano** sufocam em escassez e repressão. Você embarca às pressas na **Missão Horizonte**, buscando escapar da órbita congelada — mas uma anomalia lança sua nave em suspensão criogênica por **mais de 60 anos**.
 
-Ao despertar na **Estação Última Órbita**, o silêncio da humanidade é quebrado apenas por três sobreviventes sintéticos que mantiveram o posto operante:
-- **Andrezam** *(Bancada / Oficina)* — engenharia de campo e fabricação a partir de diagramas e minérios coletados.
-- **M8** *(Armeiro)* — arsenal tático de 6 classes com passivas únicas e relatórios de ameaça planetária.
+Ao despertar na **Estação Última Órbita**, o silêncio da humanidade é quebrado apenas por dois sobreviventes sintéticos que mantiveram o posto operante:
+- **Armeiro e ferreiro** — equipamentos, calibração, fabricação e relatórios táticos.
 - **Zeka** *(Bar Último Turno)* — guardião das memórias da órbita, rumores antigos e sinais distantes da Terra.
 
 A campanha segue a sequência planetária oficial (**sem cutscenes automáticas** — a história é desbloqueada em campo por meio de **10 páginas dos Diários do Viajante e 20 Documentos de Urano e Mercúrio** dropados por inimigos e lidos em `Estação → Acervo`):
@@ -42,7 +45,7 @@ A campanha segue a sequência planetária oficial (**sem cutscenes automáticas*
 
 | Modo | Mapas & Características |
 | :--- | :--- |
-| **Estação Última Órbita** | Hub jogável estilo *Space Rig* com Bancada de Fabricação (**Andrezam**), Armeiro (**M8**), Bar (**Zeka**), Acervo de Expedição e Doca de Lançamento com iluminação atmosférica global. |
+| **Estação Última Órbita** | Hub jogável estilo *Space Rig* com Arsenal e Bancada de Fabricação atendidos pelo mesmo armeiro, Bar (**Zeka**), Acervo de Expedição e Doca de Lançamento com iluminação atmosférica global. |
 | **Campanha Clássica (13 Arenas)** | Arenas remodeladas em **circunferência orgânica natural** (sem quadradões), combinando **Grade Dupla (Dual-Grid 4×4)**, **Godot 4 Terrains nativos** (`TilesTerreno`), coberturas 2.5D estilo *Enter the Gungeon* e iluminação/shaders leves. |
 | **Marte Experimental *(Estrada das Bifurcações)*** | Corredor Sul → Norte contínuo (`3200×6400`) com bordas incandescentes, silos e refinarias externas, 20 ninhos, minérios cristalinos, **Comunicador tático com 5s de câmera lenta**, escolhas de evolução por XP e **3 Dungeons de Esgoto** longas e escuras com itens espalhados e emboscadas. |
 | **Sobrevivência Infinita (Plutão)** | Arena dupla (`2048×1344`) com eventos ambientais telegráficos (nitrogênio líquido, meteoros, fendas gravitacionais e nevasca), ondas infinitas e recarga contínua de Eco/Fúria. |
@@ -131,7 +134,7 @@ Consulte o guia completo em [docs/EXPORTACAO.md](docs/EXPORTACAO.md).
 | Documento | Assunto |
 | :--- | :--- |
 | [docs/LORE.md](docs/LORE.md) | Bíblia narrativa oficial, ordem dos planetas e mapa das 9 cutscenes |
-| [docs/ESTACAO.md](docs/ESTACAO.md) | Estação Última Órbita, Andrezam, M8, Zeka e destinos |
+| [docs/ESTACAO.md](docs/ESTACAO.md) | Estação Última Órbita, armeiro, Zeka e destinos |
 | [docs/PITCH_INCUBACAO.md](docs/PITCH_INCUBACAO.md) | Roteiro de pitch bilíngue (PT/EN), design visual, storytelling e plano de negócios |
 | [docs/ARENAS.md](docs/ARENAS.md) | Geometria das arenas clássicas, Marte Experimental e Dungeons |
 | [docs/EDITAR_MAPAS_E_ASEPRITE.md](docs/EDITAR_MAPAS_E_ASEPRITE.md) | Como usar Dual-Grid, Godot Terrains, shaders e paleta Aseprite |

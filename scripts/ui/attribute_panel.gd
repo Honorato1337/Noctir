@@ -62,7 +62,7 @@ func configure(owner_game: Node2D) -> void:
 	purchase = game.StationServices.button(inspector,"",buy_selected,"BuyAttribute")
 	refresh()
 
-func icon(index: int) -> AtlasTexture:
+static func icon(index: int) -> AtlasTexture:
 	var texture := AtlasTexture.new()
 	texture.atlas = ICONS
 	texture.region = Rect2(index*16,0,16,16)

@@ -71,7 +71,7 @@ text = "MOVIMENTO E COMBATE"
 layout_mode = 2
 theme_override_constants/line_spacing = 10
 theme_override_font_sizes/font_size = 22
-text = "[W A S D]   Mover
+text = "[W-A-S-D]   Mover
 [Mouse]   Mirar e atirar
 [Setas]   Atirar em quatro direções
 [Espaço]   Dash com invulnerabilidade

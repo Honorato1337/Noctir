@@ -23,12 +23,13 @@ func run() -> void:
 	camera.zoom = Vector2.ONE * 0.60
 	camera.position = Vector2(640,525)
 	await shot("02-overview")
-	for i in game.station.SERVICES.size():
-		var service: Dictionary = game.station.SERVICES[i]
-		game.player.position = service.at
+	var services: Array[Node] = game.station.service_points.get_children()
+	for i in services.size():
+		var service = services[i]
+		game.player.position = service.position
 		camera.zoom = Vector2.ONE * 1.2
-		camera.position = service.robot + Vector2(0,70)
-		await shot("%02d-%s" % [i+3, service.id])
+		camera.position = service.position
+		await shot("%02d-%s" % [i + 3, service.service_id])
 	game.show_station()
 	game.open_station_service("launch")
 	await shot("07-destinations")

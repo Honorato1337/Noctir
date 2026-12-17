@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/station/station_npc.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/station/armorer.png" id="2"]
+
+[node name="StationNPC" type="Sprite2D"]
+texture_filter = 1
+scale = Vector2(1, 1)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-48, -58)
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 64)
+script = ExtResource("1")

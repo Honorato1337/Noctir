@@ -28,6 +28,7 @@ func start_wave() -> void:
 	game.phase_kills = 0
 	boss_due = wave % 3 == 0
 	game.boss_ref = null
+	game.director.reset(game,boss_due)
 	game.boss_summon_budget = ceili((12 + mini(48,tier*2))*game.wave_factor())
 	spawn_left = 0.2
 	game.message = "HORDA %d / %d INIMIGOS%s" % [wave,wave_total," + " + upcoming_rank() if boss_due else ""]

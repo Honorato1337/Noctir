@@ -193,7 +193,7 @@ func select_slot(slot: String, take_focus: bool = false) -> void:
 		title.custom_minimum_size.y = 48
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var owned: bool = key in game.progression.owned_weapons
-		var status := I18n.t("EQUIPADA") if key == current else ("" if owned else I18n.t("DIAGRAMA / BANCADA"))
+		var status := I18n.t("EQUIPADA") if key == current else ("" if owned else I18n.t("VER FABRICAÇÃO"))
 		var badge := words(box,status,16,1,ACCENT if owned else Color("ffaa8e"))
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inspect(candidate)

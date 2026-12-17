@@ -23,9 +23,8 @@ func run() -> void:
 	game.loot.coins = 100
 	check(not game.equip_player_weapon("shotgun") and game.state == "station_workshop", "undiscovered weapon opens the fabrication screen")
 	var Recipes = load("res://scripts/station/fabrication.gd")
-	game.progression.blueprints.append("weapon_shotgun")
 	for material in Recipes.cost(game.progression,"weapon_shotgun"): game.progression.materials[material] = 100
-	check(Recipes.build(game.progression,"weapon_shotgun",false),"shotgun is built with its diagram and materials")
+	check(Recipes.build(game.progression,"weapon_shotgun",false),"shotgun is built with materials")
 	game.show_permanent_shop(); game.set_permanent_tab("equipment")
 	if "--preview" in OS.get_cmdline_user_args():
 		for i in 4: await process_frame
@@ -53,6 +52,7 @@ func run() -> void:
 	game.apply_upgrade("spread")
 	check(player.fire(player.position,Vector2.RIGHT,false).size() == 7, "Prisma adds two pellets")
 	game.clear_container(game.bullets)
+	game.preferences.access.reduce_flashes = 0
 	player.echo_frames.assign([{"t":0.0,"pos":player.position,"health":5,"shots":shots,"damage":1.0,"weapon_frame":0,"weapon_flash":true,"weapon_id":"shotgun"},{"t":100.0,"pos":player.position,"shots":[],"damage":1.0}])
 	player._physics_process(.01)
 	player.update_animation()

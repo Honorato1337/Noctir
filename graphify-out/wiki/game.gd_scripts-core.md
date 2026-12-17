@@ -1,6 +1,6 @@
 # game.gd (scripts/core)
 
-> God node · 72 connections · `scripts/core/game.gd`
+> God node · 74 connections · `scripts/core/game.gd`
 
 **Community:** [HUD, Menus e Interfaces](HUD,_Menus_e_Interfaces.md)
 
@@ -17,6 +17,7 @@
 - AGENTS.md `EXTRACTED`
 - docs/ANALISE_COMPLETA_INCUBACAO.md `EXTRACTED`
 - docs/INCUBACAO_ROADMAP.md `EXTRACTED`
+- docs/PROPOSTA_RITMO_E_ECO.md `EXTRACTED`
 - docs/CONTINUAR_EM_OUTRO_PC.md `EXTRACTED`
 - docs/HISTORICO_IMPLEMENTACAO.md `EXTRACTED`
 - docs/ARENAS.md `EXTRACTED`
@@ -28,13 +29,15 @@
 - Habilidades: Eco Temporal (5s) & Berserk (Projeto Híbrido / CS07) `INFERRED`
 
 ### preloads
-- [progression.gd (scripts/core)](progression.gd_scripts-core.md) `EXTRACTED`
 - [i18n.gd (scripts/core)](i18n.gd_scripts-core.md) `EXTRACTED`
+- [progression.gd (scripts/core)](progression.gd_scripts-core.md) `EXTRACTED`
 - [station_services.gd (scripts/station)](station_services.gd_scripts-station.md) `EXTRACTED`
 - open_expedition.gd (scripts/expedition) `EXTRACTED`
+- enemy.tscn (scenes/actors) `EXTRACTED`
 - planets.gd (scripts/world) `EXTRACTED`
 - user_settings.gd (scripts/core) `EXTRACTED`
 - alien_throne.tscn (scenes/world) `EXTRACTED`
+- station.tscn (scenes/world) `EXTRACTED`
 - arena.tscn (scenes/world) `EXTRACTED`
 - mars_experimental.tscn (scenes/world) `EXTRACTED`
 - story_panels.gd (scripts/narrative) `EXTRACTED`
@@ -46,9 +49,7 @@
 - jupiter_relays.tscn (scenes/world) `EXTRACTED`
 - mars_hangars.tscn (scenes/world) `EXTRACTED`
 - mars_quarry.tscn (scenes/world) `EXTRACTED`
-- mars_reactor.tscn (scenes/world) `EXTRACTED`
-- pixel_effects.gd (scripts/combat) `EXTRACTED`
-- *…and 38 more `preloads` connection(s) not listed (lowest-degree first to go)*
+- *…and 39 more `preloads` connection(s) not listed (lowest-degree first to go)*
 
 ### tracks_target
 - Alerta Arquitetural: scripts/core/game.gd atingiu 2.061 linhas (congelar novas responsabilidades) `INFERRED`

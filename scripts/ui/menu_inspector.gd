@@ -80,6 +80,7 @@ func set_items(entries: Array[Dictionary], empty: String = "Nenhum registro disp
 		button.icon = item.get("icon")
 		button.expand_icon = true
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD
 		button.add_theme_constant_override("icon_max_width",32)
 		button.add_theme_font_size_override("font_size",16)
 		button.custom_minimum_size.y = 56

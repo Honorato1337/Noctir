@@ -39,6 +39,14 @@ func run() -> void:
 	check(game.panel.find_child("Version",true,false).text == "v"+str(ProjectSettings.get_setting("application/config/version")), "source version appears beneath the actions")
 	game.panel.find_child("SettingsButton", true, false).pressed.emit()
 	check(game.state == "settings", "main menu opens settings")
+	var tabs := game.panel.find_child("Tabs", true, false) as TabContainer
+	for index in tabs.get_tab_count():
+		tabs.current_tab = index
+		for frame in 5:
+			await process_frame
+		var card := game.panel.get_node("Center/Card") as Control
+		check(root.get_visible_rect().grow(1).encloses(card.get_global_rect()), "settings card fits on tab " + tabs.get_tab_title(index))
+	tabs.current_tab = 0
 	game.panel.find_child("VolumeSlider", true, false).value = 37
 	check(game.preferences.volume == 37 and is_equal_approx(db_to_linear(AudioServer.get_bus_volume_db(master)), 0.37), "volume slider actually controls the Master bus")
 	game.panel.find_child("MuteButton", true, false).button_pressed = true

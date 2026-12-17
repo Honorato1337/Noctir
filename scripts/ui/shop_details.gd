@@ -2,6 +2,11 @@ extends Control
 
 const I18n = preload("res://scripts/core/i18n.gd")
 
+const Attributes = preload("res://scripts/ui/attribute_panel.gd")
+const PRISM = preload("res://assets/items/resources/prism.png")
+const COIN = preload("res://assets/items/coin_32x32.png")
+const ATTRIBUTE_INDEX := {"health": 0, "damage": 1, "rate": 2, "speed": 3, "time": 5}
+
 var details: PanelContainer
 var description: Label
 var keyboard_navigation := false
@@ -15,51 +20,101 @@ func configure(game: Node2D) -> void:
 	find_child("Wallet").add_theme_font_size_override("font_size", mini(30, roundi(22 * scale_factor)))
 	for index in range(1, 4):
 		var button: Button = find_child("Choice%d" % index)
-		button.custom_minimum_size.y = 140
+		button.custom_minimum_size.y = 168
 		var box := button.get_node("Margin/Box") as VBoxContainer
 		box.add_theme_constant_override("separation", 3)
+		var title := button.find_child("ModuleTitle%d" % index) as Label
+		add_icon_row(title, "UpgradeIcon", 40)
+		var price := button.find_child("ModuleCost%d" % index) as Label
+		add_icon_row(price, "PriceIcon", 26).texture = COIN
 		var summary := button.find_child("ModuleDesc%d" % index) as Label
 		summary.show()
+		summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		summary.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		summary.add_theme_font_size_override("font_size", mini(22, roundi(19 * scale_factor)))
-		button.find_child("ModuleCost%d" % index).add_theme_font_size_override("font_size", mini(27, roundi(22 * scale_factor)))
-	find_child("Notice").text = I18n.t("Escolha para comprar. A partida continua ao zerar o tempo.")
+		price.add_theme_font_size_override("font_size", mini(27, roundi(22 * scale_factor)))
+	find_child("Notice").text = ""
+	find_child("InventoryTitle").text = I18n.t("CARGA")
+	for row in [find_child("Supplies"), find_child("GroundEquipment")]:
+		for button: Button in row.get_children():
+			button.add_theme_font_size_override("font_size", 18)
+			button.custom_minimum_size.y = 62
+			button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			var price := Label.new()
+			price.name = "SupplyPrice"
+			price.add_theme_font_size_override("font_size", 21)
+			price.add_theme_color_override("font_color", Color("ffd173"))
+			button.add_child(price)
+			var coin := add_icon_row(price, "Coin", 22)
+			coin.texture = COIN
+			var row_price := coin.get_parent() as HBoxContainer
+			row_price.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+			row_price.offset_left = -75
+			row_price.offset_right = -12
+			row_price.offset_top = -16
+			row_price.offset_bottom = 16
+			row_price.alignment = BoxContainer.ALIGNMENT_END
+			row_price.add_theme_constant_override("separation", 4)
 	if is_instance_valid(game.training):
 		find_child("Notice").text = I18n.t("Treino • Compre uma melhoria antes do embarque.")
 
 func summary_for(game: Node2D, index: int) -> String:
+	var base := _base_summary(game,index)
+	var evolution: String = game.player.evolution.hint(game.player,game.shop_stock[index].key)
+	if evolution != "" and not game.shop_purchased[index]:
+		return base + "\nEco · " + evolution
+	return base
+
+func _base_summary(game: Node2D, index: int) -> String:
 	var player = game.player
 	if game.shop_purchased[index]:
-		return I18n.t("Ativo nesta expedição")
+		return ""
 	match game.shop_stock[index].key:
 		"health":
 			var healed := mini(player.max_health + 1 - player.health, 2 + game.progression.prestige_cycles)
-			return I18n.tf("Vida máx. %d → %d", [player.max_health, player.max_health + 1]) + "\n" + I18n.tf("Cura +%d", [healed])
+			return I18n.t("Vida máx. +1") + "\n" + I18n.tf("Cura +%d", [healed])
 		"rate", "damage": return game.equipped_comparison(game.shop_stock[index].key)
 		"spread": return I18n.t("+2 tiros • −15% por tiro")
-		"speed": return I18n.tf("Velocidade %d → %d", [roundi(player.speed), roundi(player.speed * 1.18)]) + "\nDash %.2f → %.2f s" % [player.dash_recharge, maxf(0.6, player.dash_recharge * 0.85)]
+		"speed": return I18n.t("Movimento +18%") + "\nDash %.2f → %.2f s" % [player.dash_recharge, maxf(0.6, player.dash_recharge * 0.85)]
 		"time":
 			if game.run_mode == "endless": return I18n.t("+1 de vida" if game.upgrade_compatible("time") else "Vida cheia")
 			return I18n.tf("Tempo base +%d s", [8]) + ("\n" + I18n.t("+1 de vida") if player.health < player.max_health else "")
 	return I18n.t(game.shop_stock[index].desc)
 
 
-func show_touch_effects(game: Node2D) -> void:
-	if not touch_mode: return
-	var effects := {
-		"BombButton": I18n.t("Dano em área"),
-		"ShieldButton": I18n.t("Proteção • 5 s"),
-		"OverdriveButton": I18n.t("Dano e cadência • 9 s"),
-		"RepairButton": I18n.t("Cura imediata"),
-	}
-	for kind in game.deployables.DATA:
-		var seconds: float = game.deployables.DATA[kind].life * game.progression.device_duration_factor(game.progression.levels.device_life)
-		effects[kind.capitalize() + "Button"] = I18n.tf("Duração %.1f s", [seconds])
-	for key in effects:
-		var button := find_child(key) as Button
-		button.add_theme_font_size_override("font_size", 19)
-		button.custom_minimum_size.y = 60
-		button.text += "\n" + effects[key]
+func add_icon_row(label: Label, icon_name: String, width: int) -> TextureRect:
+	var box := label.get_parent()
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+	row.owner = self
+	box.move_child(row, label.get_index())
+	var image := TextureRect.new()
+	image.name = icon_name
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.custom_minimum_size = Vector2(width, width)
+	row.add_child(image)
+	image.owner = self
+	label.reparent(row, false)
+	label.owner = self
+	return image
+
+func update_supply(button: Button, cost: int, sold: bool) -> void:
+	var price := button.find_child("SupplyPrice") as Label
+	price.text = "×" if sold else str(cost)
+	button.find_child("Coin").visible = not sold
+	price.get_parent().modulate.a = 0.55 if button.disabled else 1.0
+
+func update_offer(index: int, key: String, available: bool) -> void:
+	var button := find_child("Choice%d" % (index + 1)) as Button
+	var icon := button.find_child("UpgradeIcon", true, false) as TextureRect
+	icon.texture = PRISM if key == "spread" else Attributes.icon(ATTRIBUTE_INDEX[key])
+	button.find_child("PriceIcon", true, false).visible = available
+	icon.modulate = Color.WHITE if available else Color("81999a")
 
 func _ready() -> void:
 	details = PanelContainer.new()

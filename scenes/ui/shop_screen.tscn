@@ -75,7 +75,7 @@ theme_override_font_sizes/font_size = 22
 text = "MOEDAS   000"
 
 [node name="RerollButton" type="Button" parent="Center/Card/Box/Header" unique_id=1409476714]
-custom_minimum_size = Vector2(200, 48)
+custom_minimum_size = Vector2(236, 48)
 layout_mode = 2
 text = "TROCAR / 12"
 

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c0yv8slrmolrg" path="res://scripts/narrative/cutscene_player.gd" id="player"]
 [ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="theme"]
-[ext_resource type="FontFile" uid="uid://bg0acbwc2gptg" path="res://fonts/after_burner_neue/After Burner Neue.ttf" id="title"]
 
 [sub_resource type="StyleBoxFlat" id="frame"]
 resource_local_to_scene = true
@@ -55,7 +54,6 @@ layout_mode = 2
 [node name="Title" type="Label" parent="Backdrop/Layout" unique_id=1542968823]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_fonts/font = ExtResource("title")
 theme_override_font_sizes/font_size = 32
 autowrap_mode = 3
 

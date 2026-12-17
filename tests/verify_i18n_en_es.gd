@@ -143,20 +143,20 @@ func run() -> void:
 
 		Services.armorer(game)
 		await process_frame
-		var m8_texts := collect_texts(game.panel)
-		check(has_any(m8_texts, "M8 / ARMORER") if lang == "en" else has_any(m8_texts, "M8 / ARMERO"),
-			"M8 dialogue translated in %s" % lang)
+		var armorer_texts := collect_texts(game.panel)
+		check(has_any(armorer_texts, "ARMORER AND BLACKSMITH") if lang == "en" else has_any(armorer_texts, "ARMERO Y HERRERO"),
+			"Armorer dialogue translated in %s" % lang)
 
 		Services.arsenal(game)
 		await process_frame
 		var arsenal_texts := collect_texts(game.panel)
-		check(has_any(arsenal_texts, "TALK TO M8") if lang == "en" else has_any(arsenal_texts, "HABLAR CON M8"),
+		check(has_any(arsenal_texts, "TALK TO THE ARMORER") if lang == "en" else has_any(arsenal_texts, "HABLAR CON EL ARMERO"),
 			"Arsenal screen translated in %s" % lang)
 
 		Services.workshop(game)
 		await process_frame
 		var ws_texts := collect_texts(game.panel)
-		check(has_any(ws_texts, "OPEN BLUEPRINTS") if lang == "en" else has_any(ws_texts, "ABRIR PLANOS"),
+		check(has_any(ws_texts, "VIEW RECIPES") if lang == "en" else has_any(ws_texts, "VER RECETAS"),
 			"Workshop screen translated in %s" % lang)
 
 		Services.bar(game)
@@ -170,7 +170,7 @@ func run() -> void:
 		var archive_texts := collect_texts(game.panel)
 		check(has_any(archive_texts, "ARCHIVE") if lang == "en" else has_any(archive_texts, "ARCHIVO"),
 			"Archive screen translated in %s" % lang)
-		for tab_name: String in ["DiariosTab", "DocumentosTab", "RecursosTab", "DiagramasTab"]:
+		for tab_name: String in ["DiariosTab", "DocumentosTab", "RecursosTab"]:
 			var tab_btn := game.panel.find_child(tab_name, true, false) as Button
 			if tab_btn != null:
 				tab_btn.pressed.emit()

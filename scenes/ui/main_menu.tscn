@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://c6us772r8tcd2"]
 
 [ext_resource type="Theme" uid="uid://srhhp5dd0das" path="res://ui_theme.tres" id="1"]
-[ext_resource type="Script" uid="uid://bipat4w2fjoqw" path="res://scripts/world/pixel_backdrop.gd" id="2"]
+[ext_resource type="Shader" path="res://scripts/ui/menu_sky.gdshader" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu_backdrop.png" id="moon"]
 [ext_resource type="FontVariation" uid="uid://c2p11ekakmih8" path="res://fonts/interface_title.tres" id="3"]
 [ext_resource type="Script" uid="uid://ccllf0rgo742x" path="res://scripts/ui/main_menu_visual.gd" id="visual"]
+
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("sky")
+shader_parameter/sky = ExtResource("moon")
 
 [node name="MainMenu" type="Control" unique_id=477946585]
 texture_filter = 1
@@ -17,7 +23,7 @@ theme = ExtResource("1")
 script = ExtResource("visual")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1213925320]
-visible = false
+material = SubResource("SkyMaterial")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,10 +31,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.008, 0.016, 0.03, 1)
-script = ExtResource("2")
-accent = Color(0.48, 0.7, 0.72, 1)
-
 [node name="Center" type="CenterContainer" parent="." unique_id=448525111]
 layout_mode = 1
 anchors_preset = -1

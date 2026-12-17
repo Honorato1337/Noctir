@@ -14,6 +14,7 @@ func check(ok: bool, detail: String) -> void:
 
 func run() -> void:
 	create_timer(60).timeout.connect(func(): push_error("TIMEOUT"); quit(1))
+	var readable := preload("res://fonts/interface_readable.tres") as FontVariation
 
 	# 1. Boot symbol + Photosensitivity warning flow (2 fases, apenas Português)
 	var sym_tex := load("res://assets/branding/boot_symbol.png") as Texture2D
@@ -29,18 +30,21 @@ func run() -> void:
 	key.pressed = true
 	intro._input(key)
 	check(intro.phase == 1 and intro.warning_wrap.visible and "FOTOSSENSIBILIDADE" in intro.warning_title.text, "input advances boot intro directly to Portuguese photosensitivity warning")
+	check(intro.warning_title.get_theme_font("font") == readable and intro.lang_title.get_theme_font("font") == readable, "boot headings inherit Pixelify Sans")
 	intro._input(key)
 	check(intro.closing, "skip input on photosensitivity warning starts fade out cleanly")
 	intro.queue_free()
 	await process_frame
 
 	# 2. Pixel fonts & high-contrast theme outlines
-	var readable := preload("res://fonts/interface_readable.tres") as FontVariation
 	var title_font := preload("res://fonts/interface_title.tres") as FontVariation
 	var theme := preload("res://ui_theme.tres") as Theme
-	check(readable != null and readable.base_font.resource_path.ends_with("W95F.otf"), "interface_readable uses sharp pixel W95F font")
-	check(not readable.fallbacks.is_empty(), "interface_readable keeps PixelifySans fallback for special symbols")
-	check(title_font != null and title_font.base_font.resource_path.ends_with("PixelifySans.ttf"), "interface_title keeps bold PixelifySans pixel font")
+	check(readable != null and readable.base_font.resource_path.ends_with("PixelifySans.ttf"), "interface_readable uses Pixelify Sans")
+	check(readable.base_font.has_char(0x00E7) and readable.base_font.has_char(0x00F1), "Pixelify Sans covers ç and ñ directly")
+	check(title_font != null and title_font.base_font.resource_path.ends_with("PixelifySans.ttf"), "interface_title uses Pixelify Sans")
+	check(title_font.has_char(0x00C3) and title_font.has_char(0x00D1), "title font supports Portuguese and Spanish accents with Pixelify Sans")
+	check(theme.default_font == readable and title_font.base_font == readable.base_font, "menus and titles share the bundled Pixelify Sans face")
+	check(readable.opentype_features.get(&"liga") == 0 and title_font.opentype_features.get(&"liga") == 0, "fi and fl remain separate letters")
 	check(theme.default_font_size >= 24 and theme.get_constant("outline_size", "Label") >= 2, "ui_theme enforces enlarged font size and crisp outlines")
 
 	# 3. Large [E] extraction banner + expanded loot pickup range + particle pool
@@ -48,6 +52,8 @@ func run() -> void:
 	game.smoke_mode = true
 	root.add_child(game)
 	game.set_physics_process(false)
+	var menu_title := game.panel.find_child("Title", true, false) as Label
+	check(menu_title.get_theme_font("font") == title_font, "the One More Orbit title uses the Pixelify Sans title font")
 	game.start_run()
 	game.player.set_physics_process(false)
 	game.state = "cleared"
@@ -56,6 +62,8 @@ func run() -> void:
 	hud.update_game(game)
 	var visual = hud.visual_hud
 	check(visual.extract_banner.visible and "[E]" in visual.extract_label.text, "HUD displays large [E] extraction banner when cleared")
+	check(visual.extract_label.get_theme_font("font") == readable, "long extraction prompts inherit the interface font")
+	check(visual.boss_banner_title.get_theme_font("font") == readable, "boss headings inherit Pixelify Sans")
 	game.get_node("ExtractionRover")._process(0.05)
 
 	# Non-currency consumable pulls from 75px away, currency pulls from 135px away

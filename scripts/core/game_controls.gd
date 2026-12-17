@@ -27,8 +27,11 @@ func key_text(action: String) -> String:
 	var code := key_for(action)
 	return OS.get_keycode_string(code) if code > 0 else I18n.t("MOUSE" if action == "fire" else "SEM TECLA")
 
+func movement_keys_text() -> String:
+	return "%s-%s-%s-%s" % [key_text("up"), key_text("left"), key_text("down"), key_text("right")]
+
 func shoot_keys_text() -> String:
-	return "%s %s %s %s" % [key_text("aim_up"), key_text("aim_left"), key_text("aim_down"), key_text("aim_right")]
+	return "%s-%s-%s-%s" % [key_text("aim_up"), key_text("aim_left"), key_text("aim_down"), key_text("aim_right")]
 
 func configure() -> void:
 	for action: String in DEFAULT_KEYS:
@@ -155,8 +158,8 @@ func tutorial() -> String:
 			"es": "STICK IZQ.: MOVER / DER.: APUNTAR Y DISPARAR / A: DASH\nLB: ECO / LT: BERSERK / Y,B: OBJETOS / RB: EQUIPO / X: EXTRAER / START: PAUSA",
 		}.get(I18n.current(), "ANALÓGICO ESQ: ANDAR / DIREITO: MIRAR E ATIRAR / A: DASH\nLB: ECO / LT: BERSERK / Y,B: ITENS / RB: EQUIPAMENTO / X: EXTRAIR / START: PAUSA")
 	var tpl: String = {
-		"en": "[%s %s %s %s] MOVE / %s OR [%s] TO SHOOT / [%s] DASH\n[%s] ECHO / [%s] BERSERK / [%s,%s] ITEMS / [%s] GEAR / [%s] EXTRACT / [%s] PAUSE",
-		"es": "[%s %s %s %s] MOVER / %s O [%s] DISPARAR / [%s] DASH\n[%s] ECO / [%s] BERSERK / [%s,%s] OBJETOS / [%s] EQUIPO / [%s] EXTRAER / [%s] PAUSA",
-	}.get(I18n.current(), "[%s %s %s %s] ANDAR / %s OU [%s] ATIRAR / [%s] DASH\n[%s] ECO / [%s] BERSERK / [%s,%s] ITENS / [%s] EQUIPAMENTO / [%s] EXTRAIR / [%s] PAUSA")
+		"en": "[%s] MOVE / %s OR [%s] TO SHOOT / [%s] DASH\n[%s] ECHO / [%s] BERSERK / [%s,%s] ITEMS / [%s] GEAR / [%s] EXTRACT / [%s] PAUSE",
+		"es": "[%s] MOVER / %s O [%s] DISPARAR / [%s] DASH\n[%s] ECO / [%s] BERSERK / [%s,%s] OBJETOS / [%s] EQUIPO / [%s] EXTRAER / [%s] PAUSA",
+	}.get(I18n.current(), "[%s] ANDAR / %s OU [%s] ATIRAR / [%s] DASH\n[%s] ECO / [%s] BERSERK / [%s,%s] ITENS / [%s] EQUIPAMENTO / [%s] EXTRAIR / [%s] PAUSA")
 	var pointer_lbl: String = key_text("fire")
-	return tpl % [key_text("up"), key_text("left"), key_text("down"), key_text("right"), pointer_lbl, shoot_keys_text(), hint("dash"), hint("rewind"), hint("berserk"), hint("slot_one"), hint("slot_two"), hint("slot_three"), hint("interact"), hint("pause")]
+	return tpl % [movement_keys_text(), pointer_lbl, shoot_keys_text(), hint("dash"), hint("rewind"), hint("berserk"), hint("slot_one"), hint("slot_two"), hint("slot_three"), hint("interact"), hint("pause")]

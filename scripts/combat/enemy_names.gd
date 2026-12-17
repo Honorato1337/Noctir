@@ -3,6 +3,13 @@ const I18n = preload("res://scripts/core/i18n.gd")
 # Public names follow the authored silhouettes; keep filenames stable.
 const MOBS := ["GOSMA RUBRA", "ESPINHO BOREAL"]
 const JUPITER := ["CUBO INVESTIDOR", "CUBO ARTILHEIRO", "CUBO GRAVITACIONAL"]
+const MUTANTS := {
+	&"spitter": "CUSPIDOR DE FERRUGEM",
+	&"ember": "VEIO RUBRO",
+	&"gorilla": "GORILA DE ÍONS",
+	&"mantis": "LOUVA-GELO",
+	&"sludge": "LODO GLACIAL",
+}
 const BOSSES := ["DEVORADOR DE SUCATA", "LANCEIRO BOREAL", "NÚCLEO DA TORMENTA"]
 const SUPERS := ["MANDÍBULA FERRUGEM", "CERVO ABISSAL", "TITÃ DE ÍONS"]
 const FINAL := "ARGOS, O OLHO DO CAOS"

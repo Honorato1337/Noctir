@@ -64,6 +64,10 @@ func run() -> void:
 	check(player.weapon.z_index == -1, "gun tucks behind the helmet when aiming upward")
 	player.immunity = 0.6
 	player.clock = 0
+	game.preferences.access.reduce_flashes = 1
+	player.update_animation()
+	check(player.weapon.visible and player.visual.visible, "reduced flashes keep the gun and player visible during immunity")
+	game.preferences.access.reduce_flashes = 0
 	player.update_animation()
 	check(not player.weapon.visible and not player.visual.visible, "gun follows the player's invulnerability blink")
 	player.immunity = 0
@@ -77,6 +81,10 @@ func run() -> void:
 		"echo weapon replays the recorded aim")
 	check(player.echo_weapon_sprite.texture == player.Weapons.art_frame("original", 3) and player.echo_muzzle.lit,
 		"echo reproduces the pistol animation frame and muzzle flash")
+	game.preferences.access.reduce_flashes = 1
+	player.update_animation()
+	check(player.echo_weapon_sprite.texture == player.Weapons.art_frame("original", 3) and not player.echo_muzzle.lit,
+		"reduced flashes keep the echo animation without lighting the muzzle")
 	game.show_menu()
 	check(music.playing, "returning to menu starts music again")
 	game.set_process(false)

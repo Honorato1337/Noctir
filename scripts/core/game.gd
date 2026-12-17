@@ -44,9 +44,9 @@ const SCREENS = {
 	"result": preload("res://scenes/ui/result_screen.tscn")
 }
 const DIFFICULTIES := {
- "easy": {"name": "FÁCIL", "reward": 0.25, "health": 0.7, "speed": 0.85, "waves": 0.7, "bullets": 0.85, "time": 1.2},
- "medium": {"name": "MÉDIO", "reward": 1.0, "health": 1.0, "speed": 1.0, "waves": 1.0, "bullets": 1.0, "time": 1.0},
- "hard": {"name": "DIFÍCIL", "reward": 1.5, "health": 1.35, "speed": 1.15, "waves": 1.3, "bullets": 1.2, "time": 0.95}
+ "easy": {"name": "FÁCIL", "reward": 0.25, "health": 0.63, "speed": 0.85, "waves": 0.7, "bullets": 0.85, "time": 1.2},
+ "medium": {"name": "MÉDIO", "reward": 1.0, "health": 0.9, "speed": 1.0, "waves": 1.0, "bullets": 1.0, "time": 1.0},
+ "hard": {"name": "DIFÍCIL", "reward": 1.5, "health": 1.22, "speed": 1.15, "waves": 1.3, "bullets": 1.2, "time": 0.95}
 }
 var run_difficulty := "medium"
 var run_mode := "campaign"
@@ -85,6 +85,8 @@ var time_bonus := 0.0
 var elapsed := 0.0
 var environment_clock := 0.0
 var pending := 0
+var director := preload("res://scripts/combat/orbit_director.gd").new()
+var last_story := ""
 var spawn_cd := 0.0
 var clear_wait := 0.0
 var room_cleared := false
@@ -188,6 +190,8 @@ func projectile_limit(hostile: bool = true) -> int:
 	return (120 if hostile else 160) if mobile_optimized() else (480 if hostile else 900)
 
 func _ready() -> void:
+	director.z_index = 2
+	add_child(director)
 	developer_session = preload("res://scripts/core/developer_session.gd").new()
 	developer_session.game = self
 	add_child(developer_session)
@@ -453,6 +457,8 @@ func start_room() -> void:
 		add_child(resource_nodes)
 	if run_mode == "endless":
 		survival.start_wave()
+	else:
+		director.reset(self,not experimental_mode and not practice_mode and not is_instance_valid(training) and room % 4 == 1)
 
 func _physics_process(delta: float) -> void:
 	if state == "shop":
@@ -494,6 +500,7 @@ func _physics_process(delta: float) -> void:
 			berserk_cd = maxf(0,berserk_cd-delta)
 			echo_cd = maxf(0,echo_cd-delta)
 			if echo_cd <= 0: player.rewind_ready = true
+		director.tick(delta)
 		elapsed += delta
 		environment_clock += delta
 		if planet().kind == Planets.NEPTUNE.kind and fmod(environment_clock, 7.0) >= 3.5 and fmod(environment_clock - delta, 7.0) < 3.5:
@@ -512,7 +519,7 @@ func _physics_process(delta: float) -> void:
 			spawn_cd -= delta
 			if pending > 0 and spawn_cd <= 0:
 				var batch := mini(pending, 6 + room / 3)
-				batch = mini(batch, mob_limit() - enemies.get_child_count())
+				batch = director.batch_limit(mini(batch, mob_limit() - enemies.get_child_count()))
 				for i in maxi(0, batch):
 					spawn_enemy()
 					pending -= 1
@@ -587,7 +594,9 @@ func spawn_enemy(is_boss: bool = false, spawn_at: Vector2 = Vector2.INF, superbo
 			enemy.health = 520
 			enemy.radius = 88
 			enemy.speed = 165
-	if enemy.kind == 2 and not is_boss:
+	if not is_boss:
+		enemy.configure_mob(room_spawn_index)
+	if enemy.kind == 2 and not is_boss and not enemy.mutant:
 		enemy.radius = 21
 		enemy.jupiter_role = rng.randi_range(0, 2)
 		enemy.health *= 1.35 if enemy.jupiter_role == 2 else 1.15
@@ -613,6 +622,8 @@ func spawn_enemy(is_boss: bool = false, spawn_at: Vector2 = Vector2.INF, superbo
 			break
 	# Spread each gate into a small entry band, never on the player or cover.
 	if not is_boss:
+		var gate := director.entry_gate(gates)
+		if gate.is_finite(): enemy.position = gate
 		for attempt in 12:
 			var candidate: Vector2 = enemy.position + Vector2(rng.randf_range(-28, 28), rng.randf_range(-28, 28))
 			if arena.grow(-enemy.radius).has_point(candidate) and not blocked(candidate, enemy.radius) and candidate.distance_to(player.position) > 180:
@@ -812,6 +823,11 @@ func roll_shop_stock() -> void:
 		if index < shop_stock.size() and shop_purchased[index]:
 			continue
 		var pick := rng.randi_range(0, options.size() - 1)
+		if index == 0 and shop_stock.is_empty() and director.reward:
+			var wanted := director.directed_key()
+			for choice in options.size():
+				if options[choice].key == wanted: pick = choice
+			director.reward = false
 		var stock := Economy.offer(options[pick], room, chosen_upgrades, rng)
 		options.remove_at(pick)
 		if index < shop_stock.size():
@@ -829,7 +845,7 @@ func reroll_shop() -> bool:
 	if not developer_unlocked: loot.coins -= cost
 	shop_rerolls += 1
 	roll_shop_stock()
-	shop_notice("Novas ofertas. Trocar novamente custa mais; não há garantia de desconto.")
+	shop_notice("Novas ofertas")
 	refresh_shop()
 	return true
 
@@ -858,11 +874,12 @@ func refresh_shop() -> void:
 	for kind: String in ["mine", "turret", "beacon"]:
 		var button: Button = panel.find_child(kind.capitalize() + "Button", true, false)
 		var cost := Economy.supply_price(kind, room)
-		button.text = "%s / %d" % [deployables.DATA[kind].name, cost]
+		button.text = I18n.t(deployables.DATA[kind].name)
 		button.icon = loot.ICONS[kind]
 		button.expand_icon = true
-		button.add_theme_constant_override("icon_max_width",23)
+		button.add_theme_constant_override("icon_max_width",36)
 		button.disabled = not deployables.inventory.is_empty() or shop_supplies.has(kind) or loot.coins < cost
+		panel.update_supply(button, cost, shop_supplies.has(kind))
 		button.tooltip_text = {"mine": "Mina: explosão de raio 240 px. Arma após 0,65 s; dura 24 s.", "turret": "Torreta: atira automaticamente por 18 s, alcance 460 px.", "beacon": "Baliza: raio de 320 px, lentidão de 80% (50% em minibosses e bosses), limpa tiros a cada 0,35 s. Dura 20 s."}[kind] + "\nOcupa só o slot [3]. Coloque no chão durante o combate."
 	if extraction_penalty > 0 or collection_left <= 0 and extraction_boarded:
 		panel.find_child("ShopPhase", true, false).text = "ATRASO / INVENTÁRIO PERDIDO / -%d MOEDAS" % extraction_penalty
@@ -875,18 +892,19 @@ func refresh_shop() -> void:
 		panel.find_child("ModuleTitle%d" % (i + 1), true, false).text = stock.name
 		panel.find_child("ModuleDesc%d" % (i + 1), true, false).text = panel.summary_for(self, i)
 		var price: Label = panel.find_child("ModuleCost%d" % (i + 1), true, false)
-		price.text = "INSTALADO" if shop_purchased[i] else ("OFERTA! %d MOEDAS >" if stock.bargain else "%d MOEDAS  >") % stock.cost
+		price.text = "INSTALADO" if shop_purchased[i] else ("−35%%   %d" if stock.bargain else "%d") % stock.cost
 		if not shop_purchased[i] and loot.coins < int(stock.cost):
-			price.text = I18n.tf("Faltam %d • %d", [int(stock.cost) - loot.coins, stock.cost])
+			price.text = I18n.tf("%d • faltam %d", [stock.cost, int(stock.cost) - loot.coins])
 		price.modulate = Color("71e4c5") if shop_purchased[i] else (Color.WHITE if loot.coins >= int(stock.cost) else Color("ffb79e"))
 		button.disabled = shop_purchased[i] or not upgrade_compatible(stock.key)
+		panel.update_offer(i, stock.key, not button.disabled)
 		if button.disabled and not shop_purchased[i]:
 			price.text = I18n.t("Sem efeito")
 			button.tooltip_text = panel.summary_for(self, i)
 			continue
 		var description: String = I18n.t("+1 de vida") if stock.key == "time" and run_mode == "endless" else stock.desc
-		button.tooltip_text = "%s\n%s\n\n%s" % [stock.name, description, "Instalado nesta expedição." if shop_purchased[i] else "Custa %d moedas. Módulos repetidos ficam mais caros." % stock.cost]
-		button.tooltip_text += "\n" + upgrade_comparison(stock.key)
+		button.tooltip_text = I18n.t("Instalado nesta expedição.") if shop_purchased[i] else I18n.t(description)
+		if not shop_purchased[i]: button.tooltip_text += "\n" + upgrade_comparison(stock.key)
 		if stock.bargain and not shop_purchased[i]:
 			button.tooltip_text += " Oferta: desconto de 35% sobre o preço atual."
 	var supplies := {"repair": ["RepairButton", "Reparo +%d" % (2 + progression.prestige_cycles)], "bomb": ["BombButton", "Bomba"], "shield": ["ShieldButton", "Escudo"], "overdrive": ["OverdriveButton", "Sobrecarga"]}
@@ -894,12 +912,13 @@ func refresh_shop() -> void:
 		var button: Button = panel.find_child(supplies[kind][0], true, false)
 		button.icon = loot.ICONS["medkit" if kind == "repair" else kind]
 		button.expand_icon = true
-		button.add_theme_constant_override("icon_max_width",23)
+		button.add_theme_constant_override("icon_max_width",36)
 		var cost := Economy.supply_price(kind, room)
 		var sold: bool = shop_supplies.has(kind)
 		var unavailable: bool = player.health >= player.max_health if kind == "repair" else full
-		button.text = "%s / %s" % [supplies[kind][1], "X" if sold else str(cost)]
+		button.text = I18n.t(supplies[kind][1])
 		button.disabled = sold or unavailable or loot.coins < cost
+		panel.update_supply(button, cost, sold)
 		button.tooltip_text = {"repair": "Recupera %d corações imediatamente." % (2 + progression.prestige_cycles), "bomb": "Até 12 inimigos mais próximos. Dano base 12 × seu dano: 100% até 120px, 50% até 240px e 25% até 360px. Minibosses e bosses sem bônus. Limpa apenas tiros hostis nesse raio.", "shield": "Proteção por 5 segundos.", "overdrive": "Cadência e poder aumentados por 9 segundos."}[kind] + "\nUma unidade por parada. Custa %d moedas." % cost
 		if sold:
 			button.tooltip_text += "\n%s esgotado nesta parada." % supplies[kind][1]
@@ -912,7 +931,6 @@ func refresh_shop() -> void:
 	reroll.tooltip_text = "Troca apenas os módulos não comprados. Até duas trocas pagas; o desconto depende da sorte."
 	panel.find_child("LeaveButton", true, false).text = ("VIAJAR DE " if extraction_boarded else "SEGUIR PARA O ") + extraction_name()
 	I18n.translate_node(panel)
-	panel.show_touch_effects(self)
 	panel.refresh_details()
 
 func slot_name(index: int) -> String:
@@ -1025,6 +1043,11 @@ func apply_upgrade(key: String) -> void:
 func finish(won: bool, reason: String, result_sound: bool = true) -> void:
 	if not run_active:
 		return
+	if not practice_mode and not developer_run:
+		if player.evolution.used: last_story = "Vi você voltar no tempo. Qual dos dois paga a conta?"
+		elif player.evolution.signals: last_story = "Captei seu sinal. Até meu rádio voltou a funcionar!"
+		elif won: last_story = "A tripulação voltou inteira. Hoje o brinde é por sua conta!"
+		else: last_story = "Você voltou. Já é motivo para um brinde."
 	state = "ended"
 	clear_combat_effects()
 	if result_sound: play_sfx("victory" if won else "defeat")
@@ -1083,14 +1106,13 @@ func refresh_contract_result() -> void:
 		if run_rewards.last_receipt.outcome != "victory": label.text += " / 50% DOS COINS DA RUN"
 		var quantity := 0
 		for amount in run_rewards.last_receipt.materials.values(): quantity += int(amount)
-		var found: int = run_rewards.last_receipt.diagrams.size()
-		if quantity > 0 or found > 0: label.text += "\nACERVO / %d RECURSOS / %d DIAGRAMAS" % [quantity,found]
+		if quantity > 0: label.text += "\n" + I18n.tf("Recursos +%d", [quantity])
 	label.text += "\n" + contracts.result_text() + " / SALDO %d SC" % progression.space_coins
 	if progression.pending_score_points > 0: label.text += "\nPontos aguardando gravação: %d" % progression.pending_score_points
 	label.tooltip_text = contracts.status_text()
 	panel.find_child("BestValue",true,false).text = "%05d" % best
 	if bool(run_rewards.last_receipt.get("starter_bonus", false)):
-		label.text += "\nBÔNUS DE 1ª EXPEDIÇÃO: +30 COINS • +1 SPACECOIN • DIAGRAMA ESPINGARDA"
+		label.text += "\nBÔNUS DE 1ª EXPEDIÇÃO: +30 COINS • +1 SPACECOIN"
 	if progression.last_save_error != OK:
 		label.text += "\nFalha ao salvar. Verifique o armazenamento antes de sair."
 	I18n.translate_node(panel)
@@ -1205,8 +1227,8 @@ func show_station() -> void:
 		station.game = self
 		station.z_index = -1
 		add_child(station)
-		player.teleport_to(station.SPAWN)
-	if station.blocked(player.position,13): player.teleport_to(station.SPAWN)
+		player.teleport_to(station.spawn.position)
+	if station.blocked(player.position,13): player.teleport_to(station.spawn.position)
 	state = "station"
 	station.show()
 	$UI/HUD.hide()
@@ -1217,9 +1239,8 @@ func show_station() -> void:
 	player.berserk_time = 0
 	player.overdrive_time = 0
 	player.set_skin(progression.selected_skin)
-	arena = station.BOUNDS
-	obstacles.clear()
-	for solid: Rect2 in station.SOLIDS: obstacles.append(solid)
+	arena = station.bounds()
+	obstacles.assign(station.obstacle_rects())
 	hazards.clear()
 	$PlanetMusic.stop()
 	planet_music_index = -1
@@ -1373,8 +1394,8 @@ func show_settings() -> void:
 	fullscreen.disabled = not preferences.desktop_video_available()
 	fullscreen.toggled.connect(set_fullscreen)
 	var preset: OptionButton = panel.find_child("KeyboardPreset", true, false)
-	preset.add_item("MOVER: WASD / TIRO: SETAS")
-	preset.add_item("MOVER: SETAS / TIRO: WASD")
+	preset.add_item("MOVER: W-A-S-D / TIRO: SETAS")
+	preset.add_item("MOVER: SETAS / TIRO: W-A-S-D")
 	preset.select(preferences.keyboard_preset)
 	preset.item_selected.connect(set_keyboard_preset)
 	var touch: OptionButton = panel.find_child("TouchMode", true, false)
@@ -1595,10 +1616,10 @@ func show_controls() -> void:
 	show_screen("controls")
 	var movement: Label = panel.get_node("Center/Card/Box/Instructions/Movement/Keys")
 	var mov_tpl: String = {
-		"en": "[%s %s %s %s] Move\n[%s / %s] Shoot\n[%s] Dash / [%s] Berserk\n[%s] Pause\n\nController: dual analog sticks\nMobile: dual touch sticks",
-		"es": "[%s %s %s %s] Mover\n[%s / %s] Disparar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nMando: dos sticks analógicos\nMóvil: dos controles táctiles",
-	}.get(I18n.current(), "[%s %s %s %s] Mover\n[%s / %s] Atirar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nJoystick: dois analógicos\nCelular: dois direcionais de toque")
-	movement.text = mov_tpl % [controls.key_text("up"), controls.key_text("left"), controls.key_text("down"), controls.key_text("right"), controls.key_text("fire"), controls.shoot_keys_text(), controls.hint("dash"), controls.hint("berserk"), controls.hint("pause")]
+		"en": "[%s] Move\n[%s / %s] Shoot\n[%s] Dash / [%s] Berserk\n[%s] Pause\n\nController: dual analog sticks\nMobile: dual touch sticks",
+		"es": "[%s] Mover\n[%s / %s] Disparar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nMando: dos sticks analógicos\nMóvil: dos controles táctiles",
+	}.get(I18n.current(), "[%s] Mover\n[%s / %s] Atirar\n[%s] Dash / [%s] Berserk\n[%s] Pausar\n\nJoystick: dois analógicos\nCelular: dois direcionais de toque")
+	movement.text = mov_tpl % [controls.movement_keys_text(), controls.key_text("fire"), controls.shoot_keys_text(), controls.hint("dash"), controls.hint("berserk"), controls.hint("pause")]
 	var eq_tpl: String = {
 		"en": "[%s] Echo: rewind 5s\n[%s / %s] Consumables\n[%s] Ground gear\n[%s] Board rover\n\nEcho: one charge per arena.\n3 chances per full run.",
 		"es": "[%s] Eco: retrocede 5s\n[%s / %s] Consumibles\n[%s] Equipo en suelo\n[%s] Subir al rover\n\nEco: una carga por arena.\n3 oportunidades por run.",
@@ -2075,6 +2096,9 @@ func extraction_name() -> String:
 	return "ROVER" if extraction_vehicle() == "rover" else "FOGUETE"
 
 func clear_combat_effects() -> void:
+	director.signal_at = Vector2.INF
+	director.queue_redraw()
+	if is_instance_valid(player): player.evolution.reset_room()
 	weather.clear_active()
 	encounters.reset()
 	deployables.clear_room()

@@ -30,7 +30,7 @@ var aim_assist := true
 # Default assistive options remain active out of the box while allowing opt-out.
 const ACCESS_OPTIONS := {
 	"text_size": 4, "one_hand": 3, "stick_mode": 3, "auto_attack": 2,
-	"magnet": 2, "contrast": 2,
+	"magnet": 2, "contrast": 2, "echo_marker": 2,
 	"reduce_flashes": 2, "particle_level": 3, "steady_camera": 2,
 }
 const ACCESS_DEFAULTS := {
@@ -39,7 +39,7 @@ const ACCESS_DEFAULTS := {
 	"stick_mode": 1,
 	"auto_attack": 0,
 	"magnet": 1,
-	"contrast": 1,
+	"contrast": 1, "echo_marker": 1,
 	"reduce_flashes": 1,
 	"particle_level": 1,
 	"steady_camera": 1,

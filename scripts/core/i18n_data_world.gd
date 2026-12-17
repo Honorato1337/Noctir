@@ -2,6 +2,29 @@ extends RefCounted
 
 # Catálogo de Estação, Combate, Armas, Inimigos, Planetas, Expedição e Padrões Dinâmicos (PT -> EN / ES).
 const CATALOG: Dictionary = {
+	"Você voltou. Já é motivo para um brinde.": {"en": "You made it back. That calls for a toast.", "es": "Volviste. Eso merece un brindis."},
+	"A tripulação voltou inteira. Hoje o brinde é por sua conta!": {"en": "The whole crew made it back. Drinks are on you!", "es": "Volvió toda la tripulación. ¡Hoy invitas tú!"},
+	"Captei seu sinal. Até meu rádio voltou a funcionar!": {"en": "I picked up your signal. Even my radio works again!", "es": "Recibí tu señal. ¡Hasta mi radio volvió a funcionar!"},
+	"Vi você voltar no tempo. Qual dos dois paga a conta?": {"en": "I saw you rewind. Which one of you is paying?", "es": "Te vi volver en el tiempo. ¿Cuál de los dos paga?"},
+	"Giro sincronizado": {"en": "Shared spin", "es": "Giro sincronizado"},
+	"Rastro de corte": {"en": "Saw trail", "es": "Rastro de corte"},
+	"Fogo cruzado": {"en": "Crossfire", "es": "Fuego cruzado"},
+	"Pinça": {"en": "Pincer", "es": "Pinza"},
+	"Tiro de retorno": {"en": "Return shot", "es": "Tiro de retorno"},
+	"Sinal • oferta": {"en": "Signal • offer", "es": "Señal • oferta"},
+	"Oferta garantida": {"en": "Offer secured", "es": "Oferta garantizada"},
+	"Mostrar retorno do Eco": {"en": "Show Echo return point", "es": "Mostrar retorno del Eco"},
+	"Fabricação e melhorias": {"en": "Crafting and upgrades", "es": "Fabricación y mejoras"},
+	"Minérios, missões e documentos": {"en": "Ore, missions and documents", "es": "Minerales, misiones y documentos"},
+	"VER RECEITAS": {"en": "VIEW RECIPES", "es": "VER RECETAS"},
+	"Use os materiais recuperados nas expedições.": {"en": "Use materials recovered on expeditions.", "es": "Usa materiales recuperados en expediciones."},
+	"Fabrique a arma primeiro.": {"en": "Craft the weapon first.", "es": "Fabrica el arma primero."},
+	"Faltam materiais": {"en": "Missing materials", "es": "Faltan materiales"},
+	"Recursos +%d": {"en": "Resources +%d", "es": "Recursos +%d"},
+	"Novas ofertas": {"en": "New offers", "es": "Nuevas ofertas"},
+	"Movimento +18%": {"en": "Movement +18%", "es": "Movimiento +18%"},
+	"Vida máx. +1": {"en": "Max HP +1", "es": "Vida máx. +1"},
+	"CARGA": {"en": "CARGO", "es": "CARGA"},
 	"Controles para uma mão": {"en": "One-handed controls", "es": "Controles para una mano"},
 	"Controles sobrepostos": {"en": "Overlapping controls", "es": "Controles superpuestos"},
 	"Vida cheia": {"en": "Full health", "es": "Vida completa"},
@@ -36,7 +59,7 @@ const CATALOG: Dictionary = {
 	"Velocidade %d → %d": {"en": "Speed %d → %d", "es": "Velocidad %d → %d"},
 	"−5% de velocidade": {"en": "−5% speed", "es": "−5% de velocidad"},
 	"+1 de vida": {"en": "+1 HP", "es": "+1 de vida"},
-	"Faltam %d • %d": {"en": "Need %d more • %d", "es": "Faltan %d • %d"},
+	"%d • faltam %d": {"en": "%d • need %d", "es": "%d • faltan %d"},
 	"Em risco • Moedas %d • Itens %d": {"en": "At risk • Coins %d • Items %d", "es": "En riesgo • Monedas %d • Objetos %d"},
 	"Último golpe • %s": {"en": "Last hit • %s", "es": "Último golpe • %s"},
 	"Estilhaço de gelo": {"en": "Ice shard", "es": "Fragmento de hielo"},
@@ -55,10 +78,7 @@ const CATALOG: Dictionary = {
 	"ABRIR": {"en": "OPEN", "es": "ABRIR"},
 	"CONVERSAR": {"en": "TALK", "es": "HABLAR"},
 	"BANCADA": {"en": "WORKBENCH", "es": "BANCO"},
-	"Diagramas, fabricação e melhorias": {
-		"en": "Blueprints, crafting, and upgrades",
-		"es": "Planos, fabricación y mejoras",
-	},
+	"Arsenal, fabricação e melhorias": {"en": "Armory, crafting, and upgrades", "es": "Armería, fabricación y mejoras"},
 	"Equipar armas e armadura": {"en": "Equip weapons and armor", "es": "Equipar armas y armadura"},
 	"Conversas, rumores e memórias da órbita": {
 		"en": "Conversations, rumors, and orbit memories",
@@ -68,14 +88,10 @@ const CATALOG: Dictionary = {
 		"en": "Next run destination and difficulty",
 		"es": "Destino y dificultad de la próxima run",
 	},
-	"Minérios, diagramas, missões e documentos": {
-		"en": "Ores, blueprints, missions, and documents",
-		"es": "Menas, planos, misiones y documentos",
-	},
-	"M8 / ARMEIRO": {"en": "M8 / ARMORER", "es": "M8 / ARMERO"},
+	"ARMEIRO E FERREIRO": {"en": "ARMORER AND BLACKSMITH", "es": "ARMERO Y HERRERO"},
 	"ZEKA / ÚLTIMO TURNO": {"en": "ZEKA / LAST SHIFT", "es": "ZEKA / ÚLTIMO TURNO"},
 	"ZEKA": {"en": "ZEKA", "es": "ZEKA"},
-	"ANDREZAM": {"en": "ANDREZAM", "es": "ANDREZAM"},
+	"FERREIRO": {"en": "BLACKSMITH", "es": "HERRERO"},
 	"ABRIR EQUIPAMENTOS": {"en": "OPEN GEAR", "es": "ABRIR EQUIPO"},
 	"IR À BANCADA": {"en": "GO TO WORKBENCH", "es": "IR AL BANCO"},
 	"RELATÓRIO TÁTICO": {"en": "TACTICAL REPORT", "es": "INFORME TÁCTICO"},
@@ -107,7 +123,7 @@ const CATALOG: Dictionary = {
 		"es": "INFORME NEXO: convergencia de todas las flotas hostiles. Mantén la calibración al día antes del salto.",
 	},
 
-	# --- Falas de Zeka & Andrezam (station_services.gd) ---
+	# --- Falas de Zeka e do ferreiro (station_services.gd) ---
 	"Meu chassi é de carga, mas minha vocação é receber visita. Senta aí: depois de sessenta anos à deriva, ninguém precisa correr o tempo todo.": {
 		"en": "My chassis is built for cargo, but my calling is hospitality. Have a seat: after sixty years adrift, nobody needs to keep running all the time.",
 		"es": "Mi chasis es de carga, pero mi vocación es recibir visitas. Siéntate: tras sesenta años a la deriva, nadie necesita correr todo el tiempo.",
@@ -144,9 +160,9 @@ const CATALOG: Dictionary = {
 		"en": "Nexus: the signal from there always repeats the same note... yet yesterday I caught a different distant noise on the radio. For a second, it sounded like a human voice.",
 		"es": "Nexo: la señal de allá repite siempre la misma nota... pero ayer capté un ruido lejano distinto en la radio. Por un segundo, pareció una voz humana.",
 	},
-	"Andrezam diz que seu traje aguenta impactos que quebrariam qualquer piloto comum. Eu só sirvo o copo e agradeço por você voltar.": {
-		"en": "Andrezam says your suit absorbs impacts that would shatter any ordinary pilot. I just pour the drink and feel grateful you made it back.",
-		"es": "Andrezam dice que tu traje soporta impactos que quebrarían a cualquier piloto común. Yo solo sirvo el vaso y agradezco que vuelvas.",
+	"O ferreiro diz que seu traje aguenta impactos que quebrariam qualquer piloto comum. Eu só sirvo o copo e agradeço por você voltar.": {
+		"en": "The blacksmith says your suit absorbs impacts that would shatter any ordinary pilot. I just pour the drink and feel grateful you made it back.",
+		"es": "El herrero dice que tu traje soporta impactos que quebrarían a cualquier piloto común. Yo solo sirvo el vaso y agradezco que vuelvas.",
 	},
 	"Um brinde a quem volta. Sessenta anos de silêncio e ainda estamos aqui — sem pressa, lá fora já tem relógio demais.": {
 		"en": "A toast to everyone who comes back. Sixty years of silence and we're still standing — no rush, there are enough clocks ticking out there.",
@@ -176,9 +192,9 @@ const CATALOG: Dictionary = {
 		"en": "That weld will hold through Mars, Jupiter, and Neptune's ice right to the final jump into the Nexus. The rest is on the pilot inside the helmet.",
 		"es": "La soldadura aguantará Marte, Júpiter y el hielo de Neptuno hasta el salto final al Nexo. El resto depende del piloto dentro del casco.",
 	},
-	"Eu, M8 e Zeka guardamos os registros no Acervo para o dia em que alguém acordasse da cápsula. Cada página recuperada conta.": {
-		"en": "M8, Zeka, and I kept the logs in the Archive for the day someone woke from the pod. Every recovered page counts.",
-		"es": "M8, Zeka y yo guardamos los registros en el Archivo para el día en que alguien despertara de la cápsula. Cada página recuperada cuenta.",
+	"Eu e Zeka guardamos os registros no Acervo para o dia em que alguém acordasse da cápsula. Cada página recuperada conta.": {
+		"en": "Zeka and I kept the logs in the Archive for the day someone woke from the pod. Every recovered page counts.",
+		"es": "Zeka y yo guardamos los registros en el Archivo para el día en que alguien despertara de la cápsula. Cada página recuperada cuenta.",
 	},
 
 	# --- Telas da Estação (Doca, Oficina, Arsenal, Acervo) ---
@@ -216,22 +232,21 @@ const CATALOG: Dictionary = {
 		"en": "Select a slot to choose your gear.",
 		"es": "Selecciona una ranura para elegir tu equipo.",
 	},
-	"FALAR COM M8": {"en": "TALK TO M8", "es": "HABLAR CON M8"},
-	"BANCADA / OFICINA DE ANDREZAM": {
-		"en": "WORKBENCH / ANDREZAM'S WORKSHOP",
-		"es": "BANCO / TALLER DE ANDREZAM",
+	"FALAR COM O ARMEIRO": {"en": "TALK TO THE ARMORER", "es": "HABLAR CON EL ARMERO"},
+	"BANCADA / OFICINA": {
+		"en": "WORKBENCH / WORKSHOP",
+		"es": "BANCO / TALLER",
 	},
 	"Prepare a próxima expedição.": {
 		"en": "Prepare for your next expedition.",
 		"es": "Prepara la próxima expedición.",
 	},
-	"CONVERSAR COM ANDREZAM": {"en": "TALK TO ANDREZAM", "es": "HABLAR CON ANDREZAM"},
+	"CONVERSAR COM O FERREIRO": {"en": "TALK TO THE BLACKSMITH", "es": "HABLAR CON EL HERRERO"},
 	"EXPEDIÇÃO": {"en": "EXPEDITION", "es": "EXPEDICIÓN"},
 	"Módulos de Marte Experimental, armaduras e equipamentos.": {
 		"en": "Experimental Mars modules, armor sets, and gear.",
 		"es": "Módulos de Marte Experimental, armaduras y equipo.",
 	},
-	"ABRIR DIAGRAMAS": {"en": "OPEN BLUEPRINTS", "es": "ABRIR PLANOS"},
 	"ASTRONAUTA": {"en": "ASTRONAUT", "es": "ASTRONAUTA"},
 	"Atributos iniciais, habilidades, aparência e prestígio.": {
 		"en": "Starting attributes, skills, appearance, and prestige.",
@@ -246,7 +261,6 @@ const CATALOG: Dictionary = {
 		"es": "Recursos recuperados, Pergaminos de Urano y páginas sueltas del Diario (en orden de hallazgo).",
 	},
 	"RECURSOS": {"en": "RESOURCES", "es": "RECURSOS"},
-	"DIAGRAMAS": {"en": "BLUEPRINTS", "es": "PLANOS"},
 	"DIÁRIOS DO VIAJANTE": {"en": "TRAVELER'S DIARIES", "es": "DIARIOS DEL VIAJERO"},
 	"DOCUMENTOS": {"en": "DOCUMENTS", "es": "DOCUMENTOS"},
 	"Encontrado em depósitos.": {"en": "Found in mineral deposits.", "es": "Encontrado en depósitos."},
@@ -284,7 +298,6 @@ const CATALOG: Dictionary = {
 	"ARMADURA": {"en": "ARMOR", "es": "ARMADURA"},
 	"ESCOLHER ARMADURA": {"en": "CHOOSE ARMOR", "es": "ELEGIR ARMADURA"},
 	"Selecione para inspecionar.": {"en": "Select a weapon to inspect.", "es": "Selecciona para inspeccionar."},
-	"DIAGRAMA / BANCADA": {"en": "BLUEPRINT / BENCH", "es": "PLANO / BANCO"},
 	"Dano": {"en": "Damage", "es": "Daño"},
 	"por disparo": {"en": "per shot", "es": "por disparo"},
 	"Cadência": {"en": "Fire Rate", "es": "Cadencia"},
@@ -311,15 +324,10 @@ const CATALOG: Dictionary = {
 	"Disparos rápidos em leque.": {"en": "Rapid alternating fan fire.", "es": "Disparos rápidos en abanico."},
 	"Fogo contínuo. Movimento −12%.": {"en": "Sustained fire. Move −12%.", "es": "Fuego continuo. Movimiento −12 %."},
 	"BANCADA / FABRICAÇÃO": {"en": "WORKBENCH / CRAFTING", "es": "BANCO / FABRICACIÓN"},
-	"Diagramas e materiais recuperados ao encerrar suas runs.": {
-		"en": "Blueprints and materials recovered after finishing runs.",
-		"es": "Planos y materiales recuperados al terminar tus runs.",
-	},
 	"MARTE EXP.": {"en": "MARS EXP.", "es": "MARTE EXP."},
 	"CALIBRAR": {"en": "TUNE", "es": "CALIBRAR"},
 	"ARMADURAS": {"en": "ARMOR", "es": "ARMADURAS"},
 	"EXPLORAÇÃO": {"en": "EXPLORATION", "es": "EXPLORACIÓN"},
-	"SEM DIAGRAMA": {"en": "MISSING BLUEPRINT", "es": "SIN PLANO"},
 	"PRONTO PARA FABRICAR": {"en": "READY TO CRAFT", "es": "LISTO PARA FABRICAR"},
 	"FALTAM REQUISITOS": {"en": "MISSING MATERIALS", "es": "FALTAN REQUISITOS"},
 	"EQUIPAR ARMADURA": {"en": "EQUIP ARMOR", "es": "EQUIPAR ARMADURA"},
@@ -328,10 +336,6 @@ const CATALOG: Dictionary = {
 	"Não foi possível concluir. Materiais preservados.": {
 		"en": "Could not complete. Materials preserved.",
 		"es": "No se pudo completar. Materiales conservados.",
-	},
-	"Diagramas são raros: explore dungeons e enfrente minibosses/bosses.": {
-		"en": "Blueprints are rare: explore dungeons and defeat minibosses/bosses.",
-		"es": "Los planos son raros: explora mazmorras y derrota minijefes y jefes.",
 	},
 	"Construir e liberar esta arma no arsenal.": {
 		"en": "Craft and unlock this weapon in the armory.",
@@ -581,6 +585,11 @@ const CATALOG: Dictionary = {
 	"CERVO ABISSAL": {"en": "ABYSSAL STAG", "es": "CIERVO ABISAL"},
 	"TITÃ DE ÍONS": {"en": "ION TITAN", "es": "TITÁN DE IONES"},
 	"ARGOS, O OLHO DO CAOS": {"en": "ARGOS, EYE OF CHAOS", "es": "ARGOS, EL OJO DEL CAOS"},
+	"CUSPIDOR DE FERRUGEM": {"en": "RUST SPITTER", "es": "ESCUPIDOR DE ÓXIDO"},
+	"VEIO RUBRO": {"en": "CRIMSON VEIN", "es": "VETA CARMESÍ"},
+	"GORILA DE ÍONS": {"en": "ION GORILLA", "es": "GORILA DE IONES"},
+	"LOUVA-GELO": {"en": "FROST MANTIS", "es": "MANTIS DE HIELO"},
+	"LODO GLACIAL": {"en": "GLACIAL SLUDGE", "es": "LODO GLACIAL"},
 	"PIRANHA MARCIANA": {"en": "MARTIAN PIRANHA", "es": "PIRAÑA MARCIANA"},
 	"ESCUDO QUEBRADO": {"en": "SHIELD BROKEN", "es": "ESCUDO ROTO"},
 	"PADRÃO DE ATAQUE INTENSIFICADO": {
@@ -1199,7 +1208,6 @@ const PATTERNS: Array[Dictionary] = [
 	{"re": "^Progresso para o próximo coin: (\\d+/\\d+) pontos( / COINS .+×)?$", "en": "Progress to next coin: $1 pts$2", "es": "Progreso al siguiente coin: $1 pts$2"},
 	{"re": "^\\+(\\d+) COINS / SALDO (\\d+) / 50% DOS COINS DA RUN$", "en": "+$1 COINS / BALANCE $2 / 50% OF RUN COINS", "es": "+$1 COINS / SALDO $2 / 50 % DE COINS DE LA RUN"},
 	{"re": "^\\+(\\d+) COINS / SALDO (\\d+)$", "en": "+$1 COINS / BALANCE $2", "es": "+$1 COINS / SALDO $2"},
-	{"re": "^ACERVO / (\\d+) RECURSOS / (\\d+) DIAGRAMAS$", "en": "ARCHIVE / $1 RESOURCES / $2 BLUEPRINTS", "es": "ARCHIVO / $1 RECURSOS / $2 PLANOS"},
 	{"re": "^Pontos aguardando gravação: (\\d+)$", "en": "Points awaiting save: $1", "es": "Puntos pendientes de guardado: $1"},
 	{"re": "^(.+) / SALDO (\\d+) SC$", "en": "$1 / BALANCE $2 SC", "es": "$1 / SALDO $2 SC"},
 	{"re": "^ATRIBUTOS BÁSICOS (\\d+/\\d+)\\s+/\\s+COINS (\\d+/\\d+)$", "en": "CORE ATTRIBUTES $1  /  COINS $2", "es": "ATRIBUTOS BÁSICOS $1  /  COINS $2"},

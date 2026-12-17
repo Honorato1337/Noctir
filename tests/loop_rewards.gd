@@ -22,11 +22,6 @@ func run() -> void:
 	game.score = 0; game.loot.coins += 101
 	check(profile.run_in_progress and game.run_rewards.active,"run begins with persistence guarded")
 	check(game.run_rewards.collect_material("hematite",7),"mined materials enter the in-memory run bag")
-	game.run_rewards.discover("weapon_shotgun")
-	check(game.loot.roll_diagram(game.player.position,1),"a successful diagram roll creates an actual loot pickup")
-	var found_diagram: String = game.loot.drops[-1].key
-	game.loot.collect(game.loot.drops.size()-1,false)
-	check(found_diagram in game.run_rewards.diagrams and found_diagram not in profile.blueprints,"a recovered diagram waits in the run bag")
 	game.contracts.enabled = true; game.contracts.kind = "bosses"; game.contracts.target = 1; game.contracts.progress = 0
 	game.contracts.record("boss")
 	check(game.contracts.completed and game.run_space_reward == 1 and profile.space_coins == 3,"mission completes without crediting or saving the station wallet")
@@ -37,7 +32,7 @@ func run() -> void:
 	game.smoke_mode = false
 	game.finish(false,"Teste de derrota",false)
 	check(profile.coins == 150 and game.run_reward == 50,"defeat loses half the current run's 101 Coins and preserves the 100 banked Coins")
-	check(profile.materials.get("hematite",0) == 7 and "weapon_shotgun" in profile.blueprints and profile.space_coins == 4 and profile.mission_progress.completed,"defeat retains minerals, diagrams and completed missions")
+	check(profile.materials.get("hematite",0) == 7 and profile.blueprints.is_empty() and profile.space_coins == 4 and profile.mission_progress.completed,"defeat retains minerals and completed missions")
 	var saved_coins: int = profile.coins
 	game.settle_run(); game.retry_profile_save()
 	check(profile.coins == saved_coins,"leaving or retrying an already settled result cannot duplicate Coins")

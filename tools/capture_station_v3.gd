@@ -28,10 +28,10 @@ func run() -> void:
 	await shot("estacao")
 	camera.zoom = Vector2.ONE*1.25
 	camera.position = Vector2(902,414)
-	game.player.position = game.station.SERVICES[2].at
+	game.player.position = game.station.service_points.get_node("Bar").position
 	await shot("bar-na-estacao")
 	camera.position = Vector2(272,411)
-	game.player.position = game.station.SERVICES[1].at
+	game.player.position = game.station.service_points.get_node("Armorer").position
 	await shot("oficina-na-estacao")
 	game.station.interact()
 	await shot("conversa-armeiro")
@@ -41,7 +41,7 @@ func run() -> void:
 	DisplayServer.window_set_size(Vector2i(960,600))
 	await shot("conversa-barman-960")
 	game.show_station()
-	game.player.position = game.station.SERVICES[1].at
+	game.player.position = game.station.service_points.get_node("Armorer").position
 	game.station.interact()
 	await shot("conversa-armeiro-960")
 	game.queue_free()

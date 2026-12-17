@@ -2,13 +2,26 @@
 
 O menu principal possui Iniciar expedicao, Configuracoes, Sair e a versao lida de `project.godot`. Iniciar expedicao abre a estacao exploravel, antes da escolha de dificuldade.
 
-O menu apresenta o titulo sem o retrato do astronauta. O foguete da doca utiliza a mesma arte e o mesmo renderizador dos foguetes de extracao nas arenas (`expedition_vehicles.gd`), na mesma escala pixelada.
+O menu apresenta o titulo sem o retrato do astronauta. O foguete da doca utiliza a mesma textura preparada dos foguetes de extração nas arenas.
+
+## Editar a estação no Godot
+
+Abra `res://scenes/world/station.tscn` e selecione a aba **2D**. Arraste os nós para posicionar cada elemento. Use **F6** para visualizar a estação isolada ou **F5 → Entrar na estação** para testar o movimento e os serviços.
+
+| Nó | O que editar |
+| --- | --- |
+| `Deck` | Arte geral do convés em `assets/station/station_hub_art.png`. O piso, as paredes desenhadas e os móveis pintados fazem parte dessa imagem. |
+| `Robots`, `Rocket`, `Counters` | Posições dos dois robôs, do foguete e dos recortes sobrepostos dos balcões. |
+| `Spawn` | Posição inicial do jogador. |
+| `ServicePoints` | Posições das áreas de atendimento. O raio de cada uma fica em `InteractionShape`. |
+| `WalkableDeck/Outline`, `Obstacles` | Contorno caminhável e retângulos que bloqueiam o jogador. Ao mover um balcão ou o foguete, ajuste também o obstáculo correspondente. |
+| `Badges`, `Lighting`, `HUD` | Indicadores de novidades, pontos dos halos e interface da estação. |
 
 ## Salas e atendentes
 
-- Oficina + Arsenal integrados (bancada dupla dos irmãos **Andrezam** e **M8**), a noroeste: **Andrezam**, ferreiro robótico de ombros largos, barba de cabos, avental e martelo; conversa interativa sobre trabalho, Missão Horizonte e o traje; atende personagem (atributos, habilidades, Prestígio e skins), fabricação e calibração de armas. Ao lado no mesmo balcão, **M8**, intendente preciso, de antena, visor e caixa de inventário; compra e seleção das armas autorais por SpaceCoin, relatórios táticos e passivas visíveis.
+- **Armeiro e ferreiro**, a noroeste. O mesmo robô atende no Arsenal e na Bancada. Ele oferece equipamento e armaduras, fabricação, calibração de armas, melhorias do traje e relatórios táticos.
 - Bar, a leste: **Zeka**, robô hospitaleiro de chapéu, colete, copo e pandeiro, retratado sobre seu cenário autoral (`zeka_bar_backdrop.png`). Conversar, ouvir rumores e brindar; sorteio sem repetição consecutiva na mesma categoria. Falas originais, sem letras de músicas. Localização completa em PT/EN/ES (`i18n.gd`). Nenhum custo ou bônus de combate obrigatório.
-- Anexo Acervo, a sudoeste: consulta a recursos minerais, diagramas, **10 páginas do Diário do Viajante** e **20 Documentos de Urano e Mercúrio**.
+- Anexo Acervo, a sudoeste: consulta a recursos minerais, **10 páginas do Diário do Viajante** e **20 Documentos de Urano e Mercúrio**.
 - Doca, ao norte: carta com quatro destinos ilustrados (**Marte, Júpiter, Netuno e Nexo**), modo Clássico ou Experimental, seguida da dificuldade. Plutão permanece como opção separada de sobrevivência infinita.
 
 Use os controles de movimento existentes e E (ou o botao de interacao configurado) perto de cada atendimento. O botao CONVERSAR/EMBARCAR permite a mesma acao pela interface. Dash funciona na estacao e na coleta/saida apos o combate. Tiros, Eco e Berserk continuam restritos ao combate. Pausa e controles por toque sao suportados; nao houve teste em aparelho Android.

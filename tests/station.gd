@@ -9,7 +9,7 @@ func check(ok: bool, detail: String) -> void:
 	if not ok: failures += 1
 
 func reachable(game: Node2D, goal: Vector2) -> bool:
-	var start := Vector2i(game.station.SPAWN / 32)
+	var start := Vector2i(game.station.spawn.position / 32)
 	var target := Vector2i(goal / 32)
 	var visited := {start:true}
 	var queue: Array[Vector2i] = [start]
@@ -37,15 +37,18 @@ func run() -> void:
 	game.player.set_physics_process(false)
 	check(game.state == "station" and not game.run_active and not game.get_node("Arena").visible, "start enters a safe station, not combat")
 	check(not game.get_node("UI/HUD").visible, "combat HUD is hidden immediately in the station")
-	for service in game.station.SERVICES:
-		check(reachable(game,service.at), "walkable route to " + service.id)
-	var workshop_at: Vector2 = game.station.SERVICES[0].at
+	for service in game.station.service_points.get_children():
+		check(reachable(game,service.position), "walkable route to " + service.service_id)
+	var workshop_at: Vector2 = game.station.service_points.get_node("Armorer").position
 	game.player.position = workshop_at
 	game.move_actor(game.player,Vector2(0,-200),13)
 	check(game.player.position.y >= 333, "service counter blocks the player")
 	game.player.position = workshop_at
 	game.station.interact()
-	check(game.state == "station_workshop", "repair robot welcomes the player")
+	var open_workbench: Button = game.panel.find_child("OpenWorkbenchButton", true, false)
+	check(game.state == "station_arsenal" and open_workbench != null, "the same robot offers the armory and workbench")
+	open_workbench.pressed.emit()
+	check(game.state == "station_workshop", "the armorer opens the workbench")
 	game.panel.find_child("CharacterWorkshop",true,false).pressed.emit()
 	check(game.state == "permanent" and game.permanent_tab == "attributes", "repair robot opens functional upgrades")
 	game.progression.coins = 1000

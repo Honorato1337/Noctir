@@ -2,7 +2,7 @@
 
 > God node · 46 connections · `scripts/core/progression.gd`
 
-**Community:** [Core, Orquestração e Persistência (progression)](Core,_Orquestração_e_Persistência_progression.md)
+**Community:** [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md)
 
 ## Connections by Relation
 
@@ -37,10 +37,10 @@
 - tool:record_argos_boss_gameplay.gd `EXTRACTED`
 - permanent_catalogs.gd (scripts/core) `EXTRACTED`
 - profile_store.gd (scripts/core) `EXTRACTED`
+- attribute_panel.gd (scripts/ui) `EXTRACTED`
 - tool:capture_gallery.gd `EXTRACTED`
 - tool:capture_v045_media.gd `EXTRACTED`
 - tool:record_showcase.gd `EXTRACTED`
-- attribute_panel.gd (scripts/ui) `EXTRACTED`
 - tool:capture_chaos.gd `EXTRACTED`
 - tool:capture_repository.gd `EXTRACTED`
 - tool:capture_mechanics.gd `EXTRACTED`

@@ -79,7 +79,6 @@ func _ready() -> void:
 	lang_title.text = "ESCOLHA SEU IDIOMA / CHOOSE LANGUAGE / ELIGE IDIOMA"
 	lang_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lang_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	lang_title.add_theme_font_override("font", preload("res://fonts/interface_title.tres"))
 	lang_title.add_theme_font_size_override("font_size", 24)
 	lang_title.add_theme_color_override("font_color", Color("ffd46b"))
 	lang_col.add_child(lang_title)
@@ -138,7 +137,6 @@ func _ready() -> void:
 	warning_title = Label.new()
 	warning_title.text = I18n.t("AVISO DE FOTOSSENSIBILIDADE")
 	warning_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	warning_title.add_theme_font_override("font", preload("res://fonts/interface_title.tres"))
 	warning_title.add_theme_font_size_override("font_size", 32)
 	warning_title.add_theme_color_override("font_color", Color("ffd46b"))
 	col.add_child(warning_title)

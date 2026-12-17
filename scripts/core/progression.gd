@@ -10,6 +10,8 @@ var pending_score_points := 0
 var developer_mode := false
 var run_in_progress := false
 var materials: Dictionary = {}
+var starter_bonus_claimed := false
+# Preserve legacy profile data when resaving.
 var blueprints: Array[String] = []
 var crafted: Dictionary = {}
 var armor_id := ""
@@ -27,7 +29,6 @@ func refill_developer() -> void:
 		for key: String in Weapons.DATA: weapon_levels[key] = 3
 		for key: String in preload("res://scripts/expedition/resource_catalog.gd").NAMES: materials[key] = 1000000000000
 		for key: String in preload("res://scripts/station/fabrication.gd").recipes():
-			if key not in blueprints: blueprints.append(key)
 			if preload("res://scripts/station/fabrication.gd").recipes()[key].kind in ["armor","map","mars"]: crafted[key] = 1
 
 func currency_text(currency: String) -> String:
@@ -127,6 +128,8 @@ func load_profile() -> Error:
 	if saved_diagrams is Array or saved_diagrams is PackedStringArray:
 		for key in saved_diagrams:
 			if key is String and key.length() <= 80 and key not in blueprints: blueprints.append(key)
+	var claimed: Variant = file.get_value("fabrication","starter_bonus_claimed",not blueprints.is_empty())
+	starter_bonus_claimed = claimed if claimed is bool else not blueprints.is_empty()
 	crafted.clear()
 	if file.has_section("crafted"):
 		for key in file.get_section_keys("crafted"): crafted[key] = valid_int(file.get_value("crafted",key,0),0,3)
@@ -155,6 +158,7 @@ func save_profile() -> Error:
 	var file := ConfigFile.new()
 	file.set_value("narrative", "seen_cutscenes", PackedStringArray(seen_cutscenes))
 	for key: String in materials: file.set_value("materials",key,materials[key])
+	file.set_value("fabrication","starter_bonus_claimed",starter_bonus_claimed)
 	file.set_value("fabrication","blueprints",PackedStringArray(blueprints))
 	file.set_value("fabrication","armor",armor_id)
 	for key: String in crafted: file.set_value("crafted",key,crafted[key])

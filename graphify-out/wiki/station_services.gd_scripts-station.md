@@ -1,14 +1,14 @@
 # station_services.gd (scripts/station)
 
-> God node · 28 connections · `scripts/station/station_services.gd`
+> God node · 27 connections · `scripts/station/station_services.gd`
 
 **Community:** [Estação Última Órbita, Robôs e Fabricação](Estação_Última_Órbita,_Robôs_e_Fabricação.md)
 
 ## Connections by Relation
 
 ### appears_in
-- Robô ZÉ-K (Bar Último Turno / Rumores e Brinde) `EXTRACTED`
-- Robô ANDR-É (Oficina / Bancada — pendente reativar voz na Estação v3) `EXTRACTED`
+- Armeiro e ferreiro (Arsenal e Bancada) `EXTRACTED`
+- Zeka (Bar Último Turno / Rumores e Brinde) `EXTRACTED`
 
 ### belongs_to_domain
 - Domínio: scripts/station (Estação & Fabricação) `EXTRACTED`
@@ -24,9 +24,8 @@
 - ui_theme.tres `EXTRACTED`
 - weapon_catalog.gd (scripts/combat) `EXTRACTED`
 - resource_catalog.gd (scripts/expedition) `EXTRACTED`
-- fabrication.gd (scripts/station) `EXTRACTED`
-- arsenal_panel.gd (scripts/station) `EXTRACTED`
 - station_dialogue.gd (scripts/station) `EXTRACTED`
+- arsenal_panel.gd (scripts/station) `EXTRACTED`
 - fabrication_panel.gd (scripts/station) `EXTRACTED`
 - station_robot_portrait.gd (scripts/station) `EXTRACTED`
 - traveler_diary.gd (scripts/narrative) `EXTRACTED`
@@ -44,7 +43,7 @@
 
 ### tracks_target
 - TASK-003 (04–07/12): Alinhar Diálogos da Estação (ANDR-É, M-8, ZÉ-K) e Documentos à Lore `INFERRED`
-- Achado de Auditoria: ANDR-É ausente na Estação v3, ZÉ-K na ordem antiga de planetas e DOCUMENTS de loop `INFERRED`
+- Auditoria histórica: ANDR-É ausente na Estação v3, ZÉ-K na ordem antiga de planetas e DOCUMENTS de loop `INFERRED`
 
 ---
 

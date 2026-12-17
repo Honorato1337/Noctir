@@ -57,7 +57,7 @@ Antes de propor ou aplicar mudanças, leia:
 - **Ritmo e urgência.** Antes de alterar combate, coleta, loja ou acessibilidade, preserve o ritmo frenético da partida. Mantenha a contagem visível e obrigatória na loja (20 s na campanha e 10 s na sobrevivência), sem reinício por compra ou troca e com saída automática ao zerar. Valide com `tests/urgency_transport.gd`, `tests/survival.gd` e `tests/accessibility.gd`.
 
 - **Arte autoral e estética pixel art:** preservar integralmente todos os sprites autorais feitos por humanos em `assets/actors/astronauta/`, `assets/gun/`, `assets/gun2/`, `assets/guanapo/`, `assets/mobs_marte/` (incluindo `piranha/`), `assets/mobs_jupiter/`, `assets/mobs_netuno/`, `assets/mob_final/`, `assets/assets-human/`, `assets/weapons/author/`, `assets/station/zeka_author_sheet.png`, `assets/station/zeka_bar_backdrop.png`, `assets/items/turret_idle_sheet.png`, `assets/items/turret_fire_sheet.png` e `assets/ui/Mira.png`. Não redesenhar personagens, armas autorais nem inimigos sem pedido explícito. Manter `default_texture_filter=0` / `TEXTURE_FILTER_NEAREST`.
-- **Tipografia:** usar `after_burner_neue` **somente nos títulos** e `w95fa` **nas interfaces** (`ui_theme.tres`).
+- **Tipografia:** usar Pixelify Sans em todo o jogo, inclusive no título “One More Orbit”. Manter o fallback para símbolos ausentes.
 - **Versões vs. Releases:** não confundir versão do código-fonte com pacotes distribuídos. Referência atual antes da nova exportação: **Windows EXE `0.3.3`**, **último Android APK `0.3.0`** (conforme indicação do autor). Sempre deixar explícito o que está só no código-fonte.
 - **Área Teste (1000× dano):** exclusiva de desenvolvedor. O modo normal jamais pode herdar multiplicadores de debug/teste.
 - **Modularidade (`scripts/core/game.gd`):** `scripts/core/game.gd` já tem ~1.750 linhas e **não deve ser inflado**. Todo novo sistema (ex.: `CutscenePlayer`, catálogos, serviços da estação, persistência auxiliar) deve viver em módulos dedicados em `scripts/` e cenas em `scenes/`, integrando-se ao `game.gd` apenas por pontos mínimos de orquestração ou sinais.
@@ -116,7 +116,7 @@ Os dois agentes **trabalham juntos dentro de cada tarefa** (não apenas revisão
 
 ### Checklist de qualidade compartilhado
 - [ ] Sprites autorais humanos intactos (lista da Seção 2).
-- [ ] Fontes corretas (`after_burner_neue` só títulos; `w95fa` interfaces).
+- [ ] Pixelify Sans nos títulos e nas interfaces.
 - [ ] `scripts/core/game.gd` não inflado desnecessariamente (lógica nova isolada em módulo próprio).
 - [ ] Suíte headless obrigatória (`smoke`, `station`, `station_expansion`, `performance_budget`) + testes da área executados e aprovados.
 - [ ] Textos, nomes e sequência de planetas 100% alinhados com `docs/LORE.md`.

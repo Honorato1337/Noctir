@@ -5,6 +5,7 @@ const TOGGLE := ["Desligado", "Ligado"]
 const GROUPS := {
 	"Texto e imagem": {
 		"text_size": ["Texto do menu e da pausa", ["100%", "125%", "150%", "200%"]],
+		"echo_marker": ["Mostrar retorno do Eco", TOGGLE],
 		"contrast": ["Destacar jogador e tiros hostis", TOGGLE],
 		"reduce_flashes": ["Reduzir clarões de combate", TOGGLE],
 		"steady_camera": ["Bloquear tremor da câmera", TOGGLE],

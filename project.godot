@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="One More Orbit"
-config/version="0.4.11"
+config/version="0.4.12"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
@@ -34,6 +34,10 @@ window/handheld/orientation=6
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/StyleboxFancy/plugin.cfg", "res://addons/at-icons/plugin.cfg")
+
+[gui]
+
+theme/custom_font="res://fonts/interface_readable.tres"
 
 [physics]
 

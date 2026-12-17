@@ -4,9 +4,7 @@ const I18n = preload("res://scripts/core/i18n.gd")
 const Economy = preload("res://scripts/core/economy.gd")
 const VisualCategory = preload("res://scripts/ui/item_visual_category.gd")
 const Resources = preload("res://scripts/expedition/resource_catalog.gd")
-const Fabrication = preload("res://scripts/station/fabrication.gd")
 const Diary = preload("res://scripts/narrative/traveler_diary.gd")
-const DIAGRAM_ICON := preload("res://assets/items/diagram_blueprint_32x32.png")
 const COIN_ICON := preload("res://assets/items/coin_32x32.png")
 var DOCUMENTS: Dictionary = Diary.documents_map()
 
@@ -71,7 +69,6 @@ func enemy_died(at: Vector2, boss: bool, superboss: bool = false) -> void:
 		if boss or resource_rng.randf() < .24:
 			var material := "scrap" if resource_rng.randf() < .6 else "biomass"
 			drops.append({"pos":at+Vector2(0,14),"type":"material","key":material,"value":(4 if boss else 1)*(2 if in_dungeon else 1),"age":0.0})
-		if boss: roll_diagram(at,.01 if superboss else .005)
 		var first_lore_pending: bool = game.progression.lore_documents.is_empty() and game.run_rewards.documents.is_empty()
 		var doc_chance := (1.0 if boss else LORE_DROP_FIRST_MOB) if first_lore_pending else ((1.0 if superboss else LORE_DROP_BOSS) if boss else LORE_DROP_MOB)
 		roll_document(at, doc_chance)
@@ -158,10 +155,6 @@ func collect(index: int, allow_bonus: bool = true) -> bool:
 		if not game.developer_unlocked and not game.run_rewards.collect_material(str(drop.key),int(drop.value)): return false
 		if int(drop.get("mineral",0)) > 0 and game.experimental_mode and is_instance_valid(game.expedition): game.expedition.minerals += int(drop.mineral)
 		game.fx.floating(drop.pos,"+%d" % drop.value,Resources.COLORS.get(drop.key,Color.WHITE))
-	elif drop.type == "diagram":
-		game.run_rewards.discover(drop.key)
-		game.fx.sparks(drop.pos, Color("ffaa6e"), 10, 110)
-		game.fx.floating(drop.pos,"+1",Color("ffaa6e"))
 	elif drop.type == "document":
 		var key := str(drop.key)
 		if key not in game.run_rewards.documents:
@@ -225,7 +218,7 @@ func _physics_process(delta: float) -> void:
 				continue
 		var distance: float = drop.pos.distance_to(game.player.position)
 		var is_currency: bool = drop.type in ["coin", "material"]
-		var is_collectible_doc: bool = drop.type in ["diagram", "document"]
+		var is_collectible_doc: bool = drop.type == "document"
 		var radius: float = (Economy.MAGNET_RADIUS if is_currency else (135.0 if is_collectible_doc else 96.0)) + game.player.pickup_bonus
 		if is_currency and (game.experimental_mode or game.run_mode == "endless"):
 			radius += 80.0
@@ -259,10 +252,6 @@ func _draw() -> void:
 			var glow := Color(0.74, 0.94, 1.0, pulse) if is_doc else Color(1.0, 0.90, 0.54, pulse)
 			draw_circle(at, 18.0, glow)
 			draw_texture_rect(Diary.entry_icon(key), Rect2(at - Vector2(16, 16), Vector2(32, 32)), false)
-		elif drop.type == "diagram":
-			var pulse := 0.25 + 0.15 * sin(clock * 6.0 + drop.pos.x)
-			draw_circle(at, 18.0, Color(1.0, 0.66, 0.43, pulse))
-			draw_texture_rect(DIAGRAM_ICON, Rect2(at - Vector2(16, 16), Vector2(32, 32)), false)
 		elif drop.type == "coin":
 			var age: float = drop.get("age", 0.0)
 			if game.state == "playing" and not drop.get("boss", false) and age > Economy.COIN_LIFETIME - 2 and int(clock * 10) % 2 == 0:
@@ -285,7 +274,7 @@ func nearby_drop(device: bool = false) -> int:
 	var found := -1
 	for index in drops.size():
 		var drop: Dictionary = drops[index]
-		if drop.type in ["coin","material","diagram","document"] or game.deployables.DATA.has(drop.type) != device: continue
+		if drop.type in ["coin","material","document"] or game.deployables.DATA.has(drop.type) != device: continue
 		var distance: float = game.player.position.distance_to(drop.pos)
 		if distance < nearest:
 			nearest = distance
@@ -325,16 +314,6 @@ func discard_remaining() -> Dictionary:
 	drops.clear()
 	queue_redraw()
 	return lost
-
-func roll_diagram(at: Vector2,chance: float) -> bool:
-	if not game.run_rewards.active or resource_rng.randf() >= chance: return false
-	var recipes := Fabrication.recipes()
-	var pool: Array = recipes.keys().filter(func(key):
-		return (game.experimental_mode or recipes[key].kind != "mars") and key not in game.progression.blueprints and key not in game.run_rewards.diagrams)
-	if pool.is_empty(): return false
-	var key: String = pool[resource_rng.randi_range(0,pool.size()-1)]
-	drops.append({"pos":at+Vector2(24,0),"type":"diagram","key":key,"value":1})
-	return true
 
 func roll_document(at: Vector2,chance: float) -> bool:
 	if not game.run_rewards.active or resource_rng.randf() >= chance: return false

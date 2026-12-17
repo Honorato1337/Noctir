@@ -40,14 +40,20 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Center/Card/Box" unique_id=379759436]
+[node name="Heading" type="HBoxContainer" parent="Center/Card/Box"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Card/Box/Heading" unique_id=379759436]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.44, 0.9, 0.82, 1)
 theme_override_font_sizes/font_size = 32
 text = "CONFIGURAÇÕES"
 
-[node name="Description" type="Label" parent="Center/Card/Box" unique_id=729992216]
+[node name="Description" type="Label" parent="Center/Card/Box/Heading" unique_id=729992216]
 layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
 text = "Áudio, vídeo e controles."
 
 [node name="Tabs" type="TabContainer" parent="Center/Card/Box" unique_id=817559911]
@@ -158,18 +164,24 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "TELA / COMPUTADOR"
 
-[node name="ResolutionLabel" type="Label" parent="Center/Card/Box/Tabs/Vídeo" unique_id=1481546004]
+[node name="DisplayOptions" type="HBoxContainer" parent="Center/Card/Box/Tabs/Vídeo"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="ResolutionLabel" type="Label" parent="Center/Card/Box/Tabs/Vídeo/DisplayOptions" unique_id=1481546004]
 layout_mode = 2
 text = "RESOLUÇÃO"
 
-[node name="Resolution" type="OptionButton" parent="Center/Card/Box/Tabs/Vídeo" unique_id=1270938085]
+[node name="Resolution" type="OptionButton" parent="Center/Card/Box/Tabs/Vídeo/DisplayOptions" unique_id=1270938085]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Fullscreen" type="CheckButton" parent="Center/Card/Box/Tabs/Vídeo" unique_id=1652971668]
+[node name="Fullscreen" type="CheckButton" parent="Center/Card/Box/Tabs/Vídeo/DisplayOptions" unique_id=1652971668]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 text = "TELA CHEIA"
+size_flags_horizontal = 3
 
 [node name="VideoNotice" type="Label" parent="Center/Card/Box/Tabs/Vídeo" unique_id=43756093]
 layout_mode = 2
@@ -273,9 +285,14 @@ theme_override_font_sizes/font_size = 22
 text = "Os ajustes são salvos automaticamente."
 autowrap_mode = 2
 
-[node name="BackButton" type="Button" parent="Center/Card/Box" unique_id=884587708]
+[node name="Actions" type="HBoxContainer" parent="Center/Card/Box"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackButton" type="Button" parent="Center/Card/Box/Actions" unique_id=884587708]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"PrimaryButton"
 text = "VOLTAR AO MENU"
 

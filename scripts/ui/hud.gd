@@ -117,7 +117,7 @@ func update_game(game: Node2D) -> void:
 		%ExtractHint.text = I18n.t("%s / PRÓXIMO DESTINO" % (touch_hint if touch else "[%s] EMBARCAR" % game.controls.hint("interact"))) if near_rover else I18n.t("SIGA A SETA ATÉ O " + game.extraction_name())
 	if game.experimental_mode and is_instance_valid(game.expedition):
 		%MiniTutorial.visible = not touch and game.state == "playing" and game.elapsed < 12.0
-		$MiniTutorial/Instructions.text = "[%s %s %s %s] %s · %s · [%s] Dash · [%s] %s · [%s] %s · [%s] Dungeon" % [game.controls.key_text("up"), game.controls.key_text("left"), game.controls.key_text("down"), game.controls.key_text("right"), I18n.t("MOVER").capitalize(), I18n.t("Atirar / mouse"), game.controls.hint("dash"), game.controls.hint("rewind"), I18n.t("Eco"), game.controls.hint("radio"), I18n.t("RÁDIO").capitalize(), game.controls.hint("interact")]
+		$MiniTutorial/Instructions.text = "[%s] %s · %s · [%s] Dash · [%s] %s · [%s] %s · [%s] Dungeon" % [game.controls.movement_keys_text(), I18n.t("MOVER").capitalize(), I18n.t("Atirar / mouse"), game.controls.hint("dash"), game.controls.hint("rewind"), I18n.t("Eco"), game.controls.hint("radio"), I18n.t("RÁDIO").capitalize(), game.controls.hint("interact")]
 	else:
 		%MiniTutorial.visible = game.room == 0 and game.state == "playing" and game.elapsed < 12.0 and not touch
 		$MiniTutorial/Instructions.text = game.controls.tutorial()

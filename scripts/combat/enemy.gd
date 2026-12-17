@@ -1,5 +1,6 @@
 extends Node2D
 
+const PlanetMutant = preload("res://scripts/combat/planet_mutant.gd")
 const Names = preload("res://scripts/combat/enemy_names.gd")
 const I18n = preload("res://scripts/core/i18n.gd")
 const PIRANHA_FRAMES := preload("res://assets/mobs_marte/piranha/piranha_frames.tres")
@@ -36,6 +37,8 @@ var is_dashing := false
 
 var game: Node2D
 var kind := 0
+var mutant: PlanetMutant
+@onready var mutant_visual: AnimatedSprite2D = $MutantVisual
 var mars_piranha := false
 var piranha_bite := PiranhaBite.CHASE
 var piranha_bite_time := 0.0
@@ -79,8 +82,31 @@ var route_points := PackedVector2Array()
 @onready var mars_boss_visual: AnimatedSprite2D = $MarsBossVisual
 @onready var mars_super_visual: AnimatedSprite2D = $MarsSuperVisual
 
-func _ready() -> void:
+func configure_mob(index: int) -> void:
 	if mars_piranha:
+		return
+	var species := PlanetMutant.select_species(kind, index)
+	if game.room == 12:
+		species = game.director.nexo_species(index)
+	if game.room == 0 and game.run_mode == "campaign" and not game.experimental_mode and game.director.group < 2:
+		if species == &"ember" or game.director.group == 0: return
+	if species != &"":
+		mutant = PlanetMutant.new(species)
+		radius = mutant.traits.radius
+		speed *= mutant.traits.speed
+		if species == &"gorilla":
+			health *= 1.35
+
+func _ready() -> void:
+	if mutant:
+		mars_visual.hide()
+		mutant_visual.show()
+		mutant_visual.animation = mutant.species
+		if mutant.species == &"mantis":
+			mutant_visual.position = Vector2(-2, 6)
+		elif mutant.species != &"sludge":
+			mutant_visual.scale = Vector2(2, 2)
+	elif mars_piranha:
 		mars_visual.sprite_frames = PIRANHA_FRAMES
 	separation_tick = randf_range(0.0, 0.1)
 	update_visual()
@@ -102,7 +128,7 @@ func _sync_hit_shader() -> void:
 			return
 		flash_mat = ShaderMaterial.new()
 		flash_mat.shader = HIT_FLASH_SHADER
-		for sprite: AnimatedSprite2D in [mars_visual, mars_boss_visual, mars_super_visual, neptune_visual, neptune_boss_visual, neptune_super_visual, jupiter_visual, jupiter_boss_visual, jupiter_super_visual, final_visual]:
+		for sprite: AnimatedSprite2D in [mars_visual, mars_boss_visual, mars_super_visual, neptune_visual, neptune_boss_visual, neptune_super_visual, jupiter_visual, jupiter_boss_visual, jupiter_super_visual, final_visual, mutant_visual]:
 			if is_instance_valid(sprite):
 				sprite.material = flash_mat
 	if not is_equal_approx(amt, _last_flash_amt):
@@ -114,6 +140,9 @@ func _sync_hit_shader() -> void:
 
 func update_visual() -> void:
 	_sync_hit_shader()
+	if mutant:
+		mutant.update_sprite(self, mutant_visual)
+		return
 	# Transform only artwork; movement, warnings and collision keep world axes.
 	var pulse := sin(age*7)
 	if kind == 0 and not boss and not god:
@@ -293,7 +322,9 @@ func _physics_process(delta: float) -> void:
 		route_points.clear()
 	var motion := chase * speed
 	is_dashing = false
-	if kind == 1:
+	if mutant:
+		motion = mutant.motion(self, delta, chase, direction, distance, obstructed)
+	elif kind == 1:
 		# Reposition around cover even when already within shooting range.
 		motion *= 1.0 if obstructed or distance > 240 else (-0.7 if distance < 150 else 0.0)
 	elif kind == 2 and (boss or jupiter_role == 0):
@@ -313,7 +344,7 @@ func _physics_process(delta: float) -> void:
 					game.encounters.add_field("storm", position, 32, .85, .25, self)
 	elif kind == 2:
 		motion *= 1.0 if obstructed or distance > 270 else (-.6 if distance < 160 else .2)
-	if kind == 2 and not boss:
+	if kind == 2 and not boss and not mutant:
 		tick_jupiter_mob(delta, direction)
 		if storm_windup > 0:
 			motion *= .25
@@ -347,16 +378,16 @@ func _physics_process(delta: float) -> void:
 				if gap.length_squared() < reach * reach:
 					var dir := Vector2.RIGHT if gap.is_zero_approx() else gap.normalized()
 					cached_separation += dir * 85.0 + dir.orthogonal() * 35.0
-	if not is_dashing:
+	if not is_dashing and not (mutant and mutant.windup > 0):
 		motion += cached_separation
 	if is_dashing:
 		smash_dash_obstacles(motion * delta)
 	game.move_actor(self, motion * delta, radius)
-	if not mars_piranha and distance < radius + 13:
+	if not mutant and not mars_piranha and distance < radius + 13:
 		game.player.hurt(game.enemy_damage(), display_name(), position)
 	if superboss:
 		tick_superboss(delta)
-	if not superboss and (kind == 1 or boss) and shot_cd <= 0:
+	if not mutant and not superboss and (kind == 1 or boss) and shot_cd <= 0:
 		shot_cd = maxf(0.75, 1.25 - game.room * 0.03) if boss else 2.4
 		if boss:
 			var count: int = (16 if health < max_health * 0.5 else 10) + game.planet_index * 2
@@ -373,7 +404,7 @@ func _physics_process(delta: float) -> void:
 func _tick_piranha_bite(delta: float, direction: Vector2, distance: float) -> bool:
 	match piranha_bite:
 		PiranhaBite.CHASE:
-			if distance > PIRANHA_TRIGGER_DISTANCE or not _piranha_has_clear_path(position, game.player.position):
+			if distance > PIRANHA_TRIGGER_DISTANCE or not has_clear_path(position, game.player.position):
 				return false
 			piranha_bite_direction = direction if direction != Vector2.ZERO else Vector2.RIGHT
 			piranha_bite = PiranhaBite.WINDUP
@@ -389,7 +420,7 @@ func _tick_piranha_bite(delta: float, direction: Vector2, distance: float) -> bo
 			var travel := PIRANHA_LUNGE_SPEED * minf(delta, piranha_bite_time) * slowdown
 			game.move_actor(self, piranha_bite_direction * travel, radius)
 			var closest := Geometry2D.get_closest_point_to_segment(game.player.position, start, position)
-			var hit := closest.distance_to(game.player.position) < radius + 13.0 and _piranha_has_clear_path(closest, game.player.position)
+			var hit := closest.distance_to(game.player.position) < radius + 13.0 and has_clear_path(closest, game.player.position)
 			piranha_bite_time -= delta
 			if hit or piranha_bite_time <= 0.0 or (position - start).dot(piranha_bite_direction) < travel * 0.5:
 				piranha_bite = PiranhaBite.RECOVERY
@@ -404,7 +435,7 @@ func _tick_piranha_bite(delta: float, direction: Vector2, distance: float) -> bo
 	return true
 
 
-func _piranha_has_clear_path(origin: Vector2, target: Vector2) -> bool:
+func has_clear_path(origin: Vector2, target: Vector2) -> bool:
 	var steps := maxi(1, ceili(origin.distance_to(target) / 8.0))
 	for step in range(1, steps + 1):
 		if game.blocked(origin.lerp(target, float(step) / steps), 4.0):
@@ -469,6 +500,7 @@ func tick_jupiter_mob(delta: float, direction: Vector2) -> void:
 			game.fx.sparks(position, Color("d3a3ff"), 16, 130)
 			shot_cd = 4.5 if jupiter_role == 2 else 2.2
 	elif shot_cd <= 0 and jupiter_role != 0:
+		if jupiter_role == 2 and not game.director.allow_gravity(): return
 		storm_windup = .7
 		storm_aim = direction
 		game.fx.sparks(position, Color("fff0ac"), 8, 60)
@@ -598,6 +630,8 @@ func super_shard(direction: Vector2, velocity: float, offset: Vector2 = Vector2.
 func _draw() -> void:
 	if not is_instance_valid(game):
 		return
+	if mutant:
+		mutant.draw_attack(self)
 	if mars_piranha and piranha_bite == PiranhaBite.WINDUP:
 		draw_line(piranha_bite_direction * radius, piranha_bite_direction * PIRANHA_TRIGGER_DISTANCE, Color(1, 0.72, 0.35, 0.85), 3)
 	if not use_placeholder_graphics:
@@ -640,7 +674,7 @@ func _draw() -> void:
 	if not sprite_body:
 		draw_circle(Vector2(0, -2), radius * 0.43, Color("202338"))
 		draw_circle(Vector2(3, -4), radius * 0.17, Color("fff1b8"))
-	if kind == 2 and not boss:
+	if kind == 2 and not boss and not mutant:
 		if jupiter_role == 1: draw_line(Vector2(-10, radius+4), Vector2(10, radius+4), Color("fff0ac"), 2)
 		elif jupiter_role == 2: draw_arc(Vector2.ZERO, radius+7, age, age+TAU*.85, 20, Color("87e8ff"), 2)
 		if storm_windup > 0: draw_line(Vector2.ZERO, storm_aim*250, Color(1,.7,.9,.65), 2)
@@ -697,6 +731,8 @@ func smash_dash_obstacles(step_vec: Vector2) -> void:
 
 
 func display_name() -> String:
+	if mutant:
+		return I18n.t(Names.MUTANTS[mutant.species])
 	if mars_piranha:
 		return I18n.t("PIRANHA MARCIANA")
 	return Names.name_for(kind, boss, superboss, god, jupiter_role)

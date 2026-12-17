@@ -17,7 +17,58 @@ Nenhuma implementação em andamento.
 
 ## EM REVISÃO
 
-*Sem itens pendentes em revisão.*
+### [HANDOFF] 0.4.12 · Hordas e Eco
+
+- Ver `docs/ECO_0412.md`. Três entradas de campanha, sinal opcional, cinco evoluções e novo sprite de balcão. 31 suítes passaram e cinco pacotes foram gerados.
+- Conferir a leitura dos três grupos no celular e medir FPS em aparelho. Comparar o uso ofensivo do Eco com o marcador ativado e desativado.
+
+### [HANDOFF] Cinco mutantes e análise do ritmo das hordas · 17/12/2026
+
+- As cinco folhas originais somam 23 quadros em `assets/actors/planet_mutants/mutants.tres`. As ondas de Marte, Júpiter e Netuno incluem cinco ataques distintos em `scripts/combat/planet_mutant.gd`. Os inimigos também podem aparecer no Nexo e em Plutão. Ver `docs/BESTIARIO.md`.
+- O gerador do grafo relaciona monstros, artes, planetas e testes. Reflete o atendimento unificado da estação e as cenas atuais de Netuno e Plutão.
+- Passaram 25 suítes no Godot 4.8 headless, incluindo 56 verificações de `tests/planet_mutants.gd`. A verificação de arma e Eco agora cobre redução de flashes ligada e desligada. A inspeção ao vivo e o teste em aparelho ficaram pendentes por falta de acesso gráfico.
+- [CO-AUTORIA] Para a revisão visual, avaliar o arco do Louva-Gelo sobre o piso gelado e as linhas do Gorila de Íons durante a tormenta. Comparar o ritmo da primeira onda com os três grupos propostos em `docs/PROPOSTA_RITMO_E_ECO.md`. A mudança de cadência e as evoluções do Eco são propostas para teste.
+
+### [HANDOFF] Atendimento unificado do armeiro e ferreiro · 17/12/2026
+
+- Um robô e uma área de interação no balcão. O mesmo atendimento abre Arsenal, Bancada e relatórios táticos.
+- Falas, prólogo, epílogo e textos em português, inglês e espanhol refletem a mudança. O diálogo e a Bancada usam os 12 quadros da arte enviada, a 10 quadros por segundo. No mapa, o robô usa o sprite visto de cima.
+- Oito suítes passaram no Godot 4.8 headless. A verificação cobre ambos os serviços no mesmo atendimento e os 12 quadros da animação.
+
+### [HANDOFF] Estação editável no Godot · 16/12/2026
+
+- A cena `scenes/world/station.tscn` expõe o convés, os robôs, o foguete, os balcões, o ponto inicial, as áreas de atendimento, as colisões, os halos e a interface.
+- O jogo usa os pontos e as formas da própria cena. F6 abre uma prévia da estação e F5 permite testar pelo menu.
+- Oito suítes headless aprovadas. O teste da estação confirma que mover uma área ou uma forma na cena altera a interação ou a colisão. Os cinco pontos de iluminação e o indicador da bancada também foram verificados. A inspeção do editor gráfico ficou pendente por indisponibilidade do display.
+
+### [HANDOFF] Pixelify Sans e legibilidade · 16/12/2026
+
+- Pixelify Sans nos textos e no título One More Orbit, com peso 600 no nome do jogo. Ligaturas desativadas e sequências de teclas separadas por hífens. W95FA fica como reserva para símbolos ausentes.
+- Ajustes de espaço no menu ampliado, na loja, nas configurações e no resultado da partida. Os títulos dos documentos quebram por palavra no acervo.
+- Godot 4.8 headless · 16 suítes aprovadas. Verificação de 4.845 trechos renderizados pelo TextServer e 1.785 verificações de posição em cinco resoluções nos três idiomas. Revisão por amostras visuais de glifos e composição dos controles. Pendente conferir a composição final em aparelho.
+- O teste adicional verify_p2_comfort falha ao esperar tremor com câmera estável ativa por padrão. Passou em cópia temporária com a câmera estável desativada para esse cenário.
+
+### [HANDOFF] Menu lunar e W95FA · 16/12/2026
+
+- O título do menu e da tela final usa W95FA. Controles sem tema explícito recebem a mesma família pelo projeto.
+- O menu combina a Lua em proporção original com um campo estelar contínuo. Em retrato, a Lua sobe e os controles ficam centralizados.
+- Godot 4.8 headless confirmou a cobertura do viewport em 1920×1080, 3440×1440, 1080×2400 e 1024×768. Oito suítes passaram, incluindo a da estação após repetição a 60 FPS fixos. Conferência visual em aparelho pendente.
+
+### [HANDOFF] Tipografia clássica · 16/12/2026
+
+- Codex · After Burner Neue fica no nome One More Orbit, no menu principal e na tela final. Os demais títulos e textos usam o tema W95FA, incluindo abertura, prólogo, viagem, avisos de combate e quadrinhos.
+- Godot 4.8 headless · 12 suítes aprovadas após o ajuste, incluindo os testes de fonte do menu, da abertura e do HUD. As falhas de `verify_p0_ux` e `extraction_vfx` já haviam sido reproduzidas na versão anterior à troca tipográfica.
+- Conferência visual em aparelho pendente.
+
+### [HANDOFF] Loja orbital, bancada e estação · 14/12/2026
+
+- Codex · `codex/loja-fabricacao-estacao` · código-fonte após v0.4.11.
+- A loja mostra ícones, comparações curtas e preços com moedas. A contagem obrigatória continua em 20 s na campanha e 10 s na sobrevivência.
+- A bancada usa materiais. Calibrar exige possuir a arma. O acervo, os drops e os recibos deixaram de oferecer diagramas. Perfis antigos preservam os dados e o controle do bônus inicial.
+- Vida inimiga em 63%, 90% e 122% do valor base. Proteção após dano de 0,85 s. O céu estrelado cobre as margens da câmera com o convés em escala original.
+- Mudanças em `scripts/ui`, `scripts/station`, `scripts/core`, `scripts/combat`, `scripts/expedition`, prólogo, testes e guias.
+- Godot 4.8 headless · 25 suítes aprovadas. Conferidas as dimensões da loja em três idiomas e as margens em quatro resoluções. Persistem mensagens anteriores de imagem vazia e recursos em uso no encerramento.
+- Revisão visual em aparelho pendente. Conferir o contraste dos preços com saldo baixo e a continuidade do céu no ultrawide. Avaliar a frequência de dano consecutivo nas hordas finais.
 
 ---
 

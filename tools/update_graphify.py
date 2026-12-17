@@ -166,6 +166,8 @@ def collect_project_graph() -> dict:
         "scripts/**/*.gd",
         "scripts/**/*.gdshader",
         "scenes/**/*.tscn",
+        "assets/actors/planet_mutants/*.tres",
+        "assets/actors/planet_mutants/*.png",
         "assets/actors/astronauta/astronaut_frames.tres",
         "assets/actors/steampunk_astronaut/steampunk_frames.tres",
         "assets/environment/planet_tiles/*.tres",
@@ -307,8 +309,8 @@ def collect_project_graph() -> dict:
             "scripts/world/planets.gd",
             [
                 "scripts/world/planets.gd", "scripts/world/planet_terrain.gd",
-                "scenes/world/neptune_bridge.tscn", "scenes/world/neptune_core.tscn",
-                "scenes/world/neptune_ice.tscn", "scenes/world/neptune_trench.tscn",
+                "scenes/world/neptune_outpost.tscn", "scenes/world/neptune_frostfields.tscn",
+                "scenes/world/neptune_windways.tscn", "scenes/world/neptune_storm_core.tscn",
                 "tests/neptune.gd", "docs/LORE.md", "docs/ARENAS.md",
             ],
         ),
@@ -327,7 +329,7 @@ def collect_project_graph() -> dict:
             "scripts/combat/survival.gd",
             [
                 "scripts/combat/survival.gd", "scripts/world/pluto_terrain.gd",
-                "scenes/world/endless_arena.tscn", "tests/pluto_survival.gd",
+                "scenes/world/pluto_survival.tscn", "tests/pluto_survival.gd",
                 "tests/survival.gd", "docs/LORE.md", "docs/EXPANSAO_INFINITA.md",
             ],
         ),
@@ -348,6 +350,23 @@ def collect_project_graph() -> dict:
         add_edge(bid, planet_id, "guards_planet", "docs/BESTIARIO.md", "EXTRACTED")
         link_paths(bid, targets, "implemented_by", "docs/BESTIARIO.md", "EXTRACTED")
 
+    # Planetary variants, including the mixed waves on Nexo and Pluto.
+    for key, label, planet in [
+        ("spitter", "Cuspidor de Ferrugem", "planet_mars"),
+        ("ember", "Veio Rubro", "planet_mars"),
+        ("gorilla", "Gorila de Íons", "planet_jupiter"),
+        ("mantis", "Louva-Gelo", "planet_neptune"),
+        ("sludge", "Lodo Glacial", "planet_neptune"),
+    ]:
+        node_id = f"mutant_{key}"
+        src = "scripts/combat/planet_mutant.gd"
+        add_node(node_id, label, "concept", "docs/BESTIARIO.md", None)
+        add_edge(node_id, planet, "native_to", src, "EXTRACTED")
+        link_paths(node_id, ["planet_nexo", "planet_pluto"], "mixed_wave", src, "EXTRACTED")
+        link_paths(node_id, [src, "scripts/combat/enemy_names.gd", "scenes/actors/enemy.tscn",
+                             f"assets/actors/planet_mutants/{key}.png"], "implemented_by", src, "EXTRACTED")
+        link_paths(node_id, ["tests/planet_mutants.gd"], "tested_by", src, "EXTRACTED")
+
     # 6 Weapon Classes
     add_node("arsenal_6_classes", "Arsenal: 6 Classes de Armas (Pistola, Chave, Escopeta, Rifle, SMG, Metralhadora)", "concept", "scripts/combat/weapon_catalog.gd", None)
     link_paths(
@@ -366,20 +385,16 @@ def collect_project_graph() -> dict:
     # Station NPCs & Wings
     station_npcs = [
         (
-            "npc_andre",
-            "Robô ANDR-É (Oficina / Bancada — pendente reativar voz na Estação v3)",
-            "docs/LORE.md",
-            ["docs/LORE.md", "docs/ESTACAO.md", "scripts/station/station.gd", "scripts/station/station_services.gd", "scripts/station/station_robot_portrait.gd"],
-        ),
-        (
-            "npc_m8",
-            "Robô M-8 (Armeiro / Intendente do Arsenal)",
+            "npc_armorer",
+            "Armeiro e ferreiro (Arsenal e Bancada)",
             "scripts/station/station_dialogue.gd",
-            ["docs/LORE.md", "docs/ESTACAO.md", "scripts/station/station.gd", "scripts/station/station_dialogue.gd", "scripts/station/station_npc.gd", "scripts/station/arsenal_panel.gd"],
+            ["docs/LORE.md", "docs/ESTACAO.md", "scenes/world/station.tscn", "scripts/station/station.gd",
+             "scripts/station/station_dialogue.gd", "scripts/station/station_services.gd",
+             "scripts/station/station_robot_portrait.gd", "scripts/station/station_npc.gd", "scripts/station/arsenal_panel.gd"],
         ),
         (
             "npc_zek",
-            "Robô ZÉ-K (Bar Último Turno / Rumores e Brinde)",
+            "Zeka (Bar Último Turno / Rumores e Brinde)",
             "scripts/station/station_services.gd",
             ["docs/LORE.md", "docs/ESTACAO.md", "scripts/station/station.gd", "scripts/station/station_services.gd", "scripts/station/station_dialogue.gd", "scripts/station/station_npc.gd"],
         ),
@@ -461,6 +476,12 @@ def collect_project_graph() -> dict:
             add_node(cid, clabel, "concept", csrc, None)
             link_paths(cid, targets, "implemented_by", csrc, "INFERRED")
 
+    proposal = "docs/PROPOSTA_RITMO_E_ECO.md"
+    if proposal in path_to_id:
+        link_paths(path_to_id[proposal], ["concept_eco_e_berserk", "arsenal_6_classes", "concept_marte_experimental",
+                                          "planet_mars", "planet_jupiter", "planet_neptune", "planet_nexo", "planet_pluto"],
+                   "proposes_changes_to", proposal, "EXTRACTED")
+
     # 8. Incubation Delivery Roadmap (TASK-003..TASK-006) & Technical Audit Risks (17/12/2026)
     audit_src = "docs/ANALISE_COMPLETA_INCUBACAO.md" if (ROOT / "docs/ANALISE_COMPLETA_INCUBACAO.md").exists() else "docs/HANDOFF_AGENTES.md"
     add_node(
@@ -484,7 +505,7 @@ def collect_project_graph() -> dict:
             "TASK-003 (04–07/12): Alinhar Diálogos da Estação (ANDR-É, M-8, ZÉ-K) e Documentos à Lore",
             "rationale",
             [
-                "milestone_entrega_17_dez", "npc_andre", "npc_m8", "npc_zek",
+                "milestone_entrega_17_dez", "npc_armorer", "npc_zek",
                 "scripts/station/station_services.gd", "scripts/station/station_dialogue.gd",
                 "scripts/station/station.gd", "scripts/combat/loot_system.gd",
                 "docs/LORE.md", "docs/HANDOFF_AGENTES.md",
@@ -533,10 +554,10 @@ def collect_project_graph() -> dict:
         ),
         (
             "risk_station_lore_gap",
-            "Achado de Auditoria: ANDR-É ausente na Estação v3, ZÉ-K na ordem antiga de planetas e DOCUMENTS de loop",
+            "Auditoria histórica: ANDR-É ausente na Estação v3, ZÉ-K na ordem antiga de planetas e DOCUMENTS de loop",
             "rationale",
             [
-                "task_003_dialogos_estacao", "npc_andre", "npc_m8", "npc_zek",
+                "task_003_dialogos_estacao", "npc_armorer", "npc_zek",
                 "scripts/station/station.gd", "scripts/station/station_services.gd",
                 "scripts/combat/loot_system.gd", audit_src,
             ],

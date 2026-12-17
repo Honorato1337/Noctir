@@ -125,7 +125,6 @@ func _ready() -> void:
 	add_child(extract_banner)
 	extract_label = label_for(extract_banner, "", 24)
 	extract_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	extract_label.add_theme_font_override("font", preload("res://fonts/interface_title.tres"))
 	boss_banner = PanelContainer.new()
 	boss_banner.name = "BossBanner"
 	boss_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -138,7 +137,6 @@ func _ready() -> void:
 	boss_banner.add_child(boss_box)
 	boss_banner_title = label_for(boss_box, "", 26)
 	boss_banner_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	boss_banner_title.add_theme_font_override("font", preload("res://fonts/interface_title.tres"))
 	boss_banner_sub = label_for(boss_box, "", 16)
 	boss_banner_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	boss_banner_sub.add_theme_color_override("font_color", Color("dce8f5"))
