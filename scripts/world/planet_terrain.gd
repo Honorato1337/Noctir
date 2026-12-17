@@ -73,10 +73,31 @@ static func art_region(sector: int, column: int) -> Rect2:
 static func sector_texture(sector: int) -> Texture2D:
 	return Pluto.rock_texture(texture()) if sector == 4 else TILESETS[sector]
 
+const BOULDERS := [
+	preload("res://assets/assets-human/pedragay1.png"),
+	preload("res://assets/assets-human/pedragay2.png"),
+	preload("res://assets/assets-human/pedragay3.png"),
+	preload("res://assets/assets-human/pedragay4.png"),
+	preload("res://assets/assets-human/pedragay5.png"),
+	preload("res://assets/assets-human/pedragay6.png"),
+	preload("res://assets/assets-human/pedragay7.png"),
+	preload("res://assets/assets-human/pedragay8.png"),
+	preload("res://assets/assets-human/pedragay10.png"),
+]
+const BOULDER_REGIONS := [
+	Rect2(16, 112, 208, 128),
+	Rect2(16, 144, 432, 288),
+	Rect2(0, 16, 256, 240),
+	Rect2(0, 16, 512, 480),
+	Rect2(16, 16, 480, 448),
+	Rect2(16, 80, 448, 368),
+	Rect2(0, 16, 256, 208),
+	Rect2(16, 128, 496, 352),
+	Rect2(16, 64, 464, 384),
+]
+
 static func draw_rock(canvas: CanvasItem, bounds: Rect2, sector: int, variant: int = 0) -> void:
-	var source := sector_texture(sector)
-	if source == null: return
-	# A solid rock has a dark contact footprint; flat rubble below never does.
+	# Ground contact stays inside the collision rectangle.
 	# The footprint stays inside the authored rectangle used for collision.
 	canvas.draw_rect(Rect2(bounds.position+Vector2(0,bounds.size.y-8),Vector2(bounds.size.x,8)),Color(PixelArt.OUTLINE,.7))
 	# Long cover rectangles become interlocking stones instead of stretching
@@ -87,11 +108,8 @@ static func draw_rock(canvas: CanvasItem, bounds: Rect2, sector: int, variant: i
 	for y in rows:
 		for x in columns:
 			var piece := Rect2(bounds.position + Vector2(x, y) * piece_size, piece_size)
-			var slot := posmod(variant + x + y, 2)
-			var region := ROCK if slot == 0 else CRATER
-			if sector == 4:
-				region = art_region(sector, 1 + slot)
-			canvas.draw_texture_rect_region(source, piece, region)
+			var index := posmod(sector * 2 + variant + x + y, BOULDERS.size())
+			canvas.draw_texture_rect_region(BOULDERS[index], piece, BOULDER_REGIONS[index])
 
 static func draw_rubble(canvas: CanvasItem, at: Vector2, sector: int, variant: int = 0) -> void:
 	# Decorative fragments are shallow, muted shapes without a raised side face.

@@ -31,6 +31,9 @@ func run() -> void:
 	check(game.total_rooms() == 13, "campaign includes thirteen authored arenas")
 	check(game.get_node("UI/HUD").theme.default_font is FontVariation, "HUD inherits readable interface font")
 	check(game.get_node("UI/HUD/TopBar").size.y == 72, "HUD uses compact 72px header")
+	# Isolate the authored pillar from random ore. Deposit collisions are covered in loop_dungeons.
+	check(is_instance_valid(game.resource_nodes) and game.resource_nodes.get_child_count() > 0, "campaign creates a resource field")
+	game.clear_resource_field()
 	var pillar: ColorRect = game.get_node("Arena/Obstacles/PillarA")
 	var cover_bounds := pillar.get_global_rect()
 	check(game.blocked(cover_bounds.get_center(), 13), "pillars block actors and shots")

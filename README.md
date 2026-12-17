@@ -10,7 +10,11 @@
 
 ---
 
-> **Código-fonte 5.0 · O Eco e as hordas**
+> **Código-fonte 5.1 · Tutorial interativo**
+>
+> Abra **Tutorial** no menu ou aceite o convite antes da primeira expedição. São 15 etapas com dicas, tentativas ilimitadas e uma prática opcional de extração e loja. As compras e os equipamentos do treino ficam em um perfil temporário. Você pode pular, reiniciar pela pausa ou repetir pelo menu.
+>
+> **Versão 5.0 · O Eco e as hordas**
 >
 > O Eco repete os movimentos e ataques após a ativação. O escudo protege sem cobrir o astronauta com um anel. Combine Vigia e Propulsor, Escopeta Ferrugem e Prisma, Laser e Reator, Motosserra e Plasma ou Minigun e Reator. Procure o sinal verde nas arenas 2, 6 e 10 ou a cada terceira horda em Plutão para direcionar a primeira oferta da loja. Veja [as regras e os testes](docs/ECO_0412.md).
 >

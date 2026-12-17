@@ -17,6 +17,13 @@ Nenhuma implementação em andamento.
 
 ## EM REVISÃO
 
+### [HANDOFF] Versão 5.1 · Tutorial interativo
+
+- O menu e o convite da primeira expedição abrem 15 etapas em perfil temporário. O jogador aprende os controles, coleta moedas, troca de arma, seleciona o Prisma, ativa a Fúria, evita uma área de perigo e alcança o sinal. Perguntas com dicas apresentam estação, modos e embarque. A prática opcional usa a extração e a loja da partida.
+- Alterações em training_session.gd, main_menu.tscn, hud_visual.gd, i18n_data_world.gd, configurações de versão e página Web. Android 36. O teste de navegação isola o pilar dos depósitos aleatórios. O teste da masmorra elimina também os guardas antes de conferir os prêmios.
+- Passaram 17 suítes headless e 57 verificações do tutorial no pacote Web. Conferidas as dimensões dos 15 cartões e da conclusão em PT, EN e ES. Falta validar visualmente em aparelho físico e navegador.
+- [CO-AUTORIA] Conferir a posição das dicas com os controles de toque ampliados e a navegação entre as respostas com controle físico. Observar se jogadores novos reconhecem o sinal antes da segunda tentativa.
+
 ### [HANDOFF] Versão 5.0
 
 - Removidos os círculos de contraste e escudo no astronauta. O escudo mantém a duração e o contraste continua destacando projéteis hostis. Verificar a leitura dos tiros e a reprodução do Eco em tela pequena.

@@ -280,7 +280,8 @@ func update_game(current_game: Node2D) -> void:
 	if game.state == "cleared":
 		objective.text = I18n.t("EXTRAÇÃO / %02ds" % ceili(game.collection_left))
 	elif is_instance_valid(game.training):
-		objective.text = I18n.t("TREINO  %d / 6" % mini(6,game.training.step+1))
+		var total: int = game.training.TITLES.size()
+		objective.text = I18n.t("TREINO  %d / %d" % [mini(total,game.training.step+1),total])
 	elif game.experimental_mode and is_instance_valid(game.expedition):
 		objective.text = I18n.t("NINHOS  %d / 7" % game.expedition.required_destroyed)
 		if game.expedition.in_dungeon(): objective.text = I18n.t("DUNGEON / GUARDIÃO")

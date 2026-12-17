@@ -62,7 +62,7 @@ text = "ENTRAR NA ESTAÇÃO"
 [node name="TrainingButton" type="Button" parent="Center/Box" unique_id=351234729]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-text = "TREINAMENTO"
+text = "TUTORIAL"
 
 [node name="SettingsButton" type="Button" parent="Center/Box" unique_id=795643686]
 custom_minimum_size = Vector2(0, 54)

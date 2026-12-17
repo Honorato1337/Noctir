@@ -46,6 +46,8 @@ func run() -> void:
 	game.player.position = Vector2(512,200); dungeon.tick(.01); dungeon.tick(1.3)
 	check(dungeon.boss_started and is_instance_valid(dungeon.boss) and dungeon.boss.boss,"entering the deepest chamber starts a real miniboss")
 	dungeon.boss.hurt(100000)
+	for guard in game.enemies.get_children():
+		if guard != dungeon.boss and not guard.is_queued_for_deletion(): guard.hurt(100000)
 	await process_frame
 	dungeon.tick(.01)
 	check(dungeon.cleared and dungeon.completed.has(0),"defeating the guardian and its waves completes the optional encounter")
