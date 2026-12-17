@@ -1,0 +1,14 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Downloads · One More Orbit 5.1</title><style>body{background:#0a101b;color:#edf6ff;font:18px system-ui;max-width:38rem;margin:8vh auto;padding:1rem}button,a{font:inherit;color:#82ffcf}button{display:block;background:#182638;border:1px solid #688197;padding:.8rem;margin:.6rem 0;width:100%;text-align:left;cursor:pointer}button:disabled{opacity:.65}p{line-height:1.5}</style><main><a href="../">Jogar no navegador</a><h1>One More Orbit 5.1</h1><p>Escolha sua plataforma para baixar o jogo.</p><div id="files"></div><p id="status" role="status"></p></main><script>
+const labels={Android:'Android · APK',Linux:'Linux x64',Windows:'Windows x64',macOS:'macOS',Web:'Web · ZIP'};
+async function setup(){
+ const response=await fetch('manifest.json');if(!response.ok)throw Error();
+ const manifest=await response.json();
+ for(const [name,file] of Object.entries(manifest)){
+ const button=document.createElement('button');button.textContent=Object.entries(labels).find(([key])=>name.includes(key))[1];files.append(button);
+ button.onclick=async()=>{button.disabled=true;const parts=[];try{
+ for(const key of file.parts){const res=await fetch('parts/'+key);if(!res.ok)throw Error();parts.push(await res.arrayBuffer());document.querySelector('#status').textContent=name+' · '+Math.round(parts.length/file.parts.length*100)+'%';}
+ const blob=new Blob(parts);const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()));if(Array.from(digest,x=>x.toString(16).padStart(2,'0')).join('')!==file.sha256)throw Error();
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);document.querySelector('#status').textContent='Download iniciado.';
+ }catch{document.querySelector('#status').textContent='Falha ao baixar. Tente novamente.'}finally{button.disabled=false}}}}
+setup().catch(()=>document.querySelector('#status').textContent='Falha ao carregar os downloads. Recarregue a página.');
+</script></html>

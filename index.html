@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>One More Orbit — Jogue Agora (v5.0)</title>
+		<title>One More Orbit — Jogue Agora (v5.1)</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -95,8 +95,8 @@ body {
 
 	
 <!-- omo-web-polish-head -->
-<meta name="description" content="One More Orbit (v5.0) — Twin-stick sci-fi em pixel art com extração rogue-lite." />
-<meta property="og:title" content="One More Orbit — Jogue Agora (v5.0)" />
+<meta name="description" content="One More Orbit (v5.1) — Twin-stick sci-fi em pixel art com extração rogue-lite." />
+<meta property="og:title" content="One More Orbit — Jogue Agora (v5.1)" />
 <meta property="og:description" content="Explore Marte, Júpiter, Netuno e o Nexo de Argos direto no navegador. Sobreviva à órbita e volte à Estação Última Órbita." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#080b18" />
@@ -177,7 +177,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18014632,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18023272,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -267,11 +267,11 @@ const engine = new Engine(GODOT_CONFIG);
 		setStatusMode('progress');
 		
         async function loadPack() {
-            const pack = new Uint8Array(18014632);
+            const pack = new Uint8Array(18023272);
             let received = 0;
             statusProgress.max = pack.length;
             await Promise.all(Array.from({length: 13}, async (_, i) => {
-                const response = await fetch('data-' + String(i).padStart(2,'0') + '?v=a52a931e01ec0f3e92f234df5b7542c5652d71c568c69e69849ceccc4e4fe713');
+                const response = await fetch('data-' + String(i).padStart(2,'0') + '?v=ad1eca22d0ece34a1e4d2c25e0f70878001f56214ba3a3c8f74c07753c290c0a');
                 if (!response.ok) throw new Error('Falha ao baixar o jogo: ' + response.status);
                 const bytes = new Uint8Array(await response.arrayBuffer());
                 if (bytes.length !== Math.min(1500000, pack.length - i * 1500000)) throw new Error('Download incompleto');
@@ -281,7 +281,7 @@ const engine = new Engine(GODOT_CONFIG);
             }));
             const hash = await crypto.subtle.digest('SHA-256', pack);
             const hex = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2, '0')).join('');
-            if (hex !== 'a52a931e01ec0f3e92f234df5b7542c5652d71c568c69e69849ceccc4e4fe713') throw new Error('Arquivo incompleto. Recarregue a página.');
+            if (hex !== 'ad1eca22d0ece34a1e4d2c25e0f70878001f56214ba3a3c8f74c07753c290c0a') throw new Error('Arquivo incompleto. Recarregue a página.');
             return engine.preloadFile(pack, 'index.pck');
         }
         Promise.all([engine.init('index'), loadPack()]).then(() => engine.start({args: ['--main-pack', 'index.pck']})).then(() => {
