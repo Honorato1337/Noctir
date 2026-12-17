@@ -1,0 +1,50 @@
+name: Publicar One More Orbit 5.1
+on:
+  push:
+    branches: [publicar-v5-1]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperar e publicar os pacotes oficiais
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Honorato1337/Noctir
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch gh-pages https://github.com/Honorato1337/Noctir.git pages
+          test "$(git -C pages rev-parse HEAD)" = ea65c463dce6934d8f8c12e15f1a30bc5e5ae331
+          mkdir packages
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path('pages/downloads')
+          for name, entry in json.loads((root / 'manifest.json').read_text()).items():
+              assert Path(name).name == name
+              with (Path('packages') / name).open('wb') as bundle:
+                  for part in entry['parts']:
+                      bundle.write((root / 'parts' / part).read_bytes())
+              assert hashlib.file_digest((Path('packages') / name).open('rb'), 'sha256').hexdigest() == entry['sha256']
+          PY
+          cp pages/downloads/SHA256SUMS.txt packages/
+          (cd packages && sha256sum -c SHA256SUMS.txt)
+          cat > notes.md <<'EOF'
+          ## One More Orbit 5.1
+
+          Tutorial interativo com 15 etapas. As pedras grandes com colisão agora usam arte da equipe.
+
+          | Plataforma | Arquivo |
+          | --- | --- |
+          | Windows x64 | `OneMoreOrbit-v5.1-Windows-x64.zip` |
+          | Linux x64 | `OneMoreOrbit-v5.1-Linux-x64.tar.gz` |
+          | macOS | `OneMoreOrbit-v5.1-macOS.zip` |
+          | Android | `OneMoreOrbit-v5.1-Android.apk` |
+          | Web | `One-More-Orbit-5.1-Web.zip` |
+
+          [Jogar no navegador](https://honorato1337.github.io/Noctir/). Use `SHA256SUMS.txt` para verificar os arquivos. O pacote macOS está sem assinatura e notarização.
+          EOF
+          gh release create v5.1 packages/* --target 9b70ccb9451458291e60259e5f205bde6a5cec98 --title "One More Orbit v5.1" --notes-file notes.md --draft
+          gh release edit v5.1 --draft=false --latest
+          gh release view v5.1 --json url,assets,isDraft
