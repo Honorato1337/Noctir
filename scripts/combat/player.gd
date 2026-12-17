@@ -623,13 +623,6 @@ func _draw() -> void:
 			draw_arc(center, 25, start, start + 1.1, 8, Color("79ebff"), 3)
 	if use_placeholder_graphics and not echo_frames.is_empty():
 		draw_astro(echo_pos - position, Color("63dbd3"), true)
-	if game.preferences.access.contrast:
-		draw_arc(Vector2.ZERO, 25, 0, TAU, 32, Color("080b18"), 8)
-		draw_arc(Vector2.ZERO, 25, 0, TAU, 32, Color("84fff2"), 4)
-	if game.preferences.access.reduce_flashes and immunity > 0:
-		draw_arc(Vector2.ZERO, 31, 0, TAU, 32, Color.WHITE, 2)
-	if immunity > 1.5:
-		draw_arc(Vector2.ZERO, 26, 0, TAU, 24, Color("78d6ff"), 3)
 	if overdrive_time > 0:
 		draw_arc(Vector2.ZERO, 22, clock * 5, clock * 5 + PI * 1.5, 16, Color("dda2ff"), 3)
 	if berserk_time > 0:

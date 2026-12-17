@@ -53,11 +53,3 @@ func tick(player: Node2D) -> void:
 func draw(player: Node2D) -> void:
 	for blade in blades:
 		player.draw_arc(blade.pos-player.position, 21, player.clock*6, player.clock*6+5, 12, Color("74eada"), 3)
-	if not player.game.preferences.access.echo_marker or not player.rewind_ready or player.history.size() < 60: return
-	var center: Vector2 = player.history[0].pos - player.position
-	if center.length_squared() < 1600: return
-	for width in [6, 2]:
-		var color := Color("09182d") if width == 6 else Color("78ffde")
-		player.draw_arc(center, 14, 0, TAU, 16, color, width)
-		player.draw_line(center+Vector2(-7,-2),center+Vector2(7,-2),color,width)
-		player.draw_polyline(PackedVector2Array([center+Vector2(-18,24),center+Vector2(-12,14),center+Vector2(12,14),center+Vector2(18,24)]),color,width)

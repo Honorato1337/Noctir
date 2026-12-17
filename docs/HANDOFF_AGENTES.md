@@ -17,10 +17,19 @@ Nenhuma implementação em andamento.
 
 ## EM REVISÃO
 
+### [HANDOFF] Versão 5.0
+
+- Removidos os círculos de contraste e escudo no astronauta. O escudo mantém a duração e o contraste continua destacando projéteis hostis. Verificar a leitura dos tiros e a reprodução do Eco em tela pequena.
+- Jogo e HTML exibem 5.0. Código Android 35 e versão de arquivo 5.0.0.0 no Windows. Passaram 14 suítes headless.
+
+### [HANDOFF] Remoção da previsão do Eco
+
+- A cópia só aparece após a ativação. Opção de previsão retirada e espaçamento da loja corrigido para texto ampliado. Doze suítes headless passaram. Conferir a reprodução após o retorno e o preço do Propulsor em tela pequena.
+
 ### [HANDOFF] 0.4.12 · Hordas e Eco
 
 - Ver `docs/ECO_0412.md`. Três entradas de campanha, sinal opcional, cinco evoluções e novo sprite de balcão. 31 suítes passaram e cinco pacotes foram gerados.
-- Conferir a leitura dos três grupos no celular e medir FPS em aparelho. Comparar o uso ofensivo do Eco com o marcador ativado e desativado.
+- Conferir a leitura dos três grupos no celular e medir FPS em aparelho. Conferir o uso ofensivo do Eco sem previsão de posição.
 
 ### [HANDOFF] Cinco mutantes e análise do ritmo das hordas · 17/12/2026
 

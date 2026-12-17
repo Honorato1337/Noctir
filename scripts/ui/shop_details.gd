@@ -29,6 +29,7 @@ func configure(game: Node2D) -> void:
 		add_icon_row(price, "PriceIcon", 26).texture = COIN
 		var summary := button.find_child("ModuleDesc%d" % index) as Label
 		summary.show()
+		summary.add_theme_constant_override("line_spacing", 0)
 		summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		summary.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		summary.add_theme_font_size_override("font_size", mini(22, roundi(19 * scale_factor)))

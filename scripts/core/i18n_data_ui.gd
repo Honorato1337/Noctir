@@ -6,7 +6,7 @@ const CATALOG: Dictionary = {
 	"TROCAR": {"en": "SWAP", "es": "CAMBIAR"},
 	"Texto e imagem": {"en": "Text and visuals", "es": "Texto e imagen"},
 	"Texto do menu e da pausa": {"en": "Menu and pause text", "es": "Texto del menú y la pausa"},
-	"Destacar jogador e tiros hostis": {"en": "Highlight player and enemy shots", "es": "Resaltar jugador y disparos enemigos"},
+	"Destacar tiros hostis": {"en": "Highlight enemy shots", "es": "Resaltar disparos enemigos"},
 	"Reduzir clarões de combate": {"en": "Reduce combat flashes", "es": "Reducir destellos de combate"},
 	"Bloquear tremor da câmera": {"en": "Disable camera shake", "es": "Desactivar vibración de cámara"},
 	"Partículas de impacto": {"en": "Impact particles", "es": "Partículas de impacto"},

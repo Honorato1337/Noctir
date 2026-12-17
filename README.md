@@ -10,9 +10,9 @@
 
 ---
 
-> **Código-fonte 0.4.12 · O Eco e as hordas**
+> **Código-fonte 5.0 · O Eco e as hordas**
 >
-> O Eco marca o ponto de retorno. Combine Vigia e Propulsor, Escopeta Ferrugem e Prisma, Laser e Reator, Motosserra e Plasma ou Minigun e Reator. Procure o sinal verde nas arenas 2, 6 e 10 ou a cada terceira horda em Plutão para direcionar a primeira oferta da loja. Veja [as regras e os testes](docs/ECO_0412.md).
+> O Eco repete os movimentos e ataques após a ativação. O escudo protege sem cobrir o astronauta com um anel. Combine Vigia e Propulsor, Escopeta Ferrugem e Prisma, Laser e Reator, Motosserra e Plasma ou Minigun e Reator. Procure o sinal verde nas arenas 2, 6 e 10 ou a cada terceira horda em Plutão para direcionar a primeira oferta da loja. Veja [as regras e os testes](docs/ECO_0412.md).
 >
 > **Versão anterior 0.4.11**
 > - **Releases:** confira a [página de Releases](https://github.com/Honorato1337/Noctir/releases/tag/v0.4.11) e a versão Web ([jogue ao vivo no GitHub Pages](https://honorato1337.github.io/Noctir/)).

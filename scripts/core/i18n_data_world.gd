@@ -13,7 +13,6 @@ const CATALOG: Dictionary = {
 	"Tiro de retorno": {"en": "Return shot", "es": "Tiro de retorno"},
 	"Sinal • oferta": {"en": "Signal • offer", "es": "Señal • oferta"},
 	"Oferta garantida": {"en": "Offer secured", "es": "Oferta garantizada"},
-	"Mostrar retorno do Eco": {"en": "Show Echo return point", "es": "Mostrar retorno del Eco"},
 	"Fabricação e melhorias": {"en": "Crafting and upgrades", "es": "Fabricación y mejoras"},
 	"Minérios, missões e documentos": {"en": "Ore, missions and documents", "es": "Minerales, misiones y documentos"},
 	"VER RECEITAS": {"en": "VIEW RECIPES", "es": "VER RECETAS"},
