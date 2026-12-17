@@ -12,6 +12,8 @@
 
 > **Código-fonte 5.1 · Tutorial interativo**
 >
+> [Baixar a versão 5.1 para Android, Windows, Linux, macOS e Web](https://honorato1337.github.io/Noctir/downloads/) · [Jogar no navegador](https://honorato1337.github.io/Noctir/)
+>
 > Abra **Tutorial** no menu ou aceite o convite antes da primeira expedição. São 15 etapas com dicas, tentativas ilimitadas e uma prática opcional de extração e loja. As compras e os equipamentos do treino ficam em um perfil temporário. Você pode pular, reiniciar pela pausa ou repetir pelo menu.
 >
 > **Versão 5.0 · O Eco e as hordas**
