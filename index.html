@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>One More Orbit — Jogue Agora (v0.4.11)</title>
+		<title>One More Orbit — Jogue Agora (v0.4.12)</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -95,8 +95,8 @@ body {
 
 	
 <!-- omo-web-polish-head -->
-<meta name="description" content="One More Orbit (v0.4.11) — Twin-stick sci-fi em pixel art com extração rogue-lite." />
-<meta property="og:title" content="One More Orbit — Jogue Agora (v0.4.11)" />
+<meta name="description" content="One More Orbit (v0.4.12) — Twin-stick sci-fi em pixel art com extração rogue-lite." />
+<meta property="og:title" content="One More Orbit — Jogue Agora (v0.4.12)" />
 <meta property="og:description" content="Explore Marte, Júpiter, Netuno e o Nexo de Argos direto no navegador. Sobreviva à órbita e volte à Estação Última Órbita." />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#080b18" />
@@ -177,7 +177,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16965204,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18015784,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -265,17 +265,26 @@ const engine = new Engine(GODOT_CONFIG);
 		}
 	} else {
 		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
+		
+        async function loadPack() {
+            const pack = new Uint8Array(18015784);
+            let received = 0;
+            statusProgress.max = pack.length;
+            await Promise.all(Array.from({length: 13}, async (_, i) => {
+                const response = await fetch('data-' + String(i).padStart(2,'0') + '?v=cebb2b8c55e55726f86eff4e35ac8f2ac6a53c2e4635b9933b490af330feec16');
+                if (!response.ok) throw new Error('Falha ao baixar o jogo: ' + response.status);
+                const bytes = new Uint8Array(await response.arrayBuffer());
+                if (bytes.length !== Math.min(1500000, pack.length - i * 1500000)) throw new Error('Download incompleto');
+                pack.set(bytes, i * 1500000);
+                received += bytes.length;
+                statusProgress.value = received;
+            }));
+            const hash = await crypto.subtle.digest('SHA-256', pack);
+            const hex = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2, '0')).join('');
+            if (hex !== 'cebb2b8c55e55726f86eff4e35ac8f2ac6a53c2e4635b9933b490af330feec16') throw new Error('Arquivo incompleto. Recarregue a página.');
+            return engine.preloadFile(pack, 'index.pck');
+        }
+        Promise.all([engine.init('index'), loadPack()]).then(() => engine.start({args: ['--main-pack', 'index.pck']})).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}
